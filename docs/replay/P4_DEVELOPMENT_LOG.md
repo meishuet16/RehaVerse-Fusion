@@ -39,6 +39,16 @@ row; subsequent rows record its SHA, avoiding self-referential invented IDs.
 | 05 | Independent SVG renderer and dual preview implemented, accepting supplied display coordinates/edge map; no hard-coded skeleton or runtime synthetic session | Renderer tests plus frontend checks before commit. P3 projection/landmark validation and actual team webcam PoC remain BLOCKED. Ordinary MotionMirror no-session flow unchanged. |
 | 05 commit | `8bfa215` | Renderer + shell 15 tests passed; lint/types/build passed. Design contribution now in P4_DESIGN_CONTRIBUTION.md (wireframe narrative, algorithms, flow/review diagrams, privacy/evaluation plan). |
 | 06 | Pure original-time lookup, one cancellable playback clock, controlled timeline/speed, internal-prop original player | Timestamp/gap/lifecycle/control tests before commit; no runtime session wiring or new shared data shape. Supplied pause displayed, not recomputed. |
+| 06 commit | `eee22be` | 21 renderer/clock/shell tests passed, lint/types/build passed after fixing parameter-property syntax. |
+| 07 | Internal aligned player consumes actual Python-generated fixture path, resolves original IDs, preserves repeated pairing and original clocks; evidence/source cards and supplied-difference table | Mapping, mode reset, unavailable/source/XSS tests before commit. Production Analysis adapter, joint highlights and canonical difference plot remain BLOCKED by D-02/D-05/D-07. |
+
+Phase 07 phase pacing is a display-only 10 path steps/second; it is not recorded
+movement timing. Original duration and supplied pause remain visible. The path
+validator requires internal version, valid original IDs, endpoints and monotone
+nonstationary pairs. No inferred geometry or fake path; unavailable alignment leaves
+the original view usable. DifferenceTable provides a keyboard-selectable textual
+alternative for externally supplied degree differences. Shared structured source refs
+are not invented; EvidencePanel uses isolated presentation props pending an adapter.
 
 Phase 06 retains capture-relative zero (initial gaps stay blank), nearest actual
 frame inside a continuous usable interval, earlier on tie. Explicit missing spans
