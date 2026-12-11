@@ -20,6 +20,12 @@ class PauseConfig:
     max_gap_ms: float = 250.0
     interior_low: float = 0.1
     interior_high: float = 0.9
+    min_active_fraction: float = 0.1
+    min_observed_samples: int = 2
+    config_version: str = "p4-internal-pause-config-v1"
+
+
+DEFAULT_PAUSE_CONFIG = PauseConfig()
 
 
 @dataclass(frozen=True)
@@ -37,23 +43,39 @@ class HoldInterval:
 @dataclass(frozen=True)
 class AnglePause:
     status: str
-    longest_ms: float | None
+    duration_ms: float | None
     intervals: tuple[HoldInterval, ...]
     reason: str | None = None
-    algorithm_version: str = "p4-internal-angle-pause-v1"
-    config: PauseConfig = PauseConfig()
+    algorithm_version: str = "p4-internal-angle-pause-v2"
+    config: PauseConfig = DEFAULT_PAUSE_CONFIG
+
+    @property
+    def longest_ms(self) -> float | None:
+        """Compatibility alias; duration_ms is the sole stored duration."""
+        return self.duration_ms
+
+    @property
+    def longest_interval(self) -> HoldInterval | None:
+        # Equal-duration ties choose earliest original interval (stable max).
+        if self.status != "MEASURED":
+            return None
+        return max(self.intervals, key=lambda interval: interval.duration_ms, default=None)
+
+    @property
+    def reason_codes(self) -> tuple[str, ...]:
+        return (self.reason,) if self.reason else ()
 
 
 def measure_angle_holds(
     samples: Sequence[AngleSample],
     reference_excursions_deg: tuple[float, ...],
-    config: PauseConfig = PauseConfig(),
+    config: PauseConfig = DEFAULT_PAUSE_CONFIG,
 ) -> AnglePause:
     """Longest interior hold on original timestamps; zero only with full observation.
 
-    Any missing sample/explicit gap/large time gap conservatively withholds the total
-    pause result. That PoC policy avoids reporting an unobserved pause as zero; the
-    final coverage/abstention policy awaits P1/P3 review. Malformed input raises.
+    Any missing sample/explicit gap/large time gap withholds the total result.
+    Qualifying intervals in observed segments remain as diagnostic candidates, not
+    proof of full coverage. Gaps always split intervals. Malformed input raises.
     """
     channels = validate_samples(samples, allow_missing=True, expected_channels=len(reference_excursions_deg))
     numeric = (config.max_velocity_deg_s, config.min_hold_ms, config.max_gap_ms)
@@ -65,6 +87,12 @@ def measure_angle_holds(
         and 0 < config.interior_low < config.interior_high < 1
     ):
         raise ValueError("interior bounds must lie strictly inside (0, 1)")
+    if not finite_number(config.min_active_fraction) or not 0 < config.min_active_fraction <= 1:
+        raise ValueError("minimum active fraction must lie in (0, 1]")
+    if type(config.min_observed_samples) is not int or config.min_observed_samples < 2:
+        raise ValueError("minimum observed sample count must be an integer >=2")
+    if config.config_version != "p4-internal-pause-config-v1":
+        raise ValueError("unsupported pause configuration version")
     if len(reference_excursions_deg) != channels or any(
         not finite_number(v) or not 0 < v <= 180 for v in reference_excursions_deg
     ):
@@ -73,21 +101,24 @@ def measure_angle_holds(
     def unavailable(reason: str) -> AnglePause:
         return AnglePause("UNAVAILABLE", None, (), reason, config=config)
 
-    if len(samples) < 2:
+    if len(samples) < config.min_observed_samples:
         return unavailable("INSUFFICIENT_DATA")
-    if any(s.angles_deg is None for s in samples):
+    observed = [sample for sample in samples if sample.angles_deg is not None]
+    missing = len(observed) != len(samples)
+    if not observed:
         return unavailable("MISSING_OBSERVATIONS")
-    if any(
+    if len(observed) < config.min_observed_samples:
+        return unavailable("INSUFFICIENT_DATA")
+    discontinuous = any(
         not b.continuous_from_previous or b.t_ms - a.t_ms > config.max_gap_ms
         for a, b in zip(samples, samples[1:], strict=False)
-    ):
-        return unavailable("DISCONTINUOUS_OBSERVATIONS")
-    origin = samples[0].angles_deg
+    )
+    origin = observed[0].angles_deg
     assert origin is not None
-    angles = [s.angles_deg for s in samples]
+    angles = [s.angles_deg for s in observed]
     # Measured excursion is used only for motion sufficiency, not shared range features.
     if any(
-        max(a[c] for a in angles) - min(a[c] for a in angles) < 0.1 * excursion
+        max(a[c] for a in angles) - min(a[c] for a in angles) < config.min_active_fraction * excursion
         for c, excursion in enumerate(reference_excursions_deg)
     ):
         return unavailable("NO_ACTIVE_MOVEMENT")
@@ -108,7 +139,15 @@ def measure_angle_holds(
             intervals.append(HoldInterval(start.frame_id, end.frame_id, start.t_ms, end.t_ms))
 
     for a, b in zip(samples, samples[1:], strict=False):
-        assert a.angles_deg is not None and b.angles_deg is not None
+        if (
+            a.angles_deg is None
+            or b.angles_deg is None
+            or not b.continuous_from_previous
+            or b.t_ms - a.t_ms > config.max_gap_ms
+        ):
+            finish()
+            start = end = None
+            continue
         dt_s = (b.t_ms - a.t_ms) / 1000
         slow = all(
             abs(y - x) / dt_s <= config.max_velocity_deg_s
@@ -122,6 +161,14 @@ def measure_angle_holds(
             finish()
             start = end = None
     finish()
+    if missing or discontinuous:
+        return AnglePause(
+            "UNAVAILABLE",
+            None,
+            tuple(intervals),
+            "MISSING_OBSERVATIONS" if missing else "DISCONTINUOUS_OBSERVATIONS",
+            config=config,
+        )
     return AnglePause(
         "MEASURED", max((i.duration_ms for i in intervals), default=0.0), tuple(intervals), config=config
     )

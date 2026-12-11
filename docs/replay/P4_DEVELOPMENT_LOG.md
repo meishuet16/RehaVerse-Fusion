@@ -196,7 +196,24 @@ both 0; path 106 pairs. Five actual local runtimes: 8.5977, 8.7620, 8.3086, 8.74
 Initial B008 default-constructor and E501 string lint findings were corrected
 before the successful full run. No shared source or configuration changed.
 
-### Shared owner decisions (still pending)
+### Phase 03 prompt recheck (after Phase 02 recheck)
+
+Starting clean commit `0caf6c6`; scope Phase 03 only. Reused pause core; added explicit
+config version/motion sufficiency settings, canonical duration_ms with legacy alias,
+stable earliest-longest tie, partial interval diagnostics across broken observations
+with total duration withheld, and an internal track/reference/mask/gate wrapper.
+Algorithm bumped to p4-internal-angle-pause-v2; no shared schema/producer approval.
+Prior annotation and sensitivity evidence: `evidence/P4_PHASE03_PAUSE_EXPERIMENT.json`;
+reference 0 ms, paused 1,500 ms (500–2,000), signed/absolute synthetic error 0 ms,
+DTW cost 0. Smooth 5 deg/s falsely flags 600 ms, small jitter flags 400 ms, larger
+jitter flags 0 ms: known limitations, no calibration or parameter tuning claimed.
+51 pause-focused tests passed (22 new Phase 03 cases). Full checks: 149 backend,
+39 frontend, 9 cross-module and 9 ML passed; 2 live tests skipped; lint/format,
+types/build/schema/fixtures passed. Two E501 CLI strings corrected before final
+run, no configuration weakened. No phase 04 adapter, push or merge. Detailed
+handoff: `P4_PHASE03_VERIFICATION.md`; raw checks: `evidence/P4_PHASE03_RECHECK.txt`.
+
+### Shared owner decisions (still pending; unchanged)
 
 D-01 angle/reference producer; D-02 feature/pause/source-ref shapes; D-03 received
 positions, sparse IDs, expected slots and quality masks; D-04 lean semantics;

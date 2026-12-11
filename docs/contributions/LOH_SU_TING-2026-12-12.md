@@ -107,3 +107,18 @@ five-run local median 8.7321 ms is not end-to-end performance. Detailed evidence
 `docs/replay/P4_PHASE02_VERIFICATION.md`. Shared adapter/gate/schema decisions
 remain open. No pause/UI changes, push, merge or next phase. AI-assisted work
 remains subject to P4 personal verification and actual lecturer policy.
+
+## Phase 03 prompt verification and gap closure
+
+Starting `0caf6c6`, reused original-time pause core; canonical duration/versioned
+config, preserved partial intervals while withholding aggregate on gaps, stable
+longest tie and internal reference/active-side/mask/external-gate checks added.
+Prior annotation fixed before detector calls; actual reference/paused 0/1,500 ms,
+signed/absolute synthetic error 0, DTW cost 0. Actual synthetic sensitivity cases
+expose slow-motion and noise limitations without tuning or clinical claims.
+22 new Phase 03 tests; 51 pause-focused tests passed. Full suite 149 backend,
+39 frontend, 9 cross-module and 9 ML passed; 2 live smoke skipped; lint, format,
+types, build, schema and fixtures passed. E501 strings fixed before final run.
+See `docs/replay/P4_PHASE03_VERIFICATION.md`. P1/P3 production decisions still open;
+no real collection, new shared schema, UI, push, merge or next-phase integration.
+AI-assisted work requires Loh Su Ting's personal verification and course-policy check.

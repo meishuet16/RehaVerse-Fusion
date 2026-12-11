@@ -34,3 +34,21 @@ adapter/schema approval remains pending; no endpoint is registered.
 Run from backend: `python -m app.replay.dtw_experiment --repeats 5` for actual
 DTW-only fixture costs, path, config and local timing. See
 `docs/replay/P4_PHASE02_VERIFICATION.md` for verified results and limitations.
+
+## Phase 03 pause handoff
+
+Reuse `app.replay.angle_pause.measure_angle_holds`; output stores canonical
+`duration_ms` (`longest_ms` is a compatibility alias), versioned config and all
+qualifying original-time intervals. Gap cases retain partial diagnostic intervals
+but withhold the total duration. Equal longest intervals select the earliest.
+Algorithm version is now `p4-internal-angle-pause-v2`; prior v1 evidence is historical.
+
+`app.replay.track_pause.measure_track_holds` is a P4-private candidate wrapper with
+explicit reference side/excursion metadata, received-position mask and required
+external quality_status. It does not implement P3's gate or approve a shared service
+signature. P1/P3 production adapter/schema review is still pending.
+
+Run from backend: `python -m app.replay.pause_experiment`; actual annotation errors
+and synthetic noise-sensitivity output are retained in
+`docs/replay/evidence/P4_PHASE03_PAUSE_EXPERIMENT.json`. See
+`docs/replay/P4_PHASE03_VERIFICATION.md` for complete limitations and test results.

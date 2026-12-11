@@ -73,3 +73,16 @@ fixture output and five local runtimes are recorded with source hashes; no camer
 clinical or real-time claim. No shared API/schema/geometry/gate, pause or UI work.
 Responsible member Loh Su Ting (P4); personal verification/understanding and actual
 course-policy confirmation pending. No external submission or approval implied.
+
+## P4 Phase 03-only verification — 12 December 2026
+
+ChatGPT/Codex assisted reuse/extension of P4's original-time pause core: canonical
+duration, versioned config, gap diagnostics with unavailable totals, proposed
+internal reference/mask/gate wrapper, tests, synthetic annotation/sensitivity CLI
+and documentation. 51 focused tests passed (22 new); full run 149 backend,
+39 frontend, 9 cross-module and 9 ML passed, 2 live smoke skipped. Lint/format,
+types/build/schema/fixture checks passed after two E501 string fixes. Evidence is
+actual synthetic execution, not real-camera calibration or clinical performance.
+No public adapter/schema/gate/fuzzy/UI or external collection added. Responsible
+member Loh Su Ting (P4); personal verification/understanding and actual lecturer
+AI-policy confirmation remain pending. No signature or approval fabricated.
