@@ -37,6 +37,18 @@ row; subsequent rows record its SHA, avoiding self-referential invented IDs.
 | 04 | BLOCKED production adapter; independent handoff completed in Phase 00 and extended here | D-01/D-02/D-03/D-05/D-07 unapproved, P3 producer absent, no P1 authorised reference retrieval. No service/router or shared schema changed. |
 | 03 commit | `00ebfcc` | 46 targeted tests passed and Ruff passed. |
 | 05 | Independent SVG renderer and dual preview implemented, accepting supplied display coordinates/edge map; no hard-coded skeleton or runtime synthetic session | Renderer tests plus frontend checks before commit. P3 projection/landmark validation and actual team webcam PoC remain BLOCKED. Ordinary MotionMirror no-session flow unchanged. |
+| 05 commit | `8bfa215` | Renderer + shell 15 tests passed; lint/types/build passed. Design contribution now in P4_DESIGN_CONTRIBUTION.md (wireframe narrative, algorithms, flow/review diagrams, privacy/evaluation plan). |
+| 06 | Pure original-time lookup, one cancellable playback clock, controlled timeline/speed, internal-prop original player | Timestamp/gap/lifecycle/control tests before commit; no runtime session wiring or new shared data shape. Supplied pause displayed, not recomputed. |
+
+Phase 06 retains capture-relative zero (initial gaps stay blank), nearest actual
+frame inside a continuous usable interval, earlier on tie. Explicit missing spans
+and gaps >250 ms remain blank; a shorter sequence holds its last usable frame with
+Finished text. Clock seek is clamped, restart pauses at zero, speed applies only to
+wall-time delta, source change creates a fresh clock, cleanup cancels scheduling.
+Initial Phase 06 typecheck rejected TypeScript parameter properties under the existing
+erasableSyntaxOnly setting. Fixed the class fields rather than changing project
+configuration. Added a between-frame speed/pause regression to prevent elapsed-time
+loss; relevant checks rerun before commit.
 
 Phase 05 uses an isolated component harness (`npm test -- tests/p4-renderer.test.tsx`).
 Synthetic arbitrary joint IDs/coordinates exist only in tests; they are not a new
