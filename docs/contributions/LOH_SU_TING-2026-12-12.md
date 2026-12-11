@@ -136,3 +136,17 @@ wireframes, flow/review diagrams, draft contract/role sketch, calibration and ha
 See docs/replay/P4_PHASE05_VERIFICATION.md. P1/P3 integration and real webcam remain
 blocked, no A1/A7/pilot gate claim, no push/merge/next phase. Handoff prepared locally,
 not sent. AI-assisted contribution requires Loh Su Ting's verification and policy check.
+
+## Phase 06 original timing playback
+
+Starting dce5ecd; implementation/tests 461e44f. Reused existing P4 original-time
+clock/lookup/renderer, added canonical supplied interval display validation and
+pause markers/text, zero/unavailable labels, accessible units, source identity,
+configurable internal observation bound and injected scheduler. 20 new tests;
+32 targeted passes; full 149 backend, 61 frontend, 9 cross-module and 9 ML passed,
+2 live smoke skipped. Lint/format/types/build/schema/fixtures/isolation passed.
+Native range Home simulation initially unsupported in jsdom; actual browser verified
+Home/End/Right and narrow controls. Hook warning corrected. Evidence and open P1/P3
+dependencies: docs/replay/P4_PHASE06_VERIFICATION.md. No shared module/schema/auth,
+real capture, final A1/A4/A7, push/merge or Phase 07 work. AI-assisted contribution
+requires Loh Su Ting's personal understanding/verification and lecturer policy check.

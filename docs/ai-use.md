@@ -99,3 +99,18 @@ timed out. No human video, camera evidence, approved P3 geometry, auth/save API 
 clinical claim. P1/P2 handoff prepared locally, not sent. Responsible member Loh
 Su Ting must personally verify and explain work and confirm lecturer AI-use policy;
 no signature, permission or approval fabricated. See P4_PHASE05_VERIFICATION.md.
+
+## P4 Phase 06 — original timing playback, 12 December 2026
+
+ChatGPT/Codex assisted reuse of existing P4 clock/timestamp lookup/renderer, supplied
+backend pause interval display validation and bands/text cues, source identity/gap
+policy/scheduler props, 20 new regression cases and documentation. Implementation
+461e44f. 32 targeted passes; full 149 backend, 61 frontend, 9 cross-module, 9 ML
+passes, 2 live smoke skips; lint/format/types/build/schema/fixtures/isolation passed.
+Initial native-range Home simulation unsupported in jsdom; corrected focus/change
+test and verified Home/End/Right in actual browser. Hook warning fixed without rule
+suppression. Actual partial screenshot and 375 px layout check recorded. No browser
+pause algorithm, shared contract freeze, human data or fabricated integration gate.
+P1/P3 dependencies remain; no push/merge/Phase 07. Responsible member Loh Su Ting
+must personally verify/explain and confirm lecturer AI-use policy before assessment.
+See docs/replay/P4_PHASE06_VERIFICATION.md; no approval or signature implied.

@@ -229,6 +229,23 @@ wireframes, API/role proposal and calibration/retention notes. Details and hando
 P1/P2 handoff prepared locally, not sent. Real webcam, approved P3 map and P1 auth/save
 remain blocked; C0 unchanged. No A1/A7/pilot claim, push/merge or next phase.
 
+### Phase 06 original timing playback
+
+Start `dce5ecd`; implementation/tests `461e44f`. Reused existing timestamp lookup,
+single clock/hook and dual renderer. Added supplied-backend pause interval validation,
+timeline bands/text cues, explicit zero/unavailable distinctions, accessible time
+units and caller sourceKey/gap-policy/scheduler props. Test harness maps actual
+Phase 03 endpoints; no frontend pause detector or shared adapter added.
+20 new cases, 32 targeted passes. Full: 149 backend, 61 frontend, 9 cross-module,
+9 ML passes; 2 opt-in live skips. Lint/format/types/build/schema/fixture/isolation
+checks passed. Initial jsdom Home simulation failed (native range unsupported);
+replaced with focus/change assertions and verified real browser Home/End/Right.
+One hook-dependency warning fixed without suppression. 375 px layout fits controls;
+actual partial screenshot saved. Details/policy/blockers: `P4_PHASE06_VERIFICATION.md`;
+raw full checks: `evidence/P4_PHASE06_RECHECK.txt`. P1 session/auth/source adapter
+and P3 geometry/masks/observation approval pending. No A1/A4/A7 final claim, push,
+merge, real collection or Phase 07 execution.
+
 ### Shared owner decisions (still pending; unchanged)
 
 D-01 angle/reference producer; D-02 feature/pause/source-ref shapes; D-03 received
