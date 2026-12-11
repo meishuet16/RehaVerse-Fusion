@@ -1,0 +1,51 @@
+# Weekly contribution log — Loh Su Ting (P4)
+
+**Week:** 7–13 December 2026. Entry date: 12 December 2026 (Asia/Kuala_Lumpur).
+
+## Work completed
+
+| Item | Type | Trace | Requirement IDs |
+|---|---|---|---|
+| Verify actual main and create P4 audit branch; preserve foundation | Git audit / doc | `feat/p4-motionmirror-qa`, base `411c60821d54d3ffe7b725eccd7043d79fac869c` | P4 Phase 00, I §3 |
+| Verify v0.1 receipt and replace only local ignored package with verified v0.2; retain backup/original sources | Doc / integrity | [Receipt](../replay/evidence/P4_00_REQUIREMENTS_RECEIPT.json) | P4 Phase 00 |
+| Inventory P4 skeletons and D-01–D-08 dependencies; prepare owner questions and conceptual test cases | Design audit / doc | [Handoff](../replay/P4_BASELINE_AND_HANDOFF.md) | P4-F01–F11; O1/O4/O6; A1/A2/A4/A7 dependencies |
+| Execute existing checks and isolated live smoke; record limitations and draft-schema mismatches | Test / evidence | [Baseline](../replay/evidence/P4_00_BASELINE_CHECKS.txt), [live](../replay/evidence/P4_00_LIVE_SMOKE.txt), [contract audit](../replay/evidence/P4_00_CONTRACT_AUDIT.txt) | Phase 00 readiness; not feature acceptance |
+
+The local documentation commit `docs(p4): record development baseline and interface
+dependencies` contains this entry; Git provides its actual SHA. No issue/PR was
+created; no remote P4 branch was pushed. This is AI-assisted work requested by P4,
+not a claim that the student personally executed all commands without assistance.
+
+## Reviews given
+
+None. No teammate approval, C0 freeze or lecturer policy confirmation was obtained.
+
+## Decisions and design input
+
+Proposed per-side original-time angle handoff, explicit sparse-ID/mask mapping,
+v0.2 absolute lean with separate reference difference, reconciled Analysis/source
+types, retained routes with session selection and server-authorised append-only
+review. All await affected-owner review. No shared contracts changed.
+
+## Tests and limitations
+
+34 backend, 9 cross-module, 9 ML scaffold and 21 frontend tests passed. Aggregate
+initially skipped 2 opt-in live tests; both later passed against isolated Uvicorn
+and production preview. Lint, format, types, schema/fixture checks and build passed.
+Existing Vite dev process caused a second dev startup to fail; preserved it and used
+preview. No feature algorithms, browser screenshots or clinical/device results.
+
+## Blockers and next plan
+
+D-01–D-08 owner review; P3 geometry/mask/fixture producer; P1 session selection,
+auth/assignment/transaction and schema coordination. Internal synthetic Phase 01
+work is possible only on the user's next explicit instruction. No automatic start.
+
+## AI use
+
+| Tool | Purpose | Material generated / transformed | Verification |
+|---|---|---|---|
+| ChatGPT / Codex (OpenAI) | P4 Phase 00 audit | Handoff, raw audit evidence, local ignored requirements install, contribution and disclosure entry | Source comparison, package hashes, Git/API reads, existing tests and read-only probes; P4 human verification/course-policy confirmation pending |
+
+Responsible member: Loh Su Ting (P4), as requested in this task; pending personal
+review, understanding and policy confirmation before assessed submission.

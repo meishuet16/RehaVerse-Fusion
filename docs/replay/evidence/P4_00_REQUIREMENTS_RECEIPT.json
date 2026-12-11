@@ -1,0 +1,18 @@
+{
+  "date_local": "2026-12-12",
+  "archive_sha256": "d3c0c10d78fda34b68959f5beb4b89094f5302b57da70b6ea2256cd4cf9b4946",
+  "archive_file_count": 28,
+  "manifest_entry_count": 27,
+  "manifest_sha256": "6b00589d89f1242e789bb5978d7a00011da0df9a8e983f0fc0e1682a9dfc8a7a",
+  "manifest_validation": "all 27 listed hashes match archive and extracted bytes; manifest itself is not self-hashed",
+  "retained_source_hashes": {
+    "SCSE3103 Cognitive Computing Proposal - NextLevel.pdf": "17a5d09a355b2c90900a5acb312d517886ae50f9928acdcbade93590a62844d2",
+    "SCSE3103_Cognitive_Computing_Project_Instruction_ver1.0.docx": "3c740db1ab6c605b1b33e16def59564644cd7afcba0559d6bbc0f1800d6b8d6d"
+  },
+  "authenticity_limit": "Computed local ZIP digest and supplied manifest consistency; no independent signed publisher digest was provided.",
+  "requirements_version": "0.2",
+  "local_destination": "_requirements/ (git-ignored)",
+  "previous_version": "0.1 (8 original MD hashes matched docs/REQUIREMENTS_PACKAGE.md)",
+  "source_documents": "Retained unchanged, not tracked",
+  "backup": "Outside repository under %LOCALAPPDATA%/RehaVerse/local-backups/; exact path in ignored verification record"
+}

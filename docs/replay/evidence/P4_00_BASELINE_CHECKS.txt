@@ -1,0 +1,120 @@
+P4 Phase 00 baseline; 12 Dec 2026 Asia/Kuala_Lumpur; base 411c60821d54d3ffe7b725eccd7043d79fac869c
+All checks passed!
+Independent Ruff check exit: 0
+All checks passed!
+61 files already formatted
+============================= test session starts =============================
+platform win32 -- Python 3.13.14, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\Users\SCSM11\Documents\UTM used\Y3S1\Y3S1 Cognitive Computing\Project\RehaVerse-Fusion\backend
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0
+collected 34 items
+
+tests\test_api_conventions.py ........                                   [ 23%]
+tests\test_contracts.py ............                                     [ 58%]
+tests\test_database.py .......                                           [ 79%]
+tests\test_exercises.py ..                                               [ 85%]
+tests\test_health.py .....                                               [100%]
+
+============================= 34 passed in 0.79s ==============================
+Contract schema is up to date.
+Synthetic fixtures are up to date.
+============================= test session starts =============================
+platform win32 -- Python 3.13.14, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\Users\SCSM11\Documents\UTM used\Y3S1\Y3S1 Cognitive Computing\Project\RehaVerse-Fusion
+plugins: anyio-4.16.0
+collected 11 items
+
+tests\contracts\test_backend_contract_schema.py ...                      [ 27%]
+tests\contracts\test_fixtures.py .....                                   [ 72%]
+tests\contracts\test_requirements_isolation.py .                         [ 81%]
+tests\integration\test_live_smoke.py ss                                  [100%]
+
+======================== 9 passed, 2 skipped in 0.23s =========================
+============================= test session starts =============================
+platform win32 -- Python 3.13.14, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\Users\SCSM11\Documents\UTM used\Y3S1\Y3S1 Cognitive Computing\Project\RehaVerse-Fusion\ml
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0
+collected 9 items
+
+tests\test_common.py .........                                           [100%]
+
+============================== 9 passed in 0.06s ==============================
+
+> rehaverse-fusion-frontend@0.1.0 lint
+> eslint .
+
+
+> rehaverse-fusion-frontend@0.1.0 format:check
+> prettier --check .
+
+Checking formatting...
+All matched files use Prettier code style!
+
+> rehaverse-fusion-frontend@0.1.0 typecheck
+> tsc -b --noEmit
+
+
+> rehaverse-fusion-frontend@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 C:/Users/SCSM11/Documents/UTM used/Y3S1/Y3S1 Cognitive Computing/Project/RehaVerse-Fusion/frontend
+
+
+ Test Files  4 passed (4)
+      Tests  21 passed (21)
+   Start at  04:06:05
+   Duration  7.58s (environment 54%, tests 20%, setup 16%, import 8%, transform 2%)
+
+
+> rehaverse-fusion-frontend@0.1.0 build
+> tsc -b && vite build
+
+vite v8.4.2 building client environment for production...
+transforming...
+✓ 2273 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                              0.70 kB │ gzip:  0.40 kB
+dist/assets/manrope-vietnamese-wght-normal-CYN2vEce.woff2    8.38 kB
+dist/assets/manrope-greek-wght-normal-DYTlBpHj.woff2         9.26 kB
+dist/assets/inter-vietnamese-wght-normal-CBcvBZtf.woff2     10.25 kB
+dist/assets/inter-greek-ext-wght-normal-DlzME5K_.woff2      11.23 kB
+dist/assets/manrope-cyrillic-wght-normal-DfGDO6bq.woff2     14.35 kB
+dist/assets/manrope-latin-ext-wght-normal-C-cYlMBm.woff2    15.16 kB
+dist/assets/inter-cyrillic-wght-normal-DqGufNeO.woff2       18.74 kB
+dist/assets/inter-greek-wght-normal-CkhJZR-_.woff2          18.99 kB
+dist/assets/manrope-latin-wght-normal-B6Sd7_ZV.woff2        24.53 kB
+dist/assets/inter-cyrillic-ext-wght-normal-BOeWTOD4.woff2   25.96 kB
+dist/assets/inter-latin-wght-normal-Dx4kXJAl.woff2          48.25 kB
+dist/assets/inter-latin-ext-wght-normal-DO1Apj_S.woff2      85.06 kB
+dist/assets/sessions-CNw4tihg.css                            0.51 kB │ gzip:  0.28 kB
+dist/assets/settings-Bbes9itM.css                            0.99 kB │ gzip:  0.45 kB
+dist/assets/benchmark-DKLH-utf.css                           1.33 kB │ gzip:  0.54 kB
+dist/assets/replay-CbuZyoHY.css                              2.17 kB │ gzip:  0.71 kB
+dist/assets/capture-D8UwJ1TG.css                             3.33 kB │ gzip:  0.97 kB
+dist/assets/overview-DIMU04gD.css                            4.10 kB │ gzip:  1.10 kB
+dist/assets/index-DJFzYEA1.css                              25.19 kB │ gzip:  8.06 kB
+dist/assets/check-aC7GcBKJ.js                                0.19 kB │ gzip:  0.19 kB │ map:     0.69 kB
+dist/assets/arrow-right-C6fvOlzC.js                          0.24 kB │ gzip:  0.21 kB │ map:     0.83 kB
+dist/assets/camera-DyIG7eCG.js                               0.40 kB │ gzip:  0.30 kB │ map:     1.05 kB
+dist/assets/message-square-text-Kyu2z4vg.js                  0.43 kB │ gzip:  0.29 kB │ map:     1.23 kB
+dist/assets/sessions-BYMj4Yct.js                             1.36 kB │ gzip:  0.69 kB │ map:     3.39 kB
+dist/assets/review-Bzh9pmVm.js                               1.70 kB │ gzip:  0.82 kB │ map:     5.56 kB
+dist/assets/benchmark-DX_cq_b3.js                            3.75 kB │ gzip:  1.62 kB │ map:    10.10 kB
+dist/assets/replay-uBBFOfMt.js                               4.02 kB │ gzip:  1.67 kB │ map:    11.69 kB
+dist/assets/settings-b-eLme_6.js                             4.27 kB │ gzip:  1.58 kB │ map:    11.06 kB
+dist/assets/capture-DmRhGPM2.js                              5.16 kB │ gzip:  2.03 kB │ map:    14.68 kB
+dist/assets/overview-Ba01rZsw.js                             5.74 kB │ gzip:  1.87 kB │ map:    13.46 kB
+dist/assets/index-Bco30dui.js                              286.40 kB │ gzip: 91.12 kB │ map: 1,591.17 kB
+
+✓ built in 1.18s
+test-all final native-command exit: 0; script returned without exception
+Python 3.13.14
+v24.14.0
+11.9.0
+ruff 0.17.7
