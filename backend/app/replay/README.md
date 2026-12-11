@@ -20,3 +20,17 @@ remain open. `angle_inputs.py`, `angle_dtw.py` and `angle_pause.py` now implemen
 private synthetic angle experiments. These are NOT the planned shared signatures
 above, not PoseSequence adapters and not registered endpoints. See
 `docs/replay/P4_INTERNAL_ANGLE_POC.md` for actual scope, checks and limitations.
+
+## Phase 02 DTW handoff
+
+`app.replay.track_alignment.align_tracks(reference, attempt, config)` accepts
+internal AngleTracks with compatible exercise/sides/feature/profile metadata.
+`app.replay.angle_dtw.align_angles` computes exact observed-point DTW without
+sampling. Frozen DtwConfig records caps/version and defaults to rejecting missing
+data. Explicit `missing_policy="exclude"` filters only DTW numeric inputs, returns
+excluded original IDs/gap metadata and does not override P3's gate. Production
+adapter/schema approval remains pending; no endpoint is registered.
+
+Run from backend: `python -m app.replay.dtw_experiment --repeats 5` for actual
+DTW-only fixture costs, path, config and local timing. See
+`docs/replay/P4_PHASE02_VERIFICATION.md` for verified results and limitations.

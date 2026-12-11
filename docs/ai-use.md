@@ -61,3 +61,15 @@ P4 code before commit. No fabricated experimental results or shared owner approv
 No shared schema, auth, migration, routing, P3 geometry, dataset or model work was
 performed. Responsible member: Loh Su Ting (P4); human verification, understanding
 and course-policy confirmation remain pending. No submission signature is implied.
+
+## P4 Phase 02-only verification — 12 December 2026
+
+ChatGPT/Codex assisted reuse/verification of DTW, frozen config provenance, explicit
+internal unusable exclusion/gap mapping, DTW-only CLI, tests and evidence/handoff.
+77 targeted tests passed (14 new cases); full run 127 backend, 39 frontend,
+9 cross-module and 9 ML passed, 2 live smoke skipped; lint/format/types/build and
+schema/fixture checks passed. B008/E501 findings fixed before final checks. Actual
+fixture output and five local runtimes are recorded with source hashes; no camera,
+clinical or real-time claim. No shared API/schema/geometry/gate, pause or UI work.
+Responsible member Loh Su Ting (P4); personal verification/understanding and actual
+course-policy confirmation pending. No external submission or approval implied.

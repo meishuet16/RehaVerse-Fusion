@@ -10,28 +10,63 @@ from app.replay.angle_inputs import AngleSample, validate_samples
 
 
 @dataclass(frozen=True)
+class DtwConfig:
+    """Internal, bounded configuration. No clinical or shared wire authority."""
+
+    max_selected_samples: int = 300
+    max_source_samples: int = 10000
+    missing_policy: str = "reject"
+    config_version: str = "p4-internal-dtw-config-v1"
+
+    def __post_init__(self) -> None:
+        if type(self.max_selected_samples) is not int or not 2 <= self.max_selected_samples <= 300:
+            raise ValueError("selected sample cap must be an integer in [2, 300]")
+        if type(self.max_source_samples) is not int or not 1 <= self.max_source_samples <= 10000:
+            raise ValueError("source sample cap must be an integer in [1, 10000]")
+        if self.missing_policy not in {"reject", "exclude"}:
+            raise ValueError("missing policy must be reject or explicitly exclude")
+        if self.config_version != "p4-internal-dtw-config-v1":
+            raise ValueError("unsupported internal DTW configuration version")
+
+
+DEFAULT_DTW_CONFIG = DtwConfig()
+
+
+@dataclass(frozen=True)
 class AngleAlignment:
     # Original input frame IDs, never filtered-array positions or warped timestamps.
     frame_pairs: tuple[tuple[int, int], ...]
     raw_cost_deg: float
     mean_path_cost_deg: float
     algorithm_version: str = "p4-internal-angle-dtw-v1"
+    config: DtwConfig = DtwConfig()
+    excluded_reference_ids: tuple[int, ...] = ()
+    excluded_attempt_ids: tuple[int, ...] = ()
+    reference_gap_before_ids: tuple[int, ...] = ()
+    attempt_gap_before_ids: tuple[int, ...] = ()
 
 
-def align_angles(reference: Sequence[AngleSample], attempt: Sequence[AngleSample]) -> AngleAlignment:
+def align_angles(
+    reference: Sequence[AngleSample], attempt: Sequence[AngleSample], config: DtwConfig = DEFAULT_DTW_CONFIG
+) -> AngleAlignment:
     """Mean absolute channel distance; diagonal, vertical, horizontal tie order.
 
     Deliberately no PoseSequence, mask adapter, resampling or shared AlignmentResult.
-    Both input sequences are bounded to 300 observed samples, at most 90,000 cells.
-    Missing samples or explicit discontinuities await approved integration semantics.
+    Exact input points are not sampled here. At most 300 observed samples per side
+    and 90,000 cells. Under explicit exclude policy only, gaps are retained in
+    result metadata and not interpreted as observed continuous motion.
     """
     n, m = len(reference), len(attempt)
-    if n > 300 or m > 300:
-        raise ValueError("internal DTW limit is 300 samples per sequence")
+    if n > config.max_source_samples or m > config.max_source_samples:
+        raise ValueError(f"internal source limit is {config.max_source_samples} samples")
+    if n > config.max_selected_samples or m > config.max_selected_samples:
+        raise ValueError(f"internal DTW limit is {config.max_selected_samples} samples per sequence")
     channels = validate_samples(reference)
     if validate_samples(attempt) != channels:
         raise ValueError("reference and attempt channel counts differ")
-    if any(not s.continuous_from_previous for seq in (reference, attempt) for s in seq[1:]):
+    if config.missing_policy == "reject" and any(
+        not s.continuous_from_previous for seq in (reference, attempt) for s in seq[1:]
+    ):
         raise ValueError("discontinuous input requires an approved missing-data policy")
     costs = [[math.inf] * (m + 1) for _ in range(n + 1)]
     parents: dict[tuple[int, int], tuple[int, int]] = {}
@@ -51,4 +86,11 @@ def align_angles(reference: Sequence[AngleSample], attempt: Sequence[AngleSample
         pairs.append((reference[i - 1].frame_id, attempt[j - 1].frame_id))
         i, j = parents[i, j]
     pairs.reverse()
-    return AngleAlignment(tuple(pairs), costs[n][m], costs[n][m] / len(pairs))
+    return AngleAlignment(
+        tuple(pairs),
+        costs[n][m],
+        costs[n][m] / len(pairs),
+        config=config,
+        reference_gap_before_ids=tuple(s.frame_id for s in reference[1:] if not s.continuous_from_previous),
+        attempt_gap_before_ids=tuple(s.frame_id for s in attempt[1:] if not s.continuous_from_previous),
+    )

@@ -179,6 +179,23 @@ Full rerun: 113 backend, 39 frontend, 9 cross-module, 9 ML passed; 2 opt-in live
 tests skipped; lint/format/types/build/schema/fixture checks passed. A new E501
 line-length error was formatted and the full suite rerun before commit.
 
+### Phase 02 prompt recheck (after Phase 01 recheck)
+
+Starting clean commit `f3ce409`; scope Phase 02 only. Reused actual DTW recurrence and
+timestamp selection. Added frozen configuration snapshot and explicit opt-in unusable
+exclusion preserving original omitted IDs/gaps, plus hand-computed path/cap/mapping
+regressions. Default strict rejection preserved; no production quality-gate bypass.
+DTW-only CLI records actual fixture output and local execution timing with source
+hashes, independent of pause implementation. Details: `P4_PHASE02_VERIFICATION.md`;
+raw full checks `evidence/P4_PHASE02_RECHECK.txt`. No next phase started.
+77 targeted tests passed, including 14 new DTW tests. Full checks: 127 backend,
+39 frontend, 9 cross-module and 9 ML passed; 2 opt-in live tests skipped; lint,
+format, types, build, schema and fixture checks passed. Self/paused fixture costs
+both 0; path 106 pairs. Five actual local runtimes: 8.5977, 8.7620, 8.3086, 8.7400,
+8.7321 ms (median 8.7321), including validation/selection, not capture latency.
+Initial B008 default-constructor and E501 string lint findings were corrected
+before the successful full run. No shared source or configuration changed.
+
 ### Shared owner decisions (still pending)
 
 D-01 angle/reference producer; D-02 feature/pause/source-ref shapes; D-03 received

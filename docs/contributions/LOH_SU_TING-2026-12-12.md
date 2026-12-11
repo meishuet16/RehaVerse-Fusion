@@ -93,3 +93,17 @@ fixed with the existing formatter before the final checks. See
 `docs/replay/P4_PHASE01_VERIFICATION.md` and its raw transcript. No shared files,
 new algorithms, source fixture changes, push or merge. AI-assisted code/tests/docs
 remain subject to Loh Su Ting's personal verification and course policy.
+
+## Phase 02 prompt verification and gap closure
+
+Starting `f3ce409`, reused DTW rather than creating another algorithm. Added frozen
+configuration provenance and opt-in unusable exclusion with preserved source IDs
+and gap metadata; strict rejection remains default. Added DTW-only CLI, actual
+source/fixture hashes and local timing evidence. 14 new DTW cases; 77 targeted
+passes. Full checks: 127 backend, 39 frontend, 9 cross-module and 9 ML passed;
+2 live-smoke skips; lint/format/types/build/schema/fixtures passed. B008 and E501
+lint findings corrected before final verification. Self/paused costs 0, path 106;
+five-run local median 8.7321 ms is not end-to-end performance. Detailed evidence:
+`docs/replay/P4_PHASE02_VERIFICATION.md`. Shared adapter/gate/schema decisions
+remain open. No pause/UI changes, push, merge or next phase. AI-assisted work
+remains subject to P4 personal verification and actual lecturer policy.
