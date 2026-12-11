@@ -32,6 +32,24 @@ row; subsequent rows record its SHA, avoiding self-referential invented IDs.
 | 01 | Reused immutable AngleSample and existing fixture helper; added internal AngleTrack metadata and position→original-ID mapping | Targeted track/angle tests and Ruff before this commit. Public mask/pose adapter remains D-01/D-03/D-05/D-07 blocked. |
 | 01 commit | `fc013c5` | 31 targeted tests passed; Ruff passed. |
 | 02 | Reused tested DTW; added deterministic nearest-timestamp selection (≤300 points, endpoints retained, duplicates deduplicated) and compatibility wrapper; source cap 10,000 before selection | Targeted replay tests, schema/fixture checks, Ruff and executed Appendix B CLI before commit; no interpolation or shared contract change. Exact 61/106 regression uses existing uncapped-within-300 function. |
+| 02 commit | `7ff7f7f` | 38 replay tests passed; Ruff and schema/fixture checks passed. |
+| 03 | Reused hold detector; added actual config snapshot, all-missing unavailable result and boundary/limitation regressions | Targeted replay tests and Ruff before commit. Inclusive min hold 300 ms and max gap 250 ms; actual timestamps without rounding. Slow smooth motion at threshold is a documented false-hold limitation, not calibrated performance. |
+| 04 | BLOCKED production adapter; independent handoff completed in Phase 00 and extended here | D-01/D-02/D-03/D-05/D-07 unapproved, P3 producer absent, no P1 authorised reference retrieval. No service/router or shared schema changed. |
+
+Phase 03 callable: `app.replay.angle_pause.measure_angle_holds(samples,
+reference_excursions_deg, config)` returns internal `AnglePause` with all intervals,
+longest duration, reason, algorithm version and frozen config snapshot. Pass output
+to a future reviewed shared adapter; no browser pause algorithm. Empty/malformed
+inputs raise, valid all-missing input returns UNAVAILABLE. Missing data conservatively
+withholds the whole experiment. The raw Appendix B JSON records 1,500 ms versus a
+fixed prior synthetic annotation, signed error 0 ms; this does not replace independently
+annotated approved camera trials required for final A4 evidence.
+
+Phase 04 handoff remains actionable: P3 supplies original-time per-side angle samples,
+active-side order, geometry/version/profile and explicit frame/mask association;
+P1 verifies approved reference revision and authorisation before orchestration.
+P4 provides the exact internal functions above and unavailable rules. Review these
+internal types as proposals only, then jointly map to approved result/source schemas.
 
 Phase 02 callable: `app.replay.track_alignment.align_tracks(reference, attempt)`;
 raw internal callable `app.replay.angle_dtw.align_angles`. Timestamp selection uses

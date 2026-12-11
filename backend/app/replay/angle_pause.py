@@ -41,6 +41,7 @@ class AnglePause:
     intervals: tuple[HoldInterval, ...]
     reason: str | None = None
     algorithm_version: str = "p4-internal-angle-pause-v1"
+    config: PauseConfig = PauseConfig()
 
 
 def measure_angle_holds(
@@ -54,7 +55,7 @@ def measure_angle_holds(
     pause result. That PoC policy avoids reporting an unobserved pause as zero; the
     final coverage/abstention policy awaits P1/P3 review. Malformed input raises.
     """
-    channels = validate_samples(samples, allow_missing=True)
+    channels = validate_samples(samples, allow_missing=True, expected_channels=len(reference_excursions_deg))
     numeric = (config.max_velocity_deg_s, config.min_hold_ms, config.max_gap_ms)
     if any(not finite_number(v) or v <= 0 for v in numeric):
         raise ValueError("velocity, minimum hold and maximum gap must be positive finite values")
@@ -70,7 +71,7 @@ def measure_angle_holds(
         raise ValueError("one positive finite reference excursion per angle channel required")
 
     def unavailable(reason: str) -> AnglePause:
-        return AnglePause("UNAVAILABLE", None, (), reason)
+        return AnglePause("UNAVAILABLE", None, (), reason, config=config)
 
     if len(samples) < 2:
         return unavailable("INSUFFICIENT_DATA")
@@ -121,4 +122,6 @@ def measure_angle_holds(
             finish()
             start = end = None
     finish()
-    return AnglePause("MEASURED", max((i.duration_ms for i in intervals), default=0.0), tuple(intervals))
+    return AnglePause(
+        "MEASURED", max((i.duration_ms for i in intervals), default=0.0), tuple(intervals), config=config
+    )

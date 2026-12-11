@@ -24,7 +24,9 @@ def finite_number(value: object) -> bool:
     return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
 
 
-def validate_samples(samples: Sequence[AngleSample], *, allow_missing: bool = False) -> int:
+def validate_samples(
+    samples: Sequence[AngleSample], *, allow_missing: bool = False, expected_channels: int | None = None
+) -> int:
     """Reject malformed inputs before numerical work; return angle channel count."""
     if not samples:
         raise ValueError("empty angle sequence")
@@ -52,5 +54,9 @@ def validate_samples(samples: Sequence[AngleSample], *, allow_missing: bool = Fa
             width = len(sample.angles_deg)
         previous = sample
     if width is None:
+        if type(expected_channels) is int and expected_channels > 0:
+            return expected_channels
         raise ValueError("no observed angles")
+    if expected_channels is not None and width != expected_channels:
+        raise ValueError("angle channels differ from supplied reference")
     return width
