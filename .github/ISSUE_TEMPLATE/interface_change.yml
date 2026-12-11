@@ -1,0 +1,29 @@
+name: Interface / contract decision
+description: Propose or change a shared data type, API, table, fixture or convention
+labels: [interface]
+body:
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+    validations:
+      required: true
+  - type: textarea
+    id: rationale
+    attributes:
+      label: Rationale and alternatives considered
+    validations:
+      required: true
+  - type: checkboxes
+    id: owners
+    attributes:
+      label: Affected owners (each must approve)
+      options:
+        - label: P1 — Wong Jia Hui
+        - label: P2 — Lee Mei Shuet
+        - label: P3 — Christ Ting Shin Ling
+        - label: P4 — Loh Su Ting
+  - type: textarea
+    id: tests
+    attributes:
+      label: Affected tests and fixtures

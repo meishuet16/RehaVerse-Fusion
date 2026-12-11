@@ -1,0 +1,12 @@
+{
+  "_comment": "EXAMPLE configuration shape only. Values are proposal defaults to be confirmed by P2; nothing has been run.",
+  "task_id": "KIMORE_CTS_REGRESSION",
+  "dataset": "KIMORE",
+  "exercise": "Exercise 1",
+  "target": "recording-level cTS",
+  "split": { "strategy": "subject_grouped_kfold", "folds": 5, "manifest": "splits/kimore_folds_v1.json" },
+  "models": ["train_fold_mean", "ridge", "cnn1d_scratch"],
+  "cnn1d": { "sequence_length": 128, "weight_decay": "TBD", "early_stopping": "training-fold participants only" },
+  "metrics": ["mae", "subject_bootstrap_ci"],
+  "seed": 0
+}

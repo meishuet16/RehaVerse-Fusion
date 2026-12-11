@@ -1,0 +1,66 @@
+.rv-camera-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: radial-gradient(80% 70% at 50% 40%, #1d3a35 0%, #12221f 100%);
+  color: #d9ebe6;
+}
+.rv-camera-stage__guide {
+  position: absolute;
+  height: 78%;
+  stroke: rgb(159 224 207 / 0.28);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 6;
+}
+.rv-camera-stage__corners {
+  position: absolute;
+  inset: 18px;
+  --c: rgb(159 224 207 / 0.45);
+  background:
+    linear-gradient(var(--c), var(--c)) top left / 22px 2px,
+    linear-gradient(var(--c), var(--c)) top left / 2px 22px,
+    linear-gradient(var(--c), var(--c)) top right / 22px 2px,
+    linear-gradient(var(--c), var(--c)) top right / 2px 22px,
+    linear-gradient(var(--c), var(--c)) bottom left / 22px 2px,
+    linear-gradient(var(--c), var(--c)) bottom left / 2px 22px,
+    linear-gradient(var(--c), var(--c)) bottom right / 22px 2px,
+    linear-gradient(var(--c), var(--c)) bottom right / 2px 22px;
+  background-repeat: no-repeat;
+}
+.rv-camera-stage__idle {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 340px;
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  background: rgb(18 34 31 / 0.72);
+  backdrop-filter: blur(4px);
+  text-align: center;
+}
+.rv-camera-stage__icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: var(--space-3);
+  border-radius: 50%;
+  background: rgb(159 224 207 / 0.14);
+}
+.rv-camera-stage__icon svg {
+  width: 20px;
+  height: 20px;
+}
+.rv-camera-stage__title {
+  color: #ffffff;
+  font-weight: var(--weight-semibold);
+}
+.rv-camera-stage__text {
+  margin-top: var(--space-1);
+  color: #a9c4bd;
+  font-size: var(--text-sm);
+}

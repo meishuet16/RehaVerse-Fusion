@@ -1,0 +1,88 @@
+import { Menu } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Link, Outlet, useLocation } from 'react-router-dom';
+import { BrandMark, Button, Dialog } from '../../shared/components';
+import { paths } from '../routes/navigation';
+import { SidebarNav } from './SidebarNav';
+import './AppShell.css';
+
+function Brand() {
+  return (
+    <Link to={paths.overview} className="rv-brand" aria-label="RehaVerse Fusion — Overview">
+      <BrandMark size={34} />
+      <span className="rv-brand__text">
+        <span className="rv-brand__name">RehaVerse</span>
+        <span className="rv-brand__sub">Fusion</span>
+      </span>
+    </Link>
+  );
+}
+
+function SidebarFooter() {
+  return (
+    <div className="rv-sidebar__footer">
+      <p className="rv-sidebar__disclaimer">
+        Movement comparison for practice and review. Not a medical device.
+      </p>
+    </div>
+  );
+}
+
+export function AppShell() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const location = useLocation();
+
+  // Move focus to the main region after navigation so screen-reader users land on new content.
+  useEffect(() => {
+    document.getElementById('main-content')?.focus({ preventScroll: true });
+    window.scrollTo?.({ top: 0 });
+  }, [location.pathname]);
+
+  return (
+    <div className="rv-shell">
+      <a href="#main-content" className="rv-skip-link">
+        Skip to content
+      </a>
+
+      <aside className="rv-sidebar" aria-label="Application">
+        <div className="rv-sidebar__brand">
+          <Brand />
+        </div>
+        <SidebarNav />
+        <SidebarFooter />
+      </aside>
+
+      <header className="rv-topbar">
+        <Brand />
+        <Button
+          variant="ghost"
+          iconOnly
+          aria-label="Open navigation menu"
+          aria-expanded={menuOpen}
+          onClick={() => setMenuOpen(true)}
+        >
+          <Menu />
+        </Button>
+      </header>
+
+      <Dialog
+        open={menuOpen}
+        onClose={() => setMenuOpen(false)}
+        title="Navigation"
+        variant="drawer"
+        hideTitle
+      >
+        <div className="rv-drawer">
+          <SidebarNav onNavigate={() => setMenuOpen(false)} />
+          <SidebarFooter />
+        </div>
+      </Dialog>
+
+      <main id="main-content" className="rv-main" tabIndex={-1}>
+        <div className="rv-main__inner">
+          <Outlet />
+        </div>
+      </main>
+    </div>
+  );
+}

@@ -1,0 +1,17 @@
+[project]
+name = "rehaverse-fusion-backend"
+version = "0.1.0"
+description = "RehaVerse Fusion local API (FastAPI + SQLite)."
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "BLE"]

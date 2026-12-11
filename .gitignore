@@ -1,0 +1,86 @@
+# ---------------------------------------------------------------------------
+# Temporary local requirements reference (see docs/REQUIREMENTS_PACKAGE.md).
+# Excluded by default; tracking it requires an explicit, documented team decision.
+_requirements/
+
+# ---------------------------------------------------------------------------
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+secrets/
+credentials*.json
+
+# ---------------------------------------------------------------------------
+# Python
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Node / frontend
+node_modules/
+frontend/dist/
+frontend/coverage/
+*.tsbuildinfo
+.vite/
+npm-debug.log*
+
+# ---------------------------------------------------------------------------
+# Databases (may contain participant information)
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+backend/var/
+
+# ---------------------------------------------------------------------------
+# Raw video, personal recordings and participant data — never commit
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.webm
+recordings/
+participant_data/
+private/
+
+# Restricted datasets, ML artefacts and unapproved weights
+ml/data/
+ml/artifacts/
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.safetensors
+*.h5
+
+# Sensitive device logs (wearable)
+wearable/**/logs/
+*.sensorlog
+xcuserdata/
+DerivedData/
+
+# ---------------------------------------------------------------------------
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+
+# Local agent/editor settings
+.claude/

@@ -1,0 +1,44 @@
+# ml/ — offline benchmark workspace (owner P2 — Lee Mei Shuet)
+
+Separate research track: the user-facing application never depends on anything here
+at runtime, and nothing here reads user sessions.
+
+| Directory | Purpose |
+|---|---|
+| `datasets/` | Dataset adapters and validation (KIMORE, UI-PRMD) |
+| `preprocessing/` | Deterministic, versioned transforms (fit on training folds only) |
+| `features/` | Features for the feature-based baselines |
+| `models/` | Mean/majority baselines, Ridge, from-scratch 1D CNN |
+| `training/` | Config-driven training entry points |
+| `evaluation/` | MAE + subject-bootstrap CI, Macro-F1 + class recall, error analysis |
+| `configs/` | Experiment configurations (`*.example.json` are shapes only) |
+| `common/` | Run-manifest and split-manifest validation (tested) |
+| `data/` | **Local only, git-ignored.** Raw and processed datasets |
+| `artifacts/` | **Local only, git-ignored.** Run outputs; publish de-identified aggregates via `docs/experiments/` |
+
+## Benchmarks (from the submitted proposal — not yet run)
+
+- **Primary:** KIMORE Exercise 1, Kinect skeletons, recording-level cTS regression;
+  fixed five-fold subject-grouped split; training-fold mean, Ridge, from-scratch 1D CNN;
+  MAE with subject-bootstrap CI.
+- **Approved fallback:** raw UI-PRMD m07, binary correct/suboptimal; subject-wise evaluation;
+  majority, feature-based model, 1D CNN; Macro-F1 and class recall.
+
+Never merge these experiments, never present benchmark scores as user feedback or
+clinical performance, and never record metrics for a run that did not complete.
+
+## Setup
+
+```bash
+# Lightweight (tests only)
+python -m venv .venv
+.venv/Scripts/python -m pip install -r requirements-ci.txt   # Windows
+# .venv/bin/python -m pip install -r requirements-ci.txt     # macOS / Linux
+.venv/Scripts/python -m pytest
+
+# Full research environment (CPU PyTorch)
+.venv/Scripts/python -m pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
+```
+
+Phase 0 status: structure, run-manifest and split validation only. No datasets have
+been downloaded, no models trained, no metrics produced.

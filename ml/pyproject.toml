@@ -1,0 +1,14 @@
+[project]
+name = "rehaverse-fusion-ml"
+version = "0.1.0"
+description = "Offline ML benchmark workspace for RehaVerse Fusion (P2)."
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"

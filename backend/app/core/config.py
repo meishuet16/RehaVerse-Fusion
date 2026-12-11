@@ -1,0 +1,54 @@
+"""Central configuration, loaded from environment variables (prefix ``REHAVERSE_``).
+
+See ``backend/.env.example`` for every supported variable. Owner: P1.
+"""
+
+from __future__ import annotations
+
+from functools import lru_cache
+from pathlib import Path
+from typing import Literal
+
+from pydantic import Field
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+BACKEND_DIR = Path(__file__).resolve().parents[2]
+DEFAULT_DB_PATH = BACKEND_DIR / "var" / "rehaverse.db"
+MIGRATIONS_DIR = BACKEND_DIR / "migrations"
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(
+        env_prefix="REHAVERSE_",
+        env_file=BACKEND_DIR / ".env",
+        env_file_encoding="utf-8",
+        extra="ignore",
+    )
+
+    environment: Literal["development", "test", "production"] = "development"
+    log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR"] = "INFO"
+
+    database_path: Path = DEFAULT_DB_PATH
+    auto_migrate: bool = Field(
+        default=True,
+        description="Apply pending SQL migrations at startup (local development convenience).",
+    )
+
+    cors_origins: list[str] = Field(
+        default_factory=lambda: ["http://localhost:5173", "http://127.0.0.1:5173"],
+        description="Browser origins allowed to call the API directly. Local development only.",
+    )
+
+    # Privacy defaults [SOURCE: proposal — raw video storage off by default].
+    # Fixed to False in this version: no route accepts or stores raw video.
+    raw_video_storage_enabled: Literal[False] = False
+    retention_days: int = Field(default=30, ge=1, le=30)
+
+    # Gated extensions stay off until their go/no-go decision (21 Dec 2026).
+    feature_watch_import: Literal[False] = False
+    feature_live_classifier: Literal[False] = False
+
+
+@lru_cache
+def get_settings() -> Settings:
+    return Settings()

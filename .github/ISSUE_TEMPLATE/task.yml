@@ -1,0 +1,35 @@
+name: Task / feature
+description: A unit of planned work linked to a requirement
+labels: [task]
+body:
+  - type: input
+    id: requirements
+    attributes:
+      label: Requirement IDs
+      placeholder: e.g. S-F02, A2
+    validations:
+      required: true
+  - type: dropdown
+    id: owner
+    attributes:
+      label: Module owner
+      options:
+        - P1 — Wong Jia Hui (coordination, architecture, sessions, references, DB)
+        - P2 — Lee Mei Shuet (data, ML benchmark, Research Lab)
+        - P3 — Christ Ting Shin Ling (perception, quality gate, fuzzy reasoning, wearable)
+        - P4 — Loh Su Ting (replay, DTW, pause, review, QA)
+        - Shared / all members
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal and acceptance criteria
+      description: What must be true when this is done? How will it be tested?
+    validations:
+      required: true
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies and interface impact
+      description: Contracts, APIs, tables or fixtures this touches, and which owners must review.

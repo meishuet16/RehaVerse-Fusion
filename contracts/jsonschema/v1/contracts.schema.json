@@ -1,0 +1,1180 @@
+{
+  "$defs": {
+    "AlignmentResult": {
+      "additionalProperties": false,
+      "properties": {
+        "algorithm_version": {
+          "title": "Algorithm Version",
+          "type": "string"
+        },
+        "normalized_cost": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Algorithm cost, not a clinical score",
+          "title": "Normalized Cost"
+        },
+        "path": {
+          "items": {
+            "$ref": "#/$defs/AlignmentStep"
+          },
+          "title": "Path",
+          "type": "array"
+        },
+        "raw_cost": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Raw Cost"
+        },
+        "reason_codes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Reason Codes",
+          "type": "array"
+        },
+        "status": {
+          "$ref": "#/$defs/ComponentStatus"
+        }
+      },
+      "required": [
+        "status",
+        "algorithm_version"
+      ],
+      "title": "AlignmentResult",
+      "type": "object"
+    },
+    "AlignmentStep": {
+      "additionalProperties": false,
+      "properties": {
+        "attempt_index": {
+          "minimum": 0,
+          "title": "Attempt Index",
+          "type": "integer"
+        },
+        "ref_index": {
+          "minimum": 0,
+          "title": "Ref Index",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "ref_index",
+        "attempt_index"
+      ],
+      "title": "AlignmentStep",
+      "type": "object"
+    },
+    "Analysis": {
+      "additionalProperties": false,
+      "properties": {
+        "alignment": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AlignmentResult"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "analysis_id": {
+          "title": "Analysis Id",
+          "type": "string"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "features": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FeatureResult"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "fuzzy": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FuzzyResult"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "learned_result": {
+          "default": null,
+          "title": "Learned Result",
+          "type": "null"
+        },
+        "mode": {
+          "$ref": "#/$defs/AnalysisMode",
+          "default": "WEBCAM_ONLY"
+        },
+        "pause": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PauseResult"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "quality": {
+          "$ref": "#/$defs/QualityResult"
+        },
+        "reference_revision": {
+          "minimum": 1,
+          "title": "Reference Revision",
+          "type": "integer"
+        },
+        "session_id": {
+          "title": "Session Id",
+          "type": "string"
+        },
+        "statements": {
+          "items": {
+            "$ref": "#/$defs/FeedbackStatement"
+          },
+          "title": "Statements",
+          "type": "array"
+        },
+        "versions": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Versions",
+          "type": "object"
+        }
+      },
+      "required": [
+        "analysis_id",
+        "session_id",
+        "reference_revision",
+        "quality",
+        "created_at"
+      ],
+      "title": "Analysis",
+      "type": "object"
+    },
+    "AnalysisMode": {
+      "enum": [
+        "WEBCAM_ONLY",
+        "FUSED"
+      ],
+      "title": "AnalysisMode",
+      "type": "string"
+    },
+    "ApprovalStatus": {
+      "enum": [
+        "DRAFT",
+        "APPROVED",
+        "WITHDRAWN"
+      ],
+      "title": "ApprovalStatus",
+      "type": "string"
+    },
+    "BenchmarkRun": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_ref": {
+          "title": "Artifact Ref",
+          "type": "string"
+        },
+        "commit": {
+          "title": "Commit",
+          "type": "string"
+        },
+        "coverage": {
+          "title": "Coverage",
+          "type": "string"
+        },
+        "dataset": {
+          "title": "Dataset",
+          "type": "string"
+        },
+        "dataset_version": {
+          "title": "Dataset Version",
+          "type": "string"
+        },
+        "limitations": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Limitations",
+          "type": "array"
+        },
+        "metrics": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Metrics",
+          "type": "object"
+        },
+        "model": {
+          "title": "Model",
+          "type": "string"
+        },
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        },
+        "seed": {
+          "title": "Seed",
+          "type": "integer"
+        },
+        "split_id": {
+          "title": "Split Id",
+          "type": "string"
+        },
+        "status": {
+          "title": "Status",
+          "type": "string"
+        },
+        "task_id": {
+          "title": "Task Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "run_id",
+        "task_id",
+        "dataset",
+        "dataset_version",
+        "split_id",
+        "model",
+        "commit",
+        "seed",
+        "metrics",
+        "coverage",
+        "status",
+        "artifact_ref",
+        "limitations"
+      ],
+      "title": "BenchmarkRun",
+      "type": "object"
+    },
+    "CameraMetadata": {
+      "additionalProperties": false,
+      "properties": {
+        "device_pseudonym": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Device Pseudonym"
+        },
+        "framing_protocol_revision": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Framing Protocol Revision"
+        },
+        "mirrored": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mirrored"
+        },
+        "pipeline_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pipeline Version"
+        },
+        "requested_fps": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Requested Fps"
+        },
+        "resolution": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Resolution"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "title": "CameraMetadata",
+      "type": "object"
+    },
+    "ComponentStatus": {
+      "enum": [
+        "AVAILABLE",
+        "UNAVAILABLE"
+      ],
+      "title": "ComponentStatus",
+      "type": "string"
+    },
+    "ExerciseId": {
+      "enum": [
+        "FORWARD_ARM_RAISE",
+        "SHOULDER_ABDUCTION"
+      ],
+      "title": "ExerciseId",
+      "type": "string"
+    },
+    "ExerciseSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "exercise_id": {
+          "$ref": "#/$defs/ExerciseId"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        }
+      },
+      "required": [
+        "exercise_id",
+        "label",
+        "summary"
+      ],
+      "title": "ExerciseSummary",
+      "type": "object"
+    },
+    "FeatureResult": {
+      "additionalProperties": false,
+      "properties": {
+        "extractor_version": {
+          "title": "Extractor Version",
+          "type": "string"
+        },
+        "observed_range_deg": {
+          "$ref": "#/$defs/FeatureValue"
+        },
+        "pause_duration_ms": {
+          "$ref": "#/$defs/FeatureValue"
+        },
+        "range_deficit_deg": {
+          "$ref": "#/$defs/FeatureValue"
+        },
+        "reference_range_deg": {
+          "$ref": "#/$defs/FeatureValue"
+        },
+        "trunk_lean_deg": {
+          "$ref": "#/$defs/FeatureValue"
+        }
+      },
+      "required": [
+        "range_deficit_deg",
+        "trunk_lean_deg",
+        "pause_duration_ms",
+        "reference_range_deg",
+        "observed_range_deg",
+        "extractor_version"
+      ],
+      "title": "FeatureResult",
+      "type": "object"
+    },
+    "FeatureValue": {
+      "additionalProperties": false,
+      "properties": {
+        "end_ms": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "End Ms"
+        },
+        "start_ms": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Start Ms"
+        },
+        "uncertainty": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Uncertainty"
+        },
+        "unit": {
+          "title": "Unit",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "title": "FeatureValue",
+      "type": "object"
+    },
+    "FeedbackSourceType": {
+      "enum": [
+        "MEASURED",
+        "FUZZY_RULE",
+        "LEARNED_ESTIMATE",
+        "HUMAN_NOTE"
+      ],
+      "title": "FeedbackSourceType",
+      "type": "string"
+    },
+    "FeedbackStatement": {
+      "additionalProperties": false,
+      "properties": {
+        "source_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Source Refs",
+          "type": "array"
+        },
+        "source_type": {
+          "$ref": "#/$defs/FeedbackSourceType"
+        },
+        "statement_id": {
+          "title": "Statement Id",
+          "type": "string"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "uncertainty": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Uncertainty"
+        }
+      },
+      "required": [
+        "statement_id",
+        "source_type",
+        "text"
+      ],
+      "title": "FeedbackStatement",
+      "type": "object"
+    },
+    "FiredRule": {
+      "additionalProperties": false,
+      "properties": {
+        "antecedents": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Antecedents",
+          "type": "array"
+        },
+        "rule_id": {
+          "title": "Rule Id",
+          "type": "string"
+        },
+        "strength": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Strength",
+          "type": "number"
+        }
+      },
+      "required": [
+        "rule_id",
+        "strength",
+        "antecedents"
+      ],
+      "title": "FiredRule",
+      "type": "object"
+    },
+    "FuzzyResult": {
+      "additionalProperties": false,
+      "properties": {
+        "fired_rules": {
+          "items": {
+            "$ref": "#/$defs/FiredRule"
+          },
+          "title": "Fired Rules",
+          "type": "array"
+        },
+        "priority": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ReviewPriority"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reason_codes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Reason Codes",
+          "type": "array"
+        },
+        "rule_version": {
+          "title": "Rule Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "priority",
+        "rule_version"
+      ],
+      "title": "FuzzyResult",
+      "type": "object"
+    },
+    "Landmark": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "Index from the agreed MediaPipe landmark map (P3 publishes).",
+          "minimum": 0,
+          "title": "Id",
+          "type": "integer"
+        },
+        "presence": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Presence"
+        },
+        "visibility": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Visibility"
+        },
+        "x": {
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "title": "Y",
+          "type": "number"
+        },
+        "z": {
+          "title": "Z",
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "x",
+        "y",
+        "z"
+      ],
+      "title": "Landmark",
+      "type": "object"
+    },
+    "PauseResult": {
+      "additionalProperties": false,
+      "properties": {
+        "algorithm_version": {
+          "title": "Algorithm Version",
+          "type": "string"
+        },
+        "duration_ms": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "null when not measurable; 0 only for an observed no-pause",
+          "title": "Duration Ms"
+        },
+        "end_ms": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "End Ms"
+        },
+        "reason_codes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Reason Codes",
+          "type": "array"
+        },
+        "start_ms": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Start Ms"
+        },
+        "status": {
+          "$ref": "#/$defs/PauseStatus"
+        }
+      },
+      "required": [
+        "status",
+        "duration_ms",
+        "algorithm_version"
+      ],
+      "title": "PauseResult",
+      "type": "object"
+    },
+    "PauseStatus": {
+      "enum": [
+        "MEASURED",
+        "UNAVAILABLE"
+      ],
+      "title": "PauseStatus",
+      "type": "string"
+    },
+    "PoseFrame": {
+      "additionalProperties": false,
+      "properties": {
+        "capture_issue": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Capture Issue"
+        },
+        "detected": {
+          "title": "Detected",
+          "type": "boolean"
+        },
+        "frame_index": {
+          "minimum": 0,
+          "title": "Frame Index",
+          "type": "integer"
+        },
+        "landmarks": {
+          "items": {
+            "$ref": "#/$defs/Landmark"
+          },
+          "title": "Landmarks",
+          "type": "array"
+        },
+        "t_ms": {
+          "description": "Milliseconds since local capture origin (not wall clock).",
+          "minimum": 0,
+          "title": "T Ms",
+          "type": "number"
+        }
+      },
+      "required": [
+        "frame_index",
+        "t_ms",
+        "landmarks",
+        "detected"
+      ],
+      "title": "PoseFrame",
+      "type": "object"
+    },
+    "PoseSequence": {
+      "additionalProperties": false,
+      "properties": {
+        "camera_metadata": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CameraMetadata"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "coordinate_space": {
+          "description": "Proposed: WORLD_M (MediaPipe world landmarks, metres).",
+          "title": "Coordinate Space",
+          "type": "string"
+        },
+        "frames": {
+          "items": {
+            "$ref": "#/$defs/PoseFrame"
+          },
+          "title": "Frames",
+          "type": "array"
+        },
+        "schema_version": {
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/SequenceSource"
+        }
+      },
+      "required": [
+        "source",
+        "coordinate_space",
+        "frames"
+      ],
+      "title": "PoseSequence",
+      "type": "object"
+    },
+    "QualityResult": {
+      "additionalProperties": false,
+      "properties": {
+        "config_version": {
+          "title": "Config Version",
+          "type": "string"
+        },
+        "reason_codes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Reason Codes",
+          "type": "array"
+        },
+        "status": {
+          "$ref": "#/$defs/QualityStatus"
+        },
+        "total_count": {
+          "minimum": 0,
+          "title": "Total Count",
+          "type": "integer"
+        },
+        "usable_count": {
+          "minimum": 0,
+          "title": "Usable Count",
+          "type": "integer"
+        },
+        "usable_ratio": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "null when total_count is 0",
+          "title": "Usable Ratio"
+        },
+        "valid_mask": {
+          "items": {
+            "type": "boolean"
+          },
+          "title": "Valid Mask",
+          "type": "array"
+        }
+      },
+      "required": [
+        "status",
+        "usable_count",
+        "total_count",
+        "usable_ratio",
+        "valid_mask",
+        "config_version"
+      ],
+      "title": "QualityResult",
+      "type": "object"
+    },
+    "QualityStatus": {
+      "enum": [
+        "ASSESSABLE",
+        "UNASSESSABLE"
+      ],
+      "title": "QualityStatus",
+      "type": "string"
+    },
+    "Reference": {
+      "additionalProperties": false,
+      "properties": {
+        "approval_status": {
+          "$ref": "#/$defs/ApprovalStatus"
+        },
+        "approved_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Approved At"
+        },
+        "approved_by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Approved By"
+        },
+        "exercise_id": {
+          "$ref": "#/$defs/ExerciseId"
+        },
+        "pose_sequence": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PoseSequence"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "provenance": {
+          "title": "Provenance",
+          "type": "string"
+        },
+        "quality_config_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quality Config Version"
+        },
+        "reference_id": {
+          "title": "Reference Id",
+          "type": "string"
+        },
+        "revision": {
+          "minimum": 1,
+          "title": "Revision",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "reference_id",
+        "revision",
+        "exercise_id",
+        "approval_status",
+        "provenance"
+      ],
+      "title": "Reference",
+      "type": "object"
+    },
+    "Resolution": {
+      "additionalProperties": false,
+      "properties": {
+        "height": {
+          "exclusiveMinimum": 0,
+          "title": "Height",
+          "type": "integer"
+        },
+        "width": {
+          "exclusiveMinimum": 0,
+          "title": "Width",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "width",
+        "height"
+      ],
+      "title": "Resolution",
+      "type": "object"
+    },
+    "ReviewAction": {
+      "enum": [
+        "NOTE",
+        "CORRECT",
+        "DISMISS"
+      ],
+      "title": "ReviewAction",
+      "type": "string"
+    },
+    "ReviewEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "$ref": "#/$defs/ReviewAction"
+        },
+        "analysis_id": {
+          "title": "Analysis Id",
+          "type": "string"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "note": {
+          "default": "",
+          "title": "Note",
+          "type": "string"
+        },
+        "review_id": {
+          "title": "Review Id",
+          "type": "string"
+        },
+        "reviewer_id": {
+          "description": "Server-derived from the authenticated identity.",
+          "title": "Reviewer Id",
+          "type": "string"
+        },
+        "session_id": {
+          "title": "Session Id",
+          "type": "string"
+        },
+        "statement_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Statement Id"
+        },
+        "supersedes_review_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Supersedes Review Id"
+        }
+      },
+      "required": [
+        "review_id",
+        "session_id",
+        "analysis_id",
+        "reviewer_id",
+        "action",
+        "created_at"
+      ],
+      "title": "ReviewEvent",
+      "type": "object"
+    },
+    "ReviewPriority": {
+      "description": "Review priority only. LOW is not 'safe'; HIGH is not 'injury' or 'incorrect'.",
+      "enum": [
+        "LOW",
+        "MEDIUM",
+        "HIGH"
+      ],
+      "title": "ReviewPriority",
+      "type": "string"
+    },
+    "SequenceSource": {
+      "enum": [
+        "CAMERA",
+        "SYNTHETIC",
+        "APPROVED_RECORDING"
+      ],
+      "title": "SequenceSource",
+      "type": "string"
+    },
+    "Session": {
+      "additionalProperties": false,
+      "properties": {
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "exercise_id": {
+          "$ref": "#/$defs/ExerciseId"
+        },
+        "input_source": {
+          "$ref": "#/$defs/SequenceSource"
+        },
+        "reference_id": {
+          "title": "Reference Id",
+          "type": "string"
+        },
+        "reference_revision": {
+          "minimum": 1,
+          "title": "Reference Revision",
+          "type": "integer"
+        },
+        "retention_due_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Retention Due At"
+        },
+        "session_id": {
+          "title": "Session Id",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/SessionStatus"
+        },
+        "trainee_id": {
+          "description": "Server-derived pseudonymous identifier; never client-supplied.",
+          "title": "Trainee Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "session_id",
+        "trainee_id",
+        "reference_id",
+        "reference_revision",
+        "exercise_id",
+        "status",
+        "input_source",
+        "created_at"
+      ],
+      "title": "Session",
+      "type": "object"
+    },
+    "SessionStatus": {
+      "enum": [
+        "CREATED",
+        "CAPTURED",
+        "ANALYSED",
+        "SAVED",
+        "UNASSESSABLE",
+        "ANALYSIS_INCOMPLETE"
+      ],
+      "title": "SessionStatus",
+      "type": "string"
+    }
+  },
+  "$id": "https://rehaverse-fusion.local/contracts/v1/contracts.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "DRAFT \u2014 generated from backend/app/contracts/models.py. Do not edit by hand. Not frozen until approved at the interface freeze.",
+  "title": "RehaVerse Fusion shared data contract",
+  "x-schema-version": "1.0",
+  "x-status": "DRAFT"
+}

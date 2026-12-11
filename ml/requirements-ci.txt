@@ -1,0 +1,2 @@
+# Lightweight dependencies for CI and quick local checks (no PyTorch, no datasets).
+pytest==9.2.0

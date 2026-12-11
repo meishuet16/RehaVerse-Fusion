@@ -1,0 +1,46 @@
+import { lazy, Suspense } from 'react';
+import { Outlet, Route, Routes } from 'react-router-dom';
+import { LoadingState } from '../../shared/components';
+import { AppShell } from '../layouts/AppShell';
+import { paths } from './navigation';
+import { NotFoundPage } from './NotFoundPage';
+
+/*
+ * Feature pages are lazy-loaded so each module stays independent and ships
+ * in its own chunk. Each page is owned by the module listed in
+ * docs/architecture/MODULE_OWNERSHIP.md.
+ */
+const OverviewPage = lazy(() => import('../../features/overview'));
+const ExercisesPage = lazy(() => import('../../features/capture'));
+const MotionMirrorPage = lazy(() => import('../../features/replay'));
+const SessionsPage = lazy(() => import('../../features/sessions'));
+const SupervisorWorkspacePage = lazy(() => import('../../features/review'));
+const ResearchLabPage = lazy(() => import('../../features/benchmark'));
+const SettingsPage = lazy(() => import('../../features/settings'));
+
+const pageFallback = <LoadingState label="Loading page…" />;
+
+export function AppRoutes() {
+  return (
+    <Routes>
+      <Route element={<AppShell />}>
+        <Route
+          element={
+            <Suspense fallback={pageFallback}>
+              <Outlet />
+            </Suspense>
+          }
+        >
+          <Route index element={<OverviewPage />} />
+          <Route path={paths.exercises} element={<ExercisesPage />} />
+          <Route path={paths.motionMirror} element={<MotionMirrorPage />} />
+          <Route path={paths.sessions} element={<SessionsPage />} />
+          <Route path={paths.supervisor} element={<SupervisorWorkspacePage />} />
+          <Route path={paths.research} element={<ResearchLabPage />} />
+          <Route path={paths.settings} element={<SettingsPage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Route>
+      </Route>
+    </Routes>
+  );
+}

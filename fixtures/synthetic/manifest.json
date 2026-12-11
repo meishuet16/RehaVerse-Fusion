@@ -1,0 +1,8 @@
+{
+  "kind": "SYNTHETIC",
+  "generator": "scripts/generate_synthetic_fixtures.py",
+  "files": {
+    "angle_reference_61.json": "5beebf63d77459d24eea830ae8953aec93e5bf4cae20d07b70d66ec02549efb9",
+    "angle_paused_106.json": "1b76c34332fd948d4ee853fc7adcfc3c85088e0e68632062441cc35c3b3408da"
+  }
+}
