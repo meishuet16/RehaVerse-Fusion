@@ -14,6 +14,11 @@ requirements v0.2 and ownership still apply. No push, merge, tag or external mes
 is performed. Human course-policy confirmation and personal AI-use verification
 remain pending; automated verification is not a lecturer approval.
 
+Roadmap ZIP SHA-256:
+`1ca98ac8fd642374303af0d41bfcbfb50f0cfe7d20664800d8321fb6dcfeecec`.
+Fetched `origin/main` remained `411c60821d54d3ffe7b725eccd7043d79fac869c` at this
+sequence's initial check; no unreviewed teammate branch was merged.
+
 ## Earlier verified increments
 
 | Commit | Work | Verification |
@@ -49,6 +54,18 @@ row; subsequent rows record its SHA, avoiding self-referential invented IDs.
 | 08 commit | `7d1cffe` | Request lifecycle isolated; no fake API response path. |
 | 09 commit | `9bb11d0` | 28 review-domain/existing-contract tests passed; Ruff passed. No persistence/rollback/concurrency claims. |
 | 10 | Isolated review panel/queue with supplied props, original/history separation, read-only state, note/correct/dismiss draft, pending/retry/idempotency and conflict handling | UI failure, escaping, double-submit and session/deletion reset tests before commit. Actual authorised queue/API and full source links BLOCKED by P1 auth and D-02/D-07/D-08. |
+| 10 commit | `9fc4c92` | 15 review/shell tests passed; lint/types/build passed. |
+| 11 | Final available checks executed; QA/acceptance matrix and release blockers written | 96 backend, 39 frontend, 9 cross-module, 9 ML scaffold passed; 2 opt-in live tests skipped. Ruff/format, frontend lint/format/types/build, contract/fixture checks passed. Raw output P4_FINAL_CHECKS.txt. No release tag/PR or actual integrated A1/A7 pass. |
+| 12 | Report input, four-speaker 10-minute demo plan, Q&A, rehearsal/submission checklists written | Documentation references actual code/fixture evidence; real release, camera/demo/rehearsal, final slides/PDF and team result inputs remain pending. |
+| 13 | SKIPPED | No written team approval or mandatory-core acceptance evidence; no avatar work. |
+
+All code changes were checked before their implementation commit. The only observed
+new check failure was Phase 06's TS1294 parameter-property syntax, fixed within
+P4 code before progressing; no shared configuration/dependency was weakened.
+Final QA used the existing `scripts/test-all.ps1` and separately enforced the first
+Ruff native exit (the script's first block otherwise checks only its second command).
+No screenshots, clean-machine install, final-branch remote CI or new live smoke run
+were claimed. Prior Phase 00 live smoke evidence stays historical and labelled.
 
 Phase 10 does not alter WorkspaceGate, existing SupervisorWorkspacePage or P1
 ReferenceApprovalPanel. No fake identity or sample records are bundled into runtime.
@@ -117,13 +134,35 @@ rejects missing/discontinuous tracks rather than fabricating observations. Run
 `cd backend; .venv/Scripts/python -m app.replay.angle_experiment` for actual fixture
 path/cost/pause output; raw JSON saved in `evidence/P4_APPENDIX_B.json`.
 
-## Remaining queue
+## Queue at start (historical)
 
 02 bounded timestamp-selected DTW; 03 pause boundaries/evidence; 04 approved producer
 adapter handoff; 05 renderer and Design; 06 original-time clock/controls; 07 phase
 mapping and feedback; 08 persisted replay; 09 review domain; 10 review UI; 11 QA;
 12 report/demo; 13 conditional 3D. Each portion is evaluated in order, with blocked
 parts carried forward rather than declared complete.
+
+## Consolidated remaining requirements after queue traversal
+
+| Phase | Current completion boundary |
+|---|---|
+| 00 | Complete audit; C0 approval still pending |
+| 01–03 | Internal immutable inputs, DTW and pause implemented/tested; no production adapter or real-camera validation |
+| 04 | Proposed handoff complete; approved landmark/quality/reference adapter BLOCKED |
+| 05 | Renderer/component PoC and Design input complete; real webcam PoC/visual review pending |
+| 06 | Independent original-time clock, controls and gap states complete; session wiring pending |
+| 07 | Independent actual-path player, source cards, supplied-value plot/table complete; canonical Analysis/source adapters/joint highlights pending |
+| 08 | Request lifecycle complete; authorised saved replay/DB restart/access/deletion integration BLOCKED |
+| 09 | Immutable domain planner/history complete; real atomic repository/auth/API BLOCKED |
+| 10 | Isolated review queue/forms/history/failure states complete; actual authorised queue and shared source-link adapter BLOCKED |
+| 11 | Available regression checks and evidence handoff complete after final verification; actual A1–A8, fresh install, real accessibility/fairness/device evaluation and release approval pending |
+| 12 | P4 report input, four-speaker demo/rehearsal/submission plans ready; actual final release/slides/PDF/rehearsal/backup evidence pending |
+| 13 | SKIPPED: core acceptance and written team approval absent |
+
+Supporting documents: `P4_QA_AND_RELEASE_STATUS.md`, `P4_REPORT_AND_DEMO_PLAN.md`.
+No green unit-test result substitutes for an integrated acceptance run. Planning
+checklists retain unchecked items rather than invented outputs. Final user handoff
+will give actual last commit and current clean/dirty state.
 
 ## Unresolved shared dependencies
 

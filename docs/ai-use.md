@@ -33,3 +33,18 @@ confirmation remain pending. No shared owner approval, push or merge is implied.
 
 Before submission, each responsible member confirms they reviewed and understand the
 listed material, and the team signs the disclosure in each assessed document.
+
+## P4 sequential phase execution — 12 December 2026
+
+User-authorised ChatGPT/Codex (OpenAI) assistance covered P4-only internal metadata,
+bounded DTW, pause boundary tests, projected renderer, clock/phase/source components,
+injected request lifecycle, pure review planner, isolated review UI, tests and
+cumulative Design/QA/report/demo documentation. Actual implementation commits and
+tests are in `docs/replay/P4_DEVELOPMENT_LOG.md`; final raw checks are in
+`docs/replay/evidence/P4_FINAL_CHECKS.txt`. 96 backend, 39 frontend, 9 cross-module
+and 9 ML tests passed; 2 opt-in live smoke tests were skipped. Formatting, lint,
+types, build and schema/fixture checks passed. One TypeScript error was fixed in
+P4 code before commit. No fabricated experimental results or shared owner approvals.
+No shared schema, auth, migration, routing, P3 geometry, dataset or model work was
+performed. Responsible member: Loh Su Ting (P4); human verification, understanding
+and course-policy confirmation remain pending. No submission signature is implied.

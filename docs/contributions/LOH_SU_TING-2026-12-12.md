@@ -61,3 +61,22 @@ No shared contract, geometry, fixtures, auth or public endpoint changed. D-01–
 still await owners. Raw verification is in `docs/replay/evidence/P4_01_CHECKS.txt`.
 AI assistance: ChatGPT/Codex generated the internal code/tests and documentation;
 automated checks executed, personal review/policy confirmation remains pending.
+
+## Sequential queued-phase execution
+
+User authorised sequential phases with blocked integrations documented. Actual
+roadmap found in Downloads (SHA in cumulative log); ignored local reference retained.
+Implemented and verified P4-only angle metadata/mapping (`fc013c5`), bounded selected
+DTW/CLI (`7ff7f7f`), pause provenance/boundaries (`00ebfcc`), renderer (`8bfa215`),
+original-time playback (`eee22be`), aligned/source/difference views (`781b89e`),
+request races (`7d1cffe`), pure immutable review planning (`9bb11d0`) and isolated
+review UI (`9fc4c92`). Each had relevant passing checks before commit. One new
+TypeScript syntax error was corrected before its commit; no configuration relaxed.
+
+Final available run: 96 backend, 39 frontend, 9 cross-module and 9 ML scaffold tests
+passed; 2 opt-in live tests skipped. Lint, format, types, schema/fixture checks and
+build passed. Cumulative log, Design input, QA status and report/demo plan provide
+traceability, actual evidence and remaining blockers. No actual A1/A7 integration,
+camera validation, final release, 3D, external message, push or merge is claimed.
+ChatGPT/Codex assisted implementation/tests/docs; responsible member Loh Su Ting
+must still personally verify, understand and confirm course AI policy.
