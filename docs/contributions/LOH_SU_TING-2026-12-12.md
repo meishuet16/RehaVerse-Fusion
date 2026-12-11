@@ -150,3 +150,19 @@ Home/End/Right and narrow controls. Hook warning corrected. Evidence and open P1
 dependencies: docs/replay/P4_PHASE06_VERIFICATION.md. No shared module/schema/auth,
 real capture, final A1/A4/A7, push/merge or Phase 07 work. AI-assisted contribution
 requires Loh Su Ting's personal understanding/verification and lecturer policy check.
+
+## Phase 07 DTW phase and explainable feedback
+
+Start 3e36c18; implementation/tests fda2f03. Reused clock/renderer, strengthened
+original-ID path validation and skipped-gap markers; bound supplied differences,
+signed/absolute plots with same-clock selection, measured/fuzzy/source presentation,
+and controlled session identity/gate/error panels. 25 new cases; 59 targeted passed.
+Full 149 backend, 86 frontend, 9 cross-module, 9 ML passes; 2 live skips. Lint/format,
+types/build/schema/fixtures/production isolation passed. Corrected initial types,
+helper warning, old PoC image selector and actual narrow overflow. Browser keyboard
+select at step 61: phase 57.1%, 0.500/2.000 s source times, unchanged 1.500 s pause.
+Actual partial screenshots saved. Test harness uses public channels/actual DTW/pause;
+no invented P3 fuzzy or real-session evidence. Shared adapter/source refs/geometry
+and final A1/A4/A7 remain blocked. See docs/replay/P4_PHASE07_VERIFICATION.md. No
+push/merge, external handoff, human collection or Phase 08. AI-assisted work requires
+Loh Su Ting's personal verification and actual lecturer-policy confirmation.

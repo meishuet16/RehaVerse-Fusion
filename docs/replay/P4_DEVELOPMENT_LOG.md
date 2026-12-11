@@ -246,6 +246,26 @@ raw full checks: `evidence/P4_PHASE06_RECHECK.txt`. P1 session/auth/source adapt
 and P3 geometry/masks/observation approval pending. No A1/A4/A7 final claim, push,
 merge, real collection or Phase 07 execution.
 
+### Phase 07 DTW phase, differences and explainable feedback
+
+Start `3e36c18`; implementation/tests `fda2f03`. Reused single clock/renderer/path
+mapping; hardened path tuples, sparse IDs and skipped-gap provenance. Bound supplied
+differences to actual path IDs/times; selectable signed/absolute plots/tables seek
+the active Original/Phase clock. Added typed measured/fuzzy/source display and
+controlled Replay/Evidence workspace with identity/gate/error-state protection.
+No new geometry/fuzzy/pause algorithm or public adapter. Browser harness stays
+test-only; actual synthetic path has 106 zero-degree differences, row 61 source
+times 500/2000 ms, original pause 1500 ms. Missing scenario now withholds pause.
+25 new cases; 59 targeted passes. Full 149 backend, 86 frontend, 9 cross-module,
+9 ML passes; 2 live skips; lint/format/types/build/schema/fixtures/isolation passed.
+Initial type errors/helper warning and old broad skeleton-image count corrected.
+Browser exposed 375 px overflow (scroll width 493); P4 layout fixed and rechecked
+at width 360, internal table scroll. Actual keyboard step selection/source/denied
+states and partial screenshots recorded. See `P4_PHASE07_VERIFICATION.md` and
+`evidence/P4_PHASE07_RECHECK.txt`. Shared Analysis/source refs, P3 geometry/features,
+P1 auth/session and final acceptance remain blocked; no approvals, push/merge,
+external handoff, human data or Phase 08 execution claimed.
+
 ### Shared owner decisions (still pending; unchanged)
 
 D-01 angle/reference producer; D-02 feature/pause/source-ref shapes; D-03 received

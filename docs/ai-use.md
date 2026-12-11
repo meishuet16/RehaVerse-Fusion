@@ -114,3 +114,21 @@ pause algorithm, shared contract freeze, human data or fabricated integration ga
 P1/P3 dependencies remain; no push/merge/Phase 07. Responsible member Loh Su Ting
 must personally verify/explain and confirm lecturer AI-use policy before assessment.
 See docs/replay/P4_PHASE06_VERIFICATION.md; no approval or signature implied.
+
+## P4 Phase 07 — DTW phase and feedback, 12 December 2026
+
+ChatGPT/Codex assisted reuse/hardening of P4 path/clock display, skipped-gap markers,
+supplied difference binding/plots/tables, source-labelled measured/fuzzy presentation
+and controlled identity/gate/error workspace. Implementation/tests fda2f03. No shared
+wire adapter, P3 geometry/fuzzy or browser pause algorithm. 25 new cases, 59 targeted
+passes; full 149 backend, 86 frontend, 9 cross-module and 9 ML passes, 2 live skips.
+Lint/format/types/build/schema/fixtures/production-isolation passed. Initial type
+errors/helper export warning and broad PoC image-count assumption corrected. Actual
+browser found narrow overflow; P4 sizing fixed, 375 px recheck scroll width 360.
+Actual keyboard row selection gives phase 57.1%, clocks 0.500/2.000 s; synthetic
+pause stays 1.500 s. Source/denial checks and partial screenshots recorded. Only
+actual synthetic pause shown in demo; fuzzy/lean/range/learned/human inputs in tests
+are labelled presentation doubles, not experiment evidence. Shared contracts and
+real acceptance blocked. No external message, push/merge, collection or Phase 08.
+Responsible member Loh Su Ting must verify/explain and confirm lecturer AI policy;
+no signature/approval implied. See docs/replay/P4_PHASE07_VERIFICATION.md.
