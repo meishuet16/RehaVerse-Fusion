@@ -30,6 +30,17 @@ row; subsequent rows record its SHA, avoiding self-referential invented IDs.
 | Phase | Work and status | Verification / remaining dependency |
 |---|---|---|
 | 01 | Reused immutable AngleSample and existing fixture helper; added internal AngleTrack metadata and position→original-ID mapping | Targeted track/angle tests and Ruff before this commit. Public mask/pose adapter remains D-01/D-03/D-05/D-07 blocked. |
+| 01 commit | `fc013c5` | 31 targeted tests passed; Ruff passed. |
+| 02 | Reused tested DTW; added deterministic nearest-timestamp selection (≤300 points, endpoints retained, duplicates deduplicated) and compatibility wrapper; source cap 10,000 before selection | Targeted replay tests, schema/fixture checks, Ruff and executed Appendix B CLI before commit; no interpolation or shared contract change. Exact 61/106 regression uses existing uncapped-within-300 function. |
+
+Phase 02 callable: `app.replay.track_alignment.align_tracks(reference, attempt)`;
+raw internal callable `app.replay.angle_dtw.align_angles`. Timestamp selection uses
+nearest original observation (earlier on tie), sorted unique positions, minimum two
+for a long selected track. Complexity: selection O(k log n), DTW O(k*m), at most
+90,000 cells. Missing-data handling still awaits production approval; this wrapper
+rejects missing/discontinuous tracks rather than fabricating observations. Run
+`cd backend; .venv/Scripts/python -m app.replay.angle_experiment` for actual fixture
+path/cost/pause output; raw JSON saved in `evidence/P4_APPENDIX_B.json`.
 
 ## Remaining queue
 
