@@ -49,3 +49,15 @@ work is possible only on the user's next explicit instruction. No automatic star
 
 Responsible member: Loh Su Ting (P4), as requested in this task; pending personal
 review, understanding and policy confirmation before assessed submission.
+
+## Follow-up: independent synthetic PoC
+
+The user subsequently authorised work that can proceed independently. Added
+P4-internal angle inputs, deterministic bounded DTW and original-time hold
+measurement, plus 21 synthetic tests, module notes and
+[PoC handoff](../replay/P4_INTERNAL_ANGLE_POC.md). Related work: P4-F02/F03 and
+P4-T01–T03; these internal checks do not complete A1/A4/A7 or shared integration.
+No shared contract, geometry, fixtures, auth or public endpoint changed. D-01–D-08
+still await owners. Raw verification is in `docs/replay/evidence/P4_01_CHECKS.txt`.
+AI assistance: ChatGPT/Codex generated the internal code/tests and documentation;
+automated checks executed, personal review/policy confirmation remains pending.

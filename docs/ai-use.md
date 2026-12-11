@@ -21,5 +21,15 @@ See [P4 baseline and handoff](replay/P4_BASELINE_AND_HANDOFF.md). Source documen
 remain local and ignored. No C0 approval, permitted-use confirmation, signature,
 feature acceptance, push, merge or Phase 01 work is implied by this entry.
 
+## P4 independent angle PoC — 12 December 2026
+
+After the user authorised independent work, ChatGPT/Codex (OpenAI) generated the
+P4-only internal angle DTW/hold modules, 21 synthetic tests, module documentation
+and PoC handoff. Existing fixture inputs, shared contracts and public routes are
+unchanged. Verification uses actual automated checks recorded in
+`docs/replay/evidence/P4_01_CHECKS.txt`, not clinical or camera validation.
+Responsible member: Loh Su Ting (P4); personal verification and course-policy
+confirmation remain pending. No shared owner approval, push or merge is implied.
+
 Before submission, each responsible member confirms they reviewed and understand the
 listed material, and the team signs the disclosure in each assessed document.
