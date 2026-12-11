@@ -43,6 +43,17 @@ row; subsequent rows record its SHA, avoiding self-referential invented IDs.
 | 07 | Internal aligned player consumes actual Python-generated fixture path, resolves original IDs, preserves repeated pairing and original clocks; evidence/source cards and supplied-difference table | Mapping, mode reset, unavailable/source/XSS tests before commit. Production Analysis adapter, joint highlights and canonical difference plot remain BLOCKED by D-02/D-05/D-07. |
 | 07 verification | 24 initial mapping/playback/renderer/shell tests passed; added broken-segment plot and gap cue, 10 focused tests passed; lint/types passed | Display plot uses supplied values only; canonical Analysis adapter still blocked. |
 | 08 | Independent injected-provider request lifecycle implemented (abort, race, stale clearing, retry, denied/deleted/malformed states) | Unit tests before commit; no URL/schema/identity chosen. Actual saved-session replay is BLOCKED by P1 domain tables/auth, D-03/D-06/D-07/D-08 and source adapter. |
+| 07 commit | `781b89e` | Actual path validated; no clinical or camera inference. |
+| 08 verification | 6 request/phase tests passed; frontend lint/types passed | Latest request clears data on selection/failure and ignores stale completion even if the test provider ignores AbortSignal. |
+| 09 | Pure review command/event planning and effective-history reducer implemented | Auth-context denial, input validation, append immutability, revision/idempotency planning tests before commit. Real auth/repository/transaction/GET/POST/delete remain BLOCKED. |
+
+Phase 09 is an internal domain planner, not a safe deployed service. P1 must supply
+server-derived context and perform authorisation, revision/idempotency checks and
+append in one real transaction. Planner tests do not prove concurrency, rollback,
+persistence or A7. It never generates fake auth, writes a database or registers a
+router. NOTE/CORRECT/DISMISS validation, plain text and server time/ID inputs are
+testable independently; text bounds and command shape are design defaults pending
+shared review. Denial occurs before idempotency replay. Originals remain separate.
 
 Phase 08 does not return synthetic data after real failures and stores no poses in
 browser storage. The provider and type guard are caller supplied; tests use doubles
