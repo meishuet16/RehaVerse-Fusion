@@ -35,6 +35,14 @@ row; subsequent rows record its SHA, avoiding self-referential invented IDs.
 | 02 commit | `7ff7f7f` | 38 replay tests passed; Ruff and schema/fixture checks passed. |
 | 03 | Reused hold detector; added actual config snapshot, all-missing unavailable result and boundary/limitation regressions | Targeted replay tests and Ruff before commit. Inclusive min hold 300 ms and max gap 250 ms; actual timestamps without rounding. Slow smooth motion at threshold is a documented false-hold limitation, not calibrated performance. |
 | 04 | BLOCKED production adapter; independent handoff completed in Phase 00 and extended here | D-01/D-02/D-03/D-05/D-07 unapproved, P3 producer absent, no P1 authorised reference retrieval. No service/router or shared schema changed. |
+| 03 commit | `00ebfcc` | 46 targeted tests passed and Ruff passed. |
+| 05 | Independent SVG renderer and dual preview implemented, accepting supplied display coordinates/edge map; no hard-coded skeleton or runtime synthetic session | Renderer tests plus frontend checks before commit. P3 projection/landmark validation and actual team webcam PoC remain BLOCKED. Ordinary MotionMirror no-session flow unchanged. |
+
+Phase 05 uses an isolated component harness (`npm test -- tests/p4-renderer.test.tsx`).
+Synthetic arbitrary joint IDs/coordinates exist only in tests; they are not a new
+MediaPipe map, geometry generator or approved capture fixture. Both views use the
+same 0..100 display coordinate space, with solid/dashed styles from existing tokens.
+No screenshot or actual-camera claim is made. Full playable PoC follows phases 06–07.
 
 Phase 03 callable: `app.replay.angle_pause.measure_angle_holds(samples,
 reference_excursions_deg, config)` returns internal `AnglePause` with all intervals,
