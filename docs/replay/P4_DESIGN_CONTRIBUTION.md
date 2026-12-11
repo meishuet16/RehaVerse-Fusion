@@ -53,11 +53,12 @@ excursions. Median reference-relative progress between 0.1 and 0.9 defines inter
 every active side must move ≤5 deg/s, positive dt≤250 ms, consecutive valid samples.
 Contiguous qualifying intervals ≥300 ms are reported with original endpoints;
 longest duration is not the sum. These v0.2 defaults are uncalibrated engineering
-seeds. Current internal policy withholds an entire result for missing/gapped data;
-final producer/consumer gap policy remains D-03. A frozen config snapshot is returned.
+seeds. Algorithm v2 keeps partial diagnostic intervals but withholds aggregate
+`duration_ms` for missing/gapped data (UNAVAILABLE, not zero). Final producer/consumer
+gap policy remains D-03. A frozen versioned config snapshot is returned.
 
 Prior synthetic annotation: ascending 45° hold 500–2000 ms, 1,500 ms. Actual CLI
-output and signed error are in `evidence/P4_APPENDIX_B.json`. Independent approved
+output and signed error are in `evidence/P4_PHASE03_PAUSE_EXPERIMENT.json`. Independent approved
 camera annotations, capture uncertainty and real-world calibration remain absent.
 Slow smooth motion at the velocity threshold can be falsely labelled a hold; tests
 expose this limitation rather than tuning it away. A4 eventual acceptance is an
@@ -101,8 +102,56 @@ remain blocked. P3 supplies A3 and P2 supplies A5; Watch/pilot gate evidence is 
 invented. Keyboard/mobile/visual checks require actual runnable integrated inputs;
 unit render tests alone do not establish accessibility or user effectiveness.
 
-P1/P2 can reproduce: backend `python -m app.replay.angle_experiment`, targeted pytest
-and frontend component tests recorded in the cumulative log. No live PoC URL or
-screenshots are claimed. A component test harness is currently the reproducible
-renderer PoC; full camera-backed PoC requires P1/P3 APIs and permission. AI assistance
-and actual contribution are disclosed; human policy verification remains pending.
+P1/P2 can reproduce the isolated browser PoC from `frontend/` with
+`node node_modules/vite/bin/vite.js --config tests/poc/vite.config.ts`, then open
+`http://127.0.0.1:15175/`. It reuses existing P4 components and shared tokens without
+registering a production route. See `P4_PHASE05_VERIFICATION.md` for actual tests,
+source provenance, screenshots and remaining webcam gaps. AI assistance and actual
+contribution are disclosed; human policy verification remains pending.
+
+## Wireframes and review contract sketch
+
+```text
+Original timing                 | DTW-aligned phase
+[Original*] [Phase]              | [Original] [Phase*]
+Reference      Your movement    | Reference      Your movement
+SVG: supplied  SVG: supplied    | SVG: path[i].r SVG: path[i].a
+source seconds source seconds  | source seconds source seconds
+durations + original pause      | durations + original pause
+Play Restart [seconds] Speed    | Play Restart [phase %] Speed
+
+Missing: affected pane says "Movement frame unavailable"; no fabricated pose.
+No alignment: Phase says "Aligned replay unavailable"; Original remains selectable.
+No session: existing ordinary page stays empty/disabled until P1 supplies a session.
+Narrow viewport: panes stack; timestamps sit below canvas; controls wrap.
+```
+
+Proposed wire example only, awaiting D-02/D-08; no endpoint registered:
+
+```json
+{"action":"CORRECT","statement_id":"saved-statement-id","text":"Supervisor explanation","expected_revision":3,"idempotency_key":"client-request-id"}
+```
+
+Proposed committed response: server event ID, session/statement IDs, server-derived
+actor ID/time, action/text, new revision and HUMAN_NOTE provenance. Never accept actor
+or role from the body. Draft outcomes: unauthenticated 401; unassigned/trainee write
+403; missing resource 404 subject to P1 disclosure policy; stale/conflicting request
+409; invalid text/statement 422. Exact shape, text bounds and errors require approval.
+
+| Actor | Read | Append review | Delete/retention |
+| --- | --- | --- | --- |
+| Trainee | Own authorised session (P1) | No | P1 approved withdrawal flow |
+| Assigned supervisor | Assigned saved session (P1) | NOTE/CORRECT/DISMISS, server verified | P1 protocol, no arbitrary purge |
+| Unassigned or anonymous | Denied | Denied | Denied |
+
+Before calibration, independently annotate permitted original footage without viewing
+detector output: stable interior start/end, ambiguous frames, annotator disagreement
+and timestamp uncertainty. Record signed/absolute endpoint and longest-duration error,
+false holds on smooth slow motion and missed holds under jitter/missingness. Keep
+calibration and held-out evaluation separate; select thresholds only on calibration.
+Synthetic zero error is a deterministic regression, not evidence of real performance.
+
+P1/P2 handoff is prepared locally in the Phase 05 verification document for integration
+into the group 6–10 page Design PDF, excluding references/appendices. No message sent
+or group PDF submission claimed. C0 decisions D-01–D-08 remain open; Watch/pilot
+approval and A1/A7 completion remain with the responsible owners and real evidence.

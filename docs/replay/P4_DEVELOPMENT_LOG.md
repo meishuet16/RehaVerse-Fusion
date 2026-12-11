@@ -213,6 +213,22 @@ types/build/schema/fixtures passed. Two E501 CLI strings corrected before final
 run, no configuration weakened. No phase 04 adapter, push or merge. Detailed
 handoff: `P4_PHASE03_VERIFICATION.md`; raw checks: `evidence/P4_PHASE03_RECHECK.txt`.
 
+### Phase 05 isolated PoC and Design contribution
+
+Start `3e98ef0`; implementation/tests `69ed5ff`. Reused renderer/players; separate
+test-only browser harness uses public angles, actual Phase 02 path and Phase 03 pause.
+Arbitrary synthetic drawing is separate from P3 camera geometry. Two new regressions
+cover distinct frames, keyboard tabs, original clocks and missing/unavailable states.
+P4 footer/canvas/controls support responsive layout; no production route changed.
+21 targeted passes; full 149 backend, 41 frontend, 9 cross-module, 9 ML passes,
+2 live skips; lint/format/types/build/schema/fixtures and production isolation passed.
+Browser original/phase/missing checks and 1280/375 px overflow probes passed; partial
+viewport screenshots saved (full-page capture timed out). Expanded Design diagrams,
+wireframes, API/role proposal and calibration/retention notes. Details and handoff:
+`P4_PHASE05_VERIFICATION.md`; raw checks `evidence/P4_PHASE05_RECHECK.txt`.
+P1/P2 handoff prepared locally, not sent. Real webcam, approved P3 map and P1 auth/save
+remain blocked; C0 unchanged. No A1/A7/pilot claim, push/merge or next phase.
+
 ### Shared owner decisions (still pending; unchanged)
 
 D-01 angle/reference producer; D-02 feature/pause/source-ref shapes; D-03 received

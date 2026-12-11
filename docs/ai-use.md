@@ -86,3 +86,16 @@ actual synthetic execution, not real-camera calibration or clinical performance.
 No public adapter/schema/gate/fuzzy/UI or external collection added. Responsible
 member Loh Su Ting (P4); personal verification/understanding and actual lecturer
 AI-policy confirmation remain pending. No signature or approval fabricated.
+
+## P4 Phase 05 — isolated PoC and Design, 12 December 2026
+
+ChatGPT/Codex assisted reuse of P4 renderer/players, a labelled test-only synthetic
+browser harness, responsive footer/controls, two regressions and Design/handoff docs.
+Implementation/test commit 69ed5ff. 21 targeted tests passed; full 149 backend,
+41 frontend, 9 cross-module and 9 ML passed; 2 live smoke skipped. Lint, format,
+types, build, schema, fixtures and production-isolation scan passed. Actual browser
+original/phase/missing checks and partial screenshots recorded; full-page capture
+timed out. No human video, camera evidence, approved P3 geometry, auth/save API or
+clinical claim. P1/P2 handoff prepared locally, not sent. Responsible member Loh
+Su Ting must personally verify and explain work and confirm lecturer AI-use policy;
+no signature, permission or approval fabricated. See P4_PHASE05_VERIFICATION.md.

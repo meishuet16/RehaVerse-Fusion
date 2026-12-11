@@ -122,3 +122,17 @@ types, build, schema and fixtures passed. E501 strings fixed before final run.
 See `docs/replay/P4_PHASE03_VERIFICATION.md`. P1/P3 production decisions still open;
 no real collection, new shared schema, UI, push, merge or next-phase integration.
 AI-assisted work requires Loh Su Ting's personal verification and course-policy check.
+
+## Phase 05 synthetic PoC and Design contribution
+
+Starting 3e98ef0; implementation/tests 69ed5ff. Reused existing renderer and both
+players; added isolated test-only Vite harness using actual public angle inputs,
+computed DTW path and pause evidence. Arbitrary synthetic drawing is not P3 camera
+geometry. P4-only viewport footer/controls refined; two regressions added. 21 targeted
+passes; full 149 backend, 41 frontend, 9 cross-module, 9 ML passes, 2 live skips;
+lint/format/types/build/schema/fixture/isolation checks passed. Actual browser checks
+and partial viewport screenshots saved; full-page capture failed. Expanded Design
+wireframes, flow/review diagrams, draft contract/role sketch, calibration and handoff.
+See docs/replay/P4_PHASE05_VERIFICATION.md. P1/P3 integration and real webcam remain
+blocked, no A1/A7/pilot gate claim, no push/merge/next phase. Handoff prepared locally,
+not sent. AI-assisted contribution requires Loh Su Ting's verification and policy check.
