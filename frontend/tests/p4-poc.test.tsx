@@ -10,7 +10,9 @@ describe('Phase 05 isolated synthetic browser harness', () => {
     fireEvent.change(screen.getByRole('slider', { name: 'Playback position' }), {
       target: { value: '1000' },
     });
-    const svgs = container.querySelectorAll('svg[role="img"]');
+    const svgs = container.querySelectorAll(
+      'svg[aria-label="Reference skeleton"], svg[aria-label="Attempt skeleton"]',
+    );
     expect(svgs).toHaveLength(2);
     expect(svgs[0].querySelector('circle[cx="2"]')).not.toBeNull(); // 90-degree synthetic hand
     expect(svgs[1].querySelector('circle[cx="2"]')).toBeNull(); // attempt still at 45 degrees

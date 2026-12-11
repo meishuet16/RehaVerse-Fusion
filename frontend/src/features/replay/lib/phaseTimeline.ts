@@ -13,11 +13,45 @@ export function resolvePhasePath(
 ) {
   validateSeries(reference);
   validateSeries(attempt);
-  if (path.algorithmVersion !== 'p4-internal-angle-dtw-v1' || !path.pairs.length || path.pairs.length > 600) {
+  if (
+    !path ||
+    path.algorithmVersion !== 'p4-internal-angle-dtw-v1' ||
+    !Array.isArray(path.pairs) ||
+    !path.pairs.length ||
+    path.pairs.length > 600
+  ) {
     throw new Error('Alignment unavailable or incompatible internal version');
+  }
+  if (
+    path.pairs.some(
+      (pair) =>
+        !Array.isArray(pair) || pair.length !== 2 || pair.some((id) => !Number.isSafeInteger(id) || id < 0),
+    )
+  ) {
+    throw new Error('Alignment must contain pairs of original frame IDs');
   }
   const refs = new Map(reference.map((f) => [f.frameId, f]));
   const attempts = new Map(attempt.map((f) => [f.frameId, f]));
+  const refPositions = new Map(reference.map((f, i) => [f.frameId, i]));
+  const attemptPositions = new Map(attempt.map((f, i) => [f.frameId, i]));
+  // Inspect received intervals, including unusable observations skipped by DTW.
+  // Prefix counts avoid scanning whole spans on every repeated mapping.
+  const gaps = (frames: readonly DisplayFrame[]) => {
+    const counts = [0];
+    for (let i = 1; i < frames.length; i++) {
+      counts[i] =
+        counts[i - 1] +
+        Number(
+          !frames[i - 1].usable ||
+            !frames[i].usable ||
+            !frames[i].continuousFromPrevious ||
+            frames[i].tMs - frames[i - 1].tMs > 250,
+        );
+    }
+    return counts;
+  };
+  const refGaps = gaps(reference),
+    attemptGaps = gaps(attempt);
   const first = path.pairs[0],
     last = path.pairs[path.pairs.length - 1];
   if (
@@ -49,8 +83,12 @@ export function resolvePhasePath(
         ((!ref.continuousFromPrevious && prev[0] !== refId) ||
           (!att.continuousFromPrevious && prev[1] !== attemptId) ||
           (previousRef && ref.tMs - previousRef.tMs > 250) ||
-          (previousAttempt && att.tMs - previousAttempt.tMs > 250)),
+          (previousAttempt && att.tMs - previousAttempt.tMs > 250) ||
+          refGaps[refPositions.get(refId)!] > refGaps[refPositions.get(prev[0])!] ||
+          attemptGaps[attemptPositions.get(attemptId)!] > attemptGaps[attemptPositions.get(prev[1])!]),
       ),
     };
   });
 }
+
+export type ResolvedPhasePair = ReturnType<typeof resolvePhasePath>[number];

@@ -17,6 +17,13 @@ export interface DisplayFrame {
 export type DisplayEdge = readonly [number, number];
 
 export function validateDisplayFrame(frame: DisplayFrame): boolean {
+  if (
+    !frame ||
+    !Array.isArray(frame.points) ||
+    typeof frame.usable !== 'boolean' ||
+    typeof frame.continuousFromPrevious !== 'boolean'
+  )
+    return false;
   const ids = frame.points.map((p) => p.id);
   return (
     Number.isSafeInteger(frame.frameId) &&
@@ -26,6 +33,8 @@ export function validateDisplayFrame(frame: DisplayFrame): boolean {
     new Set(ids).size === ids.length &&
     frame.points.every(
       (p) =>
+        p &&
+        typeof p.usable === 'boolean' &&
         Number.isSafeInteger(p.id) &&
         p.id >= 0 &&
         Number.isFinite(p.x) &&

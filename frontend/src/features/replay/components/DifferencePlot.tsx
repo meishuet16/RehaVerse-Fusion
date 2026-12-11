@@ -1,51 +1,103 @@
+import { useState } from 'react';
 import { DifferenceTable } from './EvidencePanel';
-import type { SuppliedDifference } from './EvidencePanel';
+import { validDifference } from '../lib/suppliedDifferences';
+import type { SuppliedDifference } from '../lib/suppliedDifferences';
 
 /** A display-only plot of supplied values, broken across missing observations. */
 export function DifferencePlot({
   rows,
   onSelect,
+  axis = 'attempt-time',
 }: {
   rows: readonly SuppliedDifference[];
   onSelect?: (index: number) => void;
+  axis?: 'attempt-time' | 'phase';
 }) {
+  const [absolute, setAbsolute] = useState(false);
   const valid = (row: SuppliedDifference) =>
+    validDifference(row) &&
     row.signedDegrees !== null &&
     Number.isFinite(row.signedDegrees) &&
     Number.isFinite(row.attemptMs) &&
     row.attemptMs >= 0;
-  const duration = Math.max(1, ...rows.filter(valid).map((row) => row.attemptMs));
-  const extent = Math.max(1, ...rows.filter(valid).map((row) => Math.abs(row.signedDegrees!)));
-  const x = (row: SuppliedDifference) => 20 + (360 * row.attemptMs) / duration;
-  const y = (row: SuppliedDifference) => 70 - (50 * row.signedDegrees!) / extent;
+  if (!rows.length || rows.length > 600) return <p>Angle difference unavailable: no valid mapped values.</p>;
+  const duration = rows.reduce((max, row) => (valid(row) ? Math.max(max, row.attemptMs) : max), 1);
+  const extent = rows.reduce(
+    (max, row) => (valid(row) ? Math.max(max, Math.abs(row.signedDegrees!)) : max),
+    1,
+  );
+  const x = (row: SuppliedDifference, i: number) =>
+    20 + 360 * (axis === 'phase' ? i / Math.max(1, rows.length - 1) : row.attemptMs / duration);
+  const y = (row: SuppliedDifference) =>
+    70 - (50 * (absolute ? Math.abs(row.signedDegrees!) : row.signedDegrees!)) / extent;
   return (
-    <section aria-label="Movement difference timeline">
-      <p>Attempt original time (seconds); signed angle difference (degrees). No clinical threshold.</p>
-      <svg viewBox="0 0 400 140" role="img" aria-label="Supplied angle difference over original attempt time">
+    <section className="rv-difference" aria-label="Movement difference timeline">
+      <p>
+        {axis === 'phase' ? 'DTW phase (0–100%)' : 'Attempt original time (seconds)'};{' '}
+        {absolute ? 'absolute' : 'signed'} angle difference (degrees). No clinical threshold.
+      </p>
+      <p>
+        Signed = attempt minus paired reference; absolute = magnitude of that difference. Values are supplied,
+        not inferred from the drawing.
+      </p>
+      <label>
+        Difference display{' '}
+        <select
+          value={absolute ? 'absolute' : 'signed'}
+          onChange={(event) => setAbsolute(event.target.value === 'absolute')}
+        >
+          <option value="signed">Signed degrees</option>
+          <option value="absolute">Absolute degrees</option>
+        </select>
+      </label>
+      <svg
+        viewBox="0 0 400 140"
+        role="img"
+        aria-label={`Supplied angle difference over ${axis === 'phase' ? 'DTW phase' : 'original attempt time'}`}
+      >
         <line x1="20" x2="380" y1="70" y2="70" stroke="var(--color-text-subtle)" />
+        <text x="20" y="125" fontSize="10">
+          0{axis === 'phase' ? '%' : ' s'}
+        </text>
+        <text x="340" y="125" fontSize="10">
+          {axis === 'phase' ? '100%' : `${(duration / 1000).toFixed(3)} s`}
+        </text>
+        <text x="20" y="15" fontSize="10">
+          {extent.toFixed(2)} deg
+        </text>
+        <text x="20" y={absolute ? 68 : 115} fontSize="10">
+          {absolute ? '0' : (-extent).toFixed(2)} deg
+        </text>
         {rows.map((row, i) => {
           const prev = rows[i - 1];
           return valid(row) ? (
             <g key={i}>
               {prev &&
                 valid(prev) &&
+                !row.gapBefore &&
                 row.attemptMs >= prev.attemptMs &&
                 row.attemptMs - prev.attemptMs <= 250 && (
                   <line
                     data-testid="difference-segment"
-                    x1={x(prev)}
+                    x1={x(prev, i - 1)}
                     y1={y(prev)}
-                    x2={x(row)}
+                    x2={x(row, i)}
                     y2={y(row)}
                     stroke="var(--color-series-attempt)"
                   />
                 )}
-              <circle cx={x(row)} cy={y(row)} r="2" fill="var(--color-series-attempt)" />
+              <circle cx={x(row, i)} cy={y(row)} r="2" fill="var(--color-series-attempt)" />
             </g>
           ) : null;
         })}
       </svg>
-      <DifferenceTable rows={rows} onSelect={onSelect} />
+      {!rows.some(valid) && <p>No measured angle differences available.</p>}
+      <details open>
+        <summary>Difference values and seek controls</summary>
+        <div className="rv-difference-table" role="region" aria-label="Angle difference table" tabIndex={0}>
+          <DifferenceTable rows={rows} onSelect={onSelect} absolute={absolute} />
+        </div>
+      </details>
     </section>
   );
 }

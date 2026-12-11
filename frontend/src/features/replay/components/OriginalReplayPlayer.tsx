@@ -7,6 +7,8 @@ import { ReplayTimeline } from './ReplayTimeline';
 import type { Scheduler } from '../lib/playbackClock';
 import { suppliedPauseView } from '../lib/suppliedPause';
 import type { SuppliedPause } from '../lib/suppliedPause';
+import { DifferencePlot } from './DifferencePlot';
+import type { SuppliedDifference } from '../lib/suppliedDifferences';
 
 export interface OriginalReplayProps {
   reference: readonly DisplayFrame[];
@@ -22,7 +24,9 @@ export interface OriginalReplayProps {
 }
 
 /** Reusable internal-prop player; not connected to session routes or synthetic records. */
-export function OriginalReplayPlayer(props: OriginalReplayProps) {
+export function OriginalReplayPlayer(
+  props: OriginalReplayProps & { differences?: readonly SuppliedDifference[] | null },
+) {
   const input = useMemo(() => {
     try {
       validateSeries(props.reference);
@@ -88,6 +92,12 @@ export function OriginalReplayPlayer(props: OriginalReplayProps) {
         <p>Pause interval unavailable; duration supplied without endpoints.</p>
       )}
       <ReplayTimeline controller={controller} pauseIntervals={pause.intervals} />
+      {props.differences && (
+        <DifferencePlot
+          rows={props.differences}
+          onSelect={(index) => controller.clock.seek(props.differences![index].attemptMs)}
+        />
+      )}
     </div>
   );
 }

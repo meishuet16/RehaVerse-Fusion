@@ -27,10 +27,12 @@ export function suppliedPauseView(pause: SuppliedPause, attemptEndMs: number) {
     return unavailable('invalid supplied pause result');
   }
   const intervals = pause.intervals ?? [];
+  if (!Array.isArray(intervals)) return unavailable('invalid supplied pause intervals');
   let previousEnd = -1;
   let longest = 0;
   for (const interval of intervals) {
     if (
+      !interval ||
       !Number.isFinite(interval.startMs) ||
       !Number.isFinite(interval.endMs) ||
       interval.startMs < 0 ||

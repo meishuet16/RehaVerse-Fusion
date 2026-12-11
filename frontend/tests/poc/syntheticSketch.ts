@@ -75,3 +75,20 @@ export const computedAlignment = {
   algorithmVersion: dtwOutput.algorithm_version,
   pairs: dtwOutput.path.map(([ref, att]) => [ref, att] as const),
 };
+
+/** Test-only arithmetic from known supplied angle channels, never from drawing points. */
+export function syntheticDifferences() {
+  const refs = new Map(
+    referenceInput.angles_deg.map((angle, i) => [i, { angle, tMs: referenceInput.t_ms[i] }]),
+  );
+  const attempts = new Map(
+    attemptInput.angles_deg.map((angle, i) => [i, { angle, tMs: attemptInput.t_ms[i] }]),
+  );
+  return computedAlignment.pairs.map(([referenceId, attemptId]) => ({
+    referenceId,
+    attemptId,
+    referenceMs: refs.get(referenceId)!.tMs,
+    attemptMs: attempts.get(attemptId)!.tMs,
+    signedDegrees: attempts.get(attemptId)!.angle - refs.get(referenceId)!.angle,
+  }));
+}
