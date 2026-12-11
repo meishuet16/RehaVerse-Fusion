@@ -80,3 +80,16 @@ traceability, actual evidence and remaining blockers. No actual A1/A7 integratio
 camera validation, final release, 3D, external message, push or merge is claimed.
 ChatGPT/Codex assisted implementation/tests/docs; responsible member Loh Su Ting
 must still personally verify, understand and confirm course AI policy.
+
+## Phase 01 prompt verification and gap closure
+
+User supplied Phase 01 separately after queued development. Reused existing inputs;
+added stable internal input reasons, positional masks, structural unavailability,
+fixture helper and separately stored prior annotations. 17 new fixture-only/input
+cases and previous replay regressions: 63 targeted tests passed. Full regression:
+113 backend, 39 frontend, 9 cross-module and 9 ML tests passed; 2 live smoke tests
+skipped; lint, format, types, build, schema and fixture checks passed. E501 was
+fixed with the existing formatter before the final checks. See
+`docs/replay/P4_PHASE01_VERIFICATION.md` and its raw transcript. No shared files,
+new algorithms, source fixture changes, push or merge. AI-assisted code/tests/docs
+remain subject to Loh Su Ting's personal verification and course policy.

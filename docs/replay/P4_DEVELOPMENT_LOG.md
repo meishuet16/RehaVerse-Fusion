@@ -166,6 +166,21 @@ will give actual last commit and current clean/dirty state.
 
 ## Unresolved shared dependencies
 
+### Phase 01 prompt recheck (after queued work)
+
+The user subsequently supplied Phase 01 alone. Starting from `e1d2d3c`, preserved
+all existing later-phase work and reused the input layer. Closed specific Phase 01
+gaps: stable input error codes, immutable positional-mask conversion, versioned
+structural unavailability and P4-only fixture helper/prior annotation tests.
+17 new Phase 01 cases plus prior replay regressions: 63 targeted tests passed.
+Full check transcript is `evidence/P4_PHASE01_RECHECK.txt`; detailed scope/handoff
+is `P4_PHASE01_VERIFICATION.md`. No new algorithm result or shared freeze claimed.
+Full rerun: 113 backend, 39 frontend, 9 cross-module, 9 ML passed; 2 opt-in live
+tests skipped; lint/format/types/build/schema/fixture checks passed. A new E501
+line-length error was formatted and the full suite rerun before commit.
+
+### Shared owner decisions (still pending)
+
 D-01 angle/reference producer; D-02 feature/pause/source-ref shapes; D-03 received
 positions, sparse IDs, expected slots and quality masks; D-04 lean semantics;
 D-05 approved geometry fixtures; D-06 selected-session routing; D-07 schema freeze;

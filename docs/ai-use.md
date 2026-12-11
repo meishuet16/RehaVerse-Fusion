@@ -36,6 +36,19 @@ listed material, and the team signs the disclosure in each assessed document.
 
 ## P4 sequential phase execution — 12 December 2026
 
+### Subsequent Phase 01-only verification
+
+ChatGPT/Codex assisted the user-requested Phase 01 recheck: internal reason codes,
+positional mask validation, structural unavailable results, P4 fixture helper and
+prior annotations/tests, plus verification/contribution documentation. 17 new cases,
+63 targeted passes; full rerun 113 backend, 39 frontend, 9 cross-module and 9 ML
+passes, 2 live smoke skips; lint/format/types/build/schema/fixture checks passed.
+An E501 was corrected before the final run. No new DTW/pause/UI functionality or
+shared contract was added in this recheck. Responsible member Loh Su Ting (P4);
+human verification, understanding and actual course-policy confirmation pending.
+
+### Earlier queued-phase execution
+
 User-authorised ChatGPT/Codex (OpenAI) assistance covered P4-only internal metadata,
 bounded DTW, pause boundary tests, projected renderer, clock/phase/source components,
 injected request lifecycle, pure review planner, isolated review UI, tests and
