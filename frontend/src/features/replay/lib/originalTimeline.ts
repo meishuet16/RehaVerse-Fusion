@@ -10,6 +10,14 @@ export function validateSeries(frames: readonly DisplayFrame[]): void {
   });
 }
 
+/**
+ * Call validateSeries once per immutable source before playback. tMs is elapsed
+ * from capture origin: never subtract the first received timestamp or stretch.
+ * Binary search uses temporal positions, never treats sparse frame IDs as offsets.
+ * Between observations, both endpoints must be usable and continuous. The 250 ms
+ * default is an internal display policy pending P3 approval, not interpolation.
+ * At/after the final observation hold that frame if usable, otherwise stay blank.
+ */
 export function originalFrameAt(frames: readonly DisplayFrame[], elapsedMs: number, maxGapMs = 250) {
   if (!Number.isFinite(elapsedMs) || elapsedMs < 0 || !Number.isFinite(maxGapMs) || maxGapMs <= 0) {
     throw new Error('Invalid playback time or gap limit');

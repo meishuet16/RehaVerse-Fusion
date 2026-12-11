@@ -63,6 +63,10 @@ export function syntheticComparison() {
     pause: {
       durationMs: pauseOutput.paused_attempt.duration_ms,
       version: pauseOutput.paused_attempt.algorithm_version,
+      intervals: pauseOutput.paused_attempt.intervals.map((interval) => ({
+        startMs: interval.start_ms,
+        endMs: interval.end_ms,
+      })),
     },
   };
 }

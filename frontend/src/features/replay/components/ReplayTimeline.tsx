@@ -1,6 +1,7 @@
 import { Pause, Play, RotateCcw } from 'lucide-react';
 import { Button } from '../../../shared/components';
 import type { PlaybackClock, PlaybackState } from '../lib/playbackClock';
+import type { PauseInterval } from '../lib/suppliedPause';
 
 /**
  * Playback controls and scrubber. Owner: P4.
@@ -9,9 +10,11 @@ import type { PlaybackClock, PlaybackState } from '../lib/playbackClock';
 export function ReplayTimeline({
   controller,
   phase = false,
+  pauseIntervals = [],
 }: {
   controller?: { clock: PlaybackClock; state: PlaybackState };
   phase?: boolean;
+  pauseIntervals?: readonly PauseInterval[];
 }) {
   const disabled = !controller || controller.clock.duration === 0;
   const state = controller?.state;
@@ -43,9 +46,30 @@ export function ReplayTimeline({
           max={controller?.clock.duration || 1}
           step={1}
           value={state?.position ?? 0}
+          aria-valuetext={
+            state
+              ? phase
+                ? `Phase ${((100 * state.position) / (controller?.clock.duration || 1)).toFixed(1)} percent`
+                : `${(state.position / 1000).toFixed(3)} seconds`
+              : 'Unavailable'
+          }
           onChange={(event) => controller?.clock.seek(Number(event.target.value))}
           disabled={disabled}
         />
+        {!phase && (
+          <span className="rv-timeline__markers" aria-hidden="true">
+            {pauseIntervals.map((interval) => (
+              <span
+                className="rv-timeline__pause-marker"
+                key={interval.startMs}
+                style={{
+                  left: `${(100 * interval.startMs) / (controller?.clock.duration || 1)}%`,
+                  width: `${(100 * (interval.endMs - interval.startMs)) / (controller?.clock.duration || 1)}%`,
+                }}
+              />
+            ))}
+          </span>
+        )}
       </label>
       <span className="rv-timeline__time" aria-label="Elapsed time">
         {state
