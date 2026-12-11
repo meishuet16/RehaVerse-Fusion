@@ -6,6 +6,7 @@ interface SkeletonViewportProps {
   /** Rendered skeleton (future). When absent, the empty state is shown. */
   children?: ReactNode;
   emptyText?: string;
+  footer?: ReactNode;
 }
 
 /**
@@ -17,6 +18,7 @@ export function SkeletonViewport({
   series,
   children,
   emptyText = 'No session selected',
+  footer,
 }: SkeletonViewportProps) {
   return (
     <figure className={`rv-viewport rv-viewport--${series}`}>
@@ -27,6 +29,7 @@ export function SkeletonViewport({
       <div className="rv-viewport__canvas">
         {children ?? <p className="rv-viewport__empty">{emptyText}</p>}
       </div>
+      {footer && <div className="rv-viewport__footer">{footer}</div>}
     </figure>
   );
 }

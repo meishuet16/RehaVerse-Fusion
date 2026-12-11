@@ -17,13 +17,21 @@ export function DualSkeletonPreview({ reference, attempt, edges, provenance }: P
         <p role="status">Synthetic demonstration — not a recorded user session.</p>
       )}
       <div className="rv-replay-stage__views">
-        <SkeletonViewport label="Reference" series="reference">
+        <SkeletonViewport
+          label="Reference"
+          series="reference"
+          footer={
+            <p>Original time: {reference ? `${(reference.tMs / 1000).toFixed(3)} s` : 'Unavailable'}</p>
+          }
+        >
           <SkeletonRenderer frame={reference} edges={edges} label="Reference skeleton" series="reference" />
-          <p>Original time: {reference ? `${(reference.tMs / 1000).toFixed(3)} s` : 'Unavailable'}</p>
         </SkeletonViewport>
-        <SkeletonViewport label="Your movement" series="attempt">
+        <SkeletonViewport
+          label="Your movement"
+          series="attempt"
+          footer={<p>Original time: {attempt ? `${(attempt.tMs / 1000).toFixed(3)} s` : 'Unavailable'}</p>}
+        >
           <SkeletonRenderer frame={attempt} edges={edges} label="Attempt skeleton" series="attempt" />
-          <p>Original time: {attempt ? `${(attempt.tMs / 1000).toFixed(3)} s` : 'Unavailable'}</p>
         </SkeletonViewport>
       </div>
     </section>
