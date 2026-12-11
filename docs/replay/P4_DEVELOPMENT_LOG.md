@@ -46,6 +46,15 @@ row; subsequent rows record its SHA, avoiding self-referential invented IDs.
 | 07 commit | `781b89e` | Actual path validated; no clinical or camera inference. |
 | 08 verification | 6 request/phase tests passed; frontend lint/types passed | Latest request clears data on selection/failure and ignores stale completion even if the test provider ignores AbortSignal. |
 | 09 | Pure review command/event planning and effective-history reducer implemented | Auth-context denial, input validation, append immutability, revision/idempotency planning tests before commit. Real auth/repository/transaction/GET/POST/delete remain BLOCKED. |
+| 08 commit | `7d1cffe` | Request lifecycle isolated; no fake API response path. |
+| 09 commit | `9bb11d0` | 28 review-domain/existing-contract tests passed; Ruff passed. No persistence/rollback/concurrency claims. |
+| 10 | Isolated review panel/queue with supplied props, original/history separation, read-only state, note/correct/dismiss draft, pending/retry/idempotency and conflict handling | UI failure, escaping, double-submit and session/deletion reset tests before commit. Actual authorised queue/API and full source links BLOCKED by P1 auth and D-02/D-07/D-08. |
+
+Phase 10 does not alter WorkspaceGate, existing SupervisorWorkspacePage or P1
+ReferenceApprovalPanel. No fake identity or sample records are bundled into runtime.
+Injected submit callback must eventually map through the approved API client; success
+is displayed only after it reports committed success. Component tests use synthetic
+props only, not A7 evidence. Human note/text escaped by React, no browser storage.
 
 Phase 09 is an internal domain planner, not a safe deployed service. P1 must supply
 server-derived context and perform authorisation, revision/idempotency checks and
