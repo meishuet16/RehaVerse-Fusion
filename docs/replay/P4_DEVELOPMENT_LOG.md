@@ -41,6 +41,13 @@ row; subsequent rows record its SHA, avoiding self-referential invented IDs.
 | 06 | Pure original-time lookup, one cancellable playback clock, controlled timeline/speed, internal-prop original player | Timestamp/gap/lifecycle/control tests before commit; no runtime session wiring or new shared data shape. Supplied pause displayed, not recomputed. |
 | 06 commit | `eee22be` | 21 renderer/clock/shell tests passed, lint/types/build passed after fixing parameter-property syntax. |
 | 07 | Internal aligned player consumes actual Python-generated fixture path, resolves original IDs, preserves repeated pairing and original clocks; evidence/source cards and supplied-difference table | Mapping, mode reset, unavailable/source/XSS tests before commit. Production Analysis adapter, joint highlights and canonical difference plot remain BLOCKED by D-02/D-05/D-07. |
+| 07 verification | 24 initial mapping/playback/renderer/shell tests passed; added broken-segment plot and gap cue, 10 focused tests passed; lint/types passed | Display plot uses supplied values only; canonical Analysis adapter still blocked. |
+| 08 | Independent injected-provider request lifecycle implemented (abort, race, stale clearing, retry, denied/deleted/malformed states) | Unit tests before commit; no URL/schema/identity chosen. Actual saved-session replay is BLOCKED by P1 domain tables/auth, D-03/D-06/D-07/D-08 and source adapter. |
+
+Phase 08 does not return synthetic data after real failures and stores no poses in
+browser storage. The provider and type guard are caller supplied; tests use doubles
+only. No replay endpoint is registered; DB restart/permission/deletion acceptance
+remains untested and blocked. No routes or apiClient implementation changed.
 
 Phase 07 phase pacing is a display-only 10 path steps/second; it is not recorded
 movement timing. Original duration and supplied pause remain visible. The path
