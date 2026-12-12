@@ -25,10 +25,8 @@ from __future__ import annotations
 
 import argparse
 import csv
-import hashlib
 import json
 import platform
-import subprocess
 import sys
 import traceback
 from dataclasses import asdict
@@ -40,47 +38,32 @@ sys.path.insert(0, str(ML_ROOT))
 
 import numpy as np
 
-from common.data_workspace import data_root
 from common.manifest import RunManifest
-from common.splits import build_split_manifest, validate_split_manifest
-from datasets.base import DatasetUnavailableError, LabelKind
-from datasets.registry import get_task, load_and_validate, load_config
+from datasets.base import LabelKind
 from features import movement
 from models import baselines, feature_models
 from preprocessing import transforms
+from training.run_common import (
+    DEFAULT_ARTIFACTS,
+    EXIT_FAILED,
+    EXIT_OK,
+    EXIT_REFUSED,
+    EXIT_SPLIT,
+    EXIT_UNAVAILABLE,
+    code_identity,
+    load_inputs,
+    write_json,
+)
 
 VERSION = "runner-v1"
 DEFAULT_CONFIG = ML_ROOT / "configs" / "baselines_v1.json"
-DEFAULT_ARTIFACTS = ML_ROOT / "artifacts"
-EXIT_OK, EXIT_UNAVAILABLE, EXIT_SPLIT, EXIT_REFUSED, EXIT_FAILED = 0, 2, 4, 5, 6
+__all__ = ["EXIT_FAILED", "EXIT_OK", "EXIT_REFUSED", "EXIT_SPLIT", "EXIT_UNAVAILABLE", "main"]
 REGRESSION_MODELS = {"train_fold_mean", "ridge"}
 CLASSIFICATION_MODELS = {"majority_class", "logreg"}
 
 
 class RunError(RuntimeError):
     pass
-
-
-def _git(*args: str) -> str:
-    try:
-        return subprocess.run(
-            ["git", *args], cwd=ML_ROOT, capture_output=True, text=True, check=True
-        ).stdout.strip()
-    except (OSError, subprocess.CalledProcessError):
-        return ""
-
-
-def code_identity() -> dict:
-    """Commit plus a fingerprint of ml/ sources, so uncommitted code is detectable."""
-    digest = hashlib.sha256()
-    for path in sorted(ML_ROOT.rglob("*.py")):
-        if any(part in {".venv", "data", "artifacts"} for part in path.relative_to(ML_ROOT).parts):
-            continue
-        digest.update(path.relative_to(ML_ROOT).as_posix().encode())
-        digest.update(path.read_bytes())
-    commit = _git("rev-parse", "HEAD") or "unknown"
-    dirty = bool(_git("status", "--porcelain", "--", "."))
-    return {"commit": commit, "dirty": dirty, "ml_source_sha256": digest.hexdigest()}
 
 
 def _fit_predict(model: str, x_tr, y_tr, g_tr, x_te, seed: int):
@@ -108,74 +91,16 @@ def _check_predictions(model: str, preds: np.ndarray, n: int, labels: set[int] |
     return preds
 
 
-def _write_json(path: Path, payload: dict) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(payload, indent=2, sort_keys=True, default=str) + "\n", encoding="utf-8")
-
-
 def run(args: argparse.Namespace) -> int:
-    dataset_config = load_config(Path(args.dataset_config) if args.dataset_config else None)
     runner_config = json.loads(Path(args.config or DEFAULT_CONFIG).read_text(encoding="utf-8"))[args.task]
-    task = get_task(args.task, dataset_config)
-    root = data_root(args.data_root)
     models = args.models or runner_config["models"]
     seed = args.seed if args.seed is not None else int(runner_config["model_seed"])
-
-    is_synthetic_task = args.task == "synthetic"
-    if not is_synthetic_task and (not args.permission_id or args.permission_id.lower() == "pending"):
-        print(
-            "refused: real runs need --permission-id from the provenance record (not 'pending')",
-            file=sys.stderr,
-        )
-        return EXIT_REFUSED
-
-    try:
-        result = load_and_validate(task, root)
-    except DatasetUnavailableError as exc:
-        print(f"unavailable: {exc}", file=sys.stderr)
-        return EXIT_UNAVAILABLE
-    if not result.accepted:
-        print("unavailable: no eligible recordings", file=sys.stderr)
-        return EXIT_UNAVAILABLE
-
-    records = [(r.recording_key, r.subject_key, r.label) for r in result.accepted]
-    split_cfg = task.settings["split"]
-    split_path = (
-        Path(args.split_manifest)
-        if args.split_manifest
-        else root / "splits" / f"{split_cfg['split_id']}.json"
+    inputs = load_inputs(
+        args.task, args.data_root, args.dataset_config, args.split_manifest, args.permission_id
     )
-    split_note = "frozen manifest"
-    if split_path.exists():
-        manifest = json.loads(split_path.read_text(encoding="utf-8"))
-    elif is_synthetic_task:
-        manifest = build_split_manifest(
-            records,
-            split_id=split_cfg["split_id"],
-            dataset=result.spec.dataset,
-            dataset_fingerprint=result.fingerprint,
-            n_folds=int(split_cfg["n_folds"]),
-            seed=int(split_cfg["seed"]),
-        )
-        split_note = "built in memory (synthetic smoke only)"
-    else:
-        print(
-            f"split missing: run scripts/p2_dataset.py make-folds --dataset {args.task} first",
-            file=sys.stderr,
-        )
-        return EXIT_SPLIT
-    required = set(task.spec.label_mapping) if task.spec.label_mapping else None
-    try:
-        validate_split_manifest(
-            manifest,
-            records,
-            dataset_fingerprint=result.fingerprint,
-            expected_folds=int(split_cfg["n_folds"]),
-            required_classes=required,
-        )
-    except ValueError as exc:
-        print(f"split invalid: {exc}", file=sys.stderr)
-        return EXIT_SPLIT
+    if isinstance(inputs, int):
+        return inputs
+    task, result, manifest, split_note = inputs.task, inputs.result, inputs.manifest, inputs.split_note
 
     is_regression = task.spec.label_kind is LabelKind.CTS
     allowed = REGRESSION_MODELS if is_regression else CLASSIFICATION_MODELS
@@ -237,7 +162,7 @@ def run(args: argparse.Namespace) -> int:
         "started_utc": started.isoformat(),
         "is_synthetic": result.is_synthetic,
     }
-    _write_json(run_dir / "run_config.json", run_config)
+    write_json(run_dir / "run_config.json", run_config)
 
     exit_code = EXIT_OK
     log_lines = [f"{run_id} started {started.isoformat()} split={manifest['split_id']} ({split_note})"]
@@ -303,9 +228,9 @@ def run(args: argparse.Namespace) -> int:
         )
         payload = asdict(manifest_obj)
         payload.update({"error": error, "predictions": len(rows) if status == "COMPLETED" else 0})
-        _write_json(model_dir / "manifest.json", payload)
+        write_json(model_dir / "manifest.json", payload)
         if tuning:
-            _write_json(model_dir / "tuning.json", tuning)
+            write_json(model_dir / "tuning.json", tuning)
         if status == "COMPLETED":
             with (model_dir / "predictions.csv").open("w", newline="", encoding="utf-8") as handle:
                 writer = csv.DictWriter(handle, fieldnames=list(rows[0]))
