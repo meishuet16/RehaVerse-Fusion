@@ -333,3 +333,27 @@ D-05 approved geometry fixtures; D-06 selected-session routing; D-07 schema free
 D-08 server actor/assignment/denial/revisions. These remain unapproved. No P4
 schema, migration, role bypass, shared fixture edit or independent geometry engine
 will substitute for teammates' implementation.
+
+### Phase 08 saved replay integration — independent work, actual integration BLOCKED
+
+12 December 2026; start `56f9b53`; branch `feat/p4-motionmirror-qa`.
+`bcf36ae`: private policy validates P1-derived ownership/assignment, saved/eligible
+state, analysis/reference/revision and withholds denied bindings; no auth/repository.
+`e891ec5`: controlled validated saved-view consumer, shared-client error/envelope
+coverage with test doubles, request abort/race/clear/retry and both replay modes.
+19 backend / 46 frontend targeted passed (19 new frontend cases). Full two-worker
+run: 242 backend, 123 frontend, 9 cross-module, 9 ML passed; 2 live skips; lint/format,
+types/build/schema/fixtures passed. Default run failed Overview first-load timeout
+(122 passed/1 failed); failure retained, no commit before investigation. MaxWorkers=2
+passed without source/config/timeout changes; root cause and default stability remain
+unresolved. Initial type errors and overstrong completed-request abort assertions
+corrected; pending-request cancellation/late-response guards verified.
+Actual server auth/GET, domain DB round trip/restart/refresh/deletion and A1/A7 not
+run, blocked on P1 and open D-03/06/07/08/P3 render contract. No public route,
+production fake provider, session navigation, shared schema, migration, browser
+storage or synthetic fallback. Existing later work preserved; no other phase,
+push/merge, external handoff or human collection. Full scope/commands/limitations:
+`P4_PHASE08_VERIFICATION.md`; raw success/failure under `evidence/P4_PHASE08_*`.
+Documentation/evidence commit follows these implementation commits; its ID is in git
+history rather than a self-referential entry. Loh Su Ting's personal verification
+and lecturer-policy confirmation remain pending.

@@ -186,3 +186,19 @@ unchanged. Handoff local only, formal integration/A2/A4 blocked. No human data,
 external message, push/merge or other phase. Responsible Loh Su Ting must verify,
 understand and confirm actual lecturer AI-use policy; no signature implied.
 See docs/replay/P4_PHASE04_VERIFICATION.md.
+
+## P4 Phase 08 — saved replay boundary, 12 December 2026
+
+ChatGPT/Codex assisted the prerequisite audit, private P1-fact eligibility policy,
+controlled decoded-view validation/consumer, abort/race/errors, tests and local
+handoff documentation. Commits bcf36ae/e891ec5; no real auth/service/DB endpoint.
+Targeted 19 backend and 46 frontend passed. Full two-worker run: 242 backend,
+123 frontend, 9 cross-module, 9 ML passed; 2 live skips; lint/format/types/build/
+schema/fixtures passed. Default run's existing Overview timeout (122 pass/1 fail)
+is retained; lower worker count passed without changing assertions or timeouts,
+root cause unproven. Initial typing errors and completed-vs-pending abort assertions
+corrected. Test identities, data and fetch are synthetic doubles, not persistence
+or security evidence. Actual saved-session/restart/deletion/A1/A7 remain blocked.
+No shared-owner edits, public endpoint, human data, push/merge or external messages.
+Loh Su Ting must personally verify/explain the work and confirm the lecturer's AI
+policy; no personal verification/signature implied. See Phase 08 verification.

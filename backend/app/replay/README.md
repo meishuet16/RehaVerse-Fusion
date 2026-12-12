@@ -70,3 +70,12 @@ Run from backend: `python -m app.replay.pause_experiment`; actual annotation err
 and synthetic noise-sensitivity output are retained in
 `docs/replay/evidence/P4_PHASE03_PAUSE_EXPERIMENT.json`. See
 `docs/replay/P4_PHASE03_VERIFICATION.md` for complete limitations and test results.
+
+## Phase 08 saved replay boundary
+
+Pure private saved_read_policy checks P1-derived eligibility/resource facts only.
+It provides no authentication, repository or public route. Controlled frontend
+consumer and test-only providers cover loading/binding/error/race behavior while
+P1 identity, assignment, domain persistence and approved response DTO remain absent.
+Actual saved replay integration is BLOCKED. See
+`docs/replay/P4_PHASE08_VERIFICATION.md` for commits, checks and local handoff.

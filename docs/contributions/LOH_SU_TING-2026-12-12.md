@@ -214,3 +214,18 @@ fixture backlog prepared locally, not sent/approved. Real C0/landmark integratio
 and A2/A4 remain blocked. No other phase, push/merge or collection. Details:
 docs/replay/P4_PHASE04_VERIFICATION.md. AI-assisted work requires Loh Su Ting's
 personal verification, understanding and actual lecturer-policy confirmation.
+
+## Phase 08 saved replay integration boundary
+
+Start 56f9b53; bcf36ae private server-fact eligibility policy/tests; e891ec5 controlled
+saved-view validation/consumer/error/abort/race tests. No actual authorised API or
+persisted-record adapter, blocked on P1 auth/domain retrieval and shared decisions.
+19 backend and 46 frontend targeted passed. Full two-worker verification: 242
+backend, 123 frontend, 9 cross-module, 9 ML passed; 2 live skipped; lint/format/types/
+build/schema/fixtures passed. Default Overview timeout retained (122 pass/1 fail);
+root cause unresolved, no source/timeouts/config changed to obtain controlled pass.
+Synthetic doubles only; no real DB round trip/restart/deletion or A1/A7 claim.
+Local handoff in docs/replay/P4_PHASE08_VERIFICATION.md; cumulative log and AI ledger
+updated. No other-owner modules, shared schema/router/auth/migrations edited; no
+push/merge, external message, human data or next phase. AI-assisted work requires
+Loh Su Ting's personal verification, understanding and lecturer-policy confirmation.
