@@ -1,4 +1,4 @@
-"""Baseline fold runner (P2, ``runner-v1``).
+"""Baseline fold runner (P2, ``runner-v2``).
 
 Run from ``ml/``::
 
@@ -28,10 +28,13 @@ import csv
 import json
 import platform
 import sys
+import time
 import traceback
 from dataclasses import asdict
 from datetime import UTC, datetime
 from pathlib import Path
+
+import sklearn
 
 ML_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ML_ROOT))
@@ -55,7 +58,7 @@ from training.run_common import (
     write_json,
 )
 
-VERSION = "runner-v1"
+VERSION = "runner-v2"
 DEFAULT_CONFIG = ML_ROOT / "configs" / "baselines_v1.json"
 __all__ = ["EXIT_FAILED", "EXIT_OK", "EXIT_REFUSED", "EXIT_SPLIT", "EXIT_UNAVAILABLE", "main"]
 REGRESSION_MODELS = {"train_fold_mean", "ridge"}
@@ -66,13 +69,13 @@ class RunError(RuntimeError):
     pass
 
 
-def _fit_predict(model: str, x_tr, y_tr, g_tr, x_te, seed: int):
+def _fit_predict(model: str, x_tr, y_tr, g_tr, x_te, seed: int, validation):
     if model == "train_fold_mean":
         return baselines.TrainMeanRegressor().fit(y_tr).predict(len(x_te)), None
     if model == "majority_class":
         return baselines.MajorityClassifier().fit(y_tr.astype(int).tolist()).predict(len(x_te)), None
     if model == "ridge":
-        fitted, record = feature_models.fit_ridge(x_tr, y_tr, g_tr)
+        fitted, record = feature_models.fit_ridge(x_tr, y_tr, g_tr, validation)
         return fitted.predict(x_te), record
     if model == "logreg":
         fitted, record = feature_models.fit_logreg(x_tr, y_tr.astype(int), g_tr, seed=seed)
@@ -152,16 +155,23 @@ def run(args: argparse.Namespace) -> int:
             m: (
                 "none (training labels only)"
                 if m in {"train_fold_mean", "majority_class"}
-                else "feat-v1 vector"
+                else "feat-v2 vector"
             )
             for m in models
         },
         "code": identity,
-        "environment": {"python": platform.python_version(), "numpy": np.__version__},
+        "environment": {
+            "python": platform.python_version(),
+            "numpy": np.__version__,
+            "sklearn": sklearn.__version__,
+            "cpu": platform.machine(),
+        },
         "command": sys.argv,
         "started_utc": started.isoformat(),
         "is_synthetic": result.is_synthetic,
     }
+    run_config["exclusions"] = result.counts_by_reason()
+    write_json(run_dir / "split.json", manifest)
     write_json(run_dir / "run_config.json", run_config)
 
     exit_code = EXIT_OK
@@ -176,13 +186,21 @@ def run(args: argparse.Namespace) -> int:
                 train_mask[test_idx] = False
                 if set(groups[train_mask]) & set(groups[test_idx]):
                     raise RunError(f"{fold}: subject leakage between train and test")
+                start = time.perf_counter()
                 preds, record = _fit_predict(
-                    model, x[train_mask], y[train_mask], groups[train_mask], x[test_idx], seed
+                    model,
+                    x[train_mask],
+                    y[train_mask],
+                    groups[train_mask],
+                    x[test_idx],
+                    seed,
+                    spec["validation_subjects"],
                 )
                 preds = _check_predictions(model, preds, len(test_idx), None if is_regression else labels)
+                tuning[fold] = {"fit_predict_s": time.perf_counter() - start}
                 covered[test_idx] += 1
                 if record is not None:
-                    tuning[fold] = {k: v for k, v in asdict(record).items() if k != "inner_partitions"}
+                    tuning[fold].update(asdict(record))
                 for i, p in zip(test_idx, preds, strict=True):
                     rows.append(
                         {

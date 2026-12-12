@@ -26,8 +26,8 @@ def _data(n_subjects=8, per=4, seed=0):
 def test_ridge_grid_is_fixed_and_inner_cv_is_group_disjoint():
     x, y, _, groups = _data()
     _model, record = fit_ridge(x, y, groups)
-    assert RIDGE_ALPHAS == (0.01, 0.1, 1.0, 10.0, 100.0)
-    assert record.tuned and record.inner_folds == 4 and record.chosen in RIDGE_ALPHAS
+    assert RIDGE_ALPHAS == (0.1, 1.0, 10.0)
+    assert record.tuned and record.inner_folds == 1 and record.chosen in RIDGE_ALPHAS
     for train_groups, val_groups in record.inner_partitions:
         assert not set(train_groups) & set(val_groups)
         assert set(train_groups) | set(val_groups) == set(groups)
@@ -42,21 +42,24 @@ def test_final_scaler_is_fitted_on_training_rows_only():
     assert np.isfinite(model.predict(shifted_test)).all()
 
 
-def test_too_few_subjects_uses_documented_fixed_default():
+def test_ridge_tie_and_invalid_inner_membership():
     x, y, ycls, groups = _data(n_subjects=2)
-    _, record = fit_ridge(x, y, groups)
-    assert not record.tuned and record.chosen == 1.0 and record.inner_folds == 0
+    _, record = fit_ridge(x, np.ones_like(y), groups)
+    assert record.chosen == 10
+    with pytest.raises(FeatureModelError):
+        fit_ridge(x, y, groups, ["unknown"])
     _, record = fit_logreg(x, ycls, groups)
     assert not record.tuned and record.chosen == 1.0
 
 
-def test_logreg_is_deterministic_balanced_and_tuned_on_grid():
+def test_logreg_is_deterministic_and_fixed():
     x, _, y, groups = _data()
     m1, r1 = fit_logreg(x, y, groups, seed=3)
     m2, r2 = fit_logreg(x, y, groups, seed=3)
     assert r1.chosen == r2.chosen and r1.chosen in LOGREG_CS
     np.testing.assert_array_equal(m1.predict(x), m2.predict(x))
-    assert m1.named_steps["logisticregression"].class_weight == "balanced"
+    model = m1.named_steps["logisticregression"]
+    assert model.class_weight is None and model.max_iter == 1000 and model.alpha == 1 and not r1.tuned
 
 
 def test_invalid_training_data_raises():
