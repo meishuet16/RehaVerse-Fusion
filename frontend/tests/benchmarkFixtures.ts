@@ -3,8 +3,14 @@
  * tests: dataset versions say TEST-FIXTURE and nothing here is a real result.
  * Never import this file from `src/`.
  */
+import { configure } from '@testing-library/react';
 import { vi } from 'vitest';
 import type { BenchmarkRun } from '../src/shared/types/contracts';
+
+// The Research Lab route is lazy-loaded, so its first render can exceed Testing Library's 1 s
+// default on a cold or busy runner. Only files importing these fixtures are affected (Vitest
+// isolates test files); assertions are unchanged.
+configure({ asyncUtilTimeout: 5000 });
 
 export const TEST_VERSION = 'TEST-FIXTURE-NOT-REAL';
 
