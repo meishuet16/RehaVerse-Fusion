@@ -1,0 +1,21 @@
+{
+  "version": "quality-p3-v0.2-draft",
+  "nominal_fps": 30,
+  "minimum_visibility": 0.5,
+  "minimum_presence": 0.5,
+  "usable_ratio_threshold": 0.8,
+  "minimum_usable_frames": 30,
+  "minimum_valid_span_ms": 1000,
+  "maximum_unobserved_gap_ms": 250,
+  "coordinate_space": "WORLD_M",
+  "required_landmark_ids": [
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    23,
+    24
+  ]
+}
