@@ -8,6 +8,7 @@ import { ExperimentExplorer } from './ExperimentExplorer';
 import { FindingsPanel } from './FindingsPanel';
 import { MetricChart } from './MetricChart';
 import { StudyContext } from './StudyContext';
+import { StudyDetails } from './StudyDetails';
 
 interface StudyPanelProps {
   study: StudyDefinition;
@@ -24,6 +25,7 @@ export function StudyPanel({ study, data, onRetry, selectedGroupKey, onSelectGro
   const metric = study.primaryMetric;
   const rows = comparisonRows(entries, study, metric);
   const headingId = `lab-${study.id}-comparison`;
+  const taskRuns = data.kind === 'ready' ? data.runs.filter((run) => run.task_id === study.id) : [];
 
   return (
     <div className="rv-lab-study">
@@ -80,12 +82,10 @@ export function StudyPanel({ study, data, onRetry, selectedGroupKey, onSelectGro
       </div>
 
       {data.kind === 'ready' && groups.length > 0 && (
-        <ExperimentExplorer
-          study={study}
-          runs={data.runs.filter((run) => run.task_id === study.id)}
-          groups={groups}
-        />
+        <ExperimentExplorer study={study} runs={taskRuns} groups={groups} />
       )}
+
+      <StudyDetails study={study} rows={rows} runs={group?.runs ?? []} />
     </div>
   );
 }

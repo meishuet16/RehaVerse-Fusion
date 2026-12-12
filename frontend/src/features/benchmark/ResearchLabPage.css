@@ -549,6 +549,89 @@
   font-size: var(--text-sm);
 }
 
+/* ---------- Study details ---------- */
+.rv-study-details__title {
+  margin-bottom: var(--space-4);
+}
+.rv-study-details__panel {
+  display: grid;
+  gap: var(--space-5);
+}
+.rv-study-details__note {
+  max-width: 72ch;
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-sunken);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+.rv-study-details__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5) var(--space-8);
+  margin: 0;
+}
+.rv-study-details__list dt {
+  color: var(--color-text);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+}
+.rv-study-details__list dd {
+  margin: var(--space-1) 0 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+.rv-study-details__subhead {
+  margin-bottom: var(--space-2);
+  font-size: var(--text-sm);
+}
+.rv-study-details__bullets {
+  display: grid;
+  gap: var(--space-2);
+  max-width: 76ch;
+  margin: 0;
+  padding-left: var(--space-5);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+.rv-lab-muted {
+  max-width: 72ch;
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+.rv-recall {
+  display: grid;
+  gap: var(--space-4);
+  overflow-x: auto;
+}
+.rv-recall__cell {
+  display: grid;
+  grid-template-columns: minmax(64px, 120px) auto;
+  align-items: center;
+  gap: var(--space-3);
+}
+.rv-recall__track {
+  position: relative;
+  height: 8px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-sunken);
+}
+.rv-recall__fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: var(--radius-full);
+  background: var(--color-primary);
+}
+.rv-recall__value {
+  white-space: nowrap;
+}
+.rv-recall__ci {
+  color: var(--color-text-subtle);
+  font-size: var(--text-xs);
+}
+
 /* ---------- States ---------- */
 .rv-lab-state {
   border: 1px dashed var(--color-border-strong);
@@ -591,6 +674,9 @@
   }
 }
 @media (max-width: 560px) {
+  .rv-study-details__list {
+    grid-template-columns: minmax(0, 1fr);
+  }
   .rv-explorer__filters {
     grid-template-columns: minmax(0, 1fr);
   }
