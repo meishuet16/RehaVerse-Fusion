@@ -1,5 +1,6 @@
 """P4-private synthetic gap and endpoint regressions; no camera/C0 evidence."""
 
+import json
 from dataclasses import replace
 
 import pytest
@@ -11,7 +12,7 @@ from app.replay.angle_track import AngleTrack
 from app.replay.candidate_adapter import evaluate_angle_candidate
 from app.replay.track_alignment import align_tracks
 
-from .helpers import load_synthetic_angles
+from .helpers import ROOT, load_synthetic_angles
 from .test_phase04_candidate import inputs
 
 
@@ -70,6 +71,12 @@ def test_review_reproduction_rejects_timestamp_gap_despite_true_flags():
     assert partial.coverage_status == "PARTIAL"
     assert partial.reference_gap_before_ids == partial.attempt_gap_before_ids == (2,)
     assert tuple(s.t_ms for s in source) == (0, 100, 1600, 1700)
+
+
+def test_committed_producer_consumer_cases_match_actual_backend_outputs():
+    stored = json.loads((ROOT / "docs/replay/evidence/P4_PHASE10_1_PRODUCER_CASES.json").read_text())
+    assert stored["provenance"] == "SYNTHETIC_TEST_ONLY_NO_GEOMETRY_OR_C0_APPROVAL"
+    assert stored["cases"] == json.loads(json.dumps(producer_cases()))
 
 
 @pytest.mark.parametrize("gap,partial", [(250, False), (250.001, True)])

@@ -78,3 +78,74 @@ tests/p4-phase07.test.tsx --maxWorkers=2`: 37 passed; transcript
 `evidence/P4_PHASE10_1_DIFFERENCES.txt`. Frontend lint, format, typecheck and build
 also passed before the corresponding implementation commit. Original application
 styling and shared UI unchanged. Temporal/endpoint implementation: `c96cbb2`.
+
+## D: test instability investigation
+
+Historical Phase08/Phase10 Overview failure transcripts were read and preserved.
+No failing test was deleted/skipped and no timeout/semantic assertion was weakened.
+Actual runs this phase (logs in `evidence/`, all prefixed `P4_PHASE10_1_`):
+
+| Run / command from frontend | Actual outcome |
+|---|---|
+| Baseline `npm test`, reviewed code | 119 passed / 4 failed: Overview first two, app-shell first route, P4 heavy interaction; `DEFAULT_BASELINE.txt` |
+| `npm test -- tests/overview.test.tsx` | 4 passed; `OVERVIEW_FOCUSED.txt` |
+| Two repeated `npm test` before query optimisation | Each 133 passed / 2 failed: Overview first load and P4 heavy interaction; `DEFAULT_REPEAT_1/2.txt` |
+| Profiling isolated 106-row component | Five role-step queries 368.787 ms vs exact button-text queries 13.384 ms; role-Play 58.382 ms vs exact aria-label 28.090 ms; `QUERY_PROFILE.txt` |
+| `npm test -- tests/p4-phase07.test.tsx --reporter=verbose` after query change | 25 passed; heavy interaction 770 ms; `P4_FOCUSED.txt` |
+| Two sequential `npm test` after query change | Each 134 passed / 1 failed, ONLY Overview first load; P4 interaction passed both; `DEFAULT_AFTER_QUERY_1/2.txt` |
+
+The first two repeat runs overlapped a lint/types/build process and are not controlled
+resource-isolation experiments. The two after-query runs did not overlap another
+new test/lint/build command. An existing local PoC Vite server was left untouched.
+The profile harness is preserved as `QUERY_PROFILE_SOURCE.txt`; it is diagnostic
+source, not part of the normal test suite or runtime. First probe incorrectly
+looked for Play text on an icon button and failed; corrected to its actual aria-label
+(failure retained in `QUERY_PROFILE_SETUP_FAILURE.txt`). Measurements are local
+query overhead, not product performance targets or proof of Overview root cause.
+
+Safe P4-owned improvement: targeted exact-text/aria-label button lookup avoids
+enumerating accessible names for all 106 table buttons. Target accessible name is
+still asserted; the same keyboard/click/seek/pause/tab/source-change/unmount behavior
+and result checks remain. No P1/shared code, timeouts, fake timers or worker config
+was edited. Added backend comparison of generated private producer cases against
+the committed consumer fixture, preventing stale producer/consumer evidence.
+
+Inspected lazy AppRoutes, Overview/ExerciseCatalog/useApiResource, test utils/setup,
+fetch lifecycle, worker configuration, P4 clock/request cleanup and timer usage.
+Route import and catalog retrieval are asynchronous; setup unmounts and restores
+mocks/globals, default Vitest file isolation remains enabled. P4 tests use injected
+deterministic schedulers and explicitly check cancellation; no new global fake timer
+or mock leakage was found. This audit is not proof that every isolation issue is absent.
+
+Installed Vitest default run worker calculation is availableParallelism minus one:
+12 available CPUs here imply 11 workers. Host memory inventory is about 7.19 GiB total,
+1.01 GiB free at one snapshot (`ENVIRONMENT.json`). Repeated default logs show costly
+per-file jsdom startup. Resource contention/async cold-load scheduling is plausible;
+it is NOT a verified Overview root cause. Worker limits only demonstrate a passing
+execution configuration. The exact unresolved blocker is Overview's first
+findByRole deadline under default suite concurrency. No P4 production fix is justified
+by the evidence. P1 should instrument lazy import, fetch-start/resolve and render
+timings under the failing default environment, then approve any route/test/setup or
+shared worker-budget change; do not just raise timeouts. No external message sent.
+
+Default frontend stability remains OPEN. Production integration/release is blocked;
+independent P4 hardening continues under the explicitly documented test environment.
+
+## Final verification of implementation
+
+Separate command `backend/.venv/Scripts/ruff check backend scripts tests ml` passed.
+From repository root, saved/restored the previous VITEST_MAX_WORKERS environment,
+set it temporarily to 2 and executed `./scripts/test-all.ps1`. Native command exit
+was inspected: 0; transcript `evidence/P4_PHASE10_1_FINAL_FULL.txt`.
+256 backend, 135 frontend, 9 cross-module and 9 ML passed; 2 opt-in live tests
+skipped. Ruff format (89 Python files), schema/fixture checks, frontend lint/format/
+types/build all passed. No pinned dependency, shared config or schema changed.
+This is a two-worker full pass; the default-run Overview failure remains unresolved.
+Remote CI was not queried and is not claimed green.
+
+14 new backend and 12 new frontend regression cases are included in those totals.
+The focused backend run of 120 preceded the extra producer-artifact consistency
+case; final full backend includes it. Fresh actual synthetic Appendix B output is
+`evidence/P4_PHASE10_1_APPENDIX_B.json`; no previous transcript was replaced.
+No browser screenshot, camera recording, adult participant study, independent
+real-camera annotation, actual authorisation or domain DB integration ran here.

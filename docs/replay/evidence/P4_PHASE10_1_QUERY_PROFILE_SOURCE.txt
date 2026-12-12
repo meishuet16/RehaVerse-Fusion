@@ -1,0 +1,20 @@
+import { render, screen } from '@testing-library/react';
+import { it } from 'vitest';
+import { ComparisonPlayer } from '../src/features/replay/components/ComparisonPlayer';
+import { syntheticComparison, computedAlignment, syntheticDifferences } from './poc/syntheticSketch';
+it('profiles existing P4 large-table button queries without changing behavior', () => {
+  render(<ComparisonPlayer input={syntheticComparison()} alignment={computedAlignment} differences={syntheticDifferences()} />);
+  const measurements: Record<string,number>={};
+  for (const [name, query] of [
+    ['role-step',()=>screen.getByRole('button',{name:'Select step 61'})],
+    ['text-step',()=>screen.getByText('Select step 61',{selector:'button'})],
+    ['role-play',()=>screen.getByRole('button',{name:'Play'})],
+    ['label-play',()=>screen.getByLabelText('Play',{selector:'button'})],
+  ] as const) {
+    const start=performance.now();
+    for(let i=0;i<5;i++) query();
+    measurements[name]=performance.now()-start;
+  }
+  console.log('P4_QUERY_PROFILE_5_LOOKUPS_MS', JSON.stringify(measurements));
+});
+

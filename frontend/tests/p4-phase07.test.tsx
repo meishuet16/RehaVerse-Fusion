@@ -174,7 +174,11 @@ describe('Phase 07 controlled modes and selectable differences', () => {
     originalTab.focus();
     await userEvent.keyboard('{ArrowRight}');
     expect(screen.getByRole('tab', { name: 'DTW-aligned phase' })).toHaveAttribute('aria-selected', 'true');
-    await userEvent.click(screen.getByRole('button', { name: 'Select step 61' }));
+    // Avoid computing accessible names for all 106 table buttons on every lookup.
+    // Still verify the target's accessible name and exercise the same interaction.
+    const selectedStep = screen.getByText('Select step 61', { selector: 'button' });
+    expect(selectedStep).toHaveAccessibleName('Select step 61');
+    await userEvent.click(selectedStep);
     expect(screen.getByRole('slider')).toHaveValue('6000');
     expect(screen.getByText('Original time: 0.500 s')).toBeInTheDocument();
     expect(screen.getByText('Original time: 2.000 s')).toBeInTheDocument();
@@ -184,15 +188,15 @@ describe('Phase 07 controlled modes and selectable differences', () => {
     ).toBeInTheDocument();
     fireEvent.change(screen.getByLabelText('Difference display'), { target: { value: 'absolute' } });
     expect(screen.getByText(/absolute magnitude/)).toBeInTheDocument();
-    await userEvent.click(screen.getByRole('button', { name: 'Play' }));
+    await userEvent.click(screen.getByLabelText('Play', { selector: 'button' }));
     expect(schedule.pending.size).toBe(1);
     fireEvent.click(screen.getByRole('tab', { name: 'Original timing' }));
     expect(schedule.pending.size).toBe(0);
     expect(screen.getByRole('slider')).toHaveValue('0');
-    fireEvent.click(screen.getByRole('button', { name: 'Select step 61' }));
+    fireEvent.click(screen.getByText('Select step 61', { selector: 'button' }));
     expect(screen.getByRole('slider')).toHaveValue('2000');
     fireEvent.click(screen.getByRole('tab', { name: 'DTW-aligned phase' }));
-    fireEvent.click(screen.getByRole('button', { name: 'Play' }));
+    fireEvent.click(screen.getByLabelText('Play', { selector: 'button' }));
     act(() => schedule.advance(100));
     expect(schedule.pending.size).toBe(1);
     view.rerender(

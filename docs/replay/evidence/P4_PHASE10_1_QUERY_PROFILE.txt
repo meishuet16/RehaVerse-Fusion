@@ -1,0 +1,17 @@
+
+> rehaverse-fusion-frontend@0.1.0 test
+> vitest run tests/p4-query-profile.test.tsx --reporter=verbose --silent=false
+
+
+ RUN  v5.1.2 C:/Users/SCSM11/Documents/UTM used/Y3S1/Y3S1 Cognitive Computing/Project/RehaVerse-Fusion/frontend
+
+stdout | tests/p4-query-profile.test.tsx > profiles existing P4 large-table button queries without changing behavior
+P4_QUERY_PROFILE_5_LOOKUPS_MS {"role-step":368.78700000000026,"text-step":13.383800000000065,"role-play":58.38220000000001,"label-play":28.089899999999943}
+
+ ✓ tests/p4-query-profile.test.tsx > profiles existing P4 large-table button queries without changing behavior 571ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  10:45:23
+   Duration  3.28s (environment 58%, tests 19%, setup 12%, import 6%, transform 5%)
+

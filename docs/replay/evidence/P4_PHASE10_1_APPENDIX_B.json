@@ -1,0 +1,42 @@
+{
+  "provenance": "SYNTHETIC_APPENDIX_B_REGRESSION_NOT_REAL_CAMERA_OR_A4_ACCEPTANCE",
+  "reference_samples": 61,
+  "attempt_samples": 106,
+  "reference_duration_ms": 2000.0,
+  "attempt_duration_ms": 3500.0,
+  "raw_cost_deg": 0.0,
+  "coverage": "FULLY_OBSERVED",
+  "alignment_config": {
+    "max_selected_samples": 300,
+    "max_source_samples": 10000,
+    "missing_policy": "reject",
+    "config_version": "p4-internal-dtw-config-v2",
+    "max_observation_gap_ms": 250.0,
+    "observation_policy_version": "p4-internal-observation-gap-v1"
+  },
+  "repeated_reference_15_pairs": 46,
+  "pause": {
+    "status": "MEASURED",
+    "duration_ms": 1500.0,
+    "intervals": [
+      {
+        "start_frame_id": 15,
+        "end_frame_id": 60,
+        "start_ms": 500.0,
+        "end_ms": 2000.0
+      }
+    ],
+    "reason": null,
+    "algorithm_version": "p4-internal-angle-pause-v2",
+    "config": {
+      "max_velocity_deg_s": 5.0,
+      "min_hold_ms": 300.0,
+      "max_gap_ms": 250.0,
+      "interior_low": 0.1,
+      "interior_high": 0.9,
+      "min_active_fraction": 0.1,
+      "min_observed_samples": 2,
+      "config_version": "p4-internal-pause-config-v1"
+    }
+  }
+}
