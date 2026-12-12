@@ -60,3 +60,21 @@ temporary `VITEST_MAX_WORKERS=2`, restored afterwards; raw transcript
 `evidence/P4_PHASE10_1_TEMPORAL_FULL.txt`. Appendix B remains 61/106 samples,
 zero DTW raw cost, 46 repeated reference mappings and pause 1500 ms. No camera,
 clinical or final A4 evidence is inferred. Additional tasks/checks recorded below.
+
+## C: difference plot semantics
+
+Confirmed original-axis differences were supplied DTW-paired values indexed by
+attempt timestamps, not same-time unwarped differences. Labels, accessible plot
+names and table headers/captions now explicitly say DTW-paired; phase mode explains
+that phase spacing does not preserve movement speed. Signed/absolute values are
+estimates, not medical correctness/recovery scores. Missing measurements/nulls
+remain unavailable with no invented numeric points or geometry calculation.
+Tests retain repeated attempt mappings and verify original-time vs phase seeking,
+unavailable modes, disabled null rows and no null plot segments. No true same-time
+series is added because no approved supplied representation exists.
+
+Command from frontend: `npm test -- tests/p4-hardening-phase10-1.test.tsx
+tests/p4-phase07.test.tsx --maxWorkers=2`: 37 passed; transcript
+`evidence/P4_PHASE10_1_DIFFERENCES.txt`. Frontend lint, format, typecheck and build
+also passed before the corresponding implementation commit. Original application
+styling and shared UI unchanged. Temporal/endpoint implementation: `c96cbb2`.

@@ -5,6 +5,7 @@ import { originalFrameAt } from '../src/features/replay/lib/originalTimeline';
 import { resolvePhasePath } from '../src/features/replay/lib/phaseTimeline';
 import { savedReplayKey, validSavedSnapshot } from '../src/features/replay/lib/savedReplaySnapshot';
 import { ComparisonPlayer } from '../src/features/replay/components/ComparisonPlayer';
+import { DifferencePlot } from '../src/features/replay/components/DifferencePlot';
 
 const selection = {
   sessionId: 'synthetic',
@@ -132,5 +133,73 @@ describe('Phase 10.1 actual private producer/consumer boundary', () => {
     fireEvent.click(screen.getByRole('tab', { name: 'DTW-aligned phase' }));
     expect(screen.getByRole('alert')).toHaveTextContent('partial endpoint coverage is not approved');
     expect(screen.queryByRole('slider')).not.toBeInTheDocument();
+  });
+});
+
+describe('Phase 10.1 DTW difference semantics', () => {
+  const frames = [0, 100, 200].map((tMs, frameId) => ({
+    frameId,
+    tMs,
+    usable: true,
+    continuousFromPrevious: true,
+    points: [],
+  }));
+  const path = {
+    algorithmVersion: 'p4-internal-angle-dtw-v1',
+    pairs: [
+      [0, 0],
+      [1, 1],
+      [1, 2],
+      [2, 2],
+    ] as const,
+  };
+  const rows = path.pairs.map(([referenceId, attemptId], i) => ({
+    referenceId,
+    attemptId,
+    referenceMs: frames[referenceId].tMs,
+    attemptMs: frames[attemptId].tMs,
+    signedDegrees: i === 1 ? null : 5,
+  }));
+  const input = {
+    reference: frames,
+    attempt: frames,
+    edges: [],
+    provenance: 'SYNTHETIC' as const,
+    pause: { durationMs: null, version: 'synthetic', reason: 'Not supplied' },
+  };
+
+  it('labels original axis as DTW pairs, preserves null and seeks attempt time for repeated mappings', () => {
+    render(<ComparisonPlayer input={input} alignment={path} differences={rows} />);
+    expect(screen.getByText(/not same-time, unwarped comparisons/)).toBeInTheDocument();
+    expect(
+      screen.getByRole('img', { name: 'Supplied DTW-paired angle difference over original attempt time' }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Select step 2' })).toBeDisabled();
+    expect(screen.getAllByText('Unavailable').length).toBeGreaterThan(0);
+    fireEvent.click(screen.getByRole('button', { name: 'Select step 3' }));
+    expect(screen.getByRole('slider')).toHaveValue('200');
+    expect(screen.getByText(/Original-time pause: Unavailable/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('tab', { name: 'DTW-aligned phase' }));
+    expect(screen.getByText(/phase spacing does not preserve movement speed/)).toBeInTheDocument();
+    expect(
+      screen.getByRole('img', { name: 'Supplied DTW-paired angle difference over DTW phase' }),
+    ).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Select step 4' }));
+    expect(screen.getByRole('slider')).toHaveValue('300');
+  });
+  it('shows honest unavailable text in both modes when pairs/measurements are not supplied', () => {
+    render(<ComparisonPlayer input={input} alignment={null} />);
+    expect(screen.getByText(/DTW-paired angle differences unavailable/)).toBeInTheDocument();
+    expect(screen.queryByRole('img', { name: /angle difference/ })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('tab', { name: 'DTW-aligned phase' }));
+    expect(screen.getByRole('alert')).toHaveTextContent('No alignment supplied');
+    expect(screen.queryByRole('slider')).not.toBeInTheDocument();
+  });
+  it('retains null values as unavailable and draws no numeric points or segments for them', () => {
+    render(<DifferencePlot rows={rows.map((row) => ({ ...row, signedDegrees: null }))} />);
+    expect(screen.getByText('No measured angle differences available.')).toBeInTheDocument();
+    expect(screen.queryByTestId('difference-segment')).not.toBeInTheDocument();
+    expect(screen.getByRole('img', { name: /DTW-paired/ }).querySelectorAll('circle')).toHaveLength(0);
+    expect(screen.getByText(/not medical correctness or recovery scores/)).toBeInTheDocument();
   });
 });

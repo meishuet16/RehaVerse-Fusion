@@ -179,7 +179,9 @@ describe('Phase 07 controlled modes and selectable differences', () => {
     expect(screen.getByText('Original time: 0.500 s')).toBeInTheDocument();
     expect(screen.getByText('Original time: 2.000 s')).toBeInTheDocument();
     expect(screen.getByText(/Original-time pause: 1.500 s/)).toBeInTheDocument();
-    expect(screen.getByRole('img', { name: 'Supplied angle difference over DTW phase' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('img', { name: 'Supplied DTW-paired angle difference over DTW phase' }),
+    ).toBeInTheDocument();
     fireEvent.change(screen.getByLabelText('Difference display'), { target: { value: 'absolute' } });
     expect(screen.getByText(/absolute magnitude/)).toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: 'Play' }));

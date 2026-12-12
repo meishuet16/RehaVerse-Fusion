@@ -1,6 +1,10 @@
 import type { ResolvedPhasePair } from './phaseTimeline';
 
-/** P4-private presentation values from an approved producer; not geometry. */
+/** P4-private DTW-paired presentation values from a producer; not geometry.
+ * referenceMs and attemptMs are independent original times. Plotting against
+ * attemptMs does not turn these pairs into same-time/unwarped differences.
+ * Producer approval is external; this type alone does not establish it.
+ */
 export interface SuppliedDifference {
   readonly referenceId: number;
   readonly attemptId: number;

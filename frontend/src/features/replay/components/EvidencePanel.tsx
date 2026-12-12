@@ -176,11 +176,12 @@ export function DifferenceTable({
   return (
     <table>
       <caption>
-        Supplied angle differences ({absolute ? 'absolute magnitude' : 'attempt minus reference'}), degrees
+        Supplied DTW-paired angle differences (
+        {absolute ? 'absolute magnitude' : 'attempt minus paired reference'}), degrees
       </caption>
       <thead>
         <tr>
-          <th>Phase step</th>
+          <th>DTW path step</th>
           <th>Reference time (s)</th>
           <th>Attempt time (s)</th>
           <th>Difference (deg)</th>

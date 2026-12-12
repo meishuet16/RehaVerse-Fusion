@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { DifferenceTable } from './EvidencePanel';
 import { validDifference } from '../lib/suppliedDifferences';
 import type { SuppliedDifference } from '../lib/suppliedDifferences';
+import { DEFAULT_MAX_OBSERVATION_GAP_MS } from '../lib/observationPolicy';
 
 /** A display-only plot of supplied values, broken across missing observations. */
 export function DifferencePlot({
@@ -33,12 +34,18 @@ export function DifferencePlot({
   return (
     <section className="rv-difference" aria-label="Movement difference timeline">
       <p>
-        {axis === 'phase' ? 'DTW phase (0–100%)' : 'Attempt original time (seconds)'};{' '}
+        DTW-paired angle differences —{' '}
+        {axis === 'phase' ? 'DTW phase (0–100%)' : 'original attempt time (seconds)'};{' '}
         {absolute ? 'absolute' : 'signed'} angle difference (degrees). No clinical threshold.
       </p>
       <p>
-        Signed = attempt minus paired reference; absolute = magnitude of that difference. Values are supplied,
-        not inferred from the drawing.
+        {axis === 'attempt-time'
+          ? 'DTW-paired differences plotted against original attempt time; these are not same-time, unwarped comparisons.'
+          : 'Differences between DTW-paired original samples; phase spacing does not preserve movement speed.'}
+      </p>
+      <p>
+        Signed = attempt minus DTW-paired reference; absolute = magnitude of that difference. Supplied values
+        are estimates, not medical correctness or recovery scores.
       </p>
       <label>
         Difference display{' '}
@@ -53,7 +60,7 @@ export function DifferencePlot({
       <svg
         viewBox="0 0 400 140"
         role="img"
-        aria-label={`Supplied angle difference over ${axis === 'phase' ? 'DTW phase' : 'original attempt time'}`}
+        aria-label={`Supplied DTW-paired angle difference over ${axis === 'phase' ? 'DTW phase' : 'original attempt time'}`}
       >
         <line x1="20" x2="380" y1="70" y2="70" stroke="var(--color-text-subtle)" />
         <text x="20" y="125" fontSize="10">
@@ -76,7 +83,7 @@ export function DifferencePlot({
                 valid(prev) &&
                 !row.gapBefore &&
                 row.attemptMs >= prev.attemptMs &&
-                row.attemptMs - prev.attemptMs <= 250 && (
+                row.attemptMs - prev.attemptMs <= DEFAULT_MAX_OBSERVATION_GAP_MS && (
                   <line
                     data-testid="difference-segment"
                     x1={x(prev, i - 1)}

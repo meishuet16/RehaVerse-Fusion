@@ -91,11 +91,13 @@ export function OriginalReplayPlayer(
         <p>Pause interval unavailable; duration supplied without endpoints.</p>
       )}
       <ReplayTimeline controller={controller} pauseIntervals={pause.intervals} />
-      {props.differences && (
+      {props.differences ? (
         <DifferencePlot
           rows={props.differences}
           onSelect={(index) => controller.clock.seek(props.differences![index].attemptMs)}
         />
+      ) : (
+        <p>DTW-paired angle differences unavailable: mapped measurements were not supplied.</p>
       )}
     </div>
   );
