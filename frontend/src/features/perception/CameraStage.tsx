@@ -69,7 +69,7 @@ function makePoseFrame(
   }));
   const requiredVisible = REQUIRED_LANDMARKS.every((id) => {
     const point = normalized[id];
-    return point && (point.visibility ?? 0) >= 0.5;
+    return point && (point.visibility ?? 0) >= 0.5 && (point.presence ?? 1) >= 0.5;
   });
   const requiredInFrame = REQUIRED_LANDMARKS.every((id) => {
     const point = normalized[id];
@@ -100,45 +100,42 @@ function paintOverlay(
   if (!context) return;
   context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
   context.clearRect(0, 0, displayWidth, displayHeight);
-  if (!landmarks?.length) return;
+  if (!landmarks?.length || !width || !height) return;
+  // Match the video's centered object-fit: cover crop before CSS mirrors both layers.
+  const scale = Math.max(displayWidth / width, displayHeight / height);
+  const x = (id: number) => displayWidth / 2 + (landmarks[id].x - 0.5) * width * scale;
+  const y = (id: number) => displayHeight / 2 + (landmarks[id].y - 0.5) * height * scale;
   const visible = (index: number) => landmarks[index] && (landmarks[index].visibility ?? 1) >= 0.3;
   context.lineWidth = 3;
   context.strokeStyle = '#86efcf';
   for (const [from, to] of CONNECTIONS) {
     if (!visible(from) || !visible(to)) continue;
     context.beginPath();
-    context.moveTo(landmarks[from].x * displayWidth, landmarks[from].y * displayHeight);
-    context.lineTo(landmarks[to].x * displayWidth, landmarks[to].y * displayHeight);
+    context.moveTo(x(from), y(from));
+    context.lineTo(x(to), y(to));
     context.stroke();
   }
   context.fillStyle = '#ffffff';
   for (const index of REQUIRED_LANDMARKS) {
     if (!visible(index)) continue;
     context.beginPath();
-    context.arc(landmarks[index].x * displayWidth, landmarks[index].y * displayHeight, 4, 0, Math.PI * 2);
+    context.arc(x(index), y(index), 4, 0, Math.PI * 2);
     context.fill();
   }
-  void width;
-  void height;
 }
 
-function trackingMessage(
-  landmarks: Array<{ x: number; y: number; visibility?: number }> | undefined,
-): PreviewState {
-  if (!landmarks?.length) return 'No pose detected. Move into the camera view.';
-  const complete = REQUIRED_LANDMARKS.every((index) => {
-    const point = landmarks[index];
-    return (
-      point && (point.visibility ?? 0) >= 0.5 && point.x >= 0 && point.x <= 1 && point.y >= 0 && point.y <= 1
-    );
-  });
-  return complete ? 'Tracking body landmarks.' : 'Keep your shoulders, elbows, wrists, and hips visible.';
+function trackingMessage(frame: PoseFrame): PreviewState {
+  if (!frame.detected) return 'No pose detected. Move into the camera view.';
+  return frame.capture_issue
+    ? 'Keep your shoulders, elbows, wrists, and hips visible.'
+    : 'Tracking body landmarks.';
 }
 
 export function CameraStage({
   idleTitle = 'Camera preview will appear here',
   idleDescription = 'Camera starts only when you choose to begin. Video stays on this device and is not stored.',
   cameraStream,
+  framingProtocolRevision,
   requestCameraStream,
   onPoseFrame,
   onCameraMetadata,
@@ -150,6 +147,7 @@ export function CameraStage({
   const streamRef = useRef<MediaStream | null>(null);
   const ownsStreamRef = useRef(false);
   const animationRef = useRef<number | null>(null);
+  const generation = useRef(0);
   const onPoseFrameRef = useRef(onPoseFrame);
   const onCameraMetadataRef = useRef(onCameraMetadata);
   const onTrackingStateChangeRef = useRef(onTrackingStateChange);
@@ -171,6 +169,7 @@ export function CameraStage({
   }, [cameraStream, onCameraMetadata, onPoseFrame, onTrackingStateChange, requestCameraStream]);
 
   const release = useCallback((updateUi: boolean) => {
+    generation.current++;
     if (animationRef.current !== null) cancelAnimationFrame(animationRef.current);
     animationRef.current = null;
     adapterRef.current?.close();
@@ -198,6 +197,7 @@ export function CameraStage({
 
   const start = useCallback(async () => {
     if (tracking || loading) return;
+    const run = ++generation.current;
     setFault(null);
     setLoading(true);
     onTrackingStateChangeRef.current?.('loading');
@@ -209,6 +209,7 @@ export function CameraStage({
         ownsStreamRef.current = false;
       } else if (requestCameraStreamRef.current) {
         stream = await requestCameraStreamRef.current();
+        if (run !== generation.current) return;
         ownsStreamRef.current = false;
       } else {
         if (!navigator.mediaDevices?.getUserMedia)
@@ -222,6 +223,10 @@ export function CameraStage({
             frameRate: { ideal: 30, max: 30 },
           },
         });
+        if (run !== generation.current) {
+          stream.getTracks().forEach((track) => track.stop());
+          return;
+        }
         ownsStreamRef.current = true;
       }
       streamRef.current = stream;
@@ -229,6 +234,7 @@ export function CameraStage({
       if (!video) throw new DOMException('Video preview unavailable', 'NotFoundError');
       video.srcObject = stream;
       await video.play();
+      if (run !== generation.current) return;
       onCameraMetadataRef.current?.({
         device_pseudonym: null,
         resolution:
@@ -238,11 +244,16 @@ export function CameraStage({
         mirrored: true,
         requested_fps: 30,
         pipeline_version: PERCEPTION_PIPELINE_VERSION,
-        framing_protocol_revision: null,
+        framing_protocol_revision: framingProtocolRevision ?? null,
       });
       const modelPath = `${import.meta.env.BASE_URL}models/pose_landmarker_lite.task`;
       try {
-        adapterRef.current = await MediaPipePoseAdapter.create(modelPath);
+        const created = await MediaPipePoseAdapter.create(modelPath);
+        if (run !== generation.current) {
+          created.close();
+          return;
+        }
+        adapterRef.current = created;
       } catch {
         throw new DOMException('Pose model unavailable', 'ModelUnavailableError');
       }
@@ -252,7 +263,7 @@ export function CameraStage({
       setTracking(true);
       onTrackingStateChangeRef.current?.('tracking');
       const origin = performance.now();
-      let lastCaptureMs = -SAMPLE_INTERVAL_MS;
+      let lastVideoTime = -1;
       let lastFrameIndex = -1;
       const loop = (now: number) => {
         const currentVideo = videoRef.current;
@@ -260,36 +271,38 @@ export function CameraStage({
         if (!currentVideo || !canvas || !adapterRef.current) return;
         if (
           currentVideo.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA &&
-          now - origin - lastCaptureMs >= SAMPLE_INTERVAL_MS
+          now >= origin &&
+          currentVideo.currentTime !== lastVideoTime &&
+          Math.round((now - origin) / SAMPLE_INTERVAL_MS) > lastFrameIndex
         ) {
           const tMs = now - origin;
-          const frameIndex = Math.max(lastFrameIndex + 1, Math.round(tMs / SAMPLE_INTERVAL_MS));
-          lastCaptureMs = tMs;
+          const frameIndex = Math.round(tMs / SAMPLE_INTERVAL_MS);
+          lastVideoTime = currentVideo.currentTime;
           lastFrameIndex = frameIndex;
+          let poseFrame: PoseFrame;
           try {
             const result = adapter.detectForVideo(currentVideo, now);
             const imageLandmarks = result.landmarks[0];
             const worldLandmarks = result.worldLandmarks[0];
-            const poseFrame = makePoseFrame(frameIndex, tMs, imageLandmarks, worldLandmarks);
-            onPoseFrameRef.current?.(poseFrame);
-            setPreviewState(trackingMessage(imageLandmarks));
+            poseFrame = makePoseFrame(frameIndex, tMs, imageLandmarks, worldLandmarks);
             paintOverlay(canvas, currentVideo.videoWidth, currentVideo.videoHeight, imageLandmarks);
           } catch {
-            const failed: PoseFrame = {
+            poseFrame = {
               frame_index: frameIndex,
               t_ms: tMs,
               landmarks: [],
               detected: false,
               capture_issue: 'POSE_INFERENCE_FAILED',
             };
-            onPoseFrameRef.current?.(failed);
-            setPreviewState('No pose detected. Move into the camera view.');
           }
+          setPreviewState(trackingMessage(poseFrame));
+          onPoseFrameRef.current?.(poseFrame);
         }
         animationRef.current = requestAnimationFrame(loop);
       };
       animationRef.current = requestAnimationFrame(loop);
     } catch (error) {
+      if (run !== generation.current) return;
       if (ownsStreamRef.current) stream?.getTracks().forEach((track) => track.stop());
       streamRef.current = null;
       adapterRef.current?.close();
@@ -305,7 +318,7 @@ export function CameraStage({
       setTracking(false);
       onTrackingStateChangeRef.current?.('error', nextFault);
     }
-  }, [loading, tracking]);
+  }, [framingProtocolRevision, loading, tracking]);
 
   useEffect(() => () => release(false), [release]);
 
