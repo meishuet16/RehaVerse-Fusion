@@ -16,7 +16,7 @@ from app.replay.candidate_adapter import (
 )
 from app.replay.track_pause import ReferenceExcursions
 
-ADAPTER_VERSION = "p4-p3-adapter-v1-provisional"
+ADAPTER_VERSION = "p4-p3-adapter-v2-bound-provisional"
 
 
 @dataclass(frozen=True)
@@ -34,6 +34,9 @@ class IntegratedReplay:
     pause: PauseResult
     fuzzy: FuzzyResult
     crisp: FuzzyResult
+    source_digest: str
+    feature_config: FeatureConfig
+    reference_binding: ReferenceBinding
     adapter_version: str = ADAPTER_VERSION
 
 
@@ -61,6 +64,7 @@ def _digest(value) -> str:
 def _source_digest(reference, attempt, exercise, config, binding):
     return _digest(
         {
+            "binding_version": ADAPTER_VERSION,
             "reference": reference.model_dump(mode="json"),
             "attempt": attempt.model_dump(mode="json"),
             "exercise": exercise.value,
@@ -102,6 +106,7 @@ def adapt_prepared(
         raise ReplayInputError(
             "SOURCE_BINDING_MISMATCH", "original inputs/configuration/prepared content changed"
         )
+    source_digest = pair.source_digest
     pair = pair.pair
     if binding.exercise != exercise:
         raise ReplayInputError("INCOMPATIBLE_EXERCISE", "reference exercise binding differs")
@@ -188,7 +193,7 @@ def adapt_prepared(
         algorithm_version=replay.pause.algorithm_version,
     )
     fuzzy, crisp = pair.priorities(pause)
-    return IntegratedReplay(pair, replay, pause, fuzzy, crisp)
+    return IntegratedReplay(pair, replay, pause, fuzzy, crisp, source_digest, config, binding)
 
 
 def analyse_perception_pair(

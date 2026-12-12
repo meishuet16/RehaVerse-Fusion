@@ -99,6 +99,17 @@ def run():
             0,
         ),
     ]
+    short_hold = angles[:16] + [45] * 12 + angles[16:]
+    cases.append(
+        (
+            "posthoc-diagnostic",
+            "short_hold_window_limit",
+            tuple(AngleSample(i, i * 1000 / 30, (a,)) for i, a in enumerate(short_hold)),
+            400,
+            917,
+            0,
+        )
+    )
     rows = []
     for group, name, samples, expected, seed, noise in cases:
         row = {
@@ -131,7 +142,7 @@ def run():
             row[algorithm] = result
         rows.append(row)
     summary = {}
-    for group in ["development", "debug-inspected", "held-out-synthetic"]:
+    for group in ["development", "debug-inspected", "held-out-synthetic", "posthoc-diagnostic"]:
         summary[group] = {}
         selected = [r for r in rows if r["group"] == group]
         for algorithm in ["baseline", "candidate"]:

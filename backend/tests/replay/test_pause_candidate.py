@@ -52,3 +52,11 @@ def test_benchmark_retains_known_failures_and_separate_synthetic_holdout():
     assert known["baseline"]["absolute_error_ms"] == 1500
     assert any(r["baseline"]["false_pause"] for r in rows)
     assert result["summary"]["held-out-synthetic"]["candidate"]["missed_pauses"] > 0
+
+
+def test_bound_window_candidate_discloses_400ms_hold_limitation():
+    result = run()
+    short = next(row for row in result["rows"] if row["scenario"] == "short_hold_window_limit")
+    assert short["group"] == "posthoc-diagnostic"
+    assert short["baseline"]["duration_ms"] == 400
+    assert short["candidate"]["duration_ms"] == 0
