@@ -38,7 +38,7 @@ describe('experiment explorer', () => {
     renderAt('/research');
     await explorer();
     await userEvent.selectOptions(screen.getByRole('combobox', { name: 'Model' }), 'cnn1d');
-    const groups = screen.getAllByRole('combobox', { name: 'Comparison group' }).at(-1)!;
+    const groups = screen.getByRole('combobox', { name: 'Run group' });
     await userEvent.selectOptions(
       groups,
       within(groups).getByRole('option', { name: /kimore_ex1_subject5fold_v1/ }),

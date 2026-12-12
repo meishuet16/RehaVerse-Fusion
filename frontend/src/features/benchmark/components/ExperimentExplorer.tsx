@@ -45,7 +45,7 @@ export function ExperimentExplorer({ study, runs, groups }: ExperimentExplorerPr
             ]}
           />
         </Field>
-        <Field label="Comparison group">
+        <Field label="Run group">
           <Select
             value={group}
             onChange={(e) => setGroup(e.target.value)}
