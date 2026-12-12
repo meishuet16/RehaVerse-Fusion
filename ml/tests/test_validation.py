@@ -43,6 +43,10 @@ def _bad(rec):
         R.CHANNEL_MISMATCH: replace(rec, data=rec.data[:, :-1]),
         R.TOO_SHORT: replace(rec, data=rec.data[:5]),
         R.WRONG_EXERCISE: replace(rec, exercise_id="other"),
+        R.MISSING_RECORDING: replace(rec, recording_key=" "),
+        R.LONG_GAP: replace(rec, timestamps_s=np.arange(rec.n_frames) * 0.251),
+        R.MISSING_TIMEBASE: replace(rec, sample_rate_hz=None),
+        R.WRONG_DATASET: replace(rec, dataset="other"),
         R.MISSING_SUBJECT: replace(rec, subject_key=""),
         R.INVALID_LABEL: replace(rec, label=2),
         R.TIMESTAMP_LENGTH_MISMATCH: replace(rec, timestamps_s=np.arange(3.0)),
@@ -101,3 +105,16 @@ def test_fingerprint_changes_with_inclusion_label_mapping_or_content():
     assert validate_dataset(recs, replace(SPEC, label_mapping={0: "ok", 1: "suboptimal"})).fingerprint != base
     changed = replace(recs[0], data=recs[0].data + 1.0)
     assert validate_dataset([changed, *recs[1:]], SPEC).fingerprint != base
+
+
+def test_timebase_and_version_change_fingerprint():
+    rec = _recs()[0]
+    base = validate_dataset([rec], SPEC).fingerprint
+    for changed in (
+        replace(rec, sample_rate_hz=25),
+        replace(rec, timestamps_s=np.arange(rec.n_frames) / 30),
+        replace(rec, dataset_version="other"),
+    ):
+        assert validate_dataset([changed], SPEC).fingerprint != base
+    invalid = replace(rec, layout=replace(rec.layout, joints=rec.layout.joints[::-1]))
+    assert validate_dataset([invalid], SPEC).exclusions[0].reason == R.CHANNEL_MISMATCH

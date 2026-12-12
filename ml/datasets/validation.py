@@ -33,7 +33,7 @@ import numpy as np
 from datasets.base import LabelKind, ParseFailure, ResearchRecording
 from datasets.reasons import Exclusion, ExclusionReason
 
-POLICY_VERSION = "inclusion-v1"
+POLICY_VERSION = "inclusion-v2"
 
 
 @dataclass(frozen=True)
@@ -83,6 +83,8 @@ def _label_reasons(rec: ResearchRecording, spec: ValidationSpec) -> list[Exclusi
         return [] if ok else [ExclusionReason.INVALID_LABEL]
     if rec.label is None:
         return [ExclusionReason.MISSING_TARGET]
+    if isinstance(rec.label, bool) or not isinstance(rec.label, (int, float)):
+        return [ExclusionReason.INVALID_LABEL]
     value = float(rec.label)
     if not math.isfinite(value):
         return [ExclusionReason.NONFINITE_TARGET]
@@ -94,7 +96,11 @@ def _label_reasons(rec: ResearchRecording, spec: ValidationSpec) -> list[Exclusi
 def recording_reasons(rec: ResearchRecording, spec: ValidationSpec) -> list[ExclusionReason]:
     """All failing checks for one recording, in the fixed policy order."""
     reasons: list[ExclusionReason] = []
-    if not rec.subject_key:
+    if not rec.recording_key or not rec.recording_key.strip():
+        reasons.append(ExclusionReason.MISSING_RECORDING)
+    if rec.dataset != spec.dataset:
+        reasons.append(ExclusionReason.WRONG_DATASET)
+    if not rec.subject_key or not rec.subject_key.strip():
         reasons.append(ExclusionReason.MISSING_SUBJECT)
     if rec.exercise_id != spec.exercise_id:
         reasons.append(ExclusionReason.WRONG_EXERCISE)
@@ -109,12 +115,23 @@ def recording_reasons(rec: ResearchRecording, spec: ValidationSpec) -> list[Excl
     if data.shape[0] < spec.min_frames:
         reasons.append(ExclusionReason.TOO_SHORT)
     ts = rec.timestamps_s
-    if ts is not None:
-        ts = np.asarray(ts, dtype=np.float64)
+    if ts is None:
+        hz = rec.sample_rate_hz
+        if not hz or not math.isfinite(hz) or hz <= 0:
+            reasons.append(ExclusionReason.MISSING_TIMEBASE)
+        elif 1 / hz > 0.25:
+            reasons.append(ExclusionReason.LONG_GAP)
+    else:
+        try:
+            ts = np.asarray(ts, dtype=np.float64)
+        except (ValueError, TypeError):
+            return reasons + [ExclusionReason.MISSING_TIMEBASE] + _label_reasons(rec, spec)
         if ts.ndim != 1 or ts.shape[0] != data.shape[0]:
             reasons.append(ExclusionReason.TIMESTAMP_LENGTH_MISMATCH)
         elif not np.isfinite(ts).all() or np.any(np.diff(ts) <= 0):
             reasons.append(ExclusionReason.TIMESTAMP_NOT_INCREASING)
+        elif np.any(np.diff(ts) > 0.25):
+            reasons.append(ExclusionReason.LONG_GAP)
     return reasons + _label_reasons(rec, spec)
 
 
@@ -124,7 +141,23 @@ def _exclusion(key: str, reasons: list[ExclusionReason]) -> Exclusion:
 
 
 def fingerprint(accepted: Sequence[ResearchRecording], spec: ValidationSpec) -> str:
-    rows = sorted((r.recording_key, r.subject_key, r.content_hash(), repr(r.label)) for r in accepted)
+    rows = sorted(
+        (
+            r.recording_key,
+            r.subject_key,
+            r.content_hash(),
+            repr(r.label),
+            r.dataset_version,
+            r.is_synthetic,
+            r.layout.units,
+            r.layout.quantity,
+            r.sample_rate_hz,
+            None
+            if r.timestamps_s is None
+            else hashlib.sha256(np.asarray(r.timestamps_s, dtype="<f8").tobytes()).hexdigest(),
+        )
+        for r in accepted
+    )
     payload = json.dumps({"spec": spec.as_dict(), "rows": rows}, sort_keys=True, separators=(",", ":"))
     return hashlib.sha256(payload.encode()).hexdigest()
 
