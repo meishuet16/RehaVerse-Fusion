@@ -77,7 +77,7 @@ class EvidenceUnavailableError(Exception):
     """The evidence index or registry is missing, unreadable or malformed."""
 
 
-class RecordRejected(Exception):  # noqa: N818 - a reason, not a program fault
+class RecordRejected(Exception):  # an exclusion reason, not a program fault
     def __init__(self, reason: str) -> None:
         super().__init__(reason)
         self.reason = reason
