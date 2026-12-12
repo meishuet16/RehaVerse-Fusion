@@ -64,6 +64,29 @@ def write_json(path: Path, payload: dict) -> None:
     path.write_text(json.dumps(payload, indent=2, sort_keys=True, default=str) + "\n", encoding="utf-8")
 
 
+def training_grant(root: Path, dataset: str, permission_id: str | None) -> dict | None:
+    """Local use is independent of the aggregate publication registry."""
+    if not permission_id or permission_id.lower() == "pending":
+        return None
+    try:
+        grants = json.loads((root / "training_permissions.json").read_text(encoding="utf-8"))["records"]
+        matches = [g for g in grants if g["permission_id"] == permission_id]
+        if len(matches) == 1:
+            g = matches[0]
+            if (
+                g["dataset"] == dataset
+                and g["status"] == "GRANTED"
+                and g["schema_verified"] is True
+                and g["evidence"]
+                and g["dataset_version"] not in ("", "unverified")
+                and g["dataset_fingerprint"]
+            ):
+                return g
+    except (OSError, ValueError, KeyError, TypeError):
+        pass
+    return None
+
+
 def load_inputs(
     task_name: str,
     data_root_arg: str | None,
@@ -74,7 +97,8 @@ def load_inputs(
     task = get_task(task_name, load_config(Path(dataset_config_arg) if dataset_config_arg else None))
     root = data_root(data_root_arg)
     is_synthetic_task = task_name == "synthetic"
-    if not is_synthetic_task and (not permission_id or permission_id.lower() == "pending"):
+    grant = None if is_synthetic_task else training_grant(root, task.spec.dataset, permission_id)
+    if not is_synthetic_task and not grant:
         print(
             "refused: real runs need --permission-id from the provenance record (not 'pending')",
             file=sys.stderr,
@@ -89,6 +113,13 @@ def load_inputs(
         print("unavailable: no eligible recordings", file=sys.stderr)
         return EXIT_UNAVAILABLE
 
+    if grant and (
+        result.is_synthetic
+        or grant["dataset_fingerprint"] != result.fingerprint
+        or any(r.dataset_version != grant["dataset_version"] for r in result.accepted)
+    ):
+        print("refused: dataset does not match training grant", file=sys.stderr)
+        return EXIT_REFUSED
     records = [(r.recording_key, r.subject_key, r.label) for r in result.accepted]
     split_cfg = task.settings["split"]
     split_path = (

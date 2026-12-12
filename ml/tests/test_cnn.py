@@ -202,7 +202,10 @@ def test_cli_failure_is_recorded(tmp_path, monkeypatch):
 
 def test_real_task_refused_without_permission(tmp_path):
     assert run_cnn.main(["--task", "uiprmd", "--data-root", str(tmp_path)]) == run_cnn.EXIT_REFUSED
-    assert run_cnn.main(["--task", "kimore", "--data-root", str(tmp_path), "--permission-id", "X"]) == 2
+    assert (
+        run_cnn.main(["--task", "kimore", "--data-root", str(tmp_path), "--permission-id", "X"])
+        == run_cnn.EXIT_REFUSED
+    )
 
 
 def test_synthetic_inputs_are_marked():

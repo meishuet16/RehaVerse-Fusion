@@ -61,6 +61,8 @@ def make_recordings(
 def write_uiprmd_tree(raw_root: Path, subjects: int = 10, episodes: int = 3, frames: int = 40, seed: int = 0):
     """Write synthetic files using the naming documented in Vakanski et al. 2018 (tests only)."""
     rng = np.random.default_rng(seed)
+    raw_root.mkdir(parents=True, exist_ok=True)
+    (raw_root / "SYNTHETIC").touch()
     width = 22 * 3
     for inc, folder in ((False, "Segmented Movements"), (True, "Incorrect Movements/Segmented Movements")):
         target = raw_root / folder / "Kinect" / "Positions"

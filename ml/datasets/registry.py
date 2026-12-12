@@ -7,7 +7,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from datasets import kimore, synthetic, uiprmd
-from datasets.base import LabelKind, LoadResult
+from datasets.base import AccessStatus, DatasetUnavailableError, LabelKind, LoadResult
 from datasets.validation import ValidationResult, ValidationSpec, validate_dataset
 
 ML_ROOT = Path(__file__).resolve().parent.parent
@@ -79,5 +79,14 @@ def get_task(name: str, config: dict, seed: int = 0) -> DatasetTask:
 
 def load_and_validate(task: DatasetTask, root: Path) -> ValidationResult:
     """Raises DatasetUnavailableError when the dataset is pending or absent."""
+    # The provisional format is only for marked parser fixtures.
+    if (
+        task.name == "uiprmd"
+        and task.adapter.access_status(root) == AccessStatus.AVAILABLE
+        and not (task.adapter.raw_root(root) / "SYNTHETIC").is_file()
+    ):
+        raise DatasetUnavailableError(
+            task.spec.dataset, AccessStatus.ACCESS_PENDING, "official schema unverified"
+        )
     loaded = task.adapter.load(root)
     return validate_dataset(loaded.recordings, task.spec, loaded.failures, ignored_files=loaded.ignored_files)

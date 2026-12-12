@@ -74,20 +74,24 @@ def test_failure_is_recorded_as_failed_without_predictions(tmp_path, monkeypatch
 def test_real_tasks_refuse_without_permission_and_report_unavailable(tmp_path):
     assert runner.main(["--task", "uiprmd", "--data-root", str(tmp_path)]) == runner.EXIT_REFUSED
     args = ["--task", "kimore", "--data-root", str(tmp_path), "--permission-id", "X"]
-    assert runner.main(args) == runner.EXIT_UNAVAILABLE
+    assert runner.main(args) == runner.EXIT_REFUSED
 
 
-def test_real_task_requires_frozen_split_then_runs(tmp_path):
+def test_fixture_cannot_be_used_as_real_even_with_grant(tmp_path):
     synthetic.write_uiprmd_tree(tmp_path / "raw" / "uiprmd", subjects=10, episodes=2, frames=15)
     base = ["--task", "uiprmd", "--data-root", str(tmp_path), "--permission-id", "TEST-FIXTURE"]
-    assert runner.main([*base, "--artifact-root", str(tmp_path / "a")]) == runner.EXIT_SPLIT
-    sys.path.insert(0, str(Path(runner.ML_ROOT) / "scripts"))
-    import p2_dataset
-
-    assert p2_dataset.main(["make-folds", "--dataset", "uiprmd", "--data-root", str(tmp_path)]) == 0
-    assert runner.main([*base, "--artifact-root", str(tmp_path / "a"), "--run-id", "u"]) == 0
-    rows = _rows(tmp_path / "a" / "u" / "logreg" / "predictions.csv")
-    assert len(rows) == 40
+    grant = {
+        "permission_id": "TEST-FIXTURE",
+        "status": "GRANTED",
+        "dataset": "UIPRMD",
+        "dataset_version": "test",
+        "schema_verified": True,
+        "dataset_fingerprint": "fake",
+        "evidence": "SYNTHETIC",
+    }
+    (tmp_path / "training_permissions.json").write_text(json.dumps({"records": [grant]}))
+    assert runner.main([*base, "--artifact-root", str(tmp_path / "a")]) == runner.EXIT_REFUSED
+    assert not (tmp_path / "a").exists()
 
 
 def test_models_must_match_task(tmp_path):

@@ -36,7 +36,7 @@ def test_uiprmd_tree_inventory_and_summary_are_sanitized(tmp_path, capsys):
     synthetic.write_uiprmd_tree(tmp_path / "raw" / "uiprmd", subjects=3, episodes=2, frames=15)
     assert cli.main(["inventory", "--dataset", "uiprmd", "--data-root", str(tmp_path)]) == 0
     local = json.loads((tmp_path / "inventory" / "uiprmd.recordings.json").read_text())
-    assert len(local["recordings"]) == 12
+    assert local["is_synthetic"] and len(local["recordings"]) == 12
 
     out = tmp_path / "summary.json"
     assert (
