@@ -1,4 +1,4 @@
-"""Deterministic sequence transforms for the 1D CNN input (P2, ``prep-v1``).
+"""Deterministic sequence transforms for the 1D CNN input (P2, ``prep-v2``).
 
 Policy:
 
@@ -6,7 +6,7 @@ Policy:
   finite, at least ``min_frames`` frames. Anything else raises
   ``PreprocessError``; records are not repaired here.
 * **Missing data**: no interpolation of gaps or NaN values. Recordings with
-  non-finite values were already excluded by ``inclusion-v1``; any that reach
+  non-finite values were already excluded by ``inclusion-v2``; any that reach
   this stage are rejected.
 * **Resampling**: linear interpolation over normalised time onto
   ``target_length`` (128) evenly spaced points. This changes the time base only;
@@ -32,7 +32,7 @@ from pathlib import Path
 
 import numpy as np
 
-VERSION = "prep-v1"
+VERSION = "prep-v2"
 
 
 class PreprocessError(ValueError):
@@ -61,17 +61,28 @@ def check_sequence(data: np.ndarray, config: PreprocessConfig) -> np.ndarray:
         raise PreprocessError(f"sequence too short: {data.shape[0]} frames")
     arr = np.asarray(data, dtype=np.float64)
     if not np.isfinite(arr).all():
-        raise PreprocessError("non-finite values are not interpolated (policy prep-v1)")
+        raise PreprocessError("non-finite values are not interpolated (policy prep-v2)")
     return arr
 
 
-def resample_linear(data: np.ndarray, target_length: int) -> np.ndarray:
+def resample_linear(
+    data: np.ndarray, target_length: int, timestamps_s: np.ndarray | None = None
+) -> np.ndarray:
     """Linear interpolation of every channel onto ``target_length`` evenly spaced points."""
     if target_length < 2:
         raise PreprocessError("target_length must be at least 2")
     n = data.shape[0]
     src = np.linspace(0.0, 1.0, n)
-    dst = np.linspace(0.0, 1.0, target_length)
+    if timestamps_s is not None:
+        src = np.asarray(timestamps_s, dtype=np.float64)
+        if (
+            src.shape != (n,)
+            or not np.isfinite(src).all()
+            or np.any(np.diff(src) <= 0)
+            or np.any(np.diff(src) > 0.25)
+        ):
+            raise PreprocessError("invalid timestamps or gap above 250 ms")
+    dst = np.linspace(src[0], src[-1], target_length)
     return np.stack([np.interp(dst, src, data[:, c]) for c in range(data.shape[1])], axis=1)
 
 
@@ -89,12 +100,25 @@ class Prepared:
     original_duration_s: float | None
 
 
-def prepare(data: np.ndarray, config: PreprocessConfig, sample_rate_hz: float | None = None) -> Prepared:
+def prepare(
+    data: np.ndarray,
+    config: PreprocessConfig,
+    sample_rate_hz: float | None = None,
+    timestamps_s: np.ndarray | None = None,
+) -> Prepared:
     arr = check_sequence(data, config)
     if config.center_joint_index is not None:
         arr = center_on_joint(arr, config.center_joint_index, config.components_per_joint)
-    duration = arr.shape[0] / sample_rate_hz if sample_rate_hz else None
-    return Prepared(resample_linear(arr, config.target_length), int(arr.shape[0]), duration)
+    sequence = resample_linear(arr, config.target_length, timestamps_s)
+    if timestamps_s is not None:
+        duration = float(timestamps_s[-1] - timestamps_s[0])
+    elif sample_rate_hz is not None:
+        if not np.isfinite(sample_rate_hz) or sample_rate_hz < 4:
+            raise PreprocessError("invalid sample rate or gap above 250 ms")
+        duration = (len(arr) - 1) / sample_rate_hz
+    else:
+        duration = None
+    return Prepared(sequence, len(arr), duration)
 
 
 @dataclass

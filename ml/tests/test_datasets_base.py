@@ -43,7 +43,7 @@ def test_subject_key_is_stable_pseudonymous_and_dataset_scoped():
 
 def test_duration_prefers_timestamps_then_sample_rate():
     data = np.zeros((31, 6))
-    assert _rec(data, sample_rate_hz=30.0).duration_s == 31 / 30
+    assert _rec(data, sample_rate_hz=30.0).duration_s == 1.0  # 31 samples span 30 intervals
     ts = np.linspace(0.0, 2.0, 31)
     assert _rec(data, sample_rate_hz=30.0, timestamps_s=ts).duration_s == 2.0
     assert _rec(data).duration_s is None
