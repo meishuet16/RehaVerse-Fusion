@@ -1,6 +1,6 @@
 # Data sheet · P2
 
-Use data_inventory.csv and §11 of DATA_ACCESS_AND_PROVENANCE.md for the source ledger.
+Use data_inventory.csv and DATA_ACCESS_AND_PROVENANCE.md for the source ledger.
 No official archives were obtained. No counts are inferred from recruitment numbers.
 Keep KIMORE as primary until permission, cTS or grouping failure is established.
 The fallback decision does not remove the raw m07 rule comparison.
