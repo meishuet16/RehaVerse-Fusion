@@ -56,3 +56,22 @@ def test_quality_failure_keeps_the_actual_source_reasons(side):
     assert side + "_UNASSESSABLE" in result.pause.reason_codes
     assert "MISSING_REFERENCE" not in result.replay.reason_codes
     assert result.pause.duration_ms is None and result.fuzzy.priority is None
+
+
+@pytest.mark.parametrize("exercise", list(adapter.ExerciseId))
+def test_both_exercise_categories_use_same_bound_orchestration_without_second_geometry_pass(
+    exercise, monkeypatch
+):
+    ref, attempt = sequences()
+    original = adapter.prepare_pair
+    calls = []
+
+    def count(*args, **kwargs):
+        calls.append(1)
+        return original(*args, **kwargs)
+
+    monkeypatch.setattr(adapter, "prepare_pair", count)
+    result = adapter.analyse_perception_pair(
+        ref, attempt, exercise, CONFIG, replace(BINDING, exercise=exercise)
+    )
+    assert result.pause.duration_ms == 1500 and len(calls) == 1
