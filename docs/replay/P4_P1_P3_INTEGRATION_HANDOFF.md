@@ -68,3 +68,11 @@ P4 Design text, diagrams and synthetic PoC evidence are available for group revi
 the group Design submission, working webcam PoC, final shared interfaces and teammate
 review are not verified complete. No release/optional 3D progression. Loh Su Ting
 must verify/explain AI-assisted contributions and confirm the lecturer's policy.
+
+## Phase 10.2 update
+
+See P4_PHASE10_2_VERIFICATION.md and P4_PHASE10_2_REPORT_CONTRIBUTION.md for current
+independent evidence. Implementation29ad241; full two-worker256 backend/143 frontend/
+9 cross/9 ML passed,2 live skips; default142 pass/1 Overview fail remains open.
+Ready now requires complete private replay components; missing parts are incomplete.
+Shared decisions and production/A1/A4/A7 blockers remain unapproved/unverified.

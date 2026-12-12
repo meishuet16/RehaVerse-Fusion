@@ -90,3 +90,11 @@ new coverage/difference limitations in `P4_DESIGN_CONTRIBUTION.md`. Group Design
 team webcam PoC, C0 interfaces, owner review and submission are not verified complete.
 Loh Su Ting must verify/explain the work and confirm permitted AI use; assistance
 is disclosed in the existing ledger.
+
+## Phase 10.2 update
+
+See P4_PHASE10_2_VERIFICATION.md and P4_PHASE10_2_REPORT_CONTRIBUTION.md for current
+independent evidence. Implementation29ad241; full two-worker256 backend/143 frontend/
+9 cross/9 ML passed,2 live skips; default142 pass/1 Overview fail remains open.
+Ready now requires complete private replay components; missing parts are incomplete.
+Shared decisions and production/A1/A4/A7 blockers remain unapproved/unverified.

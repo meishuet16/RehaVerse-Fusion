@@ -176,3 +176,11 @@ P1/P2 handoff is prepared locally in the Phase 05 verification document for inte
 into the group 6–10 page Design PDF, excluding references/appendices. No message sent
 or group PDF submission claimed. C0 decisions D-01–D-08 remain open; Watch/pilot
 approval and A1/A7 completion remain with the responsible owners and real evidence.
+
+## Phase 10.2 update
+
+See P4_PHASE10_2_VERIFICATION.md and P4_PHASE10_2_REPORT_CONTRIBUTION.md for current
+independent evidence. Implementation29ad241; full two-worker256 backend/143 frontend/
+9 cross/9 ML passed,2 live skips; default142 pass/1 Overview fail remains open.
+Ready now requires complete private replay components; missing parts are incomplete.
+Shared decisions and production/A1/A4/A7 blockers remain unapproved/unverified.

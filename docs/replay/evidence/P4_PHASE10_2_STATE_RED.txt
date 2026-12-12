@@ -1,0 +1,232 @@
+
+> rehaverse-fusion-frontend@0.1.0 test
+> vitest run tests/p4-final-phase10-2.test.tsx --maxWorkers=2
+
+
+ RUN  v5.1.2 C:/Users/SCSM11/Documents/UTM used/Y3S1/Y3S1 Cognitive Computing/Project/RehaVerse-Fusion/frontend
+
+ ❯ tests/p4-final-phase10-2.test.tsx (8 tests | 5 failed) 165ms
+   ❯ Phase 10.2 private ready vs incomplete semantics (8)
+     × rejects a ready saved snapshot without alignment but retains explicit incomplete original replay 9ms
+     × requires complete pause for ready without manufacturing output 2ms
+     × requires complete intervals for ready without manufacturing output 1ms
+     × requires complete single-frame for ready without manufacturing output 1ms
+     × labels direct controlled ready props as incomplete when a mandatory component is absent 65ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/p4-final-phase10-2.test.tsx > Phase 10.2 private ready vs incomplete semantics > rejects a ready saved snapshot without alignment but retains explicit incomplete original replay
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/p4-final-phase10-2.test.tsx:20:59
+     18|   it('rejects a ready saved snapshot without alignment but retains exp…
+     19|     const state={...view(),alignment:null};
+     20|     expect(validSavedSnapshot(snapshot(state),selection)).toBe(false);
+       |                                                           ^
+     21|     expect(validSavedSnapshot(snapshot({...state,status:'incomplete'})…
+     22|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/p4-final-phase10-2.test.tsx > Phase 10.2 private ready vs incomplete semantics > requires complete pause for ready without manufacturing output
+ FAIL  tests/p4-final-phase10-2.test.tsx > Phase 10.2 private ready vs incomplete semantics > requires complete intervals for ready without manufacturing output
+ FAIL  tests/p4-final-phase10-2.test.tsx > Phase 10.2 private ready vs incomplete semantics > requires complete single-frame for ready without manufacturing output
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/p4-final-phase10-2.test.tsx:32:59
+     30|     }
+     31|     if(kind==='gap') state.input={...state.input,attempt:state.input.a…
+     32|     expect(validSavedSnapshot(snapshot(state),selection)).toBe(false);
+       |                                                           ^
+     33|     expect(validSavedSnapshot(snapshot({...state,status:'incomplete'})…
+     34|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/p4-final-phase10-2.test.tsx > Phase 10.2 private ready vs incomplete semantics > labels direct controlled ready props as incomplete when a mandatory component is absent
+TestingLibraryElementError: Unable to find an element with the text: Incomplete analysis. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      class="rv-card rv-card--padded rv-replay-workspace"
+    >
+      <div
+        class="rv-tabs"
+      >
+        <div
+          aria-label="Comparison details"
+          class="rv-tabs__list"
+          role="tablist"
+        >
+          <button
+            aria-controls="_r_0_-panel-replay"
+            aria-selected="true"
+            class="rv-tabs__tab"
+            id="_r_0_-tab-replay"
+            role="tab"
+            tabindex="0"
+            type="button"
+          >
+            Replay
+          </button>
+          <button
+            aria-controls="_r_0_-panel-evidence"
+            aria-selected="false"
+            class="rv-tabs__tab"
+            id="_r_0_-tab-evidence"
+            role="tab"
+            tabindex="-1"
+            type="button"
+          >
+            Evidence
+          </button>
+        </div>
+        <div
+          aria-labelledby="_r_0_-tab-replay"
+          class="rv-tabs__panel"
+          id="_r_0_-panel-replay"
+          role="tabpanel"
+          tabindex="0"
+        >
+          <p
+            role="status"
+          >
+            Partial replay: alignment unavailable. This is not a complete comparison.
+          </p>
+          <p>
+            Changing replay mode stops playback and resets the playhead to the start.
+          </p>
+          <div
+            class="rv-tabs"
+          >
+            <div
+              aria-label="Replay mode"
+              class="rv-tabs__list"
+              role="tablist"
+            >
+              <button
+                aria-controls="_r_1_-panel-original"
+                aria-selected="true"
+                class="rv-tabs__tab"
+                id="_r_1_-tab-original"
+                role="tab"
+                tabindex="0"
+                type="button"
+              >
+                Original timing
+              </button>
+              <button
+                aria-controls="_r_1_-panel-aligned"
+                aria-selected="false"
+                class="rv-tabs__tab"
+                id="_r_1_-tab-aligned"
+                role="tab"
+                tabindex="-1"
+                type="button"
+              >
+                DTW-aligned phase
+              </button>
+            </div>
+            <div
+              aria-labelledby="_r_1_-tab-original"
+              class="rv-tabs__panel"
+              id="_r_1_-panel-original"
+              role="tabpanel"
+              tabindex="0"
+            >
+              <div
+                class="rv-replay-stage"
+              >
+                <section
+                  aria-label="Movement comparison"
+                >
+                  <p
+                    role="status"
+                  >
+                    Synthetic demonstration — not a recorded user session.
+                  </p>
+                  <div
+                    class="rv-replay-stage__views"
+                  >
+                    <figure
+                      class="rv-viewport rv-viewport--reference"
+                    >
+                      <figcaption
+                        class="rv-viewport__caption"
+                      >
+                        <span
+                          aria-hidden="true"
+                          class="rv-viewport__swatch"
+                        />
+                        Reference
+                      </figcaption>
+                      <div
+                        class="rv-viewport__canvas"
+                      >
+                        <svg
+                          aria-label="Reference skeleton"
+                          height="100%"
+                          role="img"
+                          viewBox="0 0 100 100"
+                          width="100%"
+                        >
+                          <title>
+                            Reference skeleton
+                            : original timestamp 
+                            0.000
+                             s
+                          </title>
+                          <line
+                            stroke="var(--color-series-reference)"
+                            stroke-width="1.5"
+                            x1="32"
+                            x2="68"
+                            y1="28"
+                            y2="28"
+                          />
+                          <line
+                            stroke="var(--color-series-reference)"
+                            stroke-width="1.5"
+                            x1="32"
+                            x2="32"
+                            y1="28"
+                            y2="44"
+                          />
+                          <line
+                            stroke="var(--color-series-reference)"
+                            stroke-width="1.5"
+                            x1="32...
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ tests/p4-final-phase10-2.test.tsx:43:19
+     41|     const state={...view(),alignment:null};
+     42|     render(<ReplayWorkspace selectedSourceKey={state.sourceKey} state=…
+     43|     expect(screen.getByText('Incomplete analysis')).toBeInTheDocument(…
+       |                   ^
+     44|     expect(screen.getByRole('slider')).toBeEnabled();
+     45|     fireEvent.click(screen.getByRole('tab',{name:'DTW-aligned phase'})…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 3 passed (8)
+   Start at  11:09:39
+   Duration  4.29s (environment 66%, setup 16%, transform 7%, import 6%, tests 4%, worker 1%)
+
