@@ -306,6 +306,25 @@ failed run `evidence/P4_PHASE10_FAILED_OVERVIEW.txt`. P1 auth/GET/POST/persisten
 final A7 blocked. No real save/reload claim, shared DTO freeze, push/merge, external
 handoff, human collection or next-phase execution.
 
+### Phase 04 landmark/C0 follow-up after later independent work
+
+Start `9be7a20`; implementation/tests `f1a8895`. Verified P3 geometry/gate/features
+remain README-only and C0 decisions unapproved; no shared landmark generator exists.
+Added private angle candidate adapter only: bilateral metadata/reference revision,
+both external gates, producer versions and exact received-position mask/original-ID
+association validated; existing DTW/pause reused, null/partial failures and config
+provenance preserved. No geometry/gate/cadence inference, public adapter or schema
+freeze. Test doubles remain in tests. Actual generated typed example uses sparse
+IDs, both channels explicitly replicated, 106 DTW pairs/cost 0 and original pause
+1500 ms; rejected example null, not zero. 35 new cases; 88 targeted passed. Full
+223 backend, 104 frontend, 9 cross-module, 9 ML passed; 2 live skips; lint/format,
+types/build/schema/fixtures passed. No failures in this phase. Local P1/P3 handoff,
+shared-schema gaps and fixture backlog: `P4_PHASE04_VERIFICATION.md`; raw full checks
+`evidence/P4_PHASE04_RECHECK.txt`; actual input/output/hashes in
+`evidence/P4_PHASE04_CANDIDATE_EXAMPLE.json`. C0/real PoseSequence/landmark fixtures
+and A2/A4 remain blocked. Later work preserved; no other phase, push/merge, shared
+change, external message, participant data or approval claimed.
+
 ### Shared owner decisions (still pending; unchanged)
 
 D-01 angle/reference producer; D-02 feature/pause/source-ref shapes; D-03 received

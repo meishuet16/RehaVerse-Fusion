@@ -198,3 +198,19 @@ claimed. Actual partial screenshots demonstrate synthetic UI only; no real saved
 review or A7 completion. API/auth/DTO/persistence blocked. No external handoff,
 push/merge, human collection or next phase. Details: docs/replay/P4_PHASE10_VERIFICATION.md.
 AI-assisted work needs Loh Su Ting's personal verification and lecturer policy check.
+
+## Phase 04 landmark/C0 follow-up
+
+Starting 9be7a20; implementation/tests f1a8895. Confirmed P3 still README-only,
+canonical landmarks/excursions/masks/fixtures absent and C0 decisions unapproved.
+Implemented isolated angle-candidate validation, metadata/reference/mask binding,
+existing pause/DTW calls and null/partial result/config provenance. No P4 geometry,
+gate or slot inference. Generated actual typed synthetic input/output/rejection
+with hashes; replicated sides/approval/gate facts labelled test doubles. 35 new
+cases; 88 targeted passes. Full 223 backend, 104 frontend, 9 cross-module and 9 ML
+passed; 2 live skips; lint/format/types/build/schema/fixture checks passed. No test
+failure; no shared model/fixture/P1/P3/frontend edit. P1/P3 handoff/schema gaps and
+fixture backlog prepared locally, not sent/approved. Real C0/landmark integration
+and A2/A4 remain blocked. No other phase, push/merge or collection. Details:
+docs/replay/P4_PHASE04_VERIFICATION.md. AI-assisted work requires Loh Su Ting's
+personal verification, understanding and actual lecturer-policy confirmation.

@@ -13,6 +13,24 @@ align_dtw(reference, attempt, masks, alignment_config) -> AlignmentResult
 Open decision: the pause interface needs reference excursion / reference features
 (see docs/decisions/OPEN_INTERFACE_DECISIONS.md, D-01).
 
+## Phase 04 internal candidate boundary (C0 blocked)
+
+`app.replay.candidate_adapter.evaluate_angle_candidate(binding, reference, attempt,
+*, pause_config=DEFAULT_PAUSE_CONFIG, alignment_config=DEFAULT_DTW_CONFIG)` consumes
+private CandidateReference/CandidateAngleInput dataclasses with already extracted
+bilateral AngleTracks and exact received-position masks/ID lists. It reuses the
+existing algorithms and validates binding/gate/version/mask facts before numeric
+work; it does not extract landmarks, infer cadence, calculate a gate or authenticate.
+Result CandidateReplay carries `INTERNAL_NOT_C0_APPROVED`, configs/versions and
+explicit unavailable/partial semantics. No PoseSequence/public adapter or endpoint.
+
+P3 has no geometry/feature/gate implementation or approved landmark fixtures yet;
+D-01/D-02/D-03/D-05/D-07 remain open/proposed. Shared models/schema/generator unchanged.
+Actual typed synthetic input/computed output/rejection, exact command, schema gaps
+and P1/P3 handoff: `docs/replay/P4_PHASE04_VERIFICATION.md` and
+`docs/replay/evidence/P4_PHASE04_CANDIDATE_EXAMPLE.json`. Synthetic approval/gate facts
+are test doubles, not real approval or full landmark pipeline evidence.
+
 ## P4 internal angle PoC (12 Dec 2026)
 
 The follow-up user instruction authorises independent work while shared dependencies

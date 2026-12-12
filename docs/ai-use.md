@@ -168,3 +168,21 @@ cause not proven; no claim of fixing a P1 defect. Synthetic story identities,
 timestamps, receipts and history are test doubles, never real persistence evidence.
 No actual sign-in, POST, A7 acceptance, human data, push/merge or next phase. Loh Su
 Ting must personally verify/explain and confirm lecturer policy. See Phase 10 handoff.
+
+## P4 Phase 04 — internal candidate/C0 handoff, 12 December 2026
+
+ChatGPT/Codex assisted audit of missing P3 geometry/gate/feature producers and open
+C0 decisions; added a P4-private extracted-angle candidate boundary reusing existing
+pause/DTW. Exact reference revision, bilateral metadata, producer versions, external
+gates and positional mask/original-ID association checked before numeric work.
+No landmark extractor, tracking gate, cadence inference or approved wire adapter.
+Implementation/tests f1a8895. 35 new cases, 88 targeted passes; full 223 backend,
+104 frontend, 9 cross-module, 9 ML passes, 2 live skips; lint/format/types/build,
+schema/fixture checks passed. Actual executed typed synthetic inputs/results and
+source/fixture hashes recorded; approval/gate facts and equal bilateral channels
+are explicitly test doubles, not P3 results or C0 approval. No test/lint failure
+in this phase. Shared model/schema/fixture generator, P1/P3 code and frontend
+unchanged. Handoff local only, formal integration/A2/A4 blocked. No human data,
+external message, push/merge or other phase. Responsible Loh Su Ting must verify,
+understand and confirm actual lecturer AI-use policy; no signature implied.
+See docs/replay/P4_PHASE04_VERIFICATION.md.
