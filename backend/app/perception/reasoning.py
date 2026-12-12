@@ -199,16 +199,23 @@ def infer_crisp(
     )
 
 
+@lru_cache(maxsize=2)
+def _study_config(filename: str) -> dict[str, Any]:
+    with (Path(__file__).with_name("configs") / filename).open(encoding="utf-8") as source:
+        return json.load(source)["m07"]
+
+
 def infer_m07_fuzzy(range_deficit_deg: float | None, trunk_lean_deg: float | None) -> FuzzyResult:
     """Two-input m07 rule study. Pause is intentionally absent, never imputed as zero."""
-    version = "mamdani-m07-p3-v0.2-default"
+    config = _study_config("fuzzy_rules_default.json")
+    version = config["version"]
     if range_deficit_deg is None or trunk_lean_deg is None:
         return FuzzyResult(priority=None, rule_version=version, reason_codes=["MISSING_REQUIRED_FEATURE"])
     if any(not math.isfinite(value) or value < 0 for value in (range_deficit_deg, trunk_lean_deg)):
         return FuzzyResult(priority=None, rule_version=version, reason_codes=["INVALID_FEATURE_VALUE"])
     return _mamdani(
         (range_deficit_deg, trunk_lean_deg),
-        ((5.0, 15.0, 30.0), (3.0, 8.0, 15.0)),
+        tuple(tuple(config["breakpoints"][name]) for name in ("range_deficit_deg", "trunk_lean_deg")),
         version=version,
         rule_prefix="M",
         input_names=("range_deficit_deg", "trunk_lean_deg"),
@@ -217,15 +224,16 @@ def infer_m07_fuzzy(range_deficit_deg: float | None, trunk_lean_deg: float | Non
 
 def infer_m07_crisp(range_deficit_deg: float | None, trunk_lean_deg: float | None) -> FuzzyResult:
     """Two-input m07 crisp baseline, with the same eligibility and no pause input."""
-    version = "crisp-m07-p3-v0.2-default"
+    config = _study_config("crisp_thresholds.json")
+    version = config["version"]
     if range_deficit_deg is None or trunk_lean_deg is None:
         return FuzzyResult(priority=None, rule_version=version, reason_codes=["MISSING_REQUIRED_FEATURE"])
     if any(not math.isfinite(value) or value < 0 for value in (range_deficit_deg, trunk_lean_deg)):
         return FuzzyResult(priority=None, rule_version=version, reason_codes=["INVALID_FEATURE_VALUE"])
     deviations = []
-    if range_deficit_deg >= 15.0:
+    if range_deficit_deg >= config["thresholds"]["range_deficit_deg"]:
         deviations.append("range_deficit_deg")
-    if trunk_lean_deg >= 8.0:
+    if trunk_lean_deg >= config["thresholds"]["trunk_lean_deg"]:
         deviations.append("trunk_lean_deg")
     priority = (
         ReviewPriority.LOW
