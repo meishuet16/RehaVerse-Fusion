@@ -1,5 +1,6 @@
 import { validateDisplayFrame } from './displayFrames';
 import type { DisplayFrame } from './displayFrames';
+import { DEFAULT_MAX_OBSERVATION_GAP_MS } from './observationPolicy';
 
 export function validateSeries(frames: readonly DisplayFrame[]): void {
   frames.forEach((frame, i) => {
@@ -18,7 +19,11 @@ export function validateSeries(frames: readonly DisplayFrame[]): void {
  * default is an internal display policy pending P3 approval, not interpolation.
  * At/after the final observation hold that frame if usable, otherwise stay blank.
  */
-export function originalFrameAt(frames: readonly DisplayFrame[], elapsedMs: number, maxGapMs = 250) {
+export function originalFrameAt(
+  frames: readonly DisplayFrame[],
+  elapsedMs: number,
+  maxGapMs = DEFAULT_MAX_OBSERVATION_GAP_MS,
+) {
   if (!Number.isFinite(elapsedMs) || elapsedMs < 0 || !Number.isFinite(maxGapMs) || maxGapMs <= 0) {
     throw new Error('Invalid playback time or gap limit');
   }

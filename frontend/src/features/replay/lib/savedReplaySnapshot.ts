@@ -175,7 +175,9 @@ export function validSavedSnapshot(
         typed.view.input.reference,
         typed.view.input.attempt,
         typed.view.alignment,
+        typed.view.input.maxObservationGapMs,
       );
+      if (pairs.some((pair) => pair.gapBefore) && typed.view.status !== 'incomplete') return false;
       if (typed.view.differences) bindDifferences(typed.view.differences, pairs);
     } else if (typed.view.alignment !== null || typed.view.differences?.length) return false;
     return true;

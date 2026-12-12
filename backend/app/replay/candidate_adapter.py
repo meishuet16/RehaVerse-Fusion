@@ -81,6 +81,8 @@ def evaluate_angle_candidate(
             alignment_config,
         )
 
+    if pause_config.max_gap_ms != alignment_config.max_observation_gap_ms:
+        return unavailable("INCOMPATIBLE_OBSERVATION_GAP_POLICY")
     if binding is None or reference is None:
         return unavailable("MISSING_REFERENCE")
     if attempt is None:
@@ -214,12 +216,14 @@ def evaluate_angle_candidate(
         )
     ):
         alignment_reasons = ("PARTIAL_ALIGNMENT_COVERAGE",)
+    if alignment and alignment.endpoint_coverage != "COMPLETE":
+        alignment_reasons += ("INCOMPLETE_ALIGNMENT_ENDPOINT_COVERAGE",)
     complete = pause.status == "MEASURED" and alignment is not None and not alignment_reasons
     reasons = tuple(dict.fromkeys(pause.reason_codes + alignment_reasons))
     return CandidateReplay(
         "AVAILABLE" if complete else "PARTIAL" if pause.status == "MEASURED" or alignment else "UNAVAILABLE",
         pause,
-        "AVAILABLE" if alignment else "UNAVAILABLE",
+        "PARTIAL" if alignment and alignment_reasons else "AVAILABLE" if alignment else "UNAVAILABLE",
         alignment,
         alignment_reasons,
         reasons,

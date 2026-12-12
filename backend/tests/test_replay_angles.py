@@ -78,9 +78,8 @@ def test_missing_observation_never_becomes_a_zero_pause(mode):
     result = measure_angle_holds(seq, (81,))
     assert result.status == "UNAVAILABLE"
     assert result.longest_ms is None
-    if mode != "large_gap":
-        with pytest.raises(ValueError):
-            align_angles(seq, fixture("angle_reference_61.json"))
+    with pytest.raises(ValueError):
+        align_angles(seq, fixture("angle_reference_61.json"))
 
 
 def test_irregular_original_time_not_nominal_fps_or_sample_count():

@@ -39,7 +39,7 @@ def test_exact_appendix_b_self_and_paused_no_sampling_or_mutation():
     assert sum(r == 15 for r, _ in result.frame_pairs) == 46
     assert len(result.frame_pairs) == 106
     assert (reference, paused) == before
-    assert result.config.config_version == "p4-internal-dtw-config-v1"
+    assert result.config.config_version == "p4-internal-dtw-config-v2"
     with pytest.raises(FrozenInstanceError):
         result.config.missing_policy = "exclude"
 
@@ -82,7 +82,7 @@ def test_leading_trailing_missing_preserve_usable_endpoints_only():
 
 
 def test_timestamp_selection_path_covers_selected_positions_in_valid_dp_steps():
-    source = track(AngleSample(i * 7, float(i * i), (i % 100,)) for i in range(500))
+    source = track(AngleSample(i * 7, float(i * i / 4), (i % 100,)) for i in range(500))
     selected = select_by_time(source)
     result = align_tracks(source, source)
     index = {sample.frame_id: i for i, sample in enumerate(selected)}
@@ -103,7 +103,9 @@ def test_duplicate_nearest_selections_deduplicated_without_interpolation():
             AngleSample(50, 10000, (90,)),
         ]
     )
-    selected = select_by_time(source, 4)
+    with pytest.raises(ValueError, match="discontinuous"):
+        select_by_time(source, 4)
+    selected = select_by_time(source, 4, max_gap_ms=10000)
     assert len(selected) == 3  # second interior target selects the final endpoint again
     assert tuple(s.frame_id for s in selected) == (10, 40, 50)
     assert all(any(s is original for original in source.samples) for s in selected)

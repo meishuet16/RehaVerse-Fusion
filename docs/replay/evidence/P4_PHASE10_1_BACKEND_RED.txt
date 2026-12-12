@@ -1,0 +1,164 @@
+FFFFFFFFFFFFF                                                            [100%]
+================================== FAILURES ===================================
+______ test_review_reproduction_rejects_timestamp_gap_despite_true_flags ______
+
+    def test_review_reproduction_rejects_timestamp_gap_despite_true_flags():
+        source = samples((0, 100, 1600, 1700))
+        assert measure_angle_holds(source, (90, 90)).reason == "DISCONTINUOUS_OBSERVATIONS"
+        for call in (lambda: align_angles(source, source), lambda: align_tracks(track(source), track(source))):
+>           with pytest.raises(ValueError, match="discontinuous"):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           Failed: DID NOT RAISE ValueError
+
+tests\replay\test_phase10_1_hardening.py:59: Failed
+______ test_exact_gap_boundary_shared_by_pause_and_alignment[250-False] _______
+
+gap = 250, partial = False
+
+    @pytest.mark.parametrize("gap,partial", [(250, False), (250.001, True)])
+    def test_exact_gap_boundary_shared_by_pause_and_alignment(gap, partial):
+        source = samples((0, 100, 100 + gap, 200 + gap))
+        result = align_tracks(track(source), track(source), DtwConfig(missing_policy="exclude"))
+>       assert result.coverage_status == ("PARTIAL" if partial else "FULLY_OBSERVED")
+               ^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'AngleAlignment' object has no attribute 'coverage_status'
+
+tests\replay\test_phase10_1_hardening.py:72: AttributeError
+_____ test_exact_gap_boundary_shared_by_pause_and_alignment[250.001-True] _____
+
+gap = 250.001, partial = True
+
+    @pytest.mark.parametrize("gap,partial", [(250, False), (250.001, True)])
+    def test_exact_gap_boundary_shared_by_pause_and_alignment(gap, partial):
+        source = samples((0, 100, 100 + gap, 200 + gap))
+        result = align_tracks(track(source), track(source), DtwConfig(missing_policy="exclude"))
+>       assert result.coverage_status == ("PARTIAL" if partial else "FULLY_OBSERVED")
+               ^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'AngleAlignment' object has no attribute 'coverage_status'
+
+tests\replay\test_phase10_1_hardening.py:72: AttributeError
+___ test_custom_gap_and_explicit_discontinuity_are_not_missing_id_inference ___
+
+    def test_custom_gap_and_explicit_discontinuity_are_not_missing_id_inference():
+        source = samples((0, 100, 400, 500))
+>       result = align_angles(source, source, DtwConfig(max_observation_gap_ms=300))
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: DtwConfig.__init__() got an unexpected keyword argument 'max_observation_gap_ms'
+
+tests\replay\test_phase10_1_hardening.py:79: TypeError
+_ test_original_gaps_survive_downsampling_without_inventing_dense_source_gaps _
+
+    def test_original_gaps_survive_downsampling_without_inventing_dense_source_gaps():
+        dense = tuple(AngleSample(i * 7, i * 100, (45, 45)) for i in range(31))
+        config = DtwConfig(max_selected_samples=3)
+        result = align_tracks(track(dense), track(dense), config)
+        assert result.frame_pairs == ((0, 0), (105, 105), (210, 210))
+>       assert result.reference_gap_before_ids == () and result.coverage_status == "FULLY_OBSERVED"
+                                                         ^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'AngleAlignment' object has no attribute 'coverage_status'
+
+tests\replay\test_phase10_1_hardening.py:95: AttributeError
+_ test_missing_endpoint_candidate_is_explicitly_partial_and_not_display_ready _
+
+    def test_missing_endpoint_candidate_is_explicitly_partial_and_not_display_ready():
+        binding, reference, attempt = inputs()
+        mask = tuple(i not in (0, len(attempt.track.samples) - 1) for i in range(len(attempt.track.samples)))
+        result = evaluate_angle_candidate(binding, reference, replace(attempt, received_mask=mask), alignment_config=DtwConfig(missing_policy="exclude"))
+>       assert result.status == result.alignment_status == "PARTIAL"
+E       AssertionError: assert 'PARTIAL' == 'AVAILABLE'
+E         
+E         - AVAILABLE
+E         + PARTIAL
+
+tests\replay\test_phase10_1_hardening.py:107: AssertionError
+_ test_candidate_gap_policy_mismatch_is_unavailable_not_inconsistent_measurement _
+
+    def test_candidate_gap_policy_mismatch_is_unavailable_not_inconsistent_measurement():
+        binding, reference, attempt = inputs()
+>       result = evaluate_angle_candidate(binding, reference, attempt, alignment_config=DtwConfig(max_observation_gap_ms=300))
+                                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: DtwConfig.__init__() got an unexpected keyword argument 'max_observation_gap_ms'
+
+tests\replay\test_phase10_1_hardening.py:115: TypeError
+______ test_appendix_b_remains_fully_observed_with_repeated_dtw_mappings ______
+
+    def test_appendix_b_remains_fully_observed_with_repeated_dtw_mappings():
+        reference = load_synthetic_angles("angle_reference_61.json", bilateral=True).samples
+        attempt = load_synthetic_angles("angle_paused_106.json", bilateral=True).samples
+        result = align_angles(reference, attempt)
+        assert len(reference) == 61 and len(attempt) == 106
+>       assert result.raw_cost_deg == 0 and result.coverage_status == "FULLY_OBSERVED"
+                                            ^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'AngleAlignment' object has no attribute 'coverage_status'
+
+tests\replay\test_phase10_1_hardening.py:125: AttributeError
+__________________ test_invalid_temporal_config_rejected[0] ___________________
+
+value = 0
+
+    @pytest.mark.parametrize("value", [0, -1, True, float("nan"), float("inf")])
+    def test_invalid_temporal_config_rejected(value):
+        with pytest.raises(ValueError):
+>           DtwConfig(max_observation_gap_ms=value)
+E           TypeError: DtwConfig.__init__() got an unexpected keyword argument 'max_observation_gap_ms'
+
+tests\replay\test_phase10_1_hardening.py:133: TypeError
+__________________ test_invalid_temporal_config_rejected[-1] __________________
+
+value = -1
+
+    @pytest.mark.parametrize("value", [0, -1, True, float("nan"), float("inf")])
+    def test_invalid_temporal_config_rejected(value):
+        with pytest.raises(ValueError):
+>           DtwConfig(max_observation_gap_ms=value)
+E           TypeError: DtwConfig.__init__() got an unexpected keyword argument 'max_observation_gap_ms'
+
+tests\replay\test_phase10_1_hardening.py:133: TypeError
+_________________ test_invalid_temporal_config_rejected[True] _________________
+
+value = True
+
+    @pytest.mark.parametrize("value", [0, -1, True, float("nan"), float("inf")])
+    def test_invalid_temporal_config_rejected(value):
+        with pytest.raises(ValueError):
+>           DtwConfig(max_observation_gap_ms=value)
+E           TypeError: DtwConfig.__init__() got an unexpected keyword argument 'max_observation_gap_ms'
+
+tests\replay\test_phase10_1_hardening.py:133: TypeError
+_________________ test_invalid_temporal_config_rejected[nan] __________________
+
+value = nan
+
+    @pytest.mark.parametrize("value", [0, -1, True, float("nan"), float("inf")])
+    def test_invalid_temporal_config_rejected(value):
+        with pytest.raises(ValueError):
+>           DtwConfig(max_observation_gap_ms=value)
+E           TypeError: DtwConfig.__init__() got an unexpected keyword argument 'max_observation_gap_ms'
+
+tests\replay\test_phase10_1_hardening.py:133: TypeError
+_________________ test_invalid_temporal_config_rejected[inf] __________________
+
+value = inf
+
+    @pytest.mark.parametrize("value", [0, -1, True, float("nan"), float("inf")])
+    def test_invalid_temporal_config_rejected(value):
+        with pytest.raises(ValueError):
+>           DtwConfig(max_observation_gap_ms=value)
+E           TypeError: DtwConfig.__init__() got an unexpected keyword argument 'max_observation_gap_ms'
+
+tests\replay\test_phase10_1_hardening.py:133: TypeError
+=========================== short test summary info ===========================
+FAILED tests/replay/test_phase10_1_hardening.py::test_review_reproduction_rejects_timestamp_gap_despite_true_flags
+FAILED tests/replay/test_phase10_1_hardening.py::test_exact_gap_boundary_shared_by_pause_and_alignment[250-False]
+FAILED tests/replay/test_phase10_1_hardening.py::test_exact_gap_boundary_shared_by_pause_and_alignment[250.001-True]
+FAILED tests/replay/test_phase10_1_hardening.py::test_custom_gap_and_explicit_discontinuity_are_not_missing_id_inference
+FAILED tests/replay/test_phase10_1_hardening.py::test_original_gaps_survive_downsampling_without_inventing_dense_source_gaps
+FAILED tests/replay/test_phase10_1_hardening.py::test_missing_endpoint_candidate_is_explicitly_partial_and_not_display_ready
+FAILED tests/replay/test_phase10_1_hardening.py::test_candidate_gap_policy_mismatch_is_unavailable_not_inconsistent_measurement
+FAILED tests/replay/test_phase10_1_hardening.py::test_appendix_b_remains_fully_observed_with_repeated_dtw_mappings
+FAILED tests/replay/test_phase10_1_hardening.py::test_invalid_temporal_config_rejected[0]
+FAILED tests/replay/test_phase10_1_hardening.py::test_invalid_temporal_config_rejected[-1]
+FAILED tests/replay/test_phase10_1_hardening.py::test_invalid_temporal_config_rejected[True]
+FAILED tests/replay/test_phase10_1_hardening.py::test_invalid_temporal_config_rejected[nan]
+FAILED tests/replay/test_phase10_1_hardening.py::test_invalid_temporal_config_rejected[inf]
+13 failed in 0.46s

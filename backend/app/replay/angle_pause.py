@@ -11,13 +11,14 @@ from dataclasses import dataclass
 from statistics import median
 
 from app.replay.angle_inputs import AngleSample, finite_number, validate_samples
+from app.replay.observation_policy import DEFAULT_MAX_OBSERVATION_GAP_MS
 
 
 @dataclass(frozen=True)
 class PauseConfig:
     max_velocity_deg_s: float = 5.0
     min_hold_ms: float = 300.0
-    max_gap_ms: float = 250.0
+    max_gap_ms: float = DEFAULT_MAX_OBSERVATION_GAP_MS
     interior_low: float = 0.1
     interior_high: float = 0.9
     min_active_fraction: float = 0.1

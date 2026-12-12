@@ -9,7 +9,8 @@ from app.replay.track_alignment import align_tracks, select_by_time
 
 def track(count=800):
     return AngleTrack(
-        tuple(AngleSample(i * 3, float(i * i), (i % 100,)) for i in range(count)),
+        # Nonuniform but continuously observed under the provisional 250 ms bound.
+        tuple(AngleSample(i * 3, float(i * i / 8), (i % 100,)) for i in range(count)),
         ("LEFT",),
         "FORWARD_ARM_RAISE",
         "synthetic-v1",
@@ -44,7 +45,10 @@ def test_no_resampling_for_small_exact_fixture_and_duplicate_targets():
             AngleSample(3, 10000, (0,)),
         ),
     )
-    assert select_by_time(sparse_time, 3)[-1].frame_id == 3
+    with pytest.raises(ValueError, match="discontinuous"):
+        select_by_time(sparse_time, 3)
+    # Explicit test-only bound exercises selection, not default gap acceptance.
+    assert select_by_time(sparse_time, 3, max_gap_ms=10000)[-1].frame_id == 3
 
 
 @pytest.mark.parametrize("limit", [0, 1, 301, True])

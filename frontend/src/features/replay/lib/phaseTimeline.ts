@@ -1,5 +1,6 @@
 import type { DisplayFrame } from './displayFrames';
 import { validateSeries } from './originalTimeline';
+import { DEFAULT_MAX_OBSERVATION_GAP_MS, requireObservationGap } from './observationPolicy';
 
 export interface PhasePath {
   readonly algorithmVersion: string;
@@ -10,7 +11,9 @@ export function resolvePhasePath(
   reference: readonly DisplayFrame[],
   attempt: readonly DisplayFrame[],
   path: PhasePath,
+  maxGapMs = DEFAULT_MAX_OBSERVATION_GAP_MS,
 ) {
+  requireObservationGap(maxGapMs);
   validateSeries(reference);
   validateSeries(attempt);
   if (
@@ -45,7 +48,7 @@ export function resolvePhasePath(
           !frames[i - 1].usable ||
             !frames[i].usable ||
             !frames[i].continuousFromPrevious ||
-            frames[i].tMs - frames[i - 1].tMs > 250,
+            frames[i].tMs - frames[i - 1].tMs > maxGapMs,
         );
     }
     return counts;
@@ -60,7 +63,7 @@ export function resolvePhasePath(
     last[0] !== reference.at(-1)?.frameId ||
     last[1] !== attempt.at(-1)?.frameId
   ) {
-    throw new Error('Alignment endpoints do not match inputs');
+    throw new Error('Alignment endpoints do not match inputs; partial endpoint coverage is not approved');
   }
   return path.pairs.map(([refId, attemptId], index) => {
     const prev = path.pairs[index - 1];
@@ -73,18 +76,12 @@ export function resolvePhasePath(
     ) {
       throw new Error('Alignment contains invalid, repeated or nonmonotonic mapping');
     }
-    const previousRef = prev ? refs.get(prev[0]) : null;
-    const previousAttempt = prev ? attempts.get(prev[1]) : null;
     return {
       reference: ref,
       attempt: att,
       gapBefore: Boolean(
         prev &&
-        ((!ref.continuousFromPrevious && prev[0] !== refId) ||
-          (!att.continuousFromPrevious && prev[1] !== attemptId) ||
-          (previousRef && ref.tMs - previousRef.tMs > 250) ||
-          (previousAttempt && att.tMs - previousAttempt.tMs > 250) ||
-          refGaps[refPositions.get(refId)!] > refGaps[refPositions.get(prev[0])!] ||
+        (refGaps[refPositions.get(refId)!] > refGaps[refPositions.get(prev[0])!] ||
           attemptGaps[attemptPositions.get(attemptId)!] > attemptGaps[attemptPositions.get(prev[1])!]),
       ),
     };

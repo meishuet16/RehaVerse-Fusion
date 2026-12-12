@@ -86,7 +86,7 @@ export function ComparisonPlayer({
     try {
       return alignment
         ? {
-            pairs: resolvePhasePath(input.reference, input.attempt, alignment),
+            pairs: resolvePhasePath(input.reference, input.attempt, alignment, input.maxObservationGapMs),
             reason: '',
             sourceKey: input.sourceKey,
           }
@@ -94,7 +94,7 @@ export function ComparisonPlayer({
     } catch (error) {
       return { pairs: null, reason: error instanceof Error ? error.message : 'Invalid alignment.' };
     }
-  }, [input.reference, input.attempt, input.sourceKey, alignment]);
+  }, [input.reference, input.attempt, input.sourceKey, input.maxObservationGapMs, alignment]);
   const bound = useMemo(() => {
     try {
       return differences && resolved.pairs ? bindDifferences(differences, resolved.pairs) : null;
@@ -106,6 +106,9 @@ export function ComparisonPlayer({
     <>
       {!resolved.pairs && (
         <p role="status">Partial replay: alignment unavailable. This is not a complete comparison.</p>
+      )}
+      {resolved.pairs?.some((pair) => pair.gapBefore) && (
+        <p role="status">Partial observation coverage: aligned pairs skip unobserved intervals.</p>
       )}
       {differences && !bound && (
         <p role="status">Angle differences unavailable: invalid or missing source mapping.</p>

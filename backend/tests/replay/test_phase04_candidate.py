@@ -192,7 +192,7 @@ def test_positional_missing_mask_is_not_indexed_by_sparse_id_or_zero_imputed():
     excluded = evaluate_angle_candidate(
         binding, reference, missing, alignment_config=DtwConfig(missing_policy="exclude")
     )
-    assert excluded.status == "PARTIAL" and excluded.alignment_status == "AVAILABLE"
+    assert excluded.status == excluded.alignment_status == "PARTIAL"
     assert excluded.pause.duration_ms is None
     assert excluded.alignment.excluded_attempt_ids == (1210,)
     assert all(attempt_id != 1210 for _, attempt_id in excluded.alignment.frame_pairs)

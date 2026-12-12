@@ -7,6 +7,12 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 
 from app.replay.angle_inputs import AngleSample, validate_samples
+from app.replay.observation_policy import (
+    DEFAULT_MAX_OBSERVATION_GAP_MS,
+    OBSERVATION_POLICY_VERSION,
+    observation_gap_before_ids,
+    require_gap_limit,
+)
 
 
 @dataclass(frozen=True)
@@ -16,7 +22,9 @@ class DtwConfig:
     max_selected_samples: int = 300
     max_source_samples: int = 10000
     missing_policy: str = "reject"
-    config_version: str = "p4-internal-dtw-config-v1"
+    config_version: str = "p4-internal-dtw-config-v2"
+    max_observation_gap_ms: float = DEFAULT_MAX_OBSERVATION_GAP_MS
+    observation_policy_version: str = OBSERVATION_POLICY_VERSION
 
     def __post_init__(self) -> None:
         if type(self.max_selected_samples) is not int or not 2 <= self.max_selected_samples <= 300:
@@ -25,7 +33,10 @@ class DtwConfig:
             raise ValueError("source sample cap must be an integer in [1, 10000]")
         if self.missing_policy not in {"reject", "exclude"}:
             raise ValueError("missing policy must be reject or explicitly exclude")
-        if self.config_version != "p4-internal-dtw-config-v1":
+        require_gap_limit(self.max_observation_gap_ms)
+        if self.observation_policy_version != OBSERVATION_POLICY_VERSION:
+            raise ValueError("unsupported observation policy version")
+        if self.config_version != "p4-internal-dtw-config-v2":
             raise ValueError("unsupported internal DTW configuration version")
 
 
@@ -44,6 +55,24 @@ class AngleAlignment:
     excluded_attempt_ids: tuple[int, ...] = ()
     reference_gap_before_ids: tuple[int, ...] = ()
     attempt_gap_before_ids: tuple[int, ...] = ()
+    endpoint_coverage: str = "COMPLETE"
+
+    @property
+    def coverage_status(self) -> str:
+        """Describes observation coverage, never angular correctness."""
+        return (
+            "PARTIAL"
+            if any(
+                (
+                    self.excluded_reference_ids,
+                    self.excluded_attempt_ids,
+                    self.reference_gap_before_ids,
+                    self.attempt_gap_before_ids,
+                    self.endpoint_coverage != "COMPLETE",
+                )
+            )
+            else "FULLY_OBSERVED"
+        )
 
 
 def align_angles(
@@ -64,10 +93,25 @@ def align_angles(
     channels = validate_samples(reference)
     if validate_samples(attempt) != channels:
         raise ValueError("reference and attempt channel counts differ")
-    if config.missing_policy == "reject" and any(
-        not s.continuous_from_previous for seq in (reference, attempt) for s in seq[1:]
-    ):
+    ref_gaps = observation_gap_before_ids(reference, config.max_observation_gap_ms)
+    att_gaps = observation_gap_before_ids(attempt, config.max_observation_gap_ms)
+    if config.missing_policy == "reject" and (ref_gaps or att_gaps):
         raise ValueError("discontinuous input requires an approved missing-data policy")
+    return _align_selected(reference, attempt, config, ref_gaps, att_gaps)
+
+
+def _align_selected(reference, attempt, config, ref_gaps, att_gaps) -> AngleAlignment:
+    """Numerical kernel. Caller checked full source coverage BEFORE selection.
+
+    Selected timestamps must not be reinterpreted as original observation gaps.
+    Only align_angles/align_tracks use this private bounded kernel.
+    """
+    n, m = len(reference), len(attempt)
+    if n > config.max_selected_samples or m > config.max_selected_samples:
+        raise ValueError("internal selected sample limit exceeded")
+    channels = validate_samples(reference)
+    if validate_samples(attempt) != channels:
+        raise ValueError("reference and attempt channel counts differ")
     costs = [[math.inf] * (m + 1) for _ in range(n + 1)]
     parents: dict[tuple[int, int], tuple[int, int]] = {}
     costs[0][0] = 0.0
@@ -91,6 +135,6 @@ def align_angles(
         costs[n][m],
         costs[n][m] / len(pairs),
         config=config,
-        reference_gap_before_ids=tuple(s.frame_id for s in reference[1:] if not s.continuous_from_previous),
-        attempt_gap_before_ids=tuple(s.frame_id for s in attempt[1:] if not s.continuous_from_previous),
+        reference_gap_before_ids=ref_gaps,
+        attempt_gap_before_ids=att_gaps,
     )

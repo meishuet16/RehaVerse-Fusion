@@ -9,6 +9,7 @@ import { suppliedPauseView } from '../lib/suppliedPause';
 import type { SuppliedPause } from '../lib/suppliedPause';
 import { DifferencePlot } from './DifferencePlot';
 import type { SuppliedDifference } from '../lib/suppliedDifferences';
+import { DEFAULT_MAX_OBSERVATION_GAP_MS, requireObservationGap } from '../lib/observationPolicy';
 
 export interface OriginalReplayProps {
   reference: readonly DisplayFrame[];
@@ -31,9 +32,7 @@ export function OriginalReplayPlayer(
     try {
       validateSeries(props.reference);
       validateSeries(props.attempt);
-      if (!Number.isFinite(props.maxObservationGapMs ?? 250) || (props.maxObservationGapMs ?? 250) <= 0) {
-        throw new Error('Invalid observation gap');
-      }
+      requireObservationGap(props.maxObservationGapMs ?? DEFAULT_MAX_OBSERVATION_GAP_MS);
       return { valid: true, sourceKey: props.sourceKey };
     } catch {
       return { valid: false, sourceKey: props.sourceKey };
