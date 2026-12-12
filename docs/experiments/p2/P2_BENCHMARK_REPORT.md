@@ -1,169 +1,76 @@
-# P2 offline benchmark report: status, protocol and reproducibility
+# P2 offline benchmark report · v0.2
 
-Owner: P2 (Lee Mei Shuet) · Branch `feat/p2-ml-research` · Status as of 12 Dec 2026 (Phase 07).
-Reproduction steps: [REPRODUCTION.md](REPRODUCTION.md).
-This is P2-owned repository documentation. It does not modify the submitted proposal and does
-not claim that any other team deliverable is complete.
+Lee Mei Shuet · [feat/p2-v02-research-completion](https://github.com/meishuet16/RehaVerse-Fusion/tree/feat/p2-v02-research-completion) · [Issue #1](https://github.com/meishuet16/RehaVerse-Fusion/issues/1) · 12 December 2026
 
-> **Headline: no real benchmark results exist yet.** Neither dataset could be obtained from its
-> official distribution, and no permission has been verified, so no model has been trained or
-> evaluated on real data and no metric has been published. Everything below is implemented and
-> tested software plus a predeclared protocol. Only synthetic smoke runs have executed (§8).
+**A5 real-data evaluation is BLOCKED.** No authorised recordings, verified real label joins, usable counts, real folds or published model results are available. The runs below exercise software on generated inputs only. They cannot answer whether learning improves movement assessment.
 
-## 1. Research question
+## Research question and data
 
-How accurately do simple and learned models trained offline on public skeleton data predict
-movement-quality labels under subject-independent evaluation, and does a from-scratch 1D CNN
-improve on training-fold and feature baselines?
+The submitted proposal §§2.3, 3 and 5 asks whether a scratch temporal model improves on a simple training-fold predictor and a feature model for unseen participants. The primary task predicts recording-level clinical total score (cTS) for KIMORE Exercise 1, a two-handed bar lift. The fallback classifies raw UI-PRMD Kinect m07 shoulder abduction episodes as correct or suboptimal only if KIMORE proves unusable. A3 separately needs the raw m07 rule comparison.
 
-- **Primary:** KIMORE Exercise 1 (two-handed bar lift), Kinect skeletons, recording-level
-  clinical total score (cTS), regression.
-- **Approved fallback:** UI-PRMD m07 (standing shoulder abduction), binary correct vs
-  suboptimal.
-
-The two tasks are never merged, and neither is connected to webcam users
-(`Analysis.learned_result` stays null).
-
-## 2. Data and permissions
-
-Details are in [DATA_ACCESS_AND_PROVENANCE.md](DATA_ACCESS_AND_PROVENANCE.md).
-
-| | KIMORE (`KIMORE_CTS_REGRESSION`) | UI-PRMD (`UIPRMD_M07_BINARY`) |
+| Source | Evidence | Remaining dependency |
 |---|---|---|
-| Official source reachable (12 Dec 2026, rechecked in Phase 07) | No (connection refused/timeout) | No (page redirects to 404, now HTTP 403) |
-| Terms verified | No | No (secondary sources say PDDL, not verified) |
-| Permission registry ([permissions.json](permissions.json)) | none | none |
-| Files obtained | none | none |
-| Eligible subjects / recordings | **unknown, nothing measured** | **unknown, nothing measured** |
+| KIMORE | Project host timed out | Verify terms, skeletons, subject identity and cTS join |
+| UI-PRMD | [Author page](https://www.idahofallshighered.org/vakanski/ui-prmd.html) confirms PDDL 1.0. Both segmented downloads returned HTTP 403. | Acquire official archives and verify raw layout, labels and grouping |
+| Processed Vicon | Proposal §6.1 reports exploratory ingestion only | No local recheck. Excluded from scoring. |
 
-## 3. Protocol (frozen before any real result)
+See [provenance](DATA_ACCESS_AND_PROVENANCE.md) and the [data sheet](DATA_SHEET.md). No participant data was collected. The training registry, aggregate release permissions and published run allowlist have separate purposes.
 
-| Step | Definition | Code |
+## Current implementation and evaluation protocol
+
+| Component | Implementation |
+|---|---|
+| Inclusion | inclusion-v2 validates shape, channel order, labels, subject keys, finite data, clocks and duplicates. No target imputation. Gaps above 250 ms are excluded. Counts and reasons stay in local inventories. |
+| Outer split | Sort subject keys, shuffle with seed 3103, assign round-robin to five folds if feasible. Planned IDs are `kimore_ex1_subject5fold_v2` and `uiprmd_m07_subject5fold_v2`. No real manifests exist. |
+| Inner split | From each outer-training population hold out about 20% of subjects, minimum one, with seed 3103 plus fold index. Hash the fingerprint, settings, subject and recording assignments, including validation. Regenerate and compare before fitting. |
+| prep-v2 | Linear interpolation to 128 points over observed time. Prefer timestamps, otherwise use a documented uniform rate and (N−1)/Hz duration. Fit channel scaling on inner training only. |
+| feat-v2 | For each ordered channel use minimum, maximum, mean, population SD and excursion (maximum minus minimum), then elapsed seconds once. Only fixture channels are registered. Arm angles and torso lean require verified geometry. |
+| Regression | Mean of outer-training labels. Standardised Ridge selects alpha from 0.1, 1 and 10 by inner MAE, preferring larger alpha on ties. Refit scaling and Ridge on outer training. |
+| Classification | Outer-training majority and unweighted logistic regression on standardised features with C=1 and max_iter=1000. No test-informed balancing. |
+| cnn-v2 | B × C × 128 → Conv1d 32 kernel 5 padding 2 → ReLU → MaxPool1d 2 → Conv1d 64 kernel 3 padding 1 → ReLU → global mean → Linear(64,1). Fresh random weights per fold. |
+| Objective | MSE on inner-training-standardised targets, inverse scaling for cTS MAE. Binary uses one logit with BCEWithLogitsLoss, positive means class 1. Add 0.0001 × sum of squared trainable non-bias weights. |
+| Optimisation | Adam, learning rate 0.001, weight decay zero, batch 16, maximum 100 epochs. Restore the best qualifying checkpoint using validation MAE or binary BCE, improvement above 0.0001 and patience 10. CNN does not refit on validation. |
+
+Match completed prediction sets by dataset, version, fingerprint, split hash, recording, subject, fold and truth. Reject incomplete coverage. Report each fold and recording-weighted pooled out-of-fold MAE, mean signed error, RMSE and residual quantiles. Review largest errors locally. For classification report fixed-class Macro-F1, support, both recalls, true-row confusion counts and coverage. Zero actual support yields unavailable recall. Count failed attempts separately. Suppress public fold metrics below two subjects or five recordings.
+
+Use 2,000 paired subject-cluster bootstrap draws with replacement, seed 3103. Each draw retains all recordings of each sampled subject, including repeated clusters. Report 95% percentile bounds and valid replicate counts. Predictions stay fixed. The intervals exclude retraining and split variability. Report negative comparisons and uncertainty without test-set tuning. See the [model card](MODEL_CARD.md).
+
+## SYNTHETIC software evidence only
+
+Both clean CPU runs used generated dev arrays with 12 artificial subject groups, 48 recordings, 12 channels, 61 summary features, 8,225 CNN parameters and five folds. Each of the six model runs produced 48/48 predictions. The generator seed was 0. Model, split and bootstrap base seed was 3103. Windows, Python 3.14.3, NumPy 2.5.5, scikit-learn 1.10.0, PyTorch 2.15.0+cpu, two torch threads. [Exact commands](REPRODUCTION.md) use datasets_v2.json, baselines_v1.json (current filename), cnn_v2.json and featmodel-v2.
+
+| SYNTHETIC task and clean commit | Model | Software check estimate [95% interval] |
 |---|---|---|
-| Inclusion | `inclusion-v1`: fixed-order checks; no imputation; duplicates and aliases exclude every copy; dataset fingerprint | `ml/datasets/validation.py` |
-| Splits | 5 outer folds grouped by subject, seed `20261212`; split IDs `kimore_ex1_subject5fold_v1` and `uiprmd_m07_subject5fold_v1`; frozen, with a hash bound to the fingerprint | `ml/common/splits.py` |
-| Preprocessing | `prep-v1`: linear resampling to 128 steps; no re-centring; channel scaler fitted on inner-training recordings | `ml/preprocessing/transforms.py` |
-| Features | `feat-v1`: per joint, excursion, path length and temporal SD, plus duration (13 features for UI-PRMD) | `ml/features/movement.py` |
-| Baselines | training-fold mean (cTS); majority class with ties to the smallest label | `ml/models/baselines.py` |
-| Feature models | scaler → Ridge (alpha 0.01–100) and scaler → balanced logistic regression (C 0.01–10), tuned with GroupKFold over subjects inside the outer training fold | `ml/models/feature_models.py` |
-| CNN | `cnn-v1`: 3 × Conv1d(k5) blocks (16/32/64), global average pooling, Linear(64, 1); 18,257 parameters for 66 channels; random initialisation; Huber loss (regression) or BCE-with-logits (binary) | `ml/models/cnn.py` |
-| CNN training | AdamW, lr 1e-3, weight decay 1e-3, batch 16, ≤ 100 epochs, patience 15, 20% validation subjects from the outer training fold, CPU | `ml/configs/cnn_v1.json`, `ml/training/cnn_trainer.py` |
-| Primary metrics | KIMORE: recording-weighted out-of-fold MAE in original cTS units. UI-PRMD: macro-F1 over (correct, suboptimal), plus per-class recall | `ml/evaluation/` |
-| Uncertainty | subject-cluster bootstrap, 2,000 replicates, seed `20261212`, 95% percentile interval; draws shared by all models (paired) | `ml/evaluation/bootstrap.py` |
+| Regression · c86ef60 | Training mean | MAE 11.063 [8.344, 13.629] |
+| Regression · c86ef60 | Ridge | MAE 14.184 [11.112, 17.842] |
+| Regression · c86ef60 | CNN | MAE 11.054 [8.345, 13.560] |
+| Binary · d39cdf5 | Majority | Macro-F1 0.333 [0.333, 0.333] |
+| Binary · d39cdf5 | Logistic | Macro-F1 0.583 [0.438, 0.708] |
+| Binary · d39cdf5 | CNN | Macro-F1 0.455 [0.357, 0.500] |
 
-**What the intervals mean:** they reflect uncertainty from which subjects were sampled, with the
-out-of-fold predictions held fixed. They do not include retraining, fold-assignment or seed
-variability. Differences between models are described only by whether their paired interval
-excludes zero; there are no significance tests.
+SYNTHETIC Ridge exceeded the mean predictor’s error by 3.121 artificial units. The CNN-minus-mean MAE interval crossed zero [−0.269, 0.231]. These outcomes check reporting logic only. The fixtures have no clinical or deployment meaning.
 
-**Reading UI-PRMD macro-F1:** with balanced classes, the majority baseline scores about 0.33 on
-macro-F1 regardless of the data, while random guessing scores about 0.5. Beating the majority
-baseline on macro-F1 is therefore a low bar; per-class recall and the confusion matrix must be
-read alongside it.
+| SYNTHETIC run | Regression | Binary |
+|---|---|---|
+| Local report under ml/artifacts/ | SYNTHETIC-reg-v02.json | SYNTHETIC-v02.json |
+| Split | synthetic_regression_subject5fold_v2 | synthetic_dev_subject5fold_v2 |
+| Dataset SHA-256 | 27d0714a01c218c3008ed8ac563d97a5ffcdcebbbdc395b72e318892f997f5b6 | 148eb0b3c6956bbf72d1146afa015d4ed6cf8fc8c1a43977b1ecc1dfa324b300 |
+| Split SHA-256 | 41eb75ef5ed405a9777a4284fd5b628ed951003151cd7591bd74f5303e8712e0 | 29f2db3cb6b9cea284c929ee7c4b35b61fdcceb2b8e555eace252b77cdb0235b |
+| Best epoch / epochs run by fold | 1/11, 5/15, 6/16, 3/13, 6/16 | 27/37, 1/11, 43/53, 1/11, 72/82 |
+| Summed CNN fold runtimes | 2.415 s | 3.620 s |
 
-## 4. Results
+## Trust, limitations and traceability
 
-**None.** No real run has executed (exit code 5: permission pending, or 2: data unavailable).
-No `docs/experiments/<run_id>/` folder exists, and `python scripts/p2_evaluate.py validate`
-reports `no published runs found`. When real outputs exist, the published manifests and
-`evidence.json` will be the only source of figures for this section. Results will be reported
-whatever their direction, including a CNN that does not beat the training-fold mean or
-majority baseline.
+P2 provides offline research evidence to team evaluators. No output is routed to trainee feedback or replaces supervisor judgement. A reviewer should check exclusions, uncertainty, provenance and mismatches before release, withhold questionable results and rerun all comparators on a newly versioned population after corrections. Preserve failed runs privately.
 
-## 5. Error analysis (prepared, not yet applicable)
+Kinect geometry and deliberate m07 variations cannot establish webcam generalisation or clinical error types. Potential disparities across cohorts and tracking conditions remain unmeasured. Only analyse permitted groups with adequate sample sizes and denominators. Never infer demographics. Public outputs exclude identifiers and individual scores. Local CPU budgets, early stopping and fixed grids limit compute. External access is needed for source acquisition, not live inference. See [gates](GATES.md) for retention, withdrawal and consent.
 
-The evaluation reports, for every model:
+| Proposal link | Status | Evidence or dependency |
+|---|---|---|
+| O3/A5, P2-T02–T06 | PASS for SYNTHETIC software only | Matched runs above and [verification](VERIFICATION.md) |
+| O3/A5, P2-T07 | BLOCKED | Authorised recordings, verified geometry, real performance and error analysis |
+| O2/A3, P2-D02 | BLOCKED | P3 needs verified raw m07 folds and training-only references |
+| O6, P2-F01–F05 and T10 | IN_PROGRESS | Isolated API and Research Lab checked. P1 mounting, richer evidence and permitted real results pending. |
+| O3/A8 and O5/A6 | BLOCKED | Interim NO_GO pending joint review, no approved pilot or matched pairs |
 
-- fold-to-fold variability, with per-fold cells suppressed below 2 subjects or 5 recordings;
-- residual quantiles and mean signed error (regression);
-- the confusion matrix, predicted-class counts and absent classes (classification);
-- generated findings that state the direction of the paired interval.
-
-No subject-level tables, individual scores or predictions are published.
-
-## 6. Limitations (known before any result)
-
-- **Small samples:** UI-PRMD has 10 healthy subjects (2 per test fold). KIMORE's usable count
-  is unverified; the 78 recruited participants are not assumed usable.
-- **Labels:** UI-PRMD "suboptimal" episodes were performed deliberately by healthy subjects.
-  They support no error type, severity or patient inference. Semantics, range and linkage of
-  KIMORE cTS are unverified.
-- **Sensors and domain:** these are Kinect v2 / Vicon research skeletons. Coordinate axes are
-  unconfirmed (components named `c0..c2`), so angle, trunk and smoothness features were left
-  out. No transfer to webcam pose is claimed or tested.
-- **Format assumptions:** the UI-PRMD parser follows the paper, not the files themselves.
-  KIMORE has no parser until its layout is verified.
-- **Compute:** CPU only. The CNN is not retrained on the full outer-training fold after early
-  stopping.
-
-## 7. Reproduction (from `ml/`, full environment)
-
-```bash
-python -m venv .venv && .venv/Scripts/python -m pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
-.venv/Scripts/python scripts/env_smoke.py
-# after placing authorized files under ml/data/raw/<dataset>/ and recording a GRANTED permission:
-.venv/Scripts/python scripts/p2_dataset.py validate --dataset uiprmd
-.venv/Scripts/python scripts/p2_dataset.py make-folds --dataset uiprmd --summary-out <path>
-.venv/Scripts/python training/run_baselines.py --task uiprmd --permission-id <ID>
-.venv/Scripts/python training/run_cnn.py --task uiprmd --permission-id <ID>
-.venv/Scripts/python scripts/p2_evaluate.py evaluate --runs artifacts/<run>/majority_class artifacts/<run>/logreg artifacts/<cnn_run>/cnn1d
-.venv/Scripts/python scripts/p2_evaluate.py publish  --runs <same model dirs>
-.venv/Scripts/python scripts/p2_evaluate.py validate
-.venv/Scripts/python -m pytest            # all ML tests; CI runs the subset without PyTorch
-```
-
-## 8. Synthetic smoke evidence (software checks only, not results)
-
-On 12 Dec 2026, on random synthetic data (12 subjects, 48 recordings, 5 folds), the pipeline
-completed:
-
-- baselines from commit `70415b3`, clean tree;
-- the CNN from source hash `b8f10dcc…`, which equals commit `79d4baa`;
-- `p2_evaluate.py evaluate` with matched coverage of 48/48 recordings and 12 subjects;
-- refused publication (exit 5);
-- a synthetic dry-run bundle outside `docs/`, which the validator correctly rejects as
-  synthetic (exit 7).
-
-No numbers from these runs are reported as findings.
-
-## 9. Traceability (P2 scope)
-
-The O3 and A5 identifiers come from the submitted proposal, which could not be read during
-implementation. The mapping column must be **confirmed by P2 against the proposal** before it is
-cited.
-
-| Proposal item (confirm) | P2 deliverable | Implemented | Tested | Executed on real data |
-|---|---|---|---|---|
-| O3 (offline learned-model benchmark) | KIMORE cTS regression pipeline | yes | yes (synthetic) | **blocked**: access and layout pending |
-| O3 | UI-PRMD m07 fallback pipeline | yes (paper-documented format) | yes (synthetic) | **blocked**: source unavailable |
-| O3 | Subject-grouped frozen folds and leakage checks | yes | yes | blocked |
-| O3 | Baselines: mean/majority and Ridge/logistic | yes | yes | blocked |
-| O3 | Scratch 1D CNN with early stopping | yes | yes (full environment) | blocked |
-| A5 (evaluation evidence) | MAE / macro-F1 with subject-cluster CI and paired differences | yes | yes | blocked |
-| A5 | Fail-closed aggregate publication and validator | yes | yes | nothing eligible to publish |
-| A5 | Data provenance and permission record | yes | n/a | permission **pending** |
-| A5 | Read-only benchmark API (`GET /benchmark/runs`, `/runs/{id}`), fail-closed evidence reader | yes | yes (isolated app) | **awaiting P1 router registration**; serves `[]` until a run is published |
-| A5 | Research Lab UI at `/research` (comparison, explorer, error analysis, limitations, all data states) | yes | yes (fixtures; browser at 1440/1024/390/320 px) | shows the honest "not available" state until registration and real runs |
-
-## 10. Report-ready text (no results yet)
-
-**Methodology.** We benchmarked movement-quality models offline on public skeleton data under
-subject-independent evaluation. The primary task regresses the KIMORE Exercise 1
-recording-level total score from Kinect skeletons. The fallback task classifies UI-PRMD m07
-repetitions as correct or suboptimal. Each task uses five outer folds grouped by subject and
-frozen before any result. For each task we compare a data-free baseline (training-fold mean or
-majority class), a feature model (Ridge or balanced logistic regression tuned inside the
-training fold) and a 1D CNN trained from scratch with early stopping on held-out training
-subjects. We report out-of-fold MAE (regression) or Macro-F1 with per-class recall
-(classification), with 95% subject-cluster bootstrap intervals shared across models.
-
-**Results.** No real results are available. Neither official dataset distribution could be
-reached (rechecked 12 Dec 2026), and no data permission has been verified, so no model was
-trained or evaluated on real data. The pipeline, evidence validator, API and Research Lab were
-verified on synthetic and test-fixture data only. Those checks show that the software works.
-They say nothing about model performance.
-
-**Interpretation constraints.** When results exist they will be reported whatever their
-direction, including a CNN that does not beat its baseline. They are offline research
-benchmarks on small public datasets. They are not validated for clinical use and are never
-used as feedback on a RehaVerse session.
+See [handoff](HANDOFF.md), [traceability](traceability.csv) and [AI-use record](ai_use.csv). OpenAI Codex assisted with implementation, tests and drafting. Lee Mei Shuet remains responsible for checking the work and disclosure before assessed use. No teammate verification is claimed.
