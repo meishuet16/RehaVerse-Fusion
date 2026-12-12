@@ -229,3 +229,21 @@ Local handoff in docs/replay/P4_PHASE08_VERIFICATION.md; cumulative log and AI l
 updated. No other-owner modules, shared schema/router/auth/migrations edited; no
 push/merge, external message, human data or next phase. AI-assisted work requires
 Loh Su Ting's personal verification, understanding and lecturer-policy confirmation.
+
+## Phase 10.1 — hardening and integration readiness
+
+Reviewed/start913db01; c96cbb2 temporal source-gap/partial/endpoint policy and actual
+producer-consumer regressions; bb00b4f explicit DTW-paired original/phase difference
+labels/null/seek tests;805a397 measured test-query overhead improvement and fixture
+consistency. Only P4 production modules/tests/docs changed. Added14 backend/12
+frontend cases. Final full two-worker:256 backend,135 frontend,9 cross,9 ML passed;
+2 live skips; lint/format/types/build/schema/fixtures passed. AppendixB61/106,
+DTW0,pause1500ms synthetic only. Two final default runs each134 pass/1 Overview
+fail; P4 interaction passed, default stability remains P1 coordination blocker.
+Initial regression/sampling/probe/default failures retained; no weakened assertion,
+raised timeout, skipped failing test or shared config edit. Group Design input/QA
+and local P1/P3 handoff updated; no real API/DB/auth/camera/A1/A4/A7 completion,
+external communication, owner approval, push/merge, release or next phase.
+See docs/replay/P4_PHASE10_1_VERIFICATION.md and P4_P1_P3_INTEGRATION_HANDOFF.md.
+AI assistance requires Loh Su Ting's personal verification/explanation and actual
+course-policy confirmation; no signoff implied.

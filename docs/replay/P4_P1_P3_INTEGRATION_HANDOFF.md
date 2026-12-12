@@ -1,0 +1,70 @@
+# P4 integration handoff for P1/P3
+
+12 December 2026; Loh Su Ting; Phase 10.1. Local review proposal only: no owner
+approval, external communication or shared contract freeze is implied. Current
+private implementation/checks: `P4_PHASE10_1_VERIFICATION.md`. D-01–D-08 remain
+unapproved in the team decision log. No production integration is authorised here.
+
+## P1: required production boundary
+
+| Required input/service | Proposed semantics to approve |
+|---|---|
+| Authorised saved retrieval | Authenticated server actor, owner/assignment and approved reference facts; no client role/actor header trusted. Own permitted trainee and assigned supervisor policy needs P1 approval. Apply access before resource disclosure and before cached review retry. |
+| Immutable identity binding | Session ID, analysis ID associated with that session, approved reference ID and immutable revision identical to stored analysis. P4 never silently upgrades the reference. |
+| Replay read | Proposed GET `/api/v1/sessions/{id}/replay`, existing success/error envelope and shared apiGet/abort. Approved DTO/decoder must carry original frames or minimal render-safe projection, masks, times/IDs, alignment/coverage, supplied pause, provenance/status and producer/config versions. No raw video. Private decoded-view-v1 is not the wire schema. |
+| Selection and routes | P1 session list/detail supplies the exact binding. Existing `/motion-mirror` stays. Any `sessionId` query/deep link requires D-06 approval; no synthetic navigation provider. P4 owns feature router; P1 registers it only after auth/storage/DTO approval. |
+| Review GET/POST | Authorised current snapshot/history and immutable original statements; assigned supervisor writes note/correct/dismiss only. Bind writes to session/analysis/reference revision, expected review revision, statement/source and idempotency key. P4 private planners/UI are candidates, not live endpoints. Exact URLs/DTOs remain proposals. |
+| Atomic transaction/idempotency | Existing DB infrastructure, approved domain migrations and repository. Atomically recheck current authorisation/resource/revision, append server UUID/UTC audit event, advance revision and store idempotency receipt. Same key/payload returns the authorised committed receipt; different payload conflicts. Never treat two successful pure plans as concurrent DB success. |
+| Persistence/deletion | FK integrity and immutable analysis/original history; temp-DB round trip, restart, rollback/concurrency and actual refresh must be tested. Approved linked deletion removes replay/review records and prevents cached disclosure; no competing migrations or browser pose storage. |
+| Failures | Agree unauthenticated/denied/concealed-missing/deleted/stale revision semantics (D-08). UI supports 401/403/404/409/network/malformed, clears old content and never falls back to synthetic success. A 404 does not prove deletion. |
+
+P1 auth dependency remains comment-only; sessions/retrieval/domain migrations and
+public replay/review routes are absent. Infrastructure SQLite is not saved-session
+evidence. Once prerequisites arrive, integrate through the existing architecture,
+then run actual own/assigned/unassigned access and persistence/deletion acceptance.
+
+## P3: required producer facts
+
+| Required input | Proposed interpretation to approve |
+|---|---|
+| Bilateral extracted angles | Same exercise/reference profile, channels explicitly LEFT then RIGHT, valid finite degrees; P3 owns geometry. No P4 landmark-to-angle extractor. |
+| Original observations | Strictly increasing original frame IDs and elapsed `t_ms`; preserve received unusable frames and timestamps. Sparse IDs alone never imply missing slots. |
+| Quality/masks | External ASSESSABLE/UNASSESSABLE facts and configuration version. Agree mask basis in D-03: private candidate uses exact received POSITION plus matching original-ID vector, not sparse-ID array offsets. P4 does not calculate or override the gate. |
+| Continuity and missingness | Explicit breaks plus timestamp gap policy derived from ORIGINAL observations before filtering/selection. P4 gap-v1/250 ms is provisional, not calibrated/C0-approved. Agree threshold/config versions, expected slots and usable-ratio denominator; no cadence/slot guessing. |
+| Reference excursions | Approved immutable reference ID/revision, per-side positive excursions, exercise/feature/profile provenance and onset/interior convention. Private pause wrapper needs these inputs; do not infer a universal target. |
+| Versions | Matching feature, coordinate/profile, pipeline, mask and quality versions; retain pause/DTW configuration snapshots. Mismatch/null data withholds dependent results rather than zero. |
+| Skeleton projection | Approved minimal render-safe display projection and edges with explicit joint IDs, orientation/mirroring and source-coordinate/profile metadata. Current private display 0–100 is a proposal, not MediaPipe/world conversion. |
+| Fuzzy/source references | Original measured estimates, review priority and fired rule IDs/strength/config, feature/source reference structure and uncertainty. Shared models currently lack the full approved structure; P4 displays supplied values, never recomputes geometry/fuzzy. Optional learned output stays separately gated. |
+
+## D-03 conservative coverage proposal
+
+Default missing-data policy stays reject. Explicit internal exclude retains original
+excluded IDs and gap-before IDs, with PARTIAL coverage even at zero angular cost.
+Downsampling a valid dense source creates no new observation gaps. Preserve all
+original frames for display and gap validation; never pass only selected samples as
+if they were the original capture. Numeric path cost is not completeness evidence.
+
+Incomplete leading/trailing coverage is NOT render-ready: backend candidate marks
+INCOMPLETE endpoint coverage/PARTIAL alignment and frontend phase/saved validation
+rejects that path; original mode may show valid original observations separately.
+Interior omissions may be inspected as explicit incomplete discrete pairs in the
+private harness with visible gap warnings; they are not approved production partial
+alignment. No interpolation or continuous movement across gaps. Team approval is
+required to change these production semantics; the shared D-03 log is unchanged.
+
+Difference semantics: both axes show supplied DTW-paired angle differences. The
+original-time axis uses attempt timestamps; it does not create same-time unwarped
+measurements. Same-time output needs its own valid supplied representation first.
+
+## Exit evidence still needed
+
+Approve C0 shapes/configs/fixtures and owner mappings; then actual temporary domain
+DB + server-auth tests, saved GET/review POST, reference revision restore on refresh/
+restart, stale/conflict/deletion and linked audit history. Complete team A1 runs,
+integrated A2, independently annotated permitted A4 and real A7 checks before claiming
+acceptance. P2/P3 must supply A3/A5 evidence and conditional A6/A8 gate decisions.
+
+P4 Design text, diagrams and synthetic PoC evidence are available for group review;
+the group Design submission, working webcam PoC, final shared interfaces and teammate
+review are not verified complete. No release/optional 3D progression. Loh Su Ting
+must verify/explain AI-assisted contributions and confirm the lecturer's policy.

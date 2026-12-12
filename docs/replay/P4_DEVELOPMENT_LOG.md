@@ -357,3 +357,42 @@ push/merge, external handoff or human collection. Full scope/commands/limitation
 Documentation/evidence commit follows these implementation commits; its ID is in git
 history rather than a self-referential entry. Loh Su Ting's personal verification
 and lecturer-policy confirmation remain pending.
+
+### Phase 10.1 — hardening, regression and integration readiness
+
+12 December 2026; reviewed/start 913db0133cfa24ee8fd34522780fde643260b17a;
+branch feat/p4-motionmirror-qa, original main foundation 411c608 preserved.
+- c96cbb2: scan original timestamp gaps before filtering/downsampling, versioned
+  private 250 ms proposal/DTW config v2, explicit PARTIAL coverage and excluded/gap
+  IDs, reject incomplete endpoint phase input, consistent original/phase gap bound,
+  actual generated private producer/consumer cases and regressions.
+- bb00b4f: original-axis differences explicitly labelled DTW-paired, phase semantics,
+  null/unavailable values and seek behavior; no P3 geometry duplication.
+- 805a397: reduce verified large-table query overhead with unchanged interaction
+  assertions; verify committed consumer fixture against actual backend producer.
+14 new backend / 12 new frontend regression cases. Appendix B actual 61/106 samples,
+raw DTW 0, repeated reference15 mappings 46, original pause 1500 ms. Targeted backend
+120 passed before adding artifact-consistency case; temporal frontend 53 passed,
+difference subset 37 passed, focused Overview 4 and Phase07 25 passed.
+Final full two-worker script: 256 backend, 135 frontend, 9 cross-module, 9 ML passed;
+2 opt-in live skips; Ruff lint/format89, types/build/frontendlint/format/schema/
+fixtures passed. Separate Ruff checked; native final exit0 inspected before commit.
+Initial new regressions 13 failed against old implementation; first full check had
+2 obsolete sampling assumptions failing, then corrected with explicit gap rejection
+and selection coverage preserved. Raw failures retained. Default frontend baseline
+119 pass/4 fail; two repeats before query improvement each133 pass/2 fail; two after
+each134 pass/1 fail (Overview only). No timeout/assertion weakening or shared config
+change. Profile confirmed query overhead; focused heavy P4 case770ms. Overview root
+cause unresolved; async cold-load/resource contention plausible, not established.
+First repeat runs overlapped lint/build (documented); final default repeats did not.
+No default-CI-green claim. Profiling icon-text lookup initially failed, corrected to
+actual aria-label and failure preserved. Existing historical transcripts untouched.
+A/B/C/E/F independent work complete; D's shared/P1 default-stability fix blocked on
+owner coordination. P1 auth/domainstorage/replay/review API/transactions/deletion,
+P3 angles/masks/projection/fuzzy and unapproved D-01–D-08 remain blockers. No real
+camera/DB/auth/A1/A4/A7 acceptance, teammate approval, external communication, push,
+merge, release, optional3D or next phase. P4 Design material ready for group review;
+group PDF/webcam PoC/C0/submission not verified. Updated QA, local consolidated
+handoff, contribution/AI ledger. Details: P4_PHASE10_1_VERIFICATION.md. Documentation
+commit ID follows in git history. Loh Su Ting must personally verify/explain work
+and confirm permitted lecturer AI use; no personal signoff implied.

@@ -202,3 +202,24 @@ or security evidence. Actual saved-session/restart/deletion/A1/A7 remain blocked
 No shared-owner edits, public endpoint, human data, push/merge or external messages.
 Loh Su Ting must personally verify/explain the work and confirm the lecturer's AI
 policy; no personal verification/signature implied. See Phase 08 verification.
+
+## P4 Phase 10.1 — hardening, 12 December 2026
+
+ChatGPT/Codex assisted source/instruction audit (local PDF/Word reading), gap policy,
+endpoint/difference validation, regression tests/query profiling and P1/P3 handoff.
+Code/test commits c96cbb2, bb00b4f, 805a397. Only P4 replay production files/tests/docs
+changed; shared/P1/P3 files, schemas/migrations, architecture and styling preserved.
+14 new backend/12 new frontend cases. Final full with temporary two-worker env:
+256 backend,135 frontend,9 cross-module,9 ML passed;2 live skips; Ruff89/lint/format/
+types/build/schema/fixture checks passed. Real initial/default/sampling/probe failures
+preserved. P4 expensive query lookup reduced with unchanged result assertions and
+extra target accessible-name assertion. Two final default repeats each134 pass/1
+Overview fail; exact root cause unresolved, not falsely fixed by worker limit.
+Appendix B 61/106 samples, rawDTW0, pause1500ms is synthetic regression, not camera
+or finalA4 evidence. Producer/fetch/auth facts are test doubles; no actual server
+identity/domain persistence/restart/linked deletion/A1/A7 verified. No human data,
+clinical/benchmark evidence, shared-contract approval, external message, push/merge,
+release or next phase. P4 Design contribution prepared locally, not submitted.
+Responsible member Loh Su Ting must personally verify/understand/explain all work
+and confirm actual lecturer permission; no personal verification/signature implied.
+Exact commands/results/material: docs/replay/P4_PHASE10_1_VERIFICATION.md.

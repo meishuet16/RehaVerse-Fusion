@@ -5,6 +5,11 @@ not an approved standalone design or completed team webcam PoC. Source anchors:
 Proposal §§2–3, 6–8, Appendix A/B; lecturer §§4–8; requirements v0.2 P4-F01–F11.
 Actual commits/results are in `P4_DEVELOPMENT_LOG.md`.
 
+Phase 10.1 update: `c96cbb2` source-gap/endpoint hardening, `bb00b4f` DTW-paired
+difference semantics, `805a397` query/fixture regressions. Use consolidated
+`P4_P1_P3_INTEGRATION_HANDOFF.md` and current QA totals; older transcripts remain
+historical. P4 material is available for group review, not a group submission/C0 approval.
+
 ## MotionMirror layout and data flow
 
 Keep current shell and tokens: Reference and Your movement panes, Original timing /
@@ -56,6 +61,22 @@ longest duration is not the sum. These v0.2 defaults are uncalibrated engineerin
 seeds. Algorithm v2 keeps partial diagnostic intervals but withholds aggregate
 `duration_ms` for missing/gapped data (UNAVAILABLE, not zero). Final producer/consumer
 gap policy remains D-03. A frozen versioned config snapshot is returned.
+
+Phase 10.1 private gap-v1/DTW-config-v2 checks the ORIGINAL observations before
+filtering/selection: delta >250 ms or explicit break splits coverage even when all
+producer flags otherwise say continuous. Equality is permitted. Default reject is
+unchanged; explicit exclude retains original excluded IDs and gap-before IDs and
+classifies coverage PARTIAL even at zero cost. Pause/alignment maximum gap must
+agree. Valid dense-source downsampling is not a new source gap. No capture slots,
+movement or interpolation is inferred across missing intervals. All settings remain
+proposals needing P1/P3 calibration and approval, not clinical thresholds.
+
+Incomplete original endpoint coverage is not display-ready: the candidate reports
+PARTIAL/INCOMPLETE and the frontend rejects that phase path. Private interior-gap
+inspection stays visibly incomplete; no production partial policy is approved.
+The original-time plot displays supplied DTW-paired differences against attempt
+timestamps, explicitly not same-time unwarped comparisons. Phase plot uses path
+position; neither axis recomputes spatial features or changes pause measurement.
 
 Prior synthetic annotation: ascending 45° hold 500–2000 ms, 1,500 ms. Actual CLI
 output and signed error are in `evidence/P4_PHASE03_PAUSE_EXPERIMENT.json`. Independent approved

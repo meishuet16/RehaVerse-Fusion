@@ -149,3 +149,63 @@ case; final full backend includes it. Fresh actual synthetic Appendix B output i
 `evidence/P4_PHASE10_1_APPENDIX_B.json`; no previous transcript was replaced.
 No browser screenshot, camera recording, adult participant study, independent
 real-camera annotation, actual authorisation or domain DB integration ran here.
+
+Reproduction from repository root (restore the caller's worker environment):
+
+```powershell
+backend/.venv/Scripts/ruff check backend scripts tests ml
+if ($LASTEXITCODE -ne 0) { throw 'Ruff lint failed' }
+$previousWorkers = $env:VITEST_MAX_WORKERS
+try {
+  $env:VITEST_MAX_WORKERS = '2'
+  ./scripts/test-all.ps1
+} finally {
+  if ($null -eq $previousWorkers) { Remove-Item Env:VITEST_MAX_WORKERS }
+  else { $env:VITEST_MAX_WORKERS = $previousWorkers }
+}
+```
+
+Targeted backend command from backend: `.venv/Scripts/python -m pytest tests/replay -q`.
+Frontend checks: `npm run lint`, `npm run format:check`, `npm run typecheck`,
+`npm run build`. Default repeats are plain `npm test` with no worker environment
+override; final full script uses the temporary override above. Query profile command:
+`npm test -- tests/p4-query-profile.test.tsx --reporter=verbose --silent=false`, using
+the preserved diagnostic source; diagnostic test was removed after profiling.
+
+## Changed files, commits and readiness
+
+All production/test paths below are P4-owned. Additional changed files are P4 docs,
+contribution/AI ledgers and raw evidence under `docs/replay/evidence/`.
+
+| Location | Files modified/added |
+|---|---|
+| backend/app/replay | angle_dtw.py, angle_pause.py, track_alignment.py, candidate_adapter.py, observation_policy.py (new), README.md |
+| backend/tests/replay | test_phase02_dtw.py, test_phase04_candidate.py, test_phase10_1_hardening.py (new) |
+| backend/tests | test_replay_angles.py, test_replay_sampling.py |
+| frontend/src/features/replay/components | ComparisonPlayer.tsx, OriginalReplayPlayer.tsx, DifferencePlot.tsx, EvidencePanel.tsx |
+| frontend/src/features/replay/lib | originalTimeline.ts, phaseTimeline.ts, savedReplaySnapshot.ts, suppliedDifferences.ts, observationPolicy.ts (new) |
+| frontend/tests | p4-phase07.test.tsx, p4-hardening-phase10-1.test.tsx (new) |
+
+Implementation commits: `c96cbb2` temporal/endpoint; `bb00b4f` difference semantics;
+`805a397` query/producer-fixture regression. Final documentation commit follows in
+git history. No commit history rewrite, push, merge or branch change in this phase.
+
+A/B/C/E/F independently executable tasks complete. D investigation and safe P4
+improvement complete; exact Overview cause/fix remains BLOCKED on P1 coordination.
+Current QA summary: `P4_QA_AND_RELEASE_STATUS.md`; concise owner handoff:
+`P4_P1_P3_INTEGRATION_HANDOFF.md`; design input: `P4_DESIGN_CONTRIBUTION.md`.
+P4 Design text/diagrams and synthetic PoC are ready for group review, but group PDF,
+team webcam PoC, shared approval/review and submission are not verified complete.
+
+Remaining decisions: D-01 pause/reference inputs, D-02 structured features/pause/
+source refs, D-03 mask/continuity/coverage/threshold and endpoint policy, D-04 lean,
+D-05 approved landmarks, D-06 selection/routes, D-07 schema and D-08 auth/assignment/
+denial/revision/deletion. Private configs/shapes remain proposals. P1 still lacks
+actual server identity/session/replay/review persistence; P3 producers/projection/
+quality/fuzzy remain unintegrated. Review GET/POST, atomic revision/idempotency,
+restart/deletion and A1–A8 evidence status remain as listed in QA/handoff.
+
+Stop after Phase 10.1: no production integration, final release, optional 3D or next
+phase. No teammate approval, external message, remote CI pass or personal student
+verification is implied. AI assistance is recorded; Loh Su Ting must personally
+understand/verify/explain the work and confirm the lecturer's permitted-use policy.

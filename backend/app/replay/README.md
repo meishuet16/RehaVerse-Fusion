@@ -79,3 +79,13 @@ consumer and test-only providers cover loading/binding/error/race behavior while
 P1 identity, assignment, domain persistence and approved response DTO remain absent.
 Actual saved replay integration is BLOCKED. See
 `docs/replay/P4_PHASE08_VERIFICATION.md` for commits, checks and local handoff.
+
+## Phase 10.1 coverage proposal
+
+DTW config v2 uses P4-private observation-gap-v1 (provisional250ms). Scan ORIGINAL
+received observations before filtering/selection; default reject remains. Explicit
+exclude returns PARTIAL coverage/gap/excluded IDs even at zero cost. Candidate pause
+and alignment gap bounds must agree. Incomplete original endpoints remain diagnostic
+only, not render-ready; frontend rejects that phase path. No approved C0/public
+contract change. See docs/replay/P4_PHASE10_1_VERIFICATION.md and consolidated
+P4_P1_P3_INTEGRATION_HANDOFF.md for tests, default-run blocker and owner decisions.
