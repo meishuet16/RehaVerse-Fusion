@@ -1,0 +1,24 @@
+{
+  "version": "geometry-default-v0.2",
+  "active_sides": [
+    "LEFT",
+    "RIGHT"
+  ],
+  "joint_map": {
+    "LEFT": {
+      "shoulder": 11,
+      "elbow": 13,
+      "hip": 23
+    },
+    "RIGHT": {
+      "shoulder": 12,
+      "elbow": 14,
+      "hip": 24
+    }
+  },
+  "range_statistic": "P95-P05",
+  "lean_statistic": "P95 absolute tilt from calibrated vertical",
+  "unit": "degrees",
+  "up_vector": null,
+  "note": "Supply calibrated unit up vector; do not infer camera vertical."
+}

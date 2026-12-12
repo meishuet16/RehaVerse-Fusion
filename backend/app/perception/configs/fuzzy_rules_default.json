@@ -1,0 +1,377 @@
+{
+  "version": "mamdani-p3-v0.2-default",
+  "inputs": {
+    "range_deficit_deg": {
+      "a": 5,
+      "b": 15,
+      "c": 30,
+      "unit": "degrees"
+    },
+    "trunk_lean_deg": {
+      "a": 3,
+      "b": 8,
+      "c": 15,
+      "unit": "degrees"
+    },
+    "pause_duration_ms": {
+      "a": 200,
+      "b": 800,
+      "c": 1500,
+      "unit": "milliseconds"
+    }
+  },
+  "operators": {
+    "and": "min",
+    "implication": "min",
+    "aggregation": "max",
+    "defuzzification": "discrete centroid"
+  },
+  "output": {
+    "universe": [
+      0,
+      100,
+      1
+    ],
+    "low_boundary": 33.333333333333336,
+    "high_boundary": 66.66666666666667,
+    "unit": "internal review category axis"
+  },
+  "rules": [
+    {
+      "id": "R001",
+      "antecedents": [
+        "LOW",
+        "LOW",
+        "LOW"
+      ],
+      "consequent": "LOW"
+    },
+    {
+      "id": "R002",
+      "antecedents": [
+        "LOW",
+        "LOW",
+        "MODERATE"
+      ],
+      "consequent": "MEDIUM"
+    },
+    {
+      "id": "R003",
+      "antecedents": [
+        "LOW",
+        "LOW",
+        "HIGH"
+      ],
+      "consequent": "MEDIUM"
+    },
+    {
+      "id": "R004",
+      "antecedents": [
+        "LOW",
+        "MODERATE",
+        "LOW"
+      ],
+      "consequent": "MEDIUM"
+    },
+    {
+      "id": "R005",
+      "antecedents": [
+        "LOW",
+        "MODERATE",
+        "MODERATE"
+      ],
+      "consequent": "HIGH"
+    },
+    {
+      "id": "R006",
+      "antecedents": [
+        "LOW",
+        "MODERATE",
+        "HIGH"
+      ],
+      "consequent": "HIGH"
+    },
+    {
+      "id": "R007",
+      "antecedents": [
+        "LOW",
+        "HIGH",
+        "LOW"
+      ],
+      "consequent": "MEDIUM"
+    },
+    {
+      "id": "R008",
+      "antecedents": [
+        "LOW",
+        "HIGH",
+        "MODERATE"
+      ],
+      "consequent": "HIGH"
+    },
+    {
+      "id": "R009",
+      "antecedents": [
+        "LOW",
+        "HIGH",
+        "HIGH"
+      ],
+      "consequent": "HIGH"
+    },
+    {
+      "id": "R010",
+      "antecedents": [
+        "MODERATE",
+        "LOW",
+        "LOW"
+      ],
+      "consequent": "MEDIUM"
+    },
+    {
+      "id": "R011",
+      "antecedents": [
+        "MODERATE",
+        "LOW",
+        "MODERATE"
+      ],
+      "consequent": "HIGH"
+    },
+    {
+      "id": "R012",
+      "antecedents": [
+        "MODERATE",
+        "LOW",
+        "HIGH"
+      ],
+      "consequent": "HIGH"
+    },
+    {
+      "id": "R013",
+      "antecedents": [
+        "MODERATE",
+        "MODERATE",
+        "LOW"
+      ],
+      "consequent": "HIGH"
+    },
+    {
+      "id": "R014",
+      "antecedents": [
+        "MODERATE",
+        "MODERATE",
+        "MODERATE"
+      ],
+      "consequent": "HIGH"
+    },
+    {
+      "id": "R015",
+      "antecedents": [
+        "MODERATE",
+        "MODERATE",
+        "HIGH"
+      ],
+      "consequent": "HIGH"
+    },
+    {
+      "id": "R016",
+      "antecedents": [
+        "MODERATE",
+        "HIGH",
+        "LOW"
+      ],
+      "consequent": "HIGH"
+    },
+    {
+      "id": "R017",
+      "antecedents": [
+        "MODERATE",
+        "HIGH",
+        "MODERATE"
+      ],
+      "consequent": "HIGH"
+    },
+    {
+      "id": "R018",
+      "antecedents": [
+        "MODERATE",
+        "HIGH",
+        "HIGH"
+      ],
+      "consequent": "HIGH"
+    },
+    {
+      "id": "R019",
+      "antecedents": [
+        "HIGH",
+        "LOW",
+        "LOW"
+      ],
+      "consequent": "MEDIUM"
+    },
+    {
+      "id": "R020",
+      "antecedents": [
+        "HIGH",
+        "LOW",
+        "MODERATE"
+      ],
+      "consequent": "HIGH"
+    },
+    {
+      "id": "R021",
+      "antecedents": [
+        "HIGH",
+        "LOW",
+        "HIGH"
+      ],
+      "consequent": "HIGH"
+    },
+    {
+      "id": "R022",
+      "antecedents": [
+        "HIGH",
+        "MODERATE",
+        "LOW"
+      ],
+      "consequent": "HIGH"
+    },
+    {
+      "id": "R023",
+      "antecedents": [
+        "HIGH",
+        "MODERATE",
+        "MODERATE"
+      ],
+      "consequent": "HIGH"
+    },
+    {
+      "id": "R024",
+      "antecedents": [
+        "HIGH",
+        "MODERATE",
+        "HIGH"
+      ],
+      "consequent": "HIGH"
+    },
+    {
+      "id": "R025",
+      "antecedents": [
+        "HIGH",
+        "HIGH",
+        "LOW"
+      ],
+      "consequent": "HIGH"
+    },
+    {
+      "id": "R026",
+      "antecedents": [
+        "HIGH",
+        "HIGH",
+        "MODERATE"
+      ],
+      "consequent": "HIGH"
+    },
+    {
+      "id": "R027",
+      "antecedents": [
+        "HIGH",
+        "HIGH",
+        "HIGH"
+      ],
+      "consequent": "HIGH"
+    }
+  ],
+  "m07": {
+    "version": "mamdani-m07-p3-v0.2-default",
+    "inputs": [
+      "range_deficit_deg",
+      "trunk_lean_deg"
+    ],
+    "breakpoints": {
+      "range_deficit_deg": [
+        5,
+        15,
+        30
+      ],
+      "trunk_lean_deg": [
+        3,
+        8,
+        15
+      ]
+    },
+    "rules": [
+      {
+        "id": "M001",
+        "antecedents": [
+          "LOW",
+          "LOW"
+        ],
+        "consequent": "LOW"
+      },
+      {
+        "id": "M002",
+        "antecedents": [
+          "LOW",
+          "MODERATE"
+        ],
+        "consequent": "MEDIUM"
+      },
+      {
+        "id": "M003",
+        "antecedents": [
+          "LOW",
+          "HIGH"
+        ],
+        "consequent": "MEDIUM"
+      },
+      {
+        "id": "M004",
+        "antecedents": [
+          "MODERATE",
+          "LOW"
+        ],
+        "consequent": "MEDIUM"
+      },
+      {
+        "id": "M005",
+        "antecedents": [
+          "MODERATE",
+          "MODERATE"
+        ],
+        "consequent": "HIGH"
+      },
+      {
+        "id": "M006",
+        "antecedents": [
+          "MODERATE",
+          "HIGH"
+        ],
+        "consequent": "HIGH"
+      },
+      {
+        "id": "M007",
+        "antecedents": [
+          "HIGH",
+          "LOW"
+        ],
+        "consequent": "MEDIUM"
+      },
+      {
+        "id": "M008",
+        "antecedents": [
+          "HIGH",
+          "MODERATE"
+        ],
+        "consequent": "HIGH"
+      },
+      {
+        "id": "M009",
+        "antecedents": [
+          "HIGH",
+          "HIGH"
+        ],
+        "consequent": "HIGH"
+      }
+    ]
+  }
+}
