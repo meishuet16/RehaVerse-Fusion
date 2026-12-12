@@ -35,11 +35,7 @@ describe('error analysis and limitations', () => {
   it('says plainly which analyses are not published', async () => {
     mockBenchmarkApi(() => envelope([kimoreRun('ridge', 3)]));
     renderAt('/research');
-    expect(
-      await screen.findByText(
-        /residual distributions and confusion matrices are computed offline but are not yet published/i,
-      ),
-    ).toBeInTheDocument();
+    expect(await screen.findByText(/residual distributions stay offline/i)).toBeInTheDocument();
     expect(screen.queryByRole('table', { name: /confusion/i })).not.toBeInTheDocument();
   });
 
@@ -64,4 +60,16 @@ describe('error analysis and limitations', () => {
     }
     expect(text).toMatch(/not validated for clinical use/i);
   });
+});
+
+it('renders SYNTHETIC counts by actual row with support and rejects partial matrices', async () => {
+  const run = uiprmdRun('logreg', 0.55);
+  Object.assign(run.metrics, { confusion_00: 14, confusion_01: 6, confusion_10: 12, confusion_11: 8 });
+  mockBenchmarkApi(() => envelope([run, uiprmdRun('cnn1d', 0.5, { metrics: { confusion_00: 5 } })]));
+  renderAt('/research');
+  expect(await screen.findByText(/Permission and recording-level/i)).toBeInTheDocument();
+  await openStudy(/ui-prmd/i);
+  const table = await screen.findByRole('table', { name: /confusion matrix/i });
+  expect(within(table).getAllByText('20')).toHaveLength(2);
+  expect(within(table).getByRole('row', { name: 'Suboptimal 12 8 20' })).toBeInTheDocument();
 });

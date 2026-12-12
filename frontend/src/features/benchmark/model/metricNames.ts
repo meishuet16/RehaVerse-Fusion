@@ -1,6 +1,10 @@
 import type { BenchmarkRun } from '../../../shared/types/contracts';
 
 const LABELS: Record<string, string> = {
+  confusion_00: 'Correct labelled correct',
+  confusion_01: 'Correct labelled suboptimal',
+  confusion_10: 'Suboptimal labelled correct',
+  confusion_11: 'Suboptimal labelled suboptimal',
   mae: 'Mean absolute error',
   rmse: 'Root mean squared error',
   mean_signed_error: 'Mean signed error',
