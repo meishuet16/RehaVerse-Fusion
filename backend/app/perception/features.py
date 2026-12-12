@@ -141,23 +141,37 @@ def extract_spatial_features(
         ref = _sequence(reference)
         current = _sequence(attempt)
     except (ValidationError, TypeError, ValueError):
-        return SpatialFeatures(None, None, None, None, None, None, {}, None, None,
-                               feature_config.version, ("INVALID_SEQUENCE",))
+        return SpatialFeatures(
+            None, None, None, None, None, None, {}, None, None, feature_config.version, ("INVALID_SEQUENCE",)
+        )
 
     if ref.coordinate_space != current.coordinate_space:
         reasons.add("INCOMPATIBLE_COORDINATES")
     if ref.coordinate_space != "WORLD_M":
         reasons.add("INCOMPATIBLE_COORDINATES")
     if masks is None:
-        return SpatialFeatures(None, None, None, None, None, None, {}, None, None,
-                               feature_config.version, ("QUALITY_MASK_REQUIRED",))
+        return SpatialFeatures(
+            None,
+            None,
+            None,
+            None,
+            None,
+            None,
+            {},
+            None,
+            None,
+            feature_config.version,
+            ("QUALITY_MASK_REQUIRED",),
+        )
     ref_mask, attempt_mask = masks
     if len(ref_mask) != len(ref.frames) or len(attempt_mask) != len(current.frames):
-        return SpatialFeatures(None, None, None, None, None, None, {}, None, None,
-                               feature_config.version, ("INVALID_MASK",))
+        return SpatialFeatures(
+            None, None, None, None, None, None, {}, None, None, feature_config.version, ("INVALID_MASK",)
+        )
     if reasons:
-        return SpatialFeatures(None, None, None, None, None, None, {}, None, None,
-                               feature_config.version, tuple(sorted(reasons)))
+        return SpatialFeatures(
+            None, None, None, None, None, None, {}, None, None, feature_config.version, tuple(sorted(reasons))
+        )
 
     ref_angles, ref_lean, _ = _angles_by_side(ref, ref_mask, feature_config)
     attempt_angles, attempt_lean, attempt_indices = _angles_by_side(current, attempt_mask, feature_config)
@@ -222,4 +236,3 @@ def extract_spatial_features(
         extractor_version=feature_config.version,
         reason_codes=tuple(sorted(reasons)),
     )
-

@@ -37,11 +37,7 @@ def _memberships(value: float, breakpoints: tuple[float, float, float]) -> dict[
     a, b, c = breakpoints
     low = 1.0 if value <= a else max(0.0, (b - value) / (b - a)) if value < b else 0.0
     moderate = (
-        0.0
-        if value <= a or value >= c
-        else (value - a) / (b - a)
-        if value <= b
-        else (c - value) / (c - b)
+        0.0 if value <= a or value >= c else (value - a) / (b - a) if value <= b else (c - value) / (c - b)
     )
     high = 0.0 if value <= b else min(1.0, (value - b) / (c - b)) if value < c else 1.0
     return {"LOW": low, "MODERATE": moderate, "HIGH": high}
@@ -113,9 +109,8 @@ def _mamdani(
             reason_codes=["NO_RULE_FIRED"],
         )
     centroid = (
-        sum(
-            (100.0 * point / denominator_scale) * value for point, value in enumerate(aggregate)
-        ) / denominator
+        sum((100.0 * point / denominator_scale) * value for point, value in enumerate(aggregate))
+        / denominator
     )
     priority = (
         ReviewPriority.LOW
@@ -244,4 +239,3 @@ def infer_m07_crisp(range_deficit_deg: float | None, trunk_lean_deg: float | Non
         rule_version=version,
         reason_codes=["CRISP_DEVIATIONS:" + ",".join(deviations)] if deviations else [],
     )
-

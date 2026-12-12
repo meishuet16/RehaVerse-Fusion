@@ -161,4 +161,3 @@ def default_crisp_config() -> CrispConfig:
         lean_threshold_deg=float(lean_value["value"]),
         pause_threshold_ms=float(pause_value["value"]),
     )
-

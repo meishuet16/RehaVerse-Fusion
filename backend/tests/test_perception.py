@@ -152,9 +152,10 @@ def test_all_27_fuzzy_combinations_and_overlapping_memberships_are_reported() ->
     )
     assert len(overlap.fired_rules) > 1
     assert all(0 < rule.strength <= 1 for rule in overlap.fired_rules)
-    assert infer_priority(
-        {"range_deficit_deg": math.nan, "trunk_lean_deg": 0}, pause_duration_ms=0
-    ).priority is None
+    assert (
+        infer_priority({"range_deficit_deg": math.nan, "trunk_lean_deg": 0}, pause_duration_ms=0).priority
+        is None
+    )
 
 
 def test_duplicate_landmarks_and_unsupported_exercise_are_rejected() -> None:
@@ -166,4 +167,3 @@ def test_duplicate_landmarks_and_unsupported_exercise_are_rejected() -> None:
     assert result.status is QualityStatus.UNASSESSABLE
     assert "DUPLICATE_LANDMARKS" in result.reason_codes
     assert "UNSUPPORTED_EXERCISE" in result.reason_codes
-
