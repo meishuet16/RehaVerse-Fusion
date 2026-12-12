@@ -50,7 +50,7 @@ GET /api/v1/benchmark/runs
 
 GET /api/v1/benchmark/runs/<run>/<model>
 200 {"data": {"run_id": "<run>/<model>", "task_id": "UIPRMD_M07_BINARY", "dataset": "UIPRMD",
-              "dataset_version": "<version>", "split_id": "uiprmd_m07_subject5fold_v1",
+              "dataset_version": "<version>", "split_id": "uiprmd_m07_subject5fold_v2",
               "model": "<model>", "commit": "<sha>", "seed": <int>,
               "metrics": {"macro_f1": <x>, "macro_f1_ci_lower": <x>, "macro_f1_ci_upper": <x>, ...},
               "coverage": "<n> recordings from <n> subjects, 5 subject-grouped out-of-fold test folds",
@@ -114,13 +114,16 @@ python -m ruff check app tests
 
 ## Proposed narrow contract extension (not implemented, needs approval)
 
-Per-fold aggregates, residual quantiles, confusion matrices and paired differences exist in
+The existing metrics map carries pooled confusion_00 through confusion_11 as counts.
+The publish-v2 reader verifies the canonical manifest digest and evaluation version,
+and checks dataset fingerprints, split hashes and coverage across comparison groups.
+Per-fold aggregates, residual quantiles and paired differences exist in
 each `evidence.json` but are **not exposed**, because `BenchmarkRun` has no field for them.
 Proposal: add an optional, backward-compatible `GET /benchmark/runs/{run_id}/evidence`
 returning a new `BenchmarkEvidence` model:
 
 - `per_fold` (suppressed cells reported as null);
-- `confusion_matrix` (`rows_true_cols_pred`, `counts`);
+- verified run dates, configuration, resource use and aggregate learning curves,
 - `paired_differences`;
 - `bootstrap` (method, `n_boot`, seed).
 

@@ -14,7 +14,7 @@ Guarantees checked by ``validate_split_manifest``:
 * the manifest was built from the same dataset fingerprint;
 * optionally, every required class present in each fold's train and test set.
 
-Inner validation splits (for early stopping) are drawn later, only from a
+Inner validation splits (for early stopping) are frozen here, only from a
 fold's training subjects. A split is frozen once written: changing data
 changes the fingerprint and requires a new ``split_id`` and fair reruns.
 """
@@ -64,6 +64,14 @@ def make_subject_folds(subject_keys: Iterable[str], n_folds: int, seed: int) -> 
     return {name: sorted(members) for name, members in folds.items()}
 
 
+def validation_subjects(subjects: Iterable[str], seed: int, fraction: float = 0.2) -> list[str]:
+    pool = sorted(set(subjects))
+    if len(pool) < 2 or not 0 < fraction < 0.5:
+        raise ValueError("insufficient training subjects or invalid fraction")
+    random.Random(seed).shuffle(pool)
+    return sorted(pool[: max(1, round(len(pool) * fraction))])
+
+
 def build_split_manifest(
     records: Sequence[tuple[str, str, Any]],
     *,
@@ -87,7 +95,11 @@ def build_split_manifest(
         "n_folds": n_folds,
         "seed": seed,
         "folds": {
-            f: {"test_subjects": folds[f], "test_recordings": sorted(test_recordings[f])}
+            f: {
+                "validation_subjects": validation_subjects(set(fold_of) - set(folds[f]), seed + int(f[4:])),
+                "test_subjects": folds[f],
+                "test_recordings": sorted(test_recordings[f]),
+            }
             for f in sorted(folds)
         },
     }
@@ -96,12 +108,7 @@ def build_split_manifest(
 
 
 def split_hash(manifest: Mapping[str, Any]) -> str:
-    payload = {
-        "split_id": manifest["split_id"],
-        "dataset_fingerprint": manifest["dataset_fingerprint"],
-        "seed": manifest["seed"],
-        "folds": {f: sorted(v["test_subjects"]) for f, v in manifest["folds"].items()},
-    }
+    payload = {k: v for k, v in manifest.items() if k != "split_hash"}
     return hashlib.sha256(json.dumps(payload, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
 
 
@@ -112,13 +119,23 @@ def validate_split_manifest(
     dataset_fingerprint: str,
     expected_folds: int,
     required_classes: set | None = None,
+    expected_settings: Mapping | None = None,
+    expected_dataset: str | None = None,
 ) -> None:
+    if not isinstance(manifest, dict) or not isinstance(manifest.get("folds"), dict):
+        raise TypeError("invalid manifest")
+    if expected_settings and any(
+        manifest.get(k) != expected_settings[k] for k in ("seed", "n_folds", "split_id")
+    ):
+        raise ValueError("wrong split configuration")
+    if expected_dataset and manifest.get("dataset") != expected_dataset:
+        raise ValueError("wrong dataset")
     if manifest.get("strategy") != STRATEGY:
         raise ValueError(f"strategy must be {STRATEGY!r}")
     if manifest.get("dataset_fingerprint") != dataset_fingerprint:
         raise ValueError("dataset fingerprint changed: build a new split version and rerun every model")
     if manifest.get("split_hash") != split_hash(manifest):
-        raise ValueError("split_hash does not match fold contents (manifest edited?)")
+        raise SplitLeakageError("split_hash does not match fold contents (manifest edited?)")
     folds = manifest["folds"]
     validate_subject_folds({f: v["test_subjects"] for f, v in folds.items()}, expected_folds)
 
@@ -146,6 +163,16 @@ def validate_split_manifest(
         if train_subjects & test_subjects:
             raise SplitLeakageError(f"train/test subject overlap in {fold!r}")
 
+    rebuilt = build_split_manifest(
+        records,
+        split_id=manifest["split_id"],
+        dataset=manifest["dataset"],
+        dataset_fingerprint=dataset_fingerprint,
+        n_folds=expected_folds,
+        seed=manifest["seed"],
+    )
+    if rebuilt != manifest:
+        raise SplitLeakageError("fold assignments do not match seeded regeneration")
     if required_classes:
         label_of = {k: label for k, _, label in records}
         for fold, v in folds.items():

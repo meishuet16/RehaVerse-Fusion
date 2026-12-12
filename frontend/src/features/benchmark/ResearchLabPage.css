@@ -737,3 +737,20 @@
     transition: none !important;
   }
 }
+
+.rv-matrix {
+  table-layout: fixed;
+  overflow-wrap: anywhere;
+}
+.rv-matrix caption {
+  text-align: left;
+  font-weight: var(--weight-semibold);
+  padding-block: var(--space-3);
+}
+@media (max-width: 560px) {
+  .rv-lab-table th,
+  .rv-lab-table td {
+    padding: var(--space-2) var(--space-1);
+    overflow-wrap: anywhere;
+  }
+}

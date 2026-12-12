@@ -8,7 +8,7 @@ Run from ``ml/``::
 
 ``--runs`` takes model directories under the artifact root, e.g.
 ``artifacts/<run_id>/ridge artifacts/<run_id>/cnn1d``. Options: ``--n-boot``
-(default 2000), ``--seed`` (default 20261212), ``--registry`` (default
+(default 2000), ``--seed`` (default 3103), ``--registry`` (default
 ``docs/experiments/p2/permissions.json``), ``--test-summary`` (one line).
 
 Exit codes: 0 ok, 3 not comparable / malformed, 5 publication refused
@@ -26,7 +26,7 @@ from pathlib import Path
 ML_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ML_ROOT))
 
-from evaluation.analysis import LABELS, evaluate
+from evaluation.analysis import LABELS, evaluate, restricted_diagnostics
 from evaluation.bootstrap import DEFAULT_N_BOOT, DEFAULT_SEED
 from evaluation.predictions import ComparabilityError, load_prediction_set, match_prediction_sets
 from evaluation.publish import (
@@ -48,6 +48,8 @@ def _matched_and_report(args):
     sets = [load_prediction_set(Path(p)) for p in args.runs]
     task = sets[0].run_config.get("task_id")
     labels = LABELS[task][0] if task in LABELS else None
+    if task == "SYNTHETIC_DEV" and sets[0].run_config.get("task_kind") == "regression":
+        labels = None
     matched = match_prediction_sets(sets, labels=labels)
     return matched, evaluate(matched, args.n_boot, args.seed)
 
@@ -72,6 +74,11 @@ def cmd_evaluate(args) -> int:
         / "evaluations"
         / f"{matched.split_id}__{datetime.now(UTC):%Y%m%dT%H%M%SZ}.json"
     )
+    if out.resolve().is_relative_to(DOCS_EXPERIMENTS.parent.resolve()) or out.exists():
+        print("refused: evaluation must be local and new", file=sys.stderr)
+        return EXIT_REFUSED
+    if out.resolve().is_relative_to((ML_ROOT / "artifacts").resolve()):
+        report["restricted_local_only"] = restricted_diagnostics(matched)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(report, indent=2, sort_keys=True, default=str) + "\n", encoding="utf-8")
     if matched.is_synthetic:

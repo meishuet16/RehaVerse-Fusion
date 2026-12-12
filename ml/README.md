@@ -66,8 +66,8 @@ Access status, terms and provenance are recorded in
 
 Status (12 Dec 2026, Phase 07): the full pipeline is implemented and tested on synthetic data:
 validation, frozen subject-grouped folds, baselines, scratch CNN, evaluation and fail-closed
-publication. Both official dataset hosts are still unavailable, so **no data has been
-downloaded**, no model has been trained on real data and no metric has been produced.
+publication. Both official archive downloads remain blocked, so **no data has been
+downloaded**, no model has been trained on real data and no real metric has been produced.
 
 The full step-by-step guide is in
 [`docs/experiments/p2/REPRODUCTION.md`](../docs/experiments/p2/REPRODUCTION.md), and

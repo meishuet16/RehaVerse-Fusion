@@ -91,6 +91,10 @@ def evaluate_classification(
                 "n_recordings": n_rec,
                 "macro_f1": None if hide else macro_f1(y[mask], p[mask], labels),
                 "absent_classes": [label_names[i] for i, c in enumerate(labels) if not np.any(y[mask] == c)],
+                "class_metrics": None
+                if hide
+                else {label_names[i]: v for i, v in enumerate(per_class(y[mask], p[mask], labels).values())},
+                "confusion_matrix": None if hide else confusion(y[mask], p[mask], labels),
                 "suppressed": hide,
             }
         models[name] = {

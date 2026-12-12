@@ -60,6 +60,17 @@ export function parseRun(value: unknown): BenchmarkRun | null {
 
   const study = studyFor(value.task_id as string);
   if (!study || study.dataset !== value.dataset) return null;
+  const counts = Object.keys(cleanMetrics).filter((key) => key.startsWith('confusion_'));
+  if (
+    counts.length &&
+    (study.id !== 'UIPRMD_M07_BINARY' ||
+      counts.length !== 4 ||
+      counts.some(
+        (k) =>
+          !/^confusion_[01]{2}$/.test(k) || !Number.isSafeInteger(cleanMetrics[k]) || cleanMetrics[k] < 0,
+      ))
+  )
+    return null;
   if (value.status !== 'COMPLETED') return null;
   if (!isSafeArtifactRef(value.artifact_ref as string)) return null;
 

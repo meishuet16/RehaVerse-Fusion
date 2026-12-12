@@ -36,8 +36,8 @@ def test_shapes_outputs_and_parameter_count():
         model = TemporalCNN(CNNConfig(66, task))
         out = model(torch.zeros(4, 66, 128))
         assert out.shape == (4,)
-    assert count_parameters(TemporalCNN(CNNConfig(66, "binary"))) == 18257
-    assert isinstance(loss_fn("regression"), torch.nn.HuberLoss)
+    assert count_parameters(TemporalCNN(CNNConfig(66, "binary"))) == 16865
+    assert isinstance(loss_fn("regression"), torch.nn.MSELoss)
     assert isinstance(loss_fn("binary"), torch.nn.BCEWithLogitsLoss)
 
 
@@ -58,7 +58,7 @@ def test_finite_loss_gradients_and_optimisation_step():
     seed_everything(0)
     model = TemporalCNN(CNNConfig(6, "regression"))
     x, y = torch.randn(8, 6, 128), torch.randn(8)
-    opt = torch.optim.AdamW(model.parameters(), lr=1e-2)
+    opt = torch.optim.Adam(model.parameters(), lr=1e-2)
     losses = []
     for _ in range(5):
         opt.zero_grad()
@@ -202,10 +202,57 @@ def test_cli_failure_is_recorded(tmp_path, monkeypatch):
 
 def test_real_task_refused_without_permission(tmp_path):
     assert run_cnn.main(["--task", "uiprmd", "--data-root", str(tmp_path)]) == run_cnn.EXIT_REFUSED
-    assert run_cnn.main(["--task", "kimore", "--data-root", str(tmp_path), "--permission-id", "X"]) == 2
+    assert (
+        run_cnn.main(["--task", "kimore", "--data-root", str(tmp_path), "--permission-id", "X"])
+        == run_cnn.EXIT_REFUSED
+    )
 
 
 def test_synthetic_inputs_are_marked():
     recs = synthetic.make_recordings(n_subjects=2, per_subject=1)
     assert all(r.is_synthetic for r in recs)
     assert replace(recs[0]).is_synthetic
+
+
+def test_regularisation_and_architecture():
+    model = TemporalCNN(CNNConfig(3, "regression"))
+    assert [m.kernel_size for m in model.features if isinstance(m, torch.nn.Conv1d)] == [(5,), (3,)]
+    assert model.features(torch.zeros(2, 3, 128)).shape == (2, 64, 64)
+    model.head.weight.requires_grad_(False)
+    cnn_trainer.weight_penalty(model).backward()
+    for name, p in model.named_parameters():
+        if name.endswith("bias") or not p.requires_grad:
+            assert p.grad is None
+        else:
+            torch.testing.assert_close(p.grad, 2 * p)
+    with pytest.raises(ValueError):
+        replace(FAST, weight_decay=0.01).validate()
+
+
+def test_small_validation_changes_do_not_reset_patience(monkeypatch):
+    values = iter([1.0, 0.99999, 0.99998])
+    monkeypatch.setattr(cnn_trainer, "_evaluate", lambda *_: (1.0, next(values)))
+    x, y, g = _fold_data()
+    out = cnn_trainer.train_fold(x, y, g, x[:1], "binary", FAST, 7, held_out=["g1"])
+    assert (out.best_epoch, out.epochs_run, out.val_subject_keys) == (1, 3, ["g1"])
+
+
+def test_synthetic_regression_all_models_share_verified_folds(tmp_path):
+    import run_baselines
+
+    from scripts import p2_evaluate
+
+    common = ["--task", "synthetic_regression", "--artifact-root", str(tmp_path)]
+    assert run_baselines.main([*common, "--run-id", "base"]) == 0
+    assert run_cnn.main([*common, "--run-id", "conv", "--config", str(_fast_config(tmp_path))]) == 0
+    paths = [tmp_path / p for p in ("base/train_fold_mean", "base/ridge", "conv/cnn1d")]
+    out = tmp_path / "evaluation.json"
+    args = ["evaluate", "--runs", *map(str, paths), "--out", str(out), "--n-boot", "100"]
+    assert p2_evaluate.main(args) == 0
+    report = json.loads(out.read_text())
+    assert report["is_synthetic"] and report["coverage"]["n_recordings"] == 48
+    assert all(len(m["per_fold"]) == 5 for m in report["models"].values())
+    for folder in paths:
+        csvfile = folder / "predictions.csv"
+        csvfile.write_text("\n".join(csvfile.read_text().splitlines()[:-1]))
+    assert p2_evaluate.main(args) == p2_evaluate.EXIT_NOT_COMPARABLE

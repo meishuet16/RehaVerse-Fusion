@@ -14,7 +14,9 @@ metrics are on different scales and must never share an axis.
 ``coverage`` is a plain human-readable sentence built from verified counts,
 because the contract types it as a string. No structured data is packed into
 it. ``artifact_ref`` is the repository-relative folder of the published
-evidence, never a local path. Fold, residual and confusion-matrix detail is
+evidence, never a local path.
+Pooled confusion_00 through confusion_11 are counts by true row and predicted column.
+Fold and residual detail is
 **not** exposed: that would need a contract change, proposed in
 ``backend/app/benchmark/README.md``.
 """

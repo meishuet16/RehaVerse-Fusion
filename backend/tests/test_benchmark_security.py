@@ -125,3 +125,41 @@ def test_central_app_does_not_register_benchmark_yet(settings: Settings) -> None
         ready = client.get("/api/v1/health/ready")
     assert response.status_code == 404 and response.json()["error"]["code"] == "NOT_FOUND"
     assert ready.status_code == 200
+
+
+def test_duplicate_permissions_are_unavailable(tmp_path):
+    grant = {"permission_id": "duplicate", "dataset": "UIPRMD", "status": "GRANTED"}
+    write_index(tmp_path, [], [grant, grant])
+    with pytest.raises(EvidenceUnavailableError):
+        BenchmarkRepository(tmp_path).list_runs()
+
+
+def test_bound_matrix_version_and_privacy(tmp_path):
+    m = uiprmd_manifest()
+    m["metrics"].update(confusion_00=10, confusion_01=10, confusion_10=10, confusion_11=10)
+    folder = write_run(tmp_path, m)
+    write_index(tmp_path, [folder])
+    repo = BenchmarkRepository(tmp_path)
+    assert repo.list_runs()[0].metrics["confusion_11"] == 10
+    path = tmp_path / folder / "manifest.json"
+    m["seed"] = 13
+    path.write_text(json.dumps(m))
+    assert repo.list_runs() == []
+    write_run(tmp_path, {**m, "limitations": ["participant: private"]})
+    assert repo.list_runs() == []
+    m["metrics"]["confusion_00"] = 2
+    write_run(tmp_path, m)
+    assert repo.list_runs() == []
+
+
+def test_inconsistent_population_is_never_compared(tmp_path):
+    from benchmark_fixtures import evidence_for
+
+    second = uiprmd_manifest("another/cnn1d")
+    folders = [
+        write_run(tmp_path, uiprmd_manifest()),
+        write_run(tmp_path, second, evidence_for(second, split_hash="c" * 64)),
+    ]
+    write_index(tmp_path, folders)
+    with pytest.raises(EvidenceUnavailableError):
+        BenchmarkRepository(tmp_path).list_runs()

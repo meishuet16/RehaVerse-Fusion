@@ -29,7 +29,16 @@ import numpy as np
 
 VERSION = "eval-v1"
 REQUIRED_COLUMNS = ("recording_key", "subject_key", "fold", "model", "y_true", "y_pred")
-MATCH_KEYS = ("task_id", "dataset_fingerprint", "split_id", "split_hash", "is_synthetic")
+MATCH_KEYS = (
+    "task_kind",
+    "task_id",
+    "dataset",
+    "dataset_version",
+    "dataset_fingerprint",
+    "split_id",
+    "split_hash",
+    "is_synthetic",
+)
 
 
 class ComparabilityError(ValueError):
@@ -118,6 +127,27 @@ def load_prediction_set(model_dir: Path) -> PredictionSet:
         raise ComparabilityError(f"{model_dir.name}: model column does not match the manifest")
     if any(not r["subject_key"] or not r["fold"] for r in rows):
         raise ComparabilityError(f"{model_dir.name}: missing subject or fold")
+    if not all(keys):
+        raise ComparabilityError("missing recording key")
+    if run_config.get("runner") in ("runner-v2", "cnn-runner-v2"):
+        from common.splits import validate_split_manifest
+
+        split = _read_json(model_dir.parent / "split.json")
+        try:
+            if split["split_hash"] != run_config["split_hash"] or split["split_id"] != run_config["split_id"]:
+                raise ValueError("split changed")
+            validate_split_manifest(
+                split,
+                [(r["recording_key"], r["subject_key"], r["y_true"]) for r in rows],
+                dataset_fingerprint=run_config["dataset_fingerprint"],
+                expected_folds=5,
+                expected_dataset=run_config["dataset"],
+            )
+            placement = {key: f for f, v in split["folds"].items() for key in v["test_recordings"]}
+            if any(placement[r["recording_key"]] != r["fold"] for r in rows):
+                raise ValueError("fold changed")
+        except (ValueError, KeyError, TypeError, AttributeError) as exc:
+            raise ComparabilityError("predictions do not cover frozen split") from exc
     return PredictionSet(
         model=manifest["model"],
         run_id=str(manifest.get("run_id")),
@@ -146,6 +176,11 @@ def match_prediction_sets(
         for key in MATCH_KEYS:
             if s.run_config.get(key) != ref.run_config.get(key):
                 raise ComparabilityError(f"{s.model}: {key} differs from {ref.model}; not comparable")
+        if (
+            not isinstance(s.run_config.get("is_synthetic"), bool)
+            or s.manifest.get("is_synthetic") is not s.run_config["is_synthetic"]
+        ):
+            raise ComparabilityError("is_synthetic mismatch")
         if s.manifest.get("task_id") != ref.run_config.get("task_id"):
             raise ComparabilityError(f"{s.model}: manifest task differs from run config")
     task_id = ref.run_config["task_id"]
@@ -176,7 +211,7 @@ def match_prediction_sets(
         if not np.array_equal(s.y_true[aligned], y_true):
             raise ComparabilityError(f"{s.model}: true targets differ")
         pred = s.y_pred[aligned]
-        if labels is not None and not set(np.unique(pred).astype(int).tolist()) <= set(labels):
+        if labels is not None and (not set(pred) <= set(labels) or not set(y_true) <= set(labels)):
             raise ComparabilityError(f"{s.model}: prediction outside label set {labels}")
         predictions[s.model] = pred
 

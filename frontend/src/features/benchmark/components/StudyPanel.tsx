@@ -39,6 +39,15 @@ export function StudyPanel({ study, data, onRetry, selectedGroupKey, onSelectGro
         <p className="rv-lab-study__question">{study.question}</p>
       </div>
 
+      {!group && data.kind !== 'loading' && (
+        <p className="rv-study-details__note">
+          <strong>Access pending · 12 Dec 2026</strong>{' '}
+          {study.id === 'KIMORE_CTS_REGRESSION'
+            ? 'KIMORE is unavailable. Permission and recording-level score links are unverified.'
+            : 'The UI-PRMD authors specify PDDL 1.0. Raw Kinect archives are unavailable and episode labels remain unverified.'}{' '}
+          No real benchmark results were available at this check.
+        </p>
+      )}
       <StudyContext study={study} group={group} entries={entries} known={data.kind === 'ready'} />
 
       <div className="rv-lab-main">

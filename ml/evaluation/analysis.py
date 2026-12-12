@@ -14,7 +14,7 @@ from __future__ import annotations
 import numpy as np
 
 from evaluation.bootstrap import DEFAULT_N_BOOT, DEFAULT_SEED
-from evaluation.classification import evaluate_classification
+from evaluation.classification import confusion, evaluate_classification, macro_f1, per_class
 from evaluation.predictions import MatchedPredictions
 from evaluation.regression import evaluate_regression
 
@@ -66,10 +66,14 @@ def evaluate(matched: MatchedPredictions, n_boot: int = DEFAULT_N_BOOT, seed: in
             if diff.get("lower") is not None
             else f"{model} vs {reference}: interval undefined."
         )
+        if est is not None and (est >= 0 if lower_better else est <= 0):
+            findings.append(f"{model} did not improve on {reference} by pooled {metric}.")
     if reference not in report["models"]:
         findings.append(
             f"Reference baseline {reference} not in this comparison; no paired differences reported."
         )
+    report["coverage"]["prediction_failures"] = 0  # incomplete sets rejected before evaluation
+    report["coverage"]["eligible_coverage"] = 1.0
     report["error_analysis"] = {
         "fold_variability": {m: _fold_spread(v["per_fold"], fold_key) for m, v in report["models"].items()},
         "suppression_rule": "per-fold cells with fewer than 2 subjects or 5 recordings are not reported",
@@ -82,3 +86,33 @@ def evaluate(matched: MatchedPredictions, n_boot: int = DEFAULT_N_BOOT, seed: in
     report["split_id"] = matched.split_id
     report["split_hash"] = matched.split_hash
     return report
+
+
+def restricted_diagnostics(matched: MatchedPredictions) -> dict:
+    """Local only. Never consumed by the public bundle builder."""
+    output = {}
+    y = matched.y_true
+    for model, p in matched.predictions.items():
+
+        def summary(mask, p=p):
+            if matched.is_regression:
+                return {"mae": float(np.mean(np.abs(p[mask] - y[mask])))}
+            labels = LABELS[matched.task_id][0]
+            return {
+                "macro_f1": macro_f1(y[mask], p[mask], labels),
+                "classes": per_class(y[mask], p[mask], labels),
+                "confusion": confusion(y[mask], p[mask], labels),
+            }
+
+        detail = {
+            "per_subject": {s: summary(matched.subjects == s) for s in np.unique(matched.subjects)},
+            "per_fold": {k: summary(matched.folds == k) for k in np.unique(matched.folds)},
+        }
+        if matched.is_regression:
+            detail["largest_errors"] = [
+                {"recording_key": matched.keys[i], "residual": float(p[i] - y[i])}
+                for i in np.argsort(-np.abs(p - y), kind="stable")[:5]
+            ]
+            detail["label_quartiles"] = np.quantile(y, [0.25, 0.5, 0.75]).tolist()
+        output[model] = detail
+    return output

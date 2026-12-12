@@ -100,7 +100,7 @@ class ResearchRecording:
         if self.timestamps_s is not None and len(self.timestamps_s) >= 2:
             return float(self.timestamps_s[-1] - self.timestamps_s[0])
         if self.sample_rate_hz:
-            return self.n_frames / self.sample_rate_hz
+            return (self.n_frames - 1) / self.sample_rate_hz
         return None
 
     def content_hash(self) -> str:

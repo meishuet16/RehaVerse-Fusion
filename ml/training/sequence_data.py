@@ -2,11 +2,11 @@
 
 How the CNN sees a recording, compared with the feature baseline:
 
-* the CNN gets the whole ``prep-v1`` sequence, resampled to 128 steps and
+* the CNN gets the whole ``prep-v2`` sequence, resampled to 128 steps and
   channel-standardised with statistics from the **inner-training** recordings.
   Resampling removes absolute duration, so the original frame count is kept
   separately (logged, not fed to the model);
-* the feature models get ``feat-v1`` vectors, which include ``duration_s``.
+* the feature models get ``feat-v2`` vectors, which include ``duration_s``.
 
 Both use the same eligible recordings and the same outer folds.
 """
@@ -44,7 +44,7 @@ def resample_all(
     recordings: Sequence[ResearchRecording], config: PreprocessConfig
 ) -> tuple[np.ndarray, list[int]]:
     """Return ``(N, 128, C)`` float64 sequences and the original frame counts."""
-    prepared = [prepare(r.data, config, r.sample_rate_hz) for r in recordings]
+    prepared = [prepare(r.data, config, r.sample_rate_hz, r.timestamps_s) for r in recordings]
     if not prepared:
         return np.empty((0, config.target_length, config.expected_channels or 0)), []
     return np.stack([p.sequence for p in prepared]), [p.original_frames for p in prepared]

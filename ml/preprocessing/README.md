@@ -1,7 +1,6 @@
-# ml/preprocessing (P2)
+# prep-v2
 
-`transforms.py` (`prep-v1`): input checks, linear resampling to 128 steps (original frame
-count and duration kept), optional joint re-centring (off by default, because the coordinate
-frames are unverified), and a per-channel scaler fitted on training recordings only. Non-finite
-values are rejected, not interpolated. Fitted state is saved as JSON under the ignored
-`ml/artifacts/`. No DTW alignment.
+Linearly interpolate each channel to 128 evenly spaced points spanning the observed
+timestamps, or use uniform intervals only for a documented sample rate. Preserve
+elapsed duration and frame count. Reject non-finite values and gaps over 250 ms.
+Fit channel scaling on inner-training sequences only. No DTW or assumed camera axes.

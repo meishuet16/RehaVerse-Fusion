@@ -13,7 +13,7 @@ interface StudyDetailsProps {
 }
 
 const NOT_PUBLISHED =
-  'Fold-by-fold results, residual distributions and confusion matrices are computed offline but are not yet published to the Research Lab, so they are not shown.';
+  'Fold details and residual distributions stay offline. Only verified aggregate counts can appear here.';
 
 function pct(value: number): string {
   return `${Math.min(100, Math.max(0, value * 100))}%`;
@@ -78,6 +78,45 @@ function RecallBreakdown({ study, rows }: { study: StudyDefinition; rows: Compar
         </tbody>
       </table>
     </div>
+  );
+}
+
+function ConfusionTables({ rows }: { rows: ComparisonRow[] }) {
+  const matrices = rows.flatMap(({ entry }) => {
+    const m = entry.run?.metrics;
+    if (!m || m.confusion_00 === undefined) return [];
+    return [
+      <table key={entry.model.id} className="rv-lab-table rv-matrix">
+        <caption>Confusion matrix · {entry.model.name}</caption>
+        <thead>
+          <tr>
+            <th scope="col">Actual</th>
+            <th scope="col">Predicted correct</th>
+            <th scope="col">Predicted suboptimal</th>
+            <th scope="col">Support</th>
+          </tr>
+        </thead>
+        <tbody>
+          {['Correct', 'Suboptimal'].map((label, i) => {
+            const a = m['confusion_' + i + '0'],
+              b = m['confusion_' + i + '1'];
+            return (
+              <tr key={label}>
+                <th scope="row">{label}</th>
+                <td>{a}</td>
+                <td>{b}</td>
+                <td>{a + b}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>,
+    ];
+  });
+  return matrices.length ? (
+    <>{matrices}</>
+  ) : (
+    <p className="rv-lab-muted">Confusion counts unavailable for this comparison.</p>
   );
 }
 
@@ -149,7 +188,10 @@ export function StudyDetails({ study, rows, runs }: StudyDetailsProps) {
               <div className="rv-study-details__panel">
                 {hasResults ? (
                   study.recallMetrics.length > 0 ? (
-                    <RecallBreakdown study={study} rows={rows} />
+                    <>
+                      <RecallBreakdown study={study} rows={rows} />
+                      <ConfusionTables rows={rows} />
+                    </>
                   ) : (
                     <ErrorProfile study={study} rows={rows} />
                   )

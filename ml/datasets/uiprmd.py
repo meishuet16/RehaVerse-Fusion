@@ -152,11 +152,13 @@ class UIPRMDAdapter:
         name_inc = match["inc"] is not None
         if name_inc != _in_incorrect_folder(folder_parts):
             return ParseFailure(rel_str, ExclusionReason.LABEL_PATH_CONFLICT, "folder and suffix disagree")
+        if path.is_symlink() or not path.resolve().is_relative_to(path.parents[len(rel.parts) - 1].resolve()):
+            return ParseFailure(rel_str, ExclusionReason.MALFORMED_FILE, "unsafe path")
         if path.stat().st_size == 0:
             return ParseFailure(rel_str, ExclusionReason.EMPTY_FILE, "zero bytes")
         try:
             data = np.loadtxt(path, delimiter=",", dtype=np.float64, ndmin=2)
-        except ValueError as exc:
+        except (ValueError, OSError) as exc:
             return ParseFailure(rel_str, ExclusionReason.MALFORMED_FILE, type(exc).__name__)
         if data.size == 0:
             return ParseFailure(rel_str, ExclusionReason.EMPTY_FILE, "no numeric rows")
@@ -174,6 +176,7 @@ class UIPRMDAdapter:
             label_kind=LabelKind.BINARY_CORRECT,
             label=label,
             sample_rate_hz=SAMPLE_RATE_HZ,
+            is_synthetic=(path.parents[len(rel.parts) - 1] / "SYNTHETIC").is_file(),
             source_subject_id=source_subject,
             source_path=rel_str,
         )

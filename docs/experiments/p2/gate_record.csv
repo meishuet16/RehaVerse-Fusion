@@ -1,0 +1,3 @@
+extension,due,permission_evidence,device_or_data_evidence,viability_criteria,decision,reason,owner,decision_date,follow_up
+LIVE_PILOT,21 Dec 2026,None supplied,No permitted sessions,Clearance and all pilot checks in GATES.md,NO_GO,No approved protocol consent or labelled population,P2 interim,12 Dec 2026,Joint P1 P2 P3 review due
+WATCH,21 Dec 2026,None supplied,No matched held-out pairs,Independent sync checks and all attempts logged,NO_GO,No P3 export sync or paired evidence,P2 interim,12 Dec 2026,P3 device proof and joint review due
