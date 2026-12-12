@@ -4,8 +4,9 @@ import { WorkspaceGate } from '../../app/routes/WorkspaceGate';
 import { Card, PageHeader, StatusLabel, Tabs } from '../../shared/components';
 import { ReferenceApprovalPanel } from '../capture';
 import { ReviewQueuePanel } from './ReviewQueuePanel';
+import type { ReviewQueuePanelProps } from './ReviewQueuePanel';
 
-function SupervisorWorkspace() {
+export function SupervisorWorkspace({ review }: { review?: ReviewQueuePanelProps }) {
   const [tab, setTab] = useState('references');
   return (
     <Card>
@@ -24,7 +25,7 @@ function SupervisorWorkspace() {
             id: 'reviews',
             label: 'Session review',
             icon: <MessageSquareText aria-hidden="true" />,
-            content: <ReviewQueuePanel />,
+            content: <ReviewQueuePanel {...review} />,
           },
         ]}
       />

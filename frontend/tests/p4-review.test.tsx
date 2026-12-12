@@ -1,7 +1,7 @@
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { ReviewPanel } from '../src/features/review/ReviewPanel';
-import type { ReviewDraft, ReviewView } from '../src/features/review/ReviewPanel';
+import type { ReviewDraft, ReviewView, ReviewOutcome } from '../src/features/review/ReviewPanel';
 
 const view: ReviewView = {
   sessionId: 'synthetic-session',
@@ -52,10 +52,10 @@ describe('isolated human review UI (no auth/API integration)', () => {
   });
   it('retains draft and idempotency key on failure, prevents double submit and clears only after success', async () => {
     const drafts: ReviewDraft[] = [];
-    let finish: (value: { ok: true } | { ok: false; kind: 'network' }) => void = () => {};
+    let finish: (value: ReviewOutcome) => void = () => {};
     const submit = vi.fn((draft: ReviewDraft) => {
       drafts.push(draft);
-      return new Promise<{ ok: true } | { ok: false; kind: 'network' }>((resolve) => {
+      return new Promise<ReviewOutcome>((resolve) => {
         finish = resolve;
       });
     });
@@ -69,7 +69,18 @@ describe('isolated human review UI (no auth/API integration)', () => {
     expect(screen.getByLabelText('Review text')).toHaveValue('Human note draft');
     fireEvent.submit(screen.getByRole('form', { name: 'Feedback review' }));
     expect(drafts[1].idempotencyKey).toBe(drafts[0].idempotencyKey);
-    await act(async () => finish({ ok: true }));
+    await act(async () =>
+      finish({
+        ok: true,
+        committed: {
+          eventId: 'synthetic-event',
+          sessionId: view.sessionId,
+          analysisId: view.analysisId,
+          referenceRevision: 1,
+          revision: 1,
+        },
+      }),
+    );
     expect(screen.getByLabelText('Review text')).toHaveValue('');
     expect(screen.getByText('Review saved.')).toBeInTheDocument();
   });
@@ -82,6 +93,7 @@ describe('isolated human review UI (no auth/API integration)', () => {
     fireEvent.change(screen.getByLabelText('Statement'), { target: { value: 's1' } });
     fireEvent.change(screen.getByLabelText('Review text'), { target: { value: 'Correction' } });
     fireEvent.change(screen.getByLabelText('Explanation'), { target: { value: 'Observed evidence' } });
+    fireEvent.click(screen.getByRole('checkbox'));
     fireEvent.submit(screen.getByRole('form', { name: 'Feedback review' }));
     await waitFor(() => expect(screen.getByRole('alert')).toHaveTextContent('conflict'));
     expect(screen.getByLabelText('Review text')).toHaveValue('Correction');
