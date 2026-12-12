@@ -1,8 +1,11 @@
 import { Card, CardHeader, Field, Select, StatusLabel } from '../../../shared/components';
 import type { LabDataState } from '../api/useBenchmarkData';
+import { comparisonRows, studyStatus } from '../model/comparison';
 import { groupLabel, groupRuns, modelEntries, type ComparisonGroup } from '../model/groups';
 import { directionText, type StudyDefinition } from '../model/studies';
 import { DataStatePanel, NoResultsPanel } from './DataStatePanel';
+import { FindingsPanel } from './FindingsPanel';
+import { MetricChart } from './MetricChart';
 import { StudyContext } from './StudyContext';
 
 interface StudyPanelProps {
@@ -13,16 +16,12 @@ interface StudyPanelProps {
   onSelectGroup: (key: string) => void;
 }
 
-export function studyStatus(study: StudyDefinition, data: LabDataState): string {
-  if (data.kind !== 'ready') return 'Status not yet verified';
-  return data.runs.some((run) => run.task_id === study.id) ? 'Results published' : 'No published results';
-}
-
 export function StudyPanel({ study, data, onRetry, selectedGroupKey, onSelectGroup }: StudyPanelProps) {
   const groups: ComparisonGroup[] = data.kind === 'ready' ? groupRuns(data.runs, study.id) : [];
   const group = groups.find((g) => g.key === selectedGroupKey) ?? groups[0] ?? null;
   const entries = modelEntries(group, study);
   const metric = study.primaryMetric;
+  const rows = comparisonRows(entries, study, metric);
   const headingId = `lab-${study.id}-comparison`;
 
   return (
@@ -68,29 +67,15 @@ export function StudyPanel({ study, data, onRetry, selectedGroupKey, onSelectGro
               description="Results appear here only after a run is completed, checked and approved for publication."
             />
           ) : (
-            <ul className="rv-lab-models">
-              {entries.map((entry) => (
-                <li key={entry.model.id}>
-                  {entry.model.name} · {entry.run ? 'Result published' : 'No published result'}
-                </li>
-              ))}
-            </ul>
+            <MetricChart
+              rows={rows}
+              metric={metric}
+              title={`${study.shortName}: ${metric.label} by model, ${directionText(metric).toLowerCase()}`}
+            />
           )}
         </Card>
 
-        <Card as="aside" tone="muted" className="rv-lab-main__side" aria-labelledby={`${headingId}-about`}>
-          <CardHeader titleId={`${headingId}-about`} title="About this comparison" headingLevel={3} />
-          <dl className="rv-lab-facts">
-            <div>
-              <dt>Models</dt>
-              <dd>{study.models.map((m) => m.name).join(' · ')}</dd>
-            </div>
-            <div>
-              <dt>Evaluation</dt>
-              <dd>{study.protocol}</dd>
-            </div>
-          </dl>
-        </Card>
+        <FindingsPanel study={study} rows={rows} hasResults={data.kind === 'ready' && group !== null} />
       </div>
     </div>
   );
