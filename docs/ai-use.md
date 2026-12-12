@@ -132,3 +132,20 @@ are labelled presentation doubles, not experiment evidence. Shared contracts and
 real acceptance blocked. No external message, push/merge, collection or Phase 08.
 Responsible member Loh Su Ting must verify/explain and confirm lecturer AI policy;
 no signature/approval implied. See docs/replay/P4_PHASE07_VERIFICATION.md.
+
+## P4 Phase 09 — review domain and audit, 12 December 2026
+
+ChatGPT/Codex assisted inspection of actual missing P1 auth/domain DB prerequisites
+and reuse/hardening of pure P4 review planner. Private v2 analysis/reference binding,
+client identity-field rejection, immutable full-history checks, current-authorisation
+before idempotency, supersedes and effective state, UUID/UTC plan helper and filtered
+pseudonymous read projection. Implementation/tests 41fbb45. Synthetic contexts only;
+no public endpoint, fake repository, production persistence or shared schema freeze.
+39 new cases, 55 review tests passed; full 188 backend, 86 frontend, 9 cross-module,
+9 ML passed; 2 live smoke skipped. Lint/format/types/build/schema/fixtures passed.
+No test failure; refined an existing incomplete-history expected error and added a
+true stale-command case. Competing-plan test explicitly demonstrates missing atomic
+DB protection, not successful concurrency. Actual SQL restart/rollback/deletion and
+A7 blocked on P1. Handoff prepared locally; no message, collection, push/merge or
+Phase 10. Responsible member Loh Su Ting must verify/explain work and confirm actual
+lecturer policy; no personal verification/signature implied. See Phase 09 handoff.

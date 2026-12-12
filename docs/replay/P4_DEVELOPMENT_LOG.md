@@ -266,6 +266,24 @@ states and partial screenshots recorded. See `P4_PHASE07_VERIFICATION.md` and
 P1 auth/session and final acceptance remain blocked; no approvals, push/merge,
 external handoff, human data or Phase 08 execution claimed.
 
+### Phase 09 review backend and audit
+
+Start `b006602`; implementation/tests `41fbb45`. Actual P1 audit: CurrentActorDep
+still comment-only, no session/review route or domain tables; only infrastructure
+migration exists. Reused planner, private v2 binding requested/stored analysis and
+reference, strict client-field rejection, full immutable history/version checks,
+current-authorisation-before-retry, latest valid supersedes and server UTC/UUID plan
+helper. Added assigned-supervisor/own-permitted-trainee audit projection omitting
+internal identity/key/fingerprint fields. No live service, repository or migration.
+39 new cases; 55 review tests passed. Full 188 backend, 86 frontend, 9 cross-module,
+9 ML passes; 2 live skips; lint/format/types/build/schema/fixtures passed. Existing
+revision/history error expectation refined with a separate true stale-command case.
+Competing pure plans intentionally show transaction race remains P1 responsibility.
+No actual review SQL persistence/restart/concurrency/rollback/deletion/A7 claimed.
+Details: `P4_PHASE09_VERIFICATION.md`; raw `evidence/P4_PHASE09_RECHECK.txt`.
+Auth/DTO/visibility/concealment/schema/DB/deletion remain blocked; handoff local only.
+No public route, frontend change, push/merge, human data or Phase 10 execution.
+
 ### Shared owner decisions (still pending; unchanged)
 
 D-01 angle/reference producer; D-02 feature/pause/source-ref shapes; D-03 received

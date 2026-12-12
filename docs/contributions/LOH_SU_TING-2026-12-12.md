@@ -166,3 +166,18 @@ no invented P3 fuzzy or real-session evidence. Shared adapter/source refs/geomet
 and final A1/A4/A7 remain blocked. See docs/replay/P4_PHASE07_VERIFICATION.md. No
 push/merge, external handoff, human collection or Phase 08. AI-assisted work requires
 Loh Su Ting's personal verification and actual lecturer-policy confirmation.
+
+## Phase 09 review backend and audit
+
+Start b006602; implementation/tests 41fbb45. Verified CurrentActorDep and review/session
+tables/routes absent. Reused pure planner with private v2 binding, forged-field and
+history validation, immutable effective review state, retry/access ordering and
+supersedes; server UUID/UTC plan helper and assigned/own-permitted audit projection.
+39 new cases; 55 review passes. Full 188 backend, 86 frontend, 9 cross-module and
+9 ML passed, 2 live smoke skipped; lint/format/types/build/schema/fixtures passed.
+Updated incomplete-history error expectation and separately tested stale command.
+Competing plans show why P1 transaction still needed. No real review persistence,
+restart/rollback/race/deletion or final A7 evidence. No shared schema, auth, router,
+migration, frontend, human collection, push/merge or Phase 10. P1 handoff local only.
+Details: docs/replay/P4_PHASE09_VERIFICATION.md. AI-assisted work requires Loh Su
+Ting's personal understanding/verification and actual lecturer-policy confirmation.
