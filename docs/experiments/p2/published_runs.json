@@ -1,0 +1,4 @@
+{
+  "_comment": "Allowlist index read by backend/app/benchmark (P2). Lists docs/experiments/<folder> names whose aggregate evidence the benchmark API may serve. A folder is added only in a reviewed commit, after `python ml/scripts/p2_evaluate.py validate` passes and its permission_id is GRANTED in permissions.json. Empty: no real run has been published (12 Dec 2026).",
+  "runs": []
+}

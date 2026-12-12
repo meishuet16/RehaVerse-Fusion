@@ -1,0 +1,4 @@
+{
+  "_comment": "P2 publication permission registry. A run's aggregate evidence may be published under docs/experiments/ only if its manifest permission_id appears here with status GRANTED for the same dataset, backed by evidence recorded in DATA_ACCESS_AND_PROVENANCE.md. Empty: no dataset permission has been verified (12 Dec 2026).",
+  "records": []
+}

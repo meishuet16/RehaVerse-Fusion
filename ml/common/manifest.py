@@ -22,6 +22,7 @@ TASKS = frozenset(
         "UIPRMD_M07_RULE_COMPARISON",
         "PILOT_VARIATION",
         "WATCH_FUSION",
+        "SYNTHETIC_DEV",  # development-only smoke runs; must be is_synthetic
     }
 )
 STATUSES = frozenset({"PLANNED", "RUNNING", "COMPLETED", "FAILED", "NOT_RUN"})
@@ -75,6 +76,8 @@ class RunManifest:
             raise ManifestError(f"unknown task_id {self.task_id!r}")
         if self.status not in STATUSES:
             raise ManifestError(f"unknown status {self.status!r}")
+        if self.task_id == "SYNTHETIC_DEV" and not self.is_synthetic:
+            raise ManifestError("SYNTHETIC_DEV runs must be marked is_synthetic")
         if not isinstance(self.seed, int):
             raise ManifestError("seed must be an integer")
         if self.metrics and self.status != "COMPLETED":

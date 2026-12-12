@@ -2,7 +2,9 @@
 # Heavy dependencies are kept separate from the web backend.
 # Install CPU-only PyTorch unless a GPU is genuinely needed:
 #   pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
-# Versions recorded 12 Dec 2026; NOT yet installed or verified together — P2 to confirm and pin.
+# Pins installed together and verified on 12 Dec 2026 (P2): Python 3.14.3, Windows 10 x64,
+# CPU-only torch 2.15.0+cpu, via scripts/env_smoke.py (imports + tiny Ridge fit + Conv1d forward)
+# and the lightweight pytest suite. Not yet verified on Python 3.13 (the CI version) or macOS/Linux.
 numpy==2.5.5
 scipy==1.18.1
 pandas==3.1.2

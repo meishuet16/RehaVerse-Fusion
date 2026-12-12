@@ -1,0 +1,6 @@
+{
+  "_comment": "Baseline runner configuration (P2, Phase 02). Grids are fixed in models/feature_models.py. No metrics are computed or published by the runner; Phase 04 computes aggregate evidence from saved out-of-fold predictions.",
+  "kimore": { "models": ["train_fold_mean", "ridge"], "model_seed": 0 },
+  "uiprmd": { "models": ["majority_class", "logreg"], "model_seed": 0 },
+  "synthetic": { "models": ["majority_class", "logreg"], "model_seed": 0 }
+}
