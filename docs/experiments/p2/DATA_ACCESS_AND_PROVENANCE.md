@@ -1,0 +1,70 @@
+# P2 data access and provenance record
+
+Owner: P2 (Lee Mei Shuet). Scope: offline benchmark datasets only. This published record
+holds no participant identifiers, per-recording scores or file inventories; the local
+inventory written by `ml/scripts/data_inventory.py` stays under the git-ignored `ml/data/`.
+
+| Field | Value |
+|---|---|
+| Record created | 12 Dec 2026 (Phase 00) |
+| Branch / base | `feat/p2-ml-research` from `origin/main` `411c60821d54d3ffe7b725eccd7043d79fac869c` |
+| Active task | `KIMORE_CTS_REGRESSION`: **selected, data access pending** |
+| Fallback task | `UIPRMD_M07_BINARY`: **evaluated, data access pending** |
+| Data downloaded | **None.** No archive, checksum or file structure has been verified locally. |
+
+## 1. Primary: KIMORE (`KIMORE_CTS_REGRESSION`)
+
+| Field | Status |
+|---|---|
+| Official reference | Capecci et al., IEEE TNSRE 27(7), 2019, doi:10.1109/TNSRE.2019.2923060 |
+| Official distribution | Università Politecnica delle Marche VRAI project page `https://vrai.dii.univpm.it/node/204704`, which secondary search results say links to a university SharePoint folder |
+| Reachability, 12 Dec 2026 | Project page **unreachable**: connection refused from the fetch tool and a 21 s connect timeout from `curl` on this machine. Open-access paper copy on core.ac.uk returned **HTTP 403**. |
+| Terms of use / licence | **Not verified.** Search snippets describe the dataset as free and public; that is not licence evidence and has not been relied on. |
+| Permission status | **PENDING**: terms not read from an official source |
+| Archive version / checksum | Unknown, nothing downloaded |
+| Files needed (to confirm against the real archive) | Exercise 1 Kinect v2 skeleton joint-position (and optionally orientation) files per recording, plus the clinical-assessment file holding cTS for Exercise 1. RGB and depth are **not** needed and will not be downloaded. |
+| Not yet verified | Usable subject count (the 78 recruited is not assumed usable), folder layout, joint order, units, frame rate, score range and semantics, and whether the score join is one-to-one with skeleton recordings |
+
+## 2. Fallback: UI-PRMD raw m07 (`UIPRMD_M07_BINARY`)
+
+| Field | Status |
+|---|---|
+| Official reference | Vakanski et al., *Data* 3(1):2, 2018, doi:10.3390/data3010002 (read via PMC5773117) |
+| Official distribution | University of Idaho page `https://webpages.uidaho.edu/ui-prmd/` |
+| Reachability, 12 Dec 2026 | **Unavailable**: both `webpages.` and `www.webpages.` hosts return HTTP 301 to `https://www.uidaho.edu/404.htm` |
+| Terms of use / licence | **Not verified.** Secondary sources name ODC PDDL v1.0 for the data. The paper's CC BY licence covers the article, not necessarily the data. |
+| Permission status | **PENDING** |
+| Facts read from the paper (Sec. 2–3) | 10 healthy subjects (s01–s10). m07 = standing shoulder abduction. Kinect: 22 joints, positions in mm, angles in degrees (YXZ Euler), 30 Hz. Vicon: 39 markers, 100 Hz. Full-length files are named `mXX_sYY_positions/angles`; segmented files add `_eZZ`; incorrect files sit in "Incorrect Movements" with the suffix `_inc`. Incorrect episodes were performed "arbitrarily in a suboptimal manner" by healthy subjects. |
+| Constraints for this task | Use the raw (non-pre-aligned) m07 files with subject identity from the file names. Labels are correct vs suboptimal. Evaluation is subject-wise. Classification metrics only, never mixed with cTS regression. |
+
+## 3. Decision
+
+- `KIMORE_CTS_REGRESSION` stays the selected primary task. The switch to the fallback is
+  **not** made, because KIMORE is blocked by host reachability rather than by a confirmed
+  refusal or an unusable label linkage.
+- Both official distributions are unavailable as of 12 Dec 2026, so per the P2 contract no
+  data were obtained. Until access is established, later phases build only interfaces
+  tested on **synthetic** inputs, labelled `is_synthetic: true`, with no official layouts
+  invented.
+- Unofficial mirrors (Kaggle, GitHub re-uploads, processed aggregates) were **not** used.
+  Using one would need an explicit decision by P2, with the licence and provenance of that
+  copy recorded here.
+- MM-Fit is not a substitute. No new patient data will be collected.
+
+## 4. Re-attempt procedure
+
+1. Open the official page from a network that can reach it. Record the terms text and the
+   date in this file and set the permission status.
+2. Download only the skeleton and clinical-label (KIMORE) or raw m07 (UI-PRMD) archives into
+   `ml/data/raw/kimore/` or `ml/data/raw/uiprmd/`.
+3. Run `python scripts/data_inventory.py --dataset kimore` (or `uiprmd`) from `ml/`. It
+   writes SHA-256 checksums and the file tree to `ml/data/inventory/` (ignored). Copy
+   **only** the archive names, sizes and checksums into this record.
+4. Confirm the linkage between labels and recordings before any modelling phase relies on it.
+
+## 5. Limitations
+
+KIMORE skeletons come from Kinect v2 and m07 from a lab setting with healthy subjects. Neither
+transfers to webcam users of the application, and no model trained on them is connected to
+user sessions (`Analysis.learned_result` stays null). Results are research benchmarks, not
+clinical assessments.
