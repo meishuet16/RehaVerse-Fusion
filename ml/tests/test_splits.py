@@ -115,3 +115,23 @@ def test_summary_is_aggregate_only():
     assert "subj0" not in text and "s00_r" not in text
     assert sum(f["test_recordings"] for f in summary["folds"].values()) == len(records)
     assert all(f["test_class_counts"] == {"0": 4, "1": 4} for f in summary["folds"].values())
+
+
+def test_rehash_cannot_hide_reassigned_subjects_or_inner_leakage():
+    from common.splits import split_hash
+
+    records = _records()
+    manifest = _manifest(records, seed=3103)
+    for fold in manifest["folds"].values():
+        assert len(fold["validation_subjects"]) == 2
+        assert not set(fold["validation_subjects"]) & set(fold["test_subjects"])
+    bad = copy.deepcopy(manifest)
+    bad["folds"]["fold0"]["validation_subjects"] = bad["folds"]["fold0"]["test_subjects"]
+    bad["split_hash"] = split_hash(bad)
+    with pytest.raises(SplitLeakageError):
+        _validate(bad, records)
+    folds = manifest["folds"]
+    folds["fold0"], folds["fold1"] = folds["fold1"], folds["fold0"]
+    manifest["split_hash"] = split_hash(manifest)
+    with pytest.raises(SplitLeakageError):
+        _validate(manifest, records)

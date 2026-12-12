@@ -327,7 +327,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--data-root", help="dataset root (overrides REHAVERSE_ML_DATA_ROOT and ml/data)")
     p.add_argument("--split-manifest", help="frozen split manifest JSON")
     p.add_argument("--config", help="CNN config (default configs/cnn_v1.json)")
-    p.add_argument("--dataset-config", help="dataset config (default configs/datasets_v1.json)")
+    p.add_argument("--dataset-config", help="dataset config (default configs/datasets_v2.json)")
     p.add_argument("--artifact-root", help="run output root (default ml/artifacts, git-ignored)")
     p.add_argument("--permission-id", help="permission/licence record id; required for real data")
     p.add_argument("--seed", type=int, help="override the configured seed (recorded)")

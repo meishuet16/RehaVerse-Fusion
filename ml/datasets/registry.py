@@ -11,7 +11,7 @@ from datasets.base import AccessStatus, DatasetUnavailableError, LabelKind, Load
 from datasets.validation import ValidationResult, ValidationSpec, validate_dataset
 
 ML_ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_CONFIG = ML_ROOT / "configs" / "datasets_v1.json"
+DEFAULT_CONFIG = ML_ROOT / "configs" / "datasets_v2.json"
 DATASET_NAMES = ("kimore", "uiprmd", "synthetic")
 
 

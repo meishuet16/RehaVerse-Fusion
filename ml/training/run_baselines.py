@@ -256,7 +256,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--seed", type=int, help="model seed (default from config)")
     p.add_argument("--artifact-root", help="run output root (default ml/artifacts, git-ignored)")
     p.add_argument("--config", help="runner config (default configs/baselines_v1.json)")
-    p.add_argument("--dataset-config", help="dataset config (default configs/datasets_v1.json)")
+    p.add_argument("--dataset-config", help="dataset config (default configs/datasets_v2.json)")
     p.add_argument("--permission-id", help="permission/licence record id; required for real data")
     p.add_argument("--run-id", help="explicit run id (must not already exist)")
     return p

@@ -10,7 +10,7 @@ Run from ``ml/``::
     python scripts/p2_dataset.py validate --dataset synthetic   # development only
 
 Common options: ``--data-root`` (else REHAVERSE_ML_DATA_ROOT, else ml/data),
-``--config`` (default configs/datasets_v1.json), ``--seed`` (overrides the
+``--config`` (default configs/datasets_v2.json), ``--seed`` (overrides the
 configured split seed; a different seed needs a new split_id).
 
 Exit codes: 0 ok, 2 dataset unavailable / access pending, 3 no eligible
@@ -142,13 +142,13 @@ def cmd_make_folds(args) -> int:
             expected_folds=n_folds,
             required_classes=_required_classes(task),
         )
-    except ValueError as exc:
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
         print(f"split invalid: {exc}", file=sys.stderr)
         return EXIT_SPLIT_INVALID
     out = Path(args.out) if args.out else root / "splits" / f"{split_id}.json"
     if out.exists():
         existing = json.loads(out.read_text(encoding="utf-8"))
-        if existing.get("split_hash") != manifest["split_hash"]:
+        if existing != manifest:
             print(
                 f"refused: frozen split {split_id} already exists with different contents; "
                 "data or settings changed, so create a new split_id and rerun all models",
@@ -157,7 +157,9 @@ def cmd_make_folds(args) -> int:
             return EXIT_SPLIT_INVALID
         print(f"frozen split {split_id} unchanged")
     else:
-        _write_json(out, manifest)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        with out.open("x", encoding="utf-8") as handle:
+            json.dump(manifest, handle, sort_keys=True, indent=2)
         print(f"split manifest written to {out} (local only; lists recording keys)")
     summary = split_summary(manifest, records)
     if args.summary_out:
@@ -176,16 +178,21 @@ def cmd_check_folds(args) -> int:
     task, _, result, code = _validated(args)
     if result is None or code != EXIT_OK:
         return code
-    manifest = json.loads(Path(args.manifest).read_text(encoding="utf-8"))
     try:
+        manifest = json.loads(Path(args.manifest).read_text(encoding="utf-8"))
+        settings = dict(task.settings["split"])
+        if args.seed is not None and args.seed != settings["seed"]:
+            settings.update(seed=args.seed, split_id=f"{settings['split_id']}_seed{args.seed}")
         validate_split_manifest(
             manifest,
             _records(result),
+            expected_settings=settings,
+            expected_dataset=result.spec.dataset,
             dataset_fingerprint=result.fingerprint,
             expected_folds=int(task.settings["split"]["n_folds"]),
             required_classes=_required_classes(task),
         )
-    except ValueError as exc:
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
         print(f"split invalid: {exc}", file=sys.stderr)
         return EXIT_SPLIT_INVALID
     print(f"{manifest['split_id']}: valid, split_hash={manifest['split_hash']}")
@@ -199,7 +206,7 @@ def build_parser() -> argparse.ArgumentParser:
     def common(p: argparse.ArgumentParser, out_required: bool = False) -> None:
         p.add_argument("--dataset", required=True, choices=DATASET_NAMES)
         p.add_argument("--data-root", help="dataset root (overrides REHAVERSE_ML_DATA_ROOT and ml/data)")
-        p.add_argument("--config", help="dataset config JSON (default configs/datasets_v1.json)")
+        p.add_argument("--config", help="dataset config JSON (default configs/datasets_v2.json)")
         p.add_argument("--seed", type=int, help="override the configured seed")
         p.add_argument("--out", required=out_required, help="output path")
 

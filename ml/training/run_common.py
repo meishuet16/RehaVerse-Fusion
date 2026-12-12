@@ -127,7 +127,10 @@ def load_inputs(
     )
     split_note = "frozen manifest"
     if split_path.exists():
-        manifest = json.loads(split_path.read_text(encoding="utf-8"))
+        try:
+            manifest = json.loads(split_path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            return EXIT_SPLIT
     elif is_synthetic_task:
         manifest = build_split_manifest(
             records,
@@ -152,8 +155,10 @@ def load_inputs(
             dataset_fingerprint=result.fingerprint,
             expected_folds=int(split_cfg["n_folds"]),
             required_classes=required,
+            expected_settings=split_cfg,
+            expected_dataset=result.spec.dataset,
         )
-    except ValueError as exc:
+    except (ValueError, TypeError, KeyError, AttributeError) as exc:
         print(f"split invalid: {exc}", file=sys.stderr)
         return EXIT_SPLIT
     return RunInputs(task, root, result, manifest, records, split_note)

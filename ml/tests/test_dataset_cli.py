@@ -69,7 +69,7 @@ def test_uiprmd_make_and_check_folds_and_freeze(tmp_path, capsys):
     args = ["--dataset", "uiprmd", "--data-root", str(tmp_path)]
     summary_out = tmp_path / "split_summary.json"
     assert cli.main(["make-folds", *args, "--summary-out", str(summary_out)]) == 0
-    manifest = tmp_path / "splits" / "uiprmd_m07_subject5fold_v1.json"
+    manifest = tmp_path / "splits" / "uiprmd_m07_subject5fold_v2.json"
     summary = json.loads(summary_out.read_text())
     assert summary["n_folds"] == 5
     assert all(f["test_subjects"] == 2 and f["test_recordings"] == 8 for f in summary["folds"].values())
