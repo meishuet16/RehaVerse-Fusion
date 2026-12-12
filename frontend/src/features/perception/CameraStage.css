@@ -4,19 +4,43 @@
   place-items: center;
   aspect-ratio: 16 / 10;
   overflow: hidden;
+  isolation: isolate;
   border-radius: var(--radius-lg);
   background: radial-gradient(80% 70% at 50% 40%, #1d3a35 0%, #12221f 100%);
   color: #d9ebe6;
 }
+.rv-camera-stage__video,
+.rv-camera-stage__overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.rv-camera-stage__video {
+  display: none;
+  object-fit: cover;
+  transform: scaleX(-1);
+}
+.rv-camera-stage__video.is-active {
+  display: block;
+}
+.rv-camera-stage__overlay {
+  z-index: 1;
+  transform: scaleX(-1);
+  pointer-events: none;
+}
 .rv-camera-stage__guide {
   position: absolute;
+  z-index: 1;
   height: 78%;
   stroke: rgb(159 224 207 / 0.28);
   stroke-width: 1.5;
   stroke-dasharray: 5 6;
+  pointer-events: none;
 }
 .rv-camera-stage__corners {
   position: absolute;
+  z-index: 1;
   inset: 18px;
   --c: rgb(159 224 207 / 0.45);
   background:
@@ -29,9 +53,11 @@
     linear-gradient(var(--c), var(--c)) bottom right / 22px 2px,
     linear-gradient(var(--c), var(--c)) bottom right / 2px 22px;
   background-repeat: no-repeat;
+  pointer-events: none;
 }
 .rv-camera-stage__idle {
   position: relative;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -63,4 +89,72 @@
   margin-top: var(--space-1);
   color: #a9c4bd;
   font-size: var(--text-sm);
+}
+.rv-camera-stage__tracking {
+  position: absolute;
+  z-index: 2;
+  top: 26px;
+  left: 26px;
+  display: grid;
+  gap: 3px;
+  max-width: min(360px, calc(100% - 52px));
+  padding: 10px 13px;
+  border: 1px solid rgb(217 235 230 / 18%);
+  border-radius: var(--radius-md);
+  background: rgb(18 34 31 / 82%);
+  color: #ffffff;
+  font-size: var(--text-sm);
+}
+.rv-camera-stage__tracking span {
+  color: #c6ded7;
+}
+.rv-camera-stage__controls {
+  position: absolute;
+  z-index: 3;
+  right: 24px;
+  bottom: 44px;
+  left: 24px;
+  display: flex;
+  justify-content: center;
+}
+.rv-camera-stage__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 40px;
+  padding: 0 var(--space-4);
+  border: 1px solid rgb(217 235 230 / 30%);
+  border-radius: var(--radius-md);
+  background: #d9ebe6;
+  color: #12221f;
+  font: inherit;
+  font-weight: var(--weight-semibold);
+  cursor: pointer;
+}
+.rv-camera-stage__button:hover:not(:disabled) {
+  background: #ffffff;
+}
+.rv-camera-stage__button:focus-visible {
+  outline: 3px solid #86efcf;
+  outline-offset: 3px;
+}
+.rv-camera-stage__button:disabled {
+  cursor: wait;
+  opacity: 0.75;
+}
+.rv-camera-stage__button svg {
+  width: 16px;
+  height: 16px;
+}
+.rv-camera-stage__privacy {
+  position: absolute;
+  z-index: 2;
+  right: 16px;
+  bottom: 12px;
+  left: 16px;
+  margin: 0;
+  color: #c6ded7;
+  font-size: var(--text-xs);
+  text-align: center;
 }
