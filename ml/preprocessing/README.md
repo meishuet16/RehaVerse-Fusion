@@ -1,5 +1,6 @@
-# ml/preprocessing (P2)
+# prep-v2
 
-Deterministic, versioned transforms (e.g. resampling to 128 steps for the CNN,
-normalisation fitted on **training folds only**). Original samples stay immutable;
-derived data is versioned. Phase 0: empty.
+Linearly interpolate each channel to 128 evenly spaced points spanning the observed
+timestamps, or use uniform intervals only for a documented sample rate. Preserve
+elapsed duration and frame count. Reject non-finite values and gaps over 250 ms.
+Fit channel scaling on inner-training sequences only. No DTW or assumed camera axes.

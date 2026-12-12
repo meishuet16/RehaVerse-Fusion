@@ -3,3 +3,6 @@
  * Public surface consumed by the capture workflow. Keep MediaPipe details internal.
  */
 export { CameraStage } from './CameraStage';
+export { PerceptionResult } from './PerceptionResult';
+export { PERCEPTION_PIPELINE_VERSION } from './MediaPipePoseAdapter';
+export type { CameraStageProps, CameraTrackingState, CaptureFault } from './types';

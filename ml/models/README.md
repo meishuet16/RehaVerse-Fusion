@@ -1,7 +1,5 @@
-# ml/models (P2)
+# Offline estimators
 
-- Training-fold mean baseline / majority baseline
-- Ridge Regression / feature-based classifier
-- 1D CNN implemented from scratch in PyTorch (no pretrained weights)
-
-Frozen MOMENT is a stretch option only; fine-tuning is not in scope. Phase 0: empty.
+Use training-fold mean or majority, featmodel-v2 pipelines and cnn-v2.
+See the [model card](../../docs/experiments/p2/MODEL_CARD.md) for fit boundaries,
+loss, architecture and evaluation. No model is loaded by the live application.

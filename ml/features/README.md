@@ -1,5 +1,7 @@
-# ml/features (P2)
+# Offline recording features
 
-Features for Ridge Regression / feature-based classifier baselines. Do not duplicate
-P3's live spatial-feature implementation; import or share a versioned definition.
-Phase 0: empty.
+feat-v2 uses the registered channel order. Each channel supplies minimum, maximum,
+mean, population SD and maximum minus minimum over the original samples.
+Elapsed duration in seconds is last. No label, ID or path enters the vector.
+Only SYNTHETIC channels are registered pending verified real geometry.
+See [data sheet](../../docs/experiments/p2/DATA_SHEET.md).

@@ -8,6 +8,7 @@ requires-python = ">=3.12"
 testpaths = ["tests"]
 pythonpath = ["."]
 addopts = "-ra"
+markers = ["torch: needs the full research environment (requirements.txt, PyTorch CPU)"]
 
 [tool.ruff]
 line-length = 110

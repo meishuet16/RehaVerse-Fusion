@@ -1,0 +1,6 @@
+id,decision,starting_default_ref,owner,actual_choice,rationale_evidence,affected_tests,freeze_date,reviewer,status
+P2-01,Subject folds,03 §6,P2,3103 v2 saved holdout,Reproducible comparisons and tamper detection,test_splits,2026-12-12,pending,IN_PROGRESS
+P2-02,Representation,03 §6,P2,Observed-time summaries and 250 ms gap bound,Unverified angles excluded pending source inspection,test_features and test_preprocessing,2026-12-12,pending,BLOCKED
+P2-03,Selection,03 §6,P2,Ridge three alphas and fixed logistic,No evidence for expanded search or balancing,test_feature_models,2026-12-12,pending,IN_PROGRESS
+P2-04,CNN,03 §6 and user §7,P2,Two blocks Adam explicit L2 and one binary logit,BCE preserves binary semantics and existing logit threshold without two redundant logits,test_cnn,2026-12-12,pending,IN_PROGRESS
+P2-05,Publication,01 §7,P2,Bound aggregate manifest and scalar matrix cells,Keep existing BenchmarkRun fields and reject mixed populations,test_benchmark_security,2026-12-12,pending,IN_PROGRESS

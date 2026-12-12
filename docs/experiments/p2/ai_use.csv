@@ -1,0 +1,3 @@
+tool,purpose,generated_transformed_material,verification_performed,responsible_member,policy_checked,document_included
+OpenAI Codex,P2 implementation and documentation,ML and benchmark code plus tests and P2 evidence drafts,Automated tests and source comparison in VERIFICATION.md and COURSE_EVIDENCE.md,Lee Mei Shuet,Sections 8 and 9 read - separate instructor permission and student review unconfirmed,Repository disclosure only - include in each affected assessed document
+AI-assisted v0.2 package - tool to confirm,Requirements preparation,Source specification and templates,Compared P2 scope with submitted proposal and supplied instructor document,Lee Mei Shuet for P2 verification,Team must confirm originating tool and permission,Pending team disclosure

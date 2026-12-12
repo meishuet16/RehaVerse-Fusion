@@ -1,0 +1,29 @@
+{
+  "version": "crisp-p3-v0.2-default",
+  "thresholds": {
+    "range_deficit_deg": {
+      "value": 15,
+      "unit": "degrees"
+    },
+    "trunk_lean_deg": {
+      "value": 8,
+      "unit": "degrees"
+    },
+    "pause_duration_ms": {
+      "value": 800,
+      "unit": "milliseconds"
+    }
+  },
+  "decision": "count deviations >= threshold: 0 LOW, 1 MEDIUM, 2+ HIGH",
+  "m07": {
+    "version": "crisp-m07-p3-v0.2-default",
+    "inputs": [
+      "range_deficit_deg",
+      "trunk_lean_deg"
+    ],
+    "thresholds": {
+      "range_deficit_deg": 15,
+      "trunk_lean_deg": 8
+    }
+  }
+}
