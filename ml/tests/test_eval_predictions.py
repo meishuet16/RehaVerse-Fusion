@@ -44,7 +44,13 @@ def write_set(root: Path, run: str, model: str, rows, status="COMPLETED", config
     model_dir = run_dir / model
     model_dir.mkdir(parents=True, exist_ok=True)
     (run_dir / "run_config.json").write_text(json.dumps(config or CONFIG))
-    manifest = {"model": model, "run_id": f"{run}/{model}", "status": status, "task_id": "SYNTHETIC_DEV"}
+    manifest = {
+        "is_synthetic": (config or CONFIG)["is_synthetic"],
+        "model": model,
+        "run_id": f"{run}/{model}",
+        "status": status,
+        "task_id": "SYNTHETIC_DEV",
+    }
     (model_dir / "manifest.json").write_text(json.dumps(manifest))
     if rows is not None:
         with (model_dir / "predictions.csv").open("w", newline="") as handle:
@@ -129,3 +135,9 @@ def test_label_set_and_duplicate_models_enforced(tmp_path):
         match_prediction_sets([a, odd], labels=(0, 1))
     with pytest.raises(ComparabilityError, match="only once"):
         match_prediction_sets([a, a])
+
+
+def test_fractional_classes_are_not_truncated(tmp_path):
+    a, b = _pair(tmp_path, rows_b=_rows("cnn1d", [0.25] * 8))
+    with pytest.raises(ComparabilityError, match="label set"):
+        match_prediction_sets([a, load_prediction_set(b)], labels=(0, 1))

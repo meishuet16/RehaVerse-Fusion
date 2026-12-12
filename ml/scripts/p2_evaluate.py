@@ -8,7 +8,7 @@ Run from ``ml/``::
 
 ``--runs`` takes model directories under the artifact root, e.g.
 ``artifacts/<run_id>/ridge artifacts/<run_id>/cnn1d``. Options: ``--n-boot``
-(default 2000), ``--seed`` (default 20261212), ``--registry`` (default
+(default 2000), ``--seed`` (default 3103), ``--registry`` (default
 ``docs/experiments/p2/permissions.json``), ``--test-summary`` (one line).
 
 Exit codes: 0 ok, 3 not comparable / malformed, 5 publication refused

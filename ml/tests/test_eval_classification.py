@@ -83,7 +83,10 @@ def test_per_fold_class_absence_is_explicit():
     y = y.copy()
     y[folds == "fold0"] = 0
     report = evaluate(_matched(y, preds, subjects, folds), n_boot=200)
-    assert report["models"]["cnn1d"]["per_fold"]["fold0"]["absent_classes"] == ["class1"]
+    fold = report["models"]["cnn1d"]["per_fold"]["fold0"]
+    assert fold["absent_classes"] == ["class1"]
+    assert fold["class_metrics"]["class1"]["recall"] is None
+    assert fold["class_metrics"]["class1"]["support"] == 0
 
 
 def test_regression_dispatch_and_worse_model_statement():
@@ -94,5 +97,6 @@ def test_regression_dispatch_and_worse_model_statement():
     preds = {"train_fold_mean": np.full(40, y.mean()), "cnn1d": y + 40.0}
     report = evaluate(_matched(y, preds, subjects, folds, regression=True), n_boot=200)
     assert report["primary_estimand"] == "mae_recording_weighted"
+    assert "did not improve" in report["findings"][1]
     assert "worse than the reference" in report["findings"][0]
     assert report["error_analysis"]["fold_variability"]["cnn1d"]["n_reported_folds"] == 5

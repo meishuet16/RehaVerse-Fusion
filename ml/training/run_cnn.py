@@ -1,4 +1,4 @@
-"""CNN fold runner (``cnn-runner-v1``): same population and frozen folds as the baselines.
+"""CNN fold runner (``cnn-runner-v2``): same population and frozen folds as the baselines.
 
 Run from ``ml/`` (full research environment, PyTorch CPU)::
 
@@ -56,7 +56,7 @@ from training.run_common import (
 )
 from training.sequence_data import resample_all
 
-VERSION = "cnn-runner-v1"
+VERSION = "cnn-runner-v2"
 MODEL = "cnn1d"
 DEFAULT_CONFIG = ML_ROOT / "configs" / "cnn_v2.json"
 

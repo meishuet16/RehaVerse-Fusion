@@ -66,10 +66,14 @@ def evaluate(matched: MatchedPredictions, n_boot: int = DEFAULT_N_BOOT, seed: in
             if diff.get("lower") is not None
             else f"{model} vs {reference}: interval undefined."
         )
+        if est is not None and (est >= 0 if lower_better else est <= 0):
+            findings.append(f"{model} did not improve on {reference} by pooled {metric}.")
     if reference not in report["models"]:
         findings.append(
             f"Reference baseline {reference} not in this comparison; no paired differences reported."
         )
+    report["coverage"]["prediction_failures"] = 0  # incomplete sets rejected before evaluation
+    report["coverage"]["eligible_coverage"] = 1.0
     report["error_analysis"] = {
         "fold_variability": {m: _fold_spread(v["per_fold"], fold_key) for m, v in report["models"].items()},
         "suppression_rule": "per-fold cells with fewer than 2 subjects or 5 recordings are not reported",

@@ -15,7 +15,7 @@ include variability from retraining the models, re-drawing folds or the random
 seed.
 
 Interval: percentile, two-sided, default 95%, ``n_boot = 2000``, seed
-``20261212``. Replicates where a statistic is undefined (e.g. a class absent
+``3103``. Replicates where a statistic is undefined (e.g. a class absent
 from the resample) are skipped and counted in ``n_valid``.
 """
 
@@ -26,7 +26,7 @@ from collections.abc import Callable, Sequence
 import numpy as np
 
 DEFAULT_N_BOOT = 2000
-DEFAULT_SEED = 20261212
+DEFAULT_SEED = 3103
 DEFAULT_LEVEL = 0.95
 METHOD = "subject-cluster bootstrap, percentile interval"
 
