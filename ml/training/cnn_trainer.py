@@ -3,7 +3,7 @@
 For one outer fold, the caller passes **outer-training** recordings and the
 outer-test sequences. Inside:
 
-1. Validation subjects: ``ceil(validation_fraction * n_train_subjects)``
+1. Validation subjects: ``round(validation_fraction * n_train_subjects)``
    subjects (at least 1), drawn with a seeded shuffle from the outer-training
    subjects only. Fewer than 2 training subjects means inner validation is
    infeasible: the fold fails with ``InnerValidationInfeasible`` and the test
@@ -11,7 +11,7 @@ outer-test sequences. Inside:
    sets must both contain each class, otherwise the fold fails explicitly.
 2. The channel scaler (and, for regression, the target scaler) is fitted on
    inner-training recordings only.
-3. AdamW with weight decay, at most ``max_epochs`` epochs. Stops when the
+3. Adam with explicit non-bias L2, at most ``max_epochs`` epochs. Stops when the
    selection metric has not improved for ``patience`` epochs. A non-finite
    training or validation loss aborts the fold.
 4. The best-epoch weights are restored and the outer-test sequences are
@@ -22,7 +22,6 @@ from __future__ import annotations
 
 import copy
 import math
-import random
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -30,6 +29,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
+from common.splits import validation_subjects
 from models.cnn import CNNConfig, TemporalCNN, count_parameters, loss_fn
 from preprocessing.transforms import ChannelScaler
 from training.sequence_data import (
@@ -40,7 +40,7 @@ from training.sequence_data import (
     seed_everything,
 )
 
-TRAINER_VERSION = "cnn-trainer-v1"
+TRAINER_VERSION = "cnn-trainer-v2"
 
 
 class InnerValidationInfeasible(RuntimeError):
@@ -53,29 +53,31 @@ class NonFiniteLoss(RuntimeError):
 
 @dataclass(frozen=True)
 class TrainConfig:
-    widths: tuple[int, ...] = (16, 32, 64)
-    kernel_size: int = 5
-    dropout: float = 0.1
+    widths: tuple[int, ...] = (32, 64)
+    kernels: tuple[int, int] = (5, 3)
     target_length: int = 128
     lr: float = 1e-3
-    weight_decay: float = 1e-3
+    weight_decay: float = 0
+    l2: float = 1e-4
+    min_delta: float = 1e-4
     batch_size: int = 16
     max_epochs: int = 100
-    patience: int = 15
+    patience: int = 10
     validation_fraction: float = 0.2
-    seed: int = 0
+    seed: int = 3103
     device: str = "cpu"
-    version: str = "cnn-v1"
+    version: str = "cnn-v2"
 
     @classmethod
     def from_json(cls, raw: dict) -> TrainConfig:
         arch, opt = raw["architecture"], raw["optimizer"]
-        if opt.get("name") != "AdamW":
-            raise ValueError("cnn-v1 uses AdamW")
+        if opt.get("name") != "Adam":
+            raise ValueError("cnn-v2 uses Adam")
         cfg = cls(
             widths=tuple(arch["widths"]),
-            kernel_size=int(arch["kernel_size"]),
-            dropout=float(arch["dropout"]),
+            kernels=tuple(arch["kernels"]),
+            l2=float(raw["l2"]),
+            min_delta=float(raw["min_delta"]),
             target_length=int(raw["target_length"]),
             lr=float(opt["lr"]),
             weight_decay=float(opt["weight_decay"]),
@@ -91,8 +93,14 @@ class TrainConfig:
         return cfg
 
     def validate(self) -> None:
-        if not (0 < self.lr < 1 and self.weight_decay >= 0):
-            raise ValueError("lr must be in (0, 1) and weight_decay >= 0")
+        if not (
+            0 < self.lr < 1
+            and self.weight_decay == 0
+            and self.l2 == 1e-4
+            and self.min_delta == 1e-4
+            and self.version == "cnn-v2"
+        ):
+            raise ValueError("invalid cnn-v2 regularisation, delta, version or learning rate")
         if not (1 <= self.max_epochs <= 100):
             raise ValueError("max_epochs must be between 1 and 100 (bounded execution)")
         if not (1 <= self.patience <= self.max_epochs) or self.batch_size < 1:
@@ -126,9 +134,15 @@ def choose_validation_subjects(subjects: list[str], fraction: float, seed: int) 
         raise InnerValidationInfeasible(
             f"{len(unique)} training subject(s); cannot hold out validation subjects"
         )
-    n_val = min(len(unique) - 1, max(1, math.ceil(fraction * len(unique))))
-    random.Random(seed).shuffle(unique)
-    return sorted(unique[:n_val])
+    return validation_subjects(unique, seed, fraction)
+
+
+def weight_penalty(model: torch.nn.Module) -> torch.Tensor:
+    return sum(
+        p.square().sum()
+        for name, p in model.named_parameters()
+        if p.requires_grad and not name.endswith("bias")
+    )
 
 
 def _evaluate(model, loader, task, target_scaler, device) -> tuple[float, float]:
@@ -157,12 +171,20 @@ def train_fold(
     config: TrainConfig,
     fold_seed: int,
     checkpoint_path: Path | None = None,
+    held_out: list[str] | None = None,
 ) -> FoldOutput:
     """``x_*``: resampled, unscaled ``(N, T, C)`` sequences from ``training.sequence_data.resample_all``."""
+    config.validate()
     started = time.perf_counter()
     seed_everything(fold_seed)
     device = torch.device(config.device)
-    val_subjects = choose_validation_subjects(list(groups_train), config.validation_fraction, fold_seed)
+    val_subjects = (
+        held_out
+        if held_out is not None
+        else choose_validation_subjects(list(groups_train), config.validation_fraction, fold_seed)
+    )
+    if not set(val_subjects) or not set(val_subjects) < set(groups_train):
+        raise InnerValidationInfeasible("invalid validation subjects")
     val_mask = np.isin(groups_train, val_subjects)
     tr_mask = ~val_mask
     if task == "binary":
@@ -188,10 +210,10 @@ def train_fold(
         dataset(x_train[val_mask], y_train[val_mask]), config.batch_size, False, fold_seed
     )
 
-    model = TemporalCNN(
-        CNNConfig(channels, task, config.target_length, config.widths, config.kernel_size, config.dropout)
-    ).to(device)
-    optimizer = torch.optim.AdamW(model.parameters(), lr=config.lr, weight_decay=config.weight_decay)
+    model = TemporalCNN(CNNConfig(channels, task, config.target_length, config.widths, config.kernels)).to(
+        device
+    )
+    optimizer = torch.optim.Adam(model.parameters(), lr=config.lr, weight_decay=config.weight_decay)
     crit = loss_fn(task)
 
     best_metric, best_epoch, best_state, since_best = math.inf, 0, None, 0
@@ -202,7 +224,7 @@ def train_fold(
         total, count = 0.0, 0
         for xb, yb in train_loader:
             optimizer.zero_grad()
-            loss = crit(model(xb.to(device)), yb.to(device))
+            loss = crit(model(xb.to(device)), yb.to(device)) + config.l2 * weight_penalty(model)
             if not torch.isfinite(loss):
                 raise NonFiniteLoss(f"non-finite training loss at epoch {epoch}")
             loss.backward()
@@ -215,7 +237,7 @@ def train_fold(
         history.append(
             {"epoch": epoch, "train_loss": total / count, "val_loss": val_loss, "val_metric": val_metric}
         )
-        if val_metric < best_metric:
+        if val_metric < best_metric - config.min_delta:
             best_metric, best_epoch, since_best = val_metric, epoch, 0
             best_state = copy.deepcopy(model.state_dict())
             if checkpoint_path is not None:

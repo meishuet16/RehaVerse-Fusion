@@ -58,7 +58,7 @@ from training.sequence_data import resample_all
 
 VERSION = "cnn-runner-v1"
 MODEL = "cnn1d"
-DEFAULT_CONFIG = ML_ROOT / "configs" / "cnn_v1.json"
+DEFAULT_CONFIG = ML_ROOT / "configs" / "cnn_v2.json"
 
 
 def _fold_number(fold: str) -> int:
@@ -66,7 +66,7 @@ def _fold_number(fold: str) -> int:
 
 
 def _identity_matches(previous: dict, current: dict) -> list[str]:
-    keys = ("dataset_fingerprint", "split_hash", "train_config", "seed", "task_id")
+    keys = ("dataset_fingerprint", "split_hash", "train_config", "seed", "task_id", "source_hash")
     current = json.loads(json.dumps(current, default=str))  # same JSON form as the saved config
     return [k for k in keys if previous.get(k) != current.get(k)]
 
@@ -97,6 +97,12 @@ def run(args: argparse.Namespace) -> int:
     identity = code_identity()
     current = {
         "runner": VERSION,
+        "source_hash": identity["ml_source_sha256"],
+        "exclusions": result.counts_by_reason(),
+        "optimizer": "Adam",
+        "loss": "MSE" if is_regression else "BCEWithLogitsLoss",
+        "initialization": "PyTorch default random per fold",
+        "channels": result.spec.expected_channels,
         "task_id": task.settings["task_id"],
         "dataset": result.spec.dataset,
         "dataset_version": result.accepted[0].dataset_version,
@@ -128,6 +134,7 @@ def run(args: argparse.Namespace) -> int:
         if run_dir.exists():
             print(f"refused: run directory already exists ({run_id}); use --resume", file=sys.stderr)
             return EXIT_REFUSED
+        write_json(run_dir / "split.json", manifest)
         channels = result.spec.expected_channels
         write_json(
             run_dir / "run_config.json",
@@ -140,15 +147,14 @@ def run(args: argparse.Namespace) -> int:
                     task_kind,
                     config.target_length,
                     config.widths,
-                    config.kernel_size,
-                    config.dropout,
+                    config.kernels,
                 ).to_dict(),
                 "versions": {
                     "preprocessing": PREP_VERSION,
                     "cnn": cnn.VERSION,
                     "trainer": cnn_trainer.TRAINER_VERSION,
                 },
-                "model_input": f"[batch, {len(channels)}, {config.target_length}] prep-v1 sequences, inner-train scaled",
+                "model_input": f"[batch, {len(channels)}, {config.target_length}] prep-v2 sequences, inner-train scaled",
                 "pretrained_weights": None,
                 "code": identity,
                 "environment": {
@@ -156,6 +162,7 @@ def run(args: argparse.Namespace) -> int:
                     "numpy": np.__version__,
                     "torch": torch.__version__,
                     "device": config.device,
+                    "cpu": platform.machine(),
                     "torch_threads": torch.get_num_threads(),
                     "nondeterminism_note": "deterministic algorithms requested (warn_only); CPU only",
                 },
@@ -200,6 +207,7 @@ def run(args: argparse.Namespace) -> int:
                 task_kind,
                 config,
                 fold_seed,
+                held_out=manifest["folds"][fold]["validation_subjects"],
                 checkpoint_path=fold_dir / "best.pt",
             )
             if set(out.val_subject_keys) & set(groups[test_idx]):
@@ -326,7 +334,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--task", required=True, choices=("kimore", "uiprmd", "synthetic"))
     p.add_argument("--data-root", help="dataset root (overrides REHAVERSE_ML_DATA_ROOT and ml/data)")
     p.add_argument("--split-manifest", help="frozen split manifest JSON")
-    p.add_argument("--config", help="CNN config (default configs/cnn_v1.json)")
+    p.add_argument("--config", help="CNN config (default configs/cnn_v2.json)")
     p.add_argument("--dataset-config", help="dataset config (default configs/datasets_v2.json)")
     p.add_argument("--artifact-root", help="run output root (default ml/artifacts, git-ignored)")
     p.add_argument("--permission-id", help="permission/licence record id; required for real data")
