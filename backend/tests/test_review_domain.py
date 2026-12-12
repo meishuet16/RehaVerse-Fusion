@@ -6,8 +6,23 @@ import pytest
 from app.review.domain import ReviewCommand, ReviewContext, ReviewProblem, effective_reviews, plan_review
 
 NOW = datetime(2026, 12, 12, tzinfo=UTC)
-CONTEXT = ReviewContext("s1", "a1", 1, 0, True, "server-actor", "SUPERVISOR", True, frozenset({"statement1"}))
-COMMAND = ReviewCommand("CORRECT", "statement1", "Corrected description", "Human observation", 0, "key1")
+CONTEXT = ReviewContext(
+    "s1",
+    "a1",
+    1,
+    0,
+    True,
+    "server-actor",
+    "SUPERVISOR",
+    True,
+    frozenset({"statement1"}),
+    "trainee-owner",
+    "s1",
+    1,
+)
+COMMAND = ReviewCommand(
+    "CORRECT", "statement1", "Corrected description", "Human observation", 0, "key1", "a1", 1
+)
 
 
 def plan(context=CONTEXT, command=COMMAND, history=(), event_id="e1"):
@@ -36,7 +51,7 @@ def test_idempotent_append_is_a_plan_not_a_mutation():
         ({"assigned": False}, "DENIED"),
         ({"saved": False}, "SESSION_NOT_SAVED"),
         ({"statement_ids": frozenset()}, "UNKNOWN_STATEMENT"),
-        ({"revision": 1}, "STALE_REVISION"),
+        ({"revision": 1}, "INVALID_HISTORY_REVISION"),
     ],
 )
 def test_denial_and_context_validation(change, code):
@@ -78,7 +93,7 @@ def test_general_notes_dismiss_correction_and_effective_history_are_separate():
     )
     note = plan(
         replace(CONTEXT, revision=2),
-        ReviewCommand("NOTE", None, "General note", "", 2, "key3"),
+        ReviewCommand("NOTE", None, "General note", "", 2, "key3", "a1", 1),
         (first, second),
         "e3",
     )
