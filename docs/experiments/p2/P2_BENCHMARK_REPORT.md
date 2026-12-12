@@ -45,7 +45,7 @@ Both clean CPU runs used generated dev arrays with 12 artificial subject groups,
 | Regression · c86ef60 | Ridge | MAE 14.184 [11.112, 17.842] |
 | Regression · c86ef60 | CNN | MAE 11.054 [8.345, 13.560] |
 | Binary · d39cdf5 | Majority | Macro-F1 0.333 [0.333, 0.333] |
-| Binary · d39cdf5 | Logistic | Macro-F1 0.583 [0.438, 0.708] |
+| Binary · d39cdf5 | Logistic | Macro-F1 0.583 [0.437, 0.708] |
 | Binary · d39cdf5 | CNN | Macro-F1 0.455 [0.357, 0.500] |
 
 SYNTHETIC Ridge exceeded the mean predictor’s error by 3.121 artificial units. The CNN-minus-mean MAE interval crossed zero [−0.269, 0.231]. These outcomes check reporting logic only. The fixtures have no clinical or deployment meaning.
