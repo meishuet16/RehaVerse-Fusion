@@ -10,7 +10,8 @@ from app.perception.config import (
     default_fuzzy_config,
     default_quality_config,
 )
-from app.perception.features import SpatialFeatures, extract_spatial_features
+from app.perception.features import SpatialFeatures, angle_series, extract_spatial_features
+from app.perception.handoff import PreparedPair, prepare_pair
 from app.perception.quality import validate_compatible_pair, validate_sequence
 from app.perception.reasoning import infer_crisp, infer_m07_crisp, infer_m07_fuzzy, infer_priority
 
@@ -24,6 +25,9 @@ __all__ = [
     "default_fuzzy_config",
     "default_quality_config",
     "SpatialFeatures",
+    "angle_series",
+    "PreparedPair",
+    "prepare_pair",
     "extract_spatial_features",
     "infer_crisp",
     "infer_m07_crisp",
