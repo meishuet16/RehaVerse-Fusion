@@ -284,6 +284,28 @@ Details: `P4_PHASE09_VERIFICATION.md`; raw `evidence/P4_PHASE09_RECHECK.txt`.
 Auth/DTO/visibility/concealment/schema/DB/deletion remain blocked; handoff local only.
 No public route, frontend change, push/merge, human data or Phase 10 execution.
 
+### Phase 10 supervisor review UI
+
+Start `2999017`; implementation `272305b`. Extended controlled saved-session queue,
+analysis/reference identity checks and replay through public index. P1 approval panel
+and actual WorkspaceGate unchanged. Review UI validates matching commit receipts,
+preserves retry tokens/drafts, blocks stale submissions, confirms correct/dismiss,
+aborts/ignores stale source responses and clears denied/deleted content. Human audit
+separate from original/source refs; read-only hides writes. Draft persists across
+replay tabs, but no browser storage. Isolated story explicitly simulates outcomes.
+18 new cases; 46 targeted passes. Final full 188 backend, 104 frontend, 9 cross-module,
+9 ML passes; 2 live skips; lint/format/types/build/schema/fixtures/isolation passed.
+Initial validator type annotation fixed; browser narrow queue overflow 409 px fixed
+to document width 360 at 375 px. Actual native keyboard/story/read-only observations
+and partial screenshots saved. One later Overview test timed out (103 pass/1 fail);
+implementation was committed before failure result inspected. Failed transcript
+retained, isolated Overview 4 passed and unchanged default full rerun all passed.
+Root cause unproven; timing sensitivity remains. No false green or rewritten commit.
+Details: `P4_PHASE10_VERIFICATION.md`; raw full checks `evidence/P4_PHASE10_RECHECK.txt`,
+failed run `evidence/P4_PHASE10_FAILED_OVERVIEW.txt`. P1 auth/GET/POST/persistence and
+final A7 blocked. No real save/reload claim, shared DTO freeze, push/merge, external
+handoff, human collection or next-phase execution.
+
 ### Shared owner decisions (still pending; unchanged)
 
 D-01 angle/reference producer; D-02 feature/pause/source-ref shapes; D-03 received

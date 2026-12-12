@@ -181,3 +181,20 @@ restart/rollback/race/deletion or final A7 evidence. No shared schema, auth, rou
 migration, frontend, human collection, push/merge or Phase 10. P1 handoff local only.
 Details: docs/replay/P4_PHASE09_VERIFICATION.md. AI-assisted work requires Loh Su
 Ting's personal understanding/verification and actual lecturer-policy confirmation.
+
+## Phase 10 supervisor review UI
+
+Start 2999017; implementation 272305b. Controlled saved queue/source-revision guards,
+MotionMirror public import, plain-text review confirmation, exact commit receipts,
+idempotency/conflict/refresh lifecycle, stale request abort, denied/deleted clearing
+and source/human audit display implemented. P1 approval panel/gate unchanged. Draft
+survives replay tabs, no browser storage; synthetic story isolated outside app.
+18 new cases, 46 targeted passes. Final full 188 backend, 104 frontend, 9 cross-module,
+9 ML passes, 2 live skips; lint/format/types/build/schema/fixture/isolation passed.
+Type annotation and browser 375 px queue overflow corrected. One Overview timeout
+retained; implementation commit preceded inspecting that failure. Isolated Overview
+4 passed and unchanged default full rerun passed. No false green or root-cause fix
+claimed. Actual partial screenshots demonstrate synthetic UI only; no real saved
+review or A7 completion. API/auth/DTO/persistence blocked. No external handoff,
+push/merge, human collection or next phase. Details: docs/replay/P4_PHASE10_VERIFICATION.md.
+AI-assisted work needs Loh Su Ting's personal verification and lecturer policy check.

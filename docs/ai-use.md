@@ -149,3 +149,22 @@ DB protection, not successful concurrency. Actual SQL restart/rollback/deletion 
 A7 blocked on P1. Handoff prepared locally; no message, collection, push/merge or
 Phase 10. Responsible member Loh Su Ting must verify/explain work and confirm actual
 lecturer policy; no personal verification/signature implied. See Phase 09 handoff.
+
+## P4 Phase 10 — supervisor review UI, 12 December 2026
+
+ChatGPT/Codex assisted extension of P4 controlled queue, metadata/source guards,
+public replay reuse, review receipts/confirmation/retry/conflict/cleanup, immutable
+original/human history display, readonly refresh, tests and isolated synthetic story.
+Implementation 272305b. P1 ReferenceApprovalPanel, WorkspaceGate and shared client/
+auth/schema unchanged; actual backend integration blocked. 18 new cases, 46 targeted
+passes; final 188 backend, 104 frontend, 9 cross-module, 9 ML passes, 2 live skips;
+lint/format/types/build/schema/fixture/isolation passed. Initial type annotation
+corrected. Browser found narrow long-label overflow, fixed and rechecked at 375 px
+(scroll width 360); simulated NOTE/DISMISS, draft/tab and readonly UI verified.
+One Overview timeout occurred after an earlier full pass. Implementation commit was
+created before that failure result was inspected; failure preserved, no history
+rewrite. Isolated Overview 4 passed and default full rerun passed unchanged. Root
+cause not proven; no claim of fixing a P1 defect. Synthetic story identities,
+timestamps, receipts and history are test doubles, never real persistence evidence.
+No actual sign-in, POST, A7 acceptance, human data, push/merge or next phase. Loh Su
+Ting must personally verify/explain and confirm lecturer policy. See Phase 10 handoff.
