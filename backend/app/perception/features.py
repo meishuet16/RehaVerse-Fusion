@@ -35,6 +35,7 @@ class SpatialFeatures:
     attempt_end_ms: float | None
     extractor_version: str
     reason_codes: tuple[str, ...] = ()
+    dominant_side: str | None = None
     uncertainty: str = (
         "Estimated from MediaPipe world landmarks; viewpoint, depth noise, and vertical calibration "
         "may affect values."
@@ -53,11 +54,11 @@ def _vector(a: Sequence[float], b: Sequence[float]) -> tuple[float, float, float
 
 
 def _angle_degrees(first: Sequence[float], second: Sequence[float]) -> float | None:
-    first_norm = math.sqrt(sum(value * value for value in first))
-    second_norm = math.sqrt(sum(value * value for value in second))
-    if first_norm <= 1e-12 or second_norm <= 1e-12:
+    first_norm = math.hypot(*first)
+    second_norm = math.hypot(*second)
+    if not all(math.isfinite(n) and n > 1e-12 for n in (first_norm, second_norm)):
         return None
-    cosine = sum(a * b for a, b in zip(first, second, strict=True)) / (first_norm * second_norm)
+    cosine = sum((a / first_norm) * (b / second_norm) for a, b in zip(first, second, strict=True))
     return math.degrees(math.acos(max(-1.0, min(1.0, cosine))))
 
 
@@ -122,6 +123,30 @@ def _angles_by_side(
                 lean_angles.append(lean)
         usable_indices.append(index)
     return arm_angles, lean_angles, usable_indices
+
+
+def angle_series(
+    sequence: PoseSequence, mask: Sequence[bool], config: FeatureConfig | None = None
+) -> list[dict]:
+    """Keep original frame IDs and timestamps, with null angles for unusable samples."""
+    config = config or default_feature_config()
+    if len(mask) != len(sequence.frames) or sequence.coordinate_space != "WORLD_M":
+        raise ValueError("Expected one mask entry per world-coordinate frame")
+    angles, _, _ = _angles_by_side(sequence, mask, config)
+    lookup = {side: dict(samples) for side, samples in angles.items()}
+    rows = []
+    for i, frame in enumerate(sequence.frames):
+        valid = all(i in samples for samples in lookup.values())
+        rows.append(
+            {
+                "frame_index": frame.frame_index,
+                "t_ms": frame.t_ms,
+                "valid": valid,
+                "angles_deg": {side: samples[i] for side, samples in lookup.items()} if valid else None,
+                "extractor_version": config.version,
+            }
+        )
+    return rows
 
 
 def extract_spatial_features(
@@ -209,8 +234,9 @@ def extract_spatial_features(
         )
 
     range_deficit = max(deficits) if len(deficits) == len(feature_config.active_sides) else None
-    reference_range = max(ref_ranges) if len(ref_ranges) == len(feature_config.active_sides) else None
-    observed_range = max(attempt_ranges) if len(attempt_ranges) == len(feature_config.active_sides) else None
+    dominant = deficits.index(range_deficit) if range_deficit is not None else None
+    reference_range = ref_ranges[dominant] if dominant is not None else None
+    observed_range = attempt_ranges[dominant] if dominant is not None else None
 
     reference_lean = _quantile(ref_lean, 0.95) if feature_config.up_vector is not None else None
     attempt_trunk_lean = _quantile(attempt_lean, 0.95) if feature_config.up_vector is not None else None
@@ -235,4 +261,5 @@ def extract_spatial_features(
         attempt_end_ms=end_ms,
         extractor_version=feature_config.version,
         reason_codes=tuple(sorted(reasons)),
+        dominant_side=feature_config.active_sides[dominant] if dominant is not None else None,
     )

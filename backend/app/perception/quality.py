@@ -10,6 +10,7 @@ from pydantic import ValidationError
 
 from app.contracts.models import ExerciseId, PoseSequence, QualityResult, QualityStatus
 from app.perception.config import QualityConfig, default_quality_config
+from app.perception.features import angle_series
 
 
 def _as_sequence(sequence: PoseSequence | Mapping[str, Any]) -> PoseSequence:
@@ -104,6 +105,11 @@ def validate_sequence(
                 inferred_slots += max(0, expected_slots - 1)
         previous = frame
 
+    if parsed.coordinate_space == "WORLD_M":
+        for i, row in enumerate(angle_series(parsed, mask)):
+            if mask[i] and not row["valid"]:
+                mask[i] = False
+                reasons.add("DEGENERATE_GEOMETRY")
     total_count = len(parsed.frames) + inferred_slots
     usable_count = sum(mask)
     ratio = usable_count / total_count if total_count else None
@@ -113,7 +119,11 @@ def validate_sequence(
         (current - prior for prior, current in zip(valid_times, valid_times[1:], strict=False)),
         default=0.0,
     )
-    if not valid_times and parsed.frames:
+    if valid_times:
+        largest_gap_ms = max(
+            largest_gap_ms, valid_times[0] - parsed.frames[0].t_ms, parsed.frames[-1].t_ms - valid_times[-1]
+        )
+    elif parsed.frames:
         largest_gap_ms = parsed.frames[-1].t_ms - parsed.frames[0].t_ms
 
     if largest_gap_ms > quality_config.maximum_unobserved_gap_ms:

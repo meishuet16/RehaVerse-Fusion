@@ -9,6 +9,8 @@ export interface CameraStageProps {
   idleDescription?: string;
   /** Supply P1's stream/controller to reuse the one capture stream. */
   cameraStream?: MediaStream | null;
+  /** Revision of the approved capture profile selected by the session controller. */
+  framingProtocolRevision?: string;
   /** Optional P1-owned camera acquisition; called only after the user starts tracking. */
   requestCameraStream?: () => Promise<MediaStream>;
   /** Called with local pose landmarks; frames are never persisted by this component. */

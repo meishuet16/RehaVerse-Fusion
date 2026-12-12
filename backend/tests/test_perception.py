@@ -50,12 +50,13 @@ def _repetition(max_angle: int) -> list[float]:
 
 
 def test_quality_gate_counts_explicit_missing_slots_and_accepts_exact_boundary() -> None:
-    sequence = _pose_sequence([0.0] * 100, invalid_indices=set(range(80, 100)))
+    # Distribute missing frames so the independent 250 ms gap limit is respected.
+    sequence = _pose_sequence([0.0] * 100, invalid_indices=set(range(4, 100, 5)))
     result = validate_sequence(sequence, ExerciseId.FORWARD_ARM_RAISE)
     assert result.total_count == 100
     assert result.usable_count == 80
     assert result.usable_ratio == 0.8
-    assert result.valid_mask == [True] * 80 + [False] * 20
+    assert result.valid_mask == [True, True, True, True, False] * 20
     assert result.status is QualityStatus.ASSESSABLE
 
     rejected = _pose_sequence([0.0] * 61, invalid_indices=set(range(45, 61)))
