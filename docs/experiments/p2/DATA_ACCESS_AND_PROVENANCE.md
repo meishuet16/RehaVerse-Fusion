@@ -104,3 +104,19 @@ A synthetic smoke run (`training/run_baselines.py --task synthetic`, 12 syntheti
 48 recordings, 5 subject folds) completed with 48/48 out-of-fold predictions for
 `majority_class` and `logreg`. This is a software check only. No metrics were computed or
 published.
+
+## 8. Phase 03 status (12 Dec 2026): scratch CNN implemented, no real run
+
+`cnn-v1` and the fold runner are implemented. **No real CNN run was executed:** the data are
+unavailable, and both real tasks are refused while permission is pending (exit 5).
+
+Synthetic smoke run (`training/run_cnn.py --task synthetic`, prespecified `cnn_v1.json`, CPU,
+torch 2.15.0+cpu, 4 threads, about 20 s wall time):
+
+- all 5 folds `COMPLETED` with 48/48 out-of-fold predictions;
+- 13,937 parameters (12 synthetic channels);
+- 2 validation subjects per fold;
+- best epoch / epochs run: 32/47, 100/100, 41/56, 29/44, 5/20.
+
+This only shows the pipeline executes end to end on random data. It says nothing about
+performance, and no metrics were computed.
