@@ -68,3 +68,27 @@ KIMORE skeletons come from Kinect v2 and m07 from a lab setting with healthy sub
 transfers to webcam users of the application, and no model trained on them is connected to
 user sessions (`Analysis.learned_result` stays null). Results are research benchmarks, not
 clinical assessments.
+
+## 6. Phase 01 status (12 Dec 2026): dataset engineering on fixtures only
+
+No real data were available, so **no actual inventory, counts, exclusions or folds exist yet**.
+Everything below was implemented and tested on synthetic, development-only inputs.
+
+| Component | State |
+|---|---|
+| Research recording type | `ml/datasets/base.py`: time × channel float64, original length and units, pseudonymous subject key; separate from the webcam `PoseSequence` contract |
+| UI-PRMD adapter | `ml/datasets/uiprmd.py`: segmented Kinect m07 positions, following the paper's naming, delimiter, 22 joints, mm and 30 Hz. **Unconfirmed against official files.** The three components per joint are named `c0..c2`, not assumed to be x/y/z. |
+| KIMORE adapter | `ml/datasets/kimore.py`: `ACCESS_PENDING`, with no file parser. The layout-independent cTS join (`ml/datasets/targets.py`) is implemented and tested. The Exercise 1 source token (`Es1`) still needs confirming. |
+| Inclusion policy | `inclusion-v1` (`ml/datasets/validation.py`). No imputation, and duplicates exclude every copy. `min_frames` is an engineering bound (`ml/configs/datasets_v1.json`). |
+| Folds | `ml/common/splits.py`: 5 subject-grouped outer folds, seed `20261212`. Split IDs are `kimore_ex1_subject5fold_v1` and `uiprmd_m07_subject5fold_v1`. Manifests stay local; a split is frozen once written. |
+| CLI | `ml/scripts/p2_dataset.py` with `validate`, `inventory`, `publish-summary`, `make-folds` and `check-folds` |
+
+Actual command results on this machine (data root `ml/data`, empty):
+
+- `validate --dataset kimore` exits **2** with `ACCESS_PENDING`.
+- `validate --dataset uiprmd` exits **2** with `NOT_FOUND` (no files).
+
+UI-PRMD fold feasibility: the paper reports 10 subjects, which gives 2 subjects per fold
+across 5 folds. Each subject has both correct and suboptimal episodes, so every fold should
+contain both classes. This is checked automatically by `make-folds` and has not been verified
+on real files.

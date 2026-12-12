@@ -62,3 +62,28 @@ def test_synthetic_is_flagged_and_cannot_be_published_under_docs(tmp_path, capsy
     assert cli.main(["publish-summary", "--dataset", "synthetic", "--out", str(docs_out)]) == cli.EXIT_REFUSED
     assert not docs_out.exists()
     assert "synthetic" in capsys.readouterr().err
+
+
+def test_uiprmd_make_and_check_folds_and_freeze(tmp_path, capsys):
+    raw = synthetic.write_uiprmd_tree(tmp_path / "raw" / "uiprmd", subjects=10, episodes=2, frames=12)
+    args = ["--dataset", "uiprmd", "--data-root", str(tmp_path)]
+    summary_out = tmp_path / "split_summary.json"
+    assert cli.main(["make-folds", *args, "--summary-out", str(summary_out)]) == 0
+    manifest = tmp_path / "splits" / "uiprmd_m07_subject5fold_v1.json"
+    summary = json.loads(summary_out.read_text())
+    assert summary["n_folds"] == 5
+    assert all(f["test_subjects"] == 2 and f["test_recordings"] == 8 for f in summary["folds"].values())
+    assert cli.main(["check-folds", *args, "--manifest", str(manifest)]) == 0
+    assert cli.main(["make-folds", *args]) == 0  # unchanged frozen split is accepted
+
+    # changing the data changes the fingerprint: old split rejected, overwrite refused
+    (raw / "Segmented Movements" / "Kinect" / "Positions" / "m07_s01_e01_positions.txt").unlink()
+    assert cli.main(["check-folds", *args, "--manifest", str(manifest)]) == cli.EXIT_SPLIT_INVALID
+    assert cli.main(["make-folds", *args]) == cli.EXIT_SPLIT_INVALID
+    assert "new split_id" in capsys.readouterr().err
+
+
+def test_too_few_subjects_for_five_folds(tmp_path):
+    synthetic.write_uiprmd_tree(tmp_path / "raw" / "uiprmd", subjects=3, episodes=1, frames=12)
+    code = cli.main(["make-folds", "--dataset", "uiprmd", "--data-root", str(tmp_path)])
+    assert code == cli.EXIT_SPLIT_INVALID
