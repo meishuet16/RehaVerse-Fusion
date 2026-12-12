@@ -88,6 +88,7 @@ def test_bundle_is_valid_aggregate_only_and_validates(tmp_path):
     text = "".join(p.read_text() for p in (docs / "run1__logreg").iterdir())
     assert "uiprmd-000000000001" not in text and "r1," not in text
     manifest = json.loads((docs / "run1__logreg" / "manifest.json").read_text())
+    assert manifest["metrics"]["confusion_11"] == 10
     assert manifest["status"] == "COMPLETED" and manifest["metrics"]["macro_f1"] == pytest.approx(1.0)
     # republishing identical content is a no-op; changed content is refused
     assert write_bundle(bundles, docs) == []
@@ -160,3 +161,16 @@ def test_repository_registry_is_empty_and_docs_validate():
     registry = json.loads((cli.DEFAULT_REGISTRY).read_text())
     assert registry["records"] == []
     assert all(not errors for errors in validate_published(cli.DOCS_EXPERIMENTS).values())
+
+
+def test_local_diagnostics_never_copied_to_publication(tmp_path):
+    from evaluation.analysis import restricted_diagnostics
+
+    matched = _matched(_fixture(tmp_path))
+    report = evaluate(matched, n_boot=100)
+    report["restricted_local_only"] = restricted_diagnostics(matched)
+    assert len(report["restricted_local_only"]["logreg"]["per_subject"]) == 10
+    bundle = build_bundle(matched, report, "cmd", "test")
+    assert "per_subject" not in json.dumps(bundle)
+    with pytest.raises(PublicationError):
+        write_bundle({"../outside": next(iter(bundle.values()))}, tmp_path)

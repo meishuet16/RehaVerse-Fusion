@@ -26,7 +26,7 @@ from pathlib import Path
 ML_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ML_ROOT))
 
-from evaluation.analysis import LABELS, evaluate
+from evaluation.analysis import LABELS, evaluate, restricted_diagnostics
 from evaluation.bootstrap import DEFAULT_N_BOOT, DEFAULT_SEED
 from evaluation.predictions import ComparabilityError, load_prediction_set, match_prediction_sets
 from evaluation.publish import (
@@ -72,6 +72,11 @@ def cmd_evaluate(args) -> int:
         / "evaluations"
         / f"{matched.split_id}__{datetime.now(UTC):%Y%m%dT%H%M%SZ}.json"
     )
+    if out.resolve().is_relative_to(DOCS_EXPERIMENTS.parent.resolve()) or out.exists():
+        print("refused: evaluation must be local and new", file=sys.stderr)
+        return EXIT_REFUSED
+    if out.resolve().is_relative_to((ML_ROOT / "artifacts").resolve()):
+        report["restricted_local_only"] = restricted_diagnostics(matched)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(report, indent=2, sort_keys=True, default=str) + "\n", encoding="utf-8")
     if matched.is_synthetic:

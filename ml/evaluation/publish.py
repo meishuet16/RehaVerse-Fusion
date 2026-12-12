@@ -1,4 +1,4 @@
-"""Aggregate evidence publication and validation (``publish-v1``). Fail-closed.
+"""Aggregate evidence publication and validation (``publish-v2``). Fail-closed.
 
 A comparison is **eligible** for ``docs/experiments/`` only if:
 
@@ -26,6 +26,7 @@ are never overwritten with different content.
 from __future__ import annotations
 
 import csv
+import hashlib
 import io
 import json
 import math
@@ -36,7 +37,7 @@ from pathlib import Path
 from common.manifest import ManifestError, RunManifest
 from evaluation.predictions import MatchedPredictions
 
-VERSION = "publish-v1"
+VERSION = "publish-v2"
 REQUIRED_FILES = (
     "manifest.json",
     "metrics.csv",
@@ -59,7 +60,19 @@ def load_registry(path: Path) -> dict[str, dict]:
         records = raw["records"]
     except (OSError, json.JSONDecodeError, KeyError, TypeError) as exc:
         raise PublicationError("permission registry missing or malformed") from exc
-    return {r["permission_id"]: r for r in records if isinstance(r, dict) and "permission_id" in r}
+    if not isinstance(records, list):
+        raise PublicationError("invalid permission records")
+    grants = {}
+    for r in records:
+        if (
+            not isinstance(r, dict)
+            or not isinstance(r.get("permission_id"), str)
+            or not r["permission_id"]
+            or r["permission_id"] in grants
+        ):
+            raise PublicationError("ambiguous permission")
+        grants[r["permission_id"]] = r
+    return grants
 
 
 def eligibility(matched: MatchedPredictions, registry: dict[str, dict]) -> list[str]:
@@ -95,6 +108,9 @@ def _flat_metrics(model_report: dict, regression: bool) -> dict[str, float]:
             out["mae_subject_weighted"] = float(model_report["mae_subject_weighted"])
     else:
         add("macro_f1", model_report["macro_f1"])
+        for i, row in enumerate(model_report["confusion_matrix"]["counts"]):
+            for j, count in enumerate(row):
+                out[f"confusion_{i}{j}"] = count
         for name, ci in model_report["recall"].items():
             add(f"recall_{name}", ci)
     return out
@@ -148,6 +164,9 @@ def build_bundle(matched: MatchedPredictions, report: dict, eval_command: str, t
             writer.writerow([name, repr(value), report["bootstrap"]["n_boot"], report["bootstrap"]["seed"]])
         evidence = {
             "publish_version": VERSION,
+            "manifest_sha256": hashlib.sha256(
+                json.dumps(manifest.__dict__, sort_keys=True).encode()
+            ).hexdigest(),
             "evaluation_version": report["version"],
             "published_utc": published,
             "task_id": matched.task_id,
@@ -204,7 +223,15 @@ def _scan(bundles: dict, matched: MatchedPredictions) -> None:
 def write_bundle(bundles: dict, root: Path) -> list[Path]:
     written = []
     for folder, files in bundles.items():
+        if (
+            not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9._-]{0,199}", folder)
+            or ".." in folder
+            or set(files) != set(REQUIRED_FILES)
+        ):
+            raise PublicationError("invalid evidence bundle path")
         target = root / folder
+        if target.is_symlink() or target.is_junction():
+            raise PublicationError("invalid evidence folder")
         if target.exists():
             existing = {p.name: p.read_text(encoding="utf-8") for p in target.iterdir() if p.is_file()}
             stable = {k: v for k, v in files.items() if k not in {"evidence.json"}}
