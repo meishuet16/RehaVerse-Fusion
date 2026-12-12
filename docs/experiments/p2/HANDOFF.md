@@ -1,0 +1,69 @@
+# P2 integration handoff · issue #1
+
+These are proposed integration steps. No owner acceptance or approval has been recorded.
+
+## P1 · API and shell
+
+Keep /research as registered in navigation.ts and AppRoutes.tsx. Confirm that choice at
+contract freeze. /benchmark is the API namespace and an alternative page suggestion.
+P1 adds the following to backend/app/api/router.py alongside the existing routers.
+
+```python
+from app.benchmark import router as benchmark
+
+api_router.include_router(benchmark.router)
+```
+
+Then replace the temporary central-404 assertion in the P2 benchmark security test with
+a successful empty-list check in coordination with P2. Use existing pinned dependencies,
+no ML import, training trigger or migration. Agree evaluator access before any protected release.
+
+| GET under /api/v1 | Expected after registration |
+|---|---|
+| /benchmark/runs | 200 with data array and request_id. Current authorised list is empty. |
+| /benchmark/runs/unknown/logreg | 404 NOT_FOUND with request_id |
+| /benchmark/runs/{run_id} | 200 with data containing the matching BenchmarkRun only |
+| Either endpoint with invalid registry or inconsistent populations | 503 BENCHMARK_EVIDENCE_UNAVAILABLE |
+
+The real app currently returns 404 until mounted. Research Lab distinguishes unavailable,
+loading, network failure, invalid evidence, ready-empty and verified runs. Excluded records
+produce no charts. Review the [reader and examples](../../../backend/app/benchmark/README.md).
+The unchanged aggregate contract carries task, dataset and version, split ID, run ID,
+model, commit, seed, metrics, coverage sentence, status, relative evidence reference and limitations.
+CI suffixes are _ci_lower and _ci_upper. confusion_ij counts actual i predicted j.
+No raw participant data, unrestricted notes or local paths. The review-controlled allowlist
+and grant registry remain the trust boundary. The digest detects mismatches, not authorship.
+
+Proposed change pending P1 and affected owners: an optional aggregate detail resource for
+run date, model version, validated hyperparameters, hardware, training duration and
+per-epoch aggregate validation curves. P2 produces and Research Lab consumes it.
+No dates inferred from folder names and no curves inferred from final metrics.
+
+## P3 · A3 dependency BLOCKED
+
+Use UIPRMD_M07_RULE_COMPARISON, distinct from UIPRMD_M07_BINARY. See DATA_SHEET.md.
+There is no verified loader, usable count, joint profile, real fold file or split hash yet.
+Do not use parser fixtures as a release. After verification, inventory and freeze raw m07
+via REPRODUCTION.md. Share the permitted local uiprmd_m07_subject5fold_v2 manifest,
+SHA-256 split_hash and dataset fingerprint through controlled storage, never via Git.
+Expected labels 0 correct and 1 suboptimal require file confirmation. No specific error type.
+Use inclusion-v2 eligibility. The prep-v2 interpolation and feat-v2 summary schema serve ML.
+Use original raw positions for P3 geometry, not scaled CNN sequences.
+
+Both methods need the same training-subject representative correct repetition, raw positions,
+arm range and absolute lean definitions, eligible outer folds and tuning budget. Select thresholds
+and reference only on training participants, freeze before testing. Pause excluded. Medium
+or high is flagged. Return aggregate task, version, fingerprint, split hash, method/config IDs,
+commit, seed, availability, exclusions, attempted and assessed counts, false flags / correct,
+misses / suboptimal by fold and overall. Unavailable denominators stay null.
+P3 interprets the comparison. See GATES.md for pilot and Watch coordination.
+
+## P4 · demo and QA
+
+Show the two study tabs and explain why access is pending. Demonstrate empty or unavailable
+states honestly. Never display fixture outcomes as real performance. No permitted real
+comparison, failure example or chart-ready values exist. Future reviewed folders contain
+metrics.csv (metric, value, n_boot, seed), manifest.json and evidence.json. Join by run ID,
+version and split, compare identical eligible populations only. Cite the matching commit and
+discuss a permitted failure with its denominator. Reproduce using REPRODUCTION.md.
+The synthetic omission and negative-result tests are engineering examples only.
