@@ -150,3 +150,16 @@ def test_bound_matrix_version_and_privacy(tmp_path):
     m["metrics"]["confusion_00"] = 2
     write_run(tmp_path, m)
     assert repo.list_runs() == []
+
+
+def test_inconsistent_population_is_never_compared(tmp_path):
+    from benchmark_fixtures import evidence_for
+
+    second = uiprmd_manifest("another/cnn1d")
+    folders = [
+        write_run(tmp_path, uiprmd_manifest()),
+        write_run(tmp_path, second, evidence_for(second, split_hash="c" * 64)),
+    ]
+    write_index(tmp_path, folders)
+    with pytest.raises(EvidenceUnavailableError):
+        BenchmarkRepository(tmp_path).list_runs()

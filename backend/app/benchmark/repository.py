@@ -108,6 +108,8 @@ class PublishedRun:
     metrics: dict[str, float]
     coverage: Coverage
     limitations: tuple[str, ...]
+    dataset_fingerprint: str
+    split_hash: str
 
 
 def _inside(root: Path, *parts: str) -> Path:
@@ -322,15 +324,28 @@ class BenchmarkRepository:
             or version.lower() in ("unverified", "unknown")
         ):
             raise RecordRejected("invalid_metadata")
-        if any(
-            re.search(
-                r"(?i)(?:kimore|uiprmd)-[0-9a-f]{12}|[/\\@]|\b(?:subject|participant|cts)\s*[:=#]", line
-            )
-            for line in limitations
-        ):
+        # Only the publisher's fixed text is public. Never echo arbitrary notes.
+        approved = {
+            "Research benchmark on a public dataset; not a clinical assessment, diagnosis or webcam result.",
+            "Intervals: subject-cluster bootstrap over fixed out-of-fold predictions; "
+            "retraining variability not included.",
+            f"Dataset version: {version}; format verified as recorded in DATA_ACCESS_AND_PROVENANCE.md.",
+        }
+        if not set(limitations) <= approved:
             raise RecordRejected("unsafe_limitations")
+        fingerprint = _str(evidence, "dataset_fingerprint")
+        split_hash = _str(evidence, "split_hash")
+        if not all(re.fullmatch("[a-f0-9]{64}", h) for h in (fingerprint, split_hash)):
+            raise RecordRejected("invalid_data_identity")
+        if any(
+            re.search(r"(?i)(kimore|uiprmd)-[a-f0-9]{12}|m07_s[0-9]{2}", field)
+            for field in (version, split_id, run_id)
+        ):
+            raise RecordRejected("private_identifier")
         return PublishedRun(
             folder=folder,
+            dataset_fingerprint=fingerprint,
+            split_hash=split_hash,
             run_id=run_id,
             task_id=task_id,
             dataset=dataset,
@@ -364,6 +379,12 @@ class BenchmarkRepository:
             if n > 1:
                 logger.warning("benchmark_record_rejected", extra={"reason": "duplicate_run_id", "count": n})
         unique = [r for r in loaded if counts[r.run_id] == 1]
+        groups = {}
+        for run in unique:
+            key = (run.task_id, run.dataset_version, run.split_id)
+            identity = (run.dataset_fingerprint, run.split_hash, run.coverage)
+            if groups.setdefault(key, identity) != identity:
+                raise EvidenceUnavailableError("inconsistent comparison population")
         return sorted(unique, key=lambda r: (r.task_id, r.run_id))
 
     def get_run(self, run_id: str) -> PublishedRun | None:

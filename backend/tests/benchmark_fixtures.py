@@ -13,8 +13,10 @@ from pathlib import Path
 from typing import Any
 
 TEST_PERMISSION = "TEST-ONLY-PERMISSION"
-TEST_VERSION = "TEST-FIXTURE-NOT-REAL"
-TEST_LIMITATION = "TEST FIXTURE ONLY: fabricated values for automated tests; not a result."
+TEST_VERSION = "SYNTHETIC-TEST-FIXTURE"
+TEST_LIMITATION = (
+    "Research benchmark on a public dataset; not a clinical assessment, diagnosis or webcam result."
+)
 
 
 def uiprmd_manifest(run_id: str = "uiprmd_test_run/logreg", **overrides: Any) -> dict[str, Any]:
@@ -65,6 +67,8 @@ def kimore_manifest(run_id: str = "kimore_test_run/ridge", **overrides: Any) -> 
 
 def evidence_for(manifest: dict[str, Any], **overrides: Any) -> dict[str, Any]:
     evidence: dict[str, Any] = {
+        "dataset_fingerprint": "a" * 64,
+        "split_hash": "b" * 64,
         "publish_version": "publish-v2",
         "evaluation_version": "regmetrics-v1" if manifest.get("dataset") == "KIMORE" else "clsmetrics-v1",
         "manifest_sha256": hashlib.sha256(json.dumps(manifest, sort_keys=True).encode()).hexdigest(),
