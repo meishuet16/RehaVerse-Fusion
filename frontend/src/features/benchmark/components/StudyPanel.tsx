@@ -4,6 +4,7 @@ import { comparisonRows, studyStatus } from '../model/comparison';
 import { groupLabel, groupRuns, modelEntries, type ComparisonGroup } from '../model/groups';
 import { directionText, type StudyDefinition } from '../model/studies';
 import { DataStatePanel, NoResultsPanel } from './DataStatePanel';
+import { ExperimentExplorer } from './ExperimentExplorer';
 import { FindingsPanel } from './FindingsPanel';
 import { MetricChart } from './MetricChart';
 import { StudyContext } from './StudyContext';
@@ -77,6 +78,14 @@ export function StudyPanel({ study, data, onRetry, selectedGroupKey, onSelectGro
 
         <FindingsPanel study={study} rows={rows} hasResults={data.kind === 'ready' && group !== null} />
       </div>
+
+      {data.kind === 'ready' && groups.length > 0 && (
+        <ExperimentExplorer
+          study={study}
+          runs={data.runs.filter((run) => run.task_id === study.id)}
+          groups={groups}
+        />
+      )}
     </div>
   );
 }
