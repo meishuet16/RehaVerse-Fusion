@@ -7,6 +7,7 @@ TEST-ONLY, and nothing is a real result or is written to ``docs/``.
 
 from __future__ import annotations
 
+import hashlib
 import json
 from pathlib import Path
 from typing import Any
@@ -64,6 +65,9 @@ def kimore_manifest(run_id: str = "kimore_test_run/ridge", **overrides: Any) -> 
 
 def evidence_for(manifest: dict[str, Any], **overrides: Any) -> dict[str, Any]:
     evidence: dict[str, Any] = {
+        "publish_version": "publish-v2",
+        "evaluation_version": "regmetrics-v1" if manifest.get("dataset") == "KIMORE" else "clsmetrics-v1",
+        "manifest_sha256": hashlib.sha256(json.dumps(manifest, sort_keys=True).encode()).hexdigest(),
         "task_id": manifest.get("task_id"),
         "split_id": manifest.get("split_id"),
         "coverage": {"n_recordings": 40, "n_subjects": 10, "n_folds": 5},

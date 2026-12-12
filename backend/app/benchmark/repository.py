@@ -28,6 +28,7 @@ No ML libraries are imported here: the checks are plain Python.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import logging
 import math
@@ -52,6 +53,7 @@ COMMIT = re.compile(r"^[0-9a-f]{7,40}$")
 
 # Task -> dataset, and the metric names ml/evaluation/publish.py writes for it.
 TASK_DATASET = {"KIMORE_CTS_REGRESSION": "KIMORE", "UIPRMD_M07_BINARY": "UIPRMD"}
+MATRIX = {"confusion_00", "confusion_01", "confusion_10", "confusion_11"}
 _CI = ("", "_lower", "_upper")
 TASK_METRICS: dict[str, dict[str, frozenset[str]]] = {
     "KIMORE_CTS_REGRESSION": {
@@ -67,6 +69,7 @@ TASK_METRICS: dict[str, dict[str, frozenset[str]]] = {
         "allowed": frozenset(
             [f"macro_f1{s}" for s in _CI]
             + [f"recall_correct{s}" for s in _CI]
+            + sorted(MATRIX)
             + [f"recall_suboptimal{s}" for s in _CI]
         ),
     },
@@ -124,6 +127,13 @@ def _inside(root: Path, *parts: str) -> Path:
 
 
 def _read_json(root: Path, *parts: str) -> Any:
+    try:
+        return _load_json(root, *parts)
+    except (OSError, RecursionError, ValueError) as exc:
+        raise RecordRejected("unreadable") from exc
+
+
+def _load_json(root: Path, *parts: str) -> Any:
     path = _inside(root, *parts)
     if not path.is_file():
         raise RecordRejected("missing_file")
@@ -160,7 +170,12 @@ def _metrics(task_id: str, raw: Any) -> dict[str, float]:
         raise RecordRejected("metric_not_valid_for_task")
     metrics: dict[str, float] = {}
     for name, value in raw.items():
-        if isinstance(value, bool) or not isinstance(value, int | float) or not math.isfinite(value):
+        if (
+            isinstance(value, bool)
+            or not isinstance(value, int | float)
+            or abs(value) > 1e308
+            or not math.isfinite(value)
+        ):
             raise RecordRejected("non_finite_metric")
         metrics[name] = float(value)
     for base in {n.removesuffix("_lower").removesuffix("_upper") for n in names}:
@@ -170,7 +185,9 @@ def _metrics(task_id: str, raw: Any) -> dict[str, float]:
         if lo is not None and hi is not None:
             if lo > hi or (base in metrics and not lo <= metrics[base] <= hi):
                 raise RecordRejected("inconsistent_interval")
-    if task_id == "UIPRMD_M07_BINARY" and any(not 0.0 <= v <= 1.0 for v in metrics.values()):
+    if task_id == "UIPRMD_M07_BINARY" and any(
+        not 0.0 <= v <= 1.0 for k, v in metrics.items() if k not in MATRIX
+    ):
         raise RecordRejected("metric_out_of_range")
     if task_id == "KIMORE_CTS_REGRESSION" and any(
         metrics[n] < 0 for n in metrics if n.startswith(("mae", "rmse"))
@@ -186,7 +203,7 @@ class BenchmarkRepository:
         self.root = Path(evidence_root)
 
     def _root(self) -> Path:
-        if self.root.is_symlink() or not self.root.is_dir():
+        if self.root.is_symlink() or self.root.is_junction() or not self.root.is_dir():
             raise EvidenceUnavailableError("evidence root unavailable")
         return self.root.resolve()
 
@@ -208,14 +225,24 @@ class BenchmarkRepository:
         records = raw.get("records") if isinstance(raw, dict) else None
         if not isinstance(records, list):
             raise EvidenceUnavailableError("registry malformed")
-        return {
-            r["permission_id"]: r
-            for r in records
-            if isinstance(r, dict) and isinstance(r.get("permission_id"), str)
-        }
+        registry = {}
+        for entry in records:
+            if not isinstance(entry, dict):
+                raise EvidenceUnavailableError("registry malformed")
+            pid = entry.get("permission_id")
+            if (
+                not isinstance(pid, str)
+                or not pid.strip()
+                or pid in registry
+                or entry.get("status") not in ("GRANTED", "PENDING", "DENIED", "REVOKED")
+                or entry.get("dataset") not in TASK_DATASET.values()
+            ):
+                raise EvidenceUnavailableError("registry ambiguous")
+            registry[pid] = entry
+        return registry
 
     def _load(self, root: Path, folder: str, registry: dict[str, dict]) -> PublishedRun:
-        if not SAFE_NAME.match(folder) or ".." in folder:
+        if not SAFE_NAME.fullmatch(folder) or ".." in folder:
             raise RecordRejected("unsafe_folder_name")
         if folder.split("__", 1)[0] == "p2" or folder == "p2":
             raise RecordRejected("reserved_folder")
@@ -225,7 +252,7 @@ class BenchmarkRepository:
             raise RecordRejected("malformed_record")
 
         run_id = _str(manifest, "run_id")
-        if not SAFE_RUN_ID.match(run_id) or ".." in run_id or run_id.replace("/", "__") != folder:
+        if not SAFE_RUN_ID.fullmatch(run_id) or ".." in run_id or run_id.replace("/", "__") != folder:
             raise RecordRejected("run_id_folder_mismatch")
         if manifest.get("status") != "COMPLETED":
             raise RecordRejected("not_completed")
@@ -237,11 +264,11 @@ class BenchmarkRepository:
         dataset = _str(manifest, "dataset")
         if TASK_DATASET[task_id] != dataset:
             raise RecordRejected("task_dataset_mismatch")
-        permission = registry.get(manifest.get("permission_id"))  # type: ignore[arg-type]
+        permission = registry.get(_str(manifest, "permission_id"))
         if not permission or permission.get("status") != "GRANTED" or permission.get("dataset") != dataset:
             raise RecordRejected("permission_not_granted")
         commit = _str(manifest, "commit")
-        if not COMMIT.match(commit):
+        if not COMMIT.fullmatch(commit):
             raise RecordRejected("invalid_commit")
         seed = manifest.get("seed")
         if isinstance(seed, bool) or not isinstance(seed, int):
@@ -266,6 +293,42 @@ class BenchmarkRepository:
         )
         if coverage.n_subjects > coverage.n_recordings or coverage.n_folds > coverage.n_subjects:
             raise RecordRejected("inconsistent_coverage")
+        metrics = _metrics(task_id, manifest.get("metrics"))
+        if MATRIX.intersection(metrics):
+            if (
+                not MATRIX <= metrics.keys()
+                or any(metrics[k] < 0 or not metrics[k].is_integer() for k in MATRIX)
+                or sum(metrics[k] for k in MATRIX) != coverage.n_recordings
+            ):
+                raise RecordRejected("invalid_confusion")
+        expected = "regmetrics-v1" if dataset == "KIMORE" else "clsmetrics-v1"
+        digest = hashlib.sha256(json.dumps(manifest, sort_keys=True).encode()).hexdigest()
+        if (
+            evidence.get("publish_version") != "publish-v2"
+            or evidence.get("evaluation_version") != expected
+            or evidence.get("manifest_sha256") != digest
+        ):
+            raise RecordRejected("invalid_evidence_version_or_digest")
+        allowed = (
+            {"ridge", "train_fold_mean", "cnn1d"}
+            if dataset == "KIMORE"
+            else {"logreg", "majority_class", "cnn1d"}
+        )
+        version = _str(manifest, "dataset_version")
+        if (
+            _str(manifest, "model") not in allowed
+            or not SAFE_NAME.fullmatch(version)
+            or not SAFE_NAME.fullmatch(split_id)
+            or version.lower() in ("unverified", "unknown")
+        ):
+            raise RecordRejected("invalid_metadata")
+        if any(
+            re.search(
+                r"(?i)(?:kimore|uiprmd)-[0-9a-f]{12}|[/\\@]|\b(?:subject|participant|cts)\s*[:=#]", line
+            )
+            for line in limitations
+        ):
+            raise RecordRejected("unsafe_limitations")
         return PublishedRun(
             folder=folder,
             run_id=run_id,
@@ -277,7 +340,7 @@ class BenchmarkRepository:
             commit=commit,
             seed=seed,
             status="COMPLETED",
-            metrics=_metrics(task_id, manifest.get("metrics")),
+            metrics=metrics,
             coverage=coverage,
             limitations=tuple(limitations),
         )
