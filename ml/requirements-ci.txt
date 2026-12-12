@@ -1,5 +1,7 @@
 # Lightweight dependencies for CI and quick local checks (no PyTorch, no datasets).
-# NumPy is needed by the dataset interfaces, validation and split tests (Phase 01);
-# pinned to the version verified in the full research environment.
+# NumPy: dataset interfaces, validation and split tests (Phase 01).
+# scikit-learn (pulls SciPy): leakage tests of the feature-model pipelines (Phase 02).
+# Pinned to the versions verified together in the full research environment.
 numpy==2.5.5
+scikit-learn==1.10.0
 pytest==9.2.0
