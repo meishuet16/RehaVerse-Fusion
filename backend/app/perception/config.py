@@ -22,7 +22,7 @@ def _read_config(name: str) -> dict[str, object]:
 
 @dataclass(frozen=True)
 class QualityConfig:
-    version: str = "quality-p3-v0.2-draft"
+    version: str = "quality-p3-v0.3-draft"
     nominal_fps: float = 30.0
     minimum_visibility: float = 0.5
     minimum_presence: float = 0.5
