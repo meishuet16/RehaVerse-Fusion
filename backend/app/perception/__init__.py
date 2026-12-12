@@ -1,1 +1,34 @@
-"""Landmark validation, quality gate, features, Mamdani and crisp rules. Owner: P3."""
+"""P3 perception services (pure functions; orchestrated by P1)."""
+
+from app.perception.config import (
+    CrispConfig,
+    FeatureConfig,
+    FuzzyConfig,
+    QualityConfig,
+    default_crisp_config,
+    default_feature_config,
+    default_fuzzy_config,
+    default_quality_config,
+)
+from app.perception.features import SpatialFeatures, extract_spatial_features
+from app.perception.quality import validate_compatible_pair, validate_sequence
+from app.perception.reasoning import infer_crisp, infer_m07_crisp, infer_m07_fuzzy, infer_priority
+
+__all__ = [
+    "CrispConfig",
+    "FeatureConfig",
+    "FuzzyConfig",
+    "QualityConfig",
+    "default_crisp_config",
+    "default_feature_config",
+    "default_fuzzy_config",
+    "default_quality_config",
+    "SpatialFeatures",
+    "extract_spatial_features",
+    "infer_crisp",
+    "infer_m07_crisp",
+    "infer_m07_fuzzy",
+    "infer_priority",
+    "validate_compatible_pair",
+    "validate_sequence",
+]
