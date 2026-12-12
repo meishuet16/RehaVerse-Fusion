@@ -1,0 +1,371 @@
+
+> rehaverse-fusion-frontend@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 C:/Users/SCSM11/Documents/UTM used/Y3S1/Y3S1 Cognitive Computing/Project/RehaVerse-Fusion/frontend
+
+ ❯ tests/overview.test.tsx (4 tests | 1 failed) 2423ms
+   ❯ Overview page (4)
+     × lists the two supported exercises from the API 1412ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/overview.test.tsx > Overview page > lists the two supported exercises from the API
+TestingLibraryElementError: Unable to find role="heading" and name "Forward Arm Raise"
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="rv-shell"
+    >
+      <a
+        class="rv-skip-link"
+        href="#main-content"
+      >
+        Skip to content
+      </a>
+      <aside
+        aria-label="Application"
+        class="rv-sidebar"
+      >
+        <div
+          class="rv-sidebar__brand"
+        >
+          <a
+            aria-label="RehaVerse Fusion — Overview"
+            class="rv-brand"
+            data-discover="true"
+            href="/"
+          >
+            <svg
+              aria-hidden="true"
+              height="34"
+              viewBox="0 0 32 32"
+              width="34"
+            >
+              <rect
+                fill="#0e7869"
+                height="32"
+                rx="9"
+                width="32"
+              />
+              <rect
+                fill="url(#rv-mark-sheen)"
+                height="32"
+                rx="9"
+                width="32"
+              />
+              <defs>
+                <lineargradient
+                  gradientUnits="userSpaceOnUse"
+                  id="rv-mark-sheen"
+                  x1="0"
+                  x2="0"
+                  y1="0"
+                  y2="32"
+                >
+                  <stop
+                    stop-color="#ffffff"
+                    stop-opacity="0.14"
+                  />
+                  <stop
+                    offset="1"
+                    stop-color="#ffffff"
+                    stop-opacity="0"
+                  />
+                </lineargradient>
+              </defs>
+              <g
+                fill="none"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M16 14.6c-2.6-.6-4.6-2.4-5.8-5.2"
+                  stroke="#ffffff"
+                  stroke-width="2.2"
+                />
+                <path
+                  d="M16 14.6c2.6-.6 4.6-2.4 5.8-5.2"
+                  stroke="#9fe0cf"
+                  stroke-dasharray="0.1 3.4"
+                  stroke-width="2.2"
+                />
+                <path
+                  d="M16 13v8.2M16 21.2l-3.4 5M16 21.2l3.4 5"
+                  stroke="#ffffff"
+                  stroke-width="2.2"
+                />
+              </g>
+              <circle
+                cx="16"
+                cy="9"
+                fill="#ffffff"
+                r="2.6"
+              />
+            </svg>
+            <span
+              class="rv-brand__text"
+            >
+              <span
+                class="rv-brand__name"
+              >
+                RehaVerse
+              </span>
+              <span
+                class="rv-brand__sub"
+              >
+                Fusion
+              </span>
+            </span>
+          </a>
+        </div>
+        <nav
+          aria-label="Main"
+          class="rv-nav"
+        >
+          <div
+            class="rv-nav__group"
+          >
+            <p
+              class="rv-nav__group-label"
+              id="nav-group-practice"
+            >
+              Practice
+            </p>
+            <ul
+              aria-labelledby="nav-group-practice"
+              class="rv-nav__list"
+            >
+              <li>
+                <a
+                  aria-current="page"
+                  class="rv-nav__link rv-nav__link--active"
+                  data-discover="true"
+                  href="/"
+                >
+                  <svg
+                    aria-hidden="true"
+                    class="lucide lucide-house lucide-home rv-nav__icon"
+                    fill="none"
+                    height="24"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                    width="24"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"
+                    />
+                    <path
+                      d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"
+                    />
+                  </svg>
+                  <span
+                    class="rv-nav__label"
+                  >
+                    Overview
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="rv-nav__link"
+                  data-discover="true"
+                  href="/exercises"
+                >
+         ...
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="rv-shell"
+    >
+      <a
+        class="rv-skip-link"
+        href="#main-content"
+      >
+        Skip to content
+      </a>
+      <aside
+        aria-label="Application"
+        class="rv-sidebar"
+      >
+        <div
+          class="rv-sidebar__brand"
+        >
+          <a
+            aria-label="RehaVerse Fusion — Overview"
+            class="rv-brand"
+            data-discover="true"
+            href="/"
+          >
+            <svg
+              aria-hidden="true"
+              height="34"
+              viewBox="0 0 32 32"
+              width="34"
+            >
+              <rect
+                fill="#0e7869"
+                height="32"
+                rx="9"
+                width="32"
+              />
+              <rect
+                fill="url(#rv-mark-sheen)"
+                height="32"
+                rx="9"
+                width="32"
+              />
+              <defs>
+                <lineargradient
+                  gradientUnits="userSpaceOnUse"
+                  id="rv-mark-sheen"
+                  x1="0"
+                  x2="0"
+                  y1="0"
+                  y2="32"
+                >
+                  <stop
+                    stop-color="#ffffff"
+                    stop-opacity="0.14"
+                  />
+                  <stop
+                    offset="1"
+                    stop-color="#ffffff"
+                    stop-opacity="0"
+                  />
+                </lineargradient>
+              </defs>
+              <g
+                fill="none"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M16 14.6c-2.6-.6-4.6-2.4-5.8-5.2"
+                  stroke="#ffffff"
+                  stroke-width="2.2"
+                />
+                <path
+                  d="M16 14.6c2.6-.6 4.6-2.4 5.8-5.2"
+                  stroke="#9fe0cf"
+                  stroke-dasharray="0.1 3.4"
+                  stroke-width="2.2"
+                />
+                <path
+                  d="M16 13v8.2M16 21.2l-3.4 5M16 21.2l3.4 5"
+                  stroke="#ffffff"
+                  stroke-width="2.2"
+                />
+              </g>
+              <circle
+                cx="16"
+                cy="9"
+                fill="#ffffff"
+                r="2.6"
+              />
+            </svg>
+            <span
+              class="rv-brand__text"
+            >
+              <span
+                class="rv-brand__name"
+              >
+                RehaVerse
+              </span>
+              <span
+                class="rv-brand__sub"
+              >
+                Fusion
+              </span>
+            </span>
+          </a>
+        </div>
+        <nav
+          aria-label="Main"
+          class="rv-nav"
+        >
+          <div
+            class="rv-nav__group"
+          >
+            <p
+              class="rv-nav__group-label"
+              id="nav-group-practice"
+            >
+              Practice
+            </p>
+            <ul
+              aria-labelledby="nav-group-practice"
+              class="rv-nav__list"
+            >
+              <li>
+                <a
+                  aria-current="page"
+                  class="rv-nav__link rv-nav__link--active"
+                  data-discover="true"
+                  href="/"
+                >
+                  <svg
+                    aria-hidden="true"
+                    class="lucide lucide-house lucide-home rv-nav__icon"
+                    fill="none"
+                    height="24"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                    width="24"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"
+                    />
+                    <path
+                      d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"
+                    />
+                  </svg>
+                  <span
+                    class="rv-nav__label"
+                  >
+                    Overview
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="rv-nav__link"
+                  data-discover="true"
+                  href="/exercises"
+                >
+         ...
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/overview.test.tsx:10:25
+      8|     const fetchMock = mockFetchJson(exercisesPayload);
+      9|     renderAt('/');
+     10|     expect(await screen.findByRole('heading', { name: 'Forward Arm Rai…
+       |                         ^
+     11|     expect(screen.getByRole('heading', { name: 'Shoulder Abduction' })…
+     12|     expect(fetchMock).toHaveBeenCalledWith('/api/v1/exercises', expect…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 23 passed (24)
+      Tests  1 failed | 187 passed (188)
+   Start at  03:42:19
+   Duration  17.45s (environment 55%, tests 25%, setup 11%, import 7%, transform 1%, worker 1%)
+
+Environment  jsdom was created 24 times · 86.73s total, 55% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+

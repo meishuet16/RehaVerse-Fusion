@@ -407,3 +407,12 @@ DB,camera,A1/A4/A7 acceptance or owner approval claimed. Detailed scope/commands
 failures/capture limitations in P4_PHASE10_2_VERIFICATION.md. P1/P3 blockers unchanged;
 Design contribution prepared for group review. AI use requires Loh Su Ting personal
 verification/explanation and course-policy confirmation. No push/merge/next phase.
+
+## Continued P4 development —13 December2026
+
+Codex assisted main synchronization0276f6b, actual provisional P3/P4 adapter c859fc4,
+robustness cfe51d2 and supplied evidence presentation69b311f. Synthetic results,
+negative noise/slow-motion findings, baseline environment/format failures and owner
+blockers are recorded in P4_CONTINUED_INTEGRATION.md. No other-owner production
+edits, clinical claims, real-camera/auth/DB acceptance, push/merge-to-main or3D.
+Loh Su Ting must verify/explain work and confirm permitted lecturer AI use.

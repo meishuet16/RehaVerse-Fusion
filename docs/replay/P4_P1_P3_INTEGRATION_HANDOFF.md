@@ -76,3 +76,15 @@ independent evidence. Implementation29ad241; full two-worker256 backend/143 fron
 9 cross/9 ML passed,2 live skips; default142 pass/1 Overview fail remains open.
 Ready now requires complete private replay components; missing parts are incomplete.
 Shared decisions and production/A1/A4/A7 blockers remain unapproved/unverified.
+
+## 13 December — continued integration update
+
+P3 is no longer README-only: actual prepare_pair/angle_series/quality/features/
+priorities integrated provisionally by P4 (c859fc4). P2 research infrastructure also
+merged. See P4_CONTINUED_INTEGRATION.md for current331 backend/188 two-worker frontend,
+140ML/9cross passes and3skips. Default frontend187pass/1Overview fail; aggregate
+format fails34 teammate files. No all-green claim. P3/P4 synthetic0/1500ms LOW/MEDIUM
+and percentile81/74.25/6.75 results are actual, not clinical. Noise misses and slow
+motion false pauses retained. Projection/C0/P1auth/domain transactions still blocked.
+Actual evidence adapter69b311f, renderer handoff and31 BLOCKED acceptance records
+prepared. P1 optional3D ownership subject to team confirmation; P4 adds no3D code.
