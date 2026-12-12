@@ -2,8 +2,9 @@
 
 Base 7fdc8ad on origin/main, clean start from merged PR #2. P4 branch 8da1ac2 remains separate.
 Reviewed the v0.2 package, submitted proposal §§2–8 and appendices, repository and CI.
-Lecturer DOCX absent from supplied archive and working tree. Course checks rely on the supplied
-brief and shared spec pending original and AI policy confirmation. No scope conflict found.
+This historical snapshot predates the v2 changes. See traceability.csv for current status.
+The separately supplied lecturer DOCX was subsequently read in full. See COURSE_EVIDENCE.md.
+No scope conflict found. Instructor policy confirmation remains separate.
 The proposal cover date differs from the stated deadline. No extension assumed.
 
 | Requirement | Current state | Gap | Next action |
@@ -21,7 +22,7 @@ The proposal cover date differs from the stated deadline. No extension assumed.
 ## Implementation sequence
 
 1. Record access and gate disputed schemas. Validate timing and provenance.
-2. Replace 20261212 splits with 3103 v2, bind inner assignments, enforce elapsed-time preprocessing and feature order.
+2. Replace superseded 20261212 splits with 3103 v2, bind inner assignments, enforce elapsed-time preprocessing and feature order.
 3. Narrow Ridge and logistic defaults. Replace three-block AdamW with two-block Adam and explicit L2. No comparative evidence supports retaining the old settings.
 4. Verify matched predictions, cluster intervals and failures. Protect aggregate publication and refine Research Lab.
 5. Record conditional gates, handoffs, cards, reproduction and verification. Preserve shared contracts and routing.
