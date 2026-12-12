@@ -1,0 +1,24 @@
+id,status,evidence_or_blocker,current_report
+P4-F01,SYNTHETIC_TESTED; CONTRACT_PENDING,"Bound actual producer adapter, masks/configs/source mismatch tests",P4_PHASE10_10_VERIFICATION.md
+P4-F02,INDEPENDENT_IMPLEMENTED,Unchanged DTW regressions/caps/original path,P4_PHASE10_10_VERIFICATION.md
+P4-F03,SYNTHETIC_TESTED; LIMITATIONS_OPEN,"Baseline unchanged; candidate experimental, noise/slow/short holds disclosed",P4_PHASE10_10_VERIFICATION.md
+P4-F04,PRODUCTION_BLOCKED,2D synthetic renderer exists; approved projection pending,P4_PHASE10_10_VERIFICATION.md
+P4-F05,SYNTHETIC_TESTED,Existing dual-mode clocks; actual session binding blocked,P4_PHASE10_10_VERIFICATION.md
+P4-F06,SYNTHETIC_TESTED,"Existing controls, null/gap markers, keyboard tests",P4_PHASE10_10_VERIFICATION.md
+P4-F07,SYNTHETIC_TESTED; CONTRACT_PENDING,Actual supplied evidence adapter; production source binding/refs pending,P4_PHASE10_10_VERIFICATION.md
+P4-F08,PRODUCTION_BLOCKED,Authorised saved retrieval/persistence unavailable,P4_PHASE10_10_VERIFICATION.md
+P4-F09,PARTIAL; REAL_ACCEPTANCE_BLOCKED,Pure review/UI tested; actual server persistence pending,P4_PHASE10_10_VERIFICATION.md
+P4-F10,REAL_ACCEPTANCE_BLOCKED,No real auth/assignment/linked deletion tests,P4_PHASE10_10_VERIFICATION.md
+P4-F11,SYNTHETIC_TESTED,Source/config/gate/missing/stale/unavailable internal regressions,P4_PHASE10_10_VERIFICATION.md
+P4-F12,CONDITIONAL_P1; NOT_IMPLEMENTED,Optional3D owner confirmation/P0 gate pending,P4_PHASE10_10_VERIFICATION.md
+P4-T01,SYNTHETIC_PASS,"61/106,0/1500ms,DTW0",P4_PHASE10_10_VERIFICATION.md
+P4-T02,PARTIAL,Synthetic noise/sampling/holds/gaps tested; independent camera annotation pending,P4_PHASE10_10_VERIFICATION.md
+P4-T03,INTERNAL_PASS,"Bound inputs, original IDs, monotonic paths, caps",P4_PHASE10_10_VERIFICATION.md
+P4-T04,ISOLATED_PASS,Historical controls/clocks tests included frontend188; no new manual browser,P4_PHASE10_10_VERIFICATION.md
+P4-T05,BLOCKED,Actual ten-run save/reload/review workflow absent,P4_PHASE10_10_VERIFICATION.md
+P4-T06,PARTIAL,P3 gate/P4 fault tests; camera acceptance pending,P4_PHASE10_10_VERIFICATION.md
+P4-T07,BLOCKED_REAL,Actual authorised note/restart persistence absent,P4_PHASE10_10_VERIFICATION.md
+P4-T08,PARTIAL,Pure/UI denial/version/idempotency only; real server absent,P4_PHASE10_10_VERIFICATION.md
+P4-T09,BLOCKED,Linked domain deletion unavailable,P4_PHASE10_10_VERIFICATION.md
+P4-T10,INTERNAL_PASS,Malformed/unavailable/source mismatch and replay faults tested,P4_PHASE10_10_VERIFICATION.md
+P4-T11,PARTIAL,"Existing keyboard/UI evidence, no new usability or target camera latency",P4_PHASE10_10_VERIFICATION.md

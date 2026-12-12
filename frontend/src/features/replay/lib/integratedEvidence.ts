@@ -35,7 +35,11 @@ export function integratedEvidence(value: IntegratedEvidence): EvidenceEntry[] {
       measurement: { kind, value: number, unit: kind === 'pause_duration' ? 'ms' : 'deg' },
       unavailableReason: number === null ? 'Supplied component unavailable' : undefined,
       refs: [
-        { label: field, resolved: false, target: { kind: 'integrated-component', id: field, field, version } },
+        {
+          label: field,
+          resolved: false,
+          target: { kind: 'integrated-component', id: field, field, version },
+        },
       ],
     });
   };

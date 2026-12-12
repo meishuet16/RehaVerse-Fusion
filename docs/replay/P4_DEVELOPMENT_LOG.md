@@ -416,3 +416,16 @@ negative noise/slow-motion findings, baseline environment/format failures and ow
 blockers are recorded in P4_CONTINUED_INTEGRATION.md. No other-owner production
 edits, clinical claims, real-camera/auth/DB acceptance, push/merge-to-main or3D.
 Loh Su Ting must verify/explain work and confirm permitted lecturer AI use.
+
+## Phase10.10 —13 December2026
+
+Codex assisted actual binding/rejection reproduction, private v2-bound orchestration,
+canonical source/config/prepared integrity checks and original quality reason propagation.
+cfc9978 binding/reasons;0f9ed39 experimental window candidate;8eed833 provenance and
+short-hold negative diagnostic. Baseline unchanged. 352 backend/188 two-worker frontend
+passed; default/format failures preserved separately. Both exercise enums synthetic
+tested; no approved projection/auth/DB/A1/A4/A7 acceptance. Full candidate/dev/heldout/
+posthoc input/config/seed/error/coverage/time evidence and individual F01–F12/T01–T11
+status in P4_PHASE10_10_VERIFICATION.md/coverage CSV. No clinical claim, teammate
+approval, external message, production default change, push/merge or3D. Loh Su Ting
+must personally verify/explain contributions and confirm lecturer permitted AI use.

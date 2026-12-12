@@ -1,3 +1,5 @@
+> Current update: Phase10.10 (13 December2026), see [verification](P4_PHASE10_10_VERIFICATION.md) and [individual coverage](P4_PHASE10_10_COVERAGE.csv). Earlier counts, adapter v1 behavior and reports below are historical; bound adapter v2 rejects raw PreparedPair. Default pause remains unchanged. No real acceptance or production readiness implied.
+
 # P4 Design contribution — replay and human review
 
 12 December 2026. Working input for P1/P2 to integrate into the group Design PDF,

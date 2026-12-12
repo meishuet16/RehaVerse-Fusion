@@ -1,3 +1,5 @@
+> Current update: Phase10.10 (13 December2026), see [verification](P4_PHASE10_10_VERIFICATION.md) and [individual coverage](P4_PHASE10_10_COVERAGE.csv). Earlier counts, adapter v1 behavior and reports below are historical; bound adapter v2 rejects raw PreparedPair. Default pause remains unchanged. No real acceptance or production readiness implied.
+
 # P4 continued development audit — 13 December 2026
 
 Branch feat/p4-motionmirror-qa. Start a102734; reviewed main f56e7f2426b73181afad5a124392f0f4f3e98aea.
