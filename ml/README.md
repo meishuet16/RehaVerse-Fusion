@@ -29,16 +29,40 @@ clinical performance, and never record metrics for a run that did not complete.
 
 ## Setup
 
+Run all commands from `ml/`. Use Python 3.12 or newer. The full stack was verified on 3.14.3
+(Windows, CPU), and CI runs 3.13 with the lightweight requirements.
+
 ```bash
-# Lightweight (tests only)
+# Lightweight (CI-equivalent: pytest only, no PyTorch, no datasets)
 python -m venv .venv
 .venv/Scripts/python -m pip install -r requirements-ci.txt   # Windows
 # .venv/bin/python -m pip install -r requirements-ci.txt     # macOS / Linux
 .venv/Scripts/python -m pytest
 
-# Full research environment (CPU PyTorch)
+# Full research environment (CPU PyTorch), then the smoke check
 .venv/Scripts/python -m pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
+.venv/Scripts/python scripts/env_smoke.py
 ```
 
-Phase 0 status: structure, run-manifest and split validation only. No datasets have
-been downloaded, no models trained, no metrics produced.
+## Local data workspace
+
+Datasets are never committed. Each dataset has its own root:
+
+```
+ml/data/raw/kimore/      # KIMORE Exercise 1 skeleton + clinical-label files (primary)
+ml/data/raw/uiprmd/      # UI-PRMD raw m07 files (fallback)
+ml/data/inventory/       # checksum inventories (local only; may contain identifiers)
+```
+
+To keep data elsewhere, set `REHAVERSE_ML_DATA_ROOT` to that path or pass `--data-root`.
+Never hardcode a machine path. After placing authorized files, fingerprint them with:
+
+```bash
+.venv/Scripts/python scripts/data_inventory.py --dataset kimore
+```
+
+Access status, terms and provenance are recorded in
+[`docs/experiments/p2/DATA_ACCESS_AND_PROVENANCE.md`](../docs/experiments/p2/DATA_ACCESS_AND_PROVENANCE.md).
+
+Status (12 Dec 2026): environment verified. Both official dataset hosts were unreachable,
+so **no data has been downloaded**, no models trained and no metrics produced.
