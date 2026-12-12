@@ -3,3 +3,6 @@ export { default } from './MotionMirrorPage';
 export { SkeletonViewport } from './components/SkeletonViewport';
 export { ReplayWorkspace } from './components/ReplayWorkspace';
 export type { ReplayViewState } from './components/ReplayWorkspace';
+export { SavedReplayConsumer } from './components/SavedReplayConsumer';
+export type { SavedReplayProvider } from './components/SavedReplayConsumer';
+export type { SavedReplaySelection, SavedReplaySnapshot } from './lib/savedReplaySnapshot';
