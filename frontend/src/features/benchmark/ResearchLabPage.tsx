@@ -1,6 +1,8 @@
 import { Database, FlaskConical } from 'lucide-react';
 import { Card, Notice, PageHeader, StatusLabel } from '../../shared/components';
+import { useBenchmarkData } from './api/useBenchmarkData';
 import { ChartContainer } from './components/ChartContainer';
+import { DataStatePanel, NoResultsPanel } from './components/DataStatePanel';
 import './ResearchLabPage.css';
 
 interface BenchmarkPlan {
@@ -36,6 +38,7 @@ const benchmarks: BenchmarkPlan[] = [
 ];
 
 export default function ResearchLabPage() {
+  const { data, retry } = useBenchmarkData();
   return (
     <>
       <PageHeader
@@ -90,16 +93,23 @@ export default function ResearchLabPage() {
           </div>
         </section>
 
-        <div className="rv-lab__grid">
-          <ChartContainer
-            title="Model comparison"
-            description="Baselines and models evaluated on the same subject folds."
-          />
-          <ChartContainer
-            title="Error analysis"
-            description="Where and why models disagree with the reference labels."
-          />
-        </div>
+        <ChartContainer
+          title="Model comparison"
+          description="Observed held-out results, compared only within the same dataset version and split."
+        >
+          {data.kind === 'ready' ? (
+            data.runs.length === 0 ? (
+              <NoResultsPanel
+                title="No published results yet"
+                description="Results appear here only after a run is completed, checked and approved for publication."
+              />
+            ) : (
+              <p>{data.runs.length} published runs.</p>
+            )
+          ) : (
+            <DataStatePanel state={data} onRetry={retry} />
+          )}
+        </ChartContainer>
       </div>
     </>
   );
