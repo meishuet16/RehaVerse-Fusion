@@ -16,7 +16,7 @@ at runtime, and nothing here reads user sessions.
 | `data/` | **Local only, git-ignored.** Raw and processed datasets |
 | `artifacts/` | **Local only, git-ignored.** Run outputs; publish de-identified aggregates via `docs/experiments/` |
 
-## Benchmarks (from the submitted proposal — not yet run)
+## Benchmarks (from the submitted proposal — implemented, not yet run on real data)
 
 - **Primary:** KIMORE Exercise 1, Kinect skeletons, recording-level cTS regression;
   fixed five-fold subject-grouped split; training-fold mean, Ridge, from-scratch 1D CNN;
@@ -64,5 +64,12 @@ Never hardcode a machine path. After placing authorized files, fingerprint them 
 Access status, terms and provenance are recorded in
 [`docs/experiments/p2/DATA_ACCESS_AND_PROVENANCE.md`](../docs/experiments/p2/DATA_ACCESS_AND_PROVENANCE.md).
 
-Status (12 Dec 2026): environment verified. Both official dataset hosts were unreachable,
-so **no data has been downloaded**, no models trained and no metrics produced.
+Status (12 Dec 2026, Phase 07): the full pipeline is implemented and tested on synthetic data:
+validation, frozen subject-grouped folds, baselines, scratch CNN, evaluation and fail-closed
+publication. Both official dataset hosts are still unavailable, so **no data has been
+downloaded**, no model has been trained on real data and no metric has been produced.
+
+The full step-by-step guide is in
+[`docs/experiments/p2/REPRODUCTION.md`](../docs/experiments/p2/REPRODUCTION.md), and
+status, protocol and limitations are in
+[`P2_BENCHMARK_REPORT.md`](../docs/experiments/p2/P2_BENCHMARK_REPORT.md).

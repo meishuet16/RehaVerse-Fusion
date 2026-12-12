@@ -126,3 +126,11 @@ performance, and no metrics were computed.
 Matching, metrics, bootstrap, error analysis and fail-closed publication are implemented and
 tested. `permissions.json` has no records, so publication refuses every run. No real run
 exists, so no metric was computed or published. See `P2_BENCHMARK_REPORT.md`.
+
+## 10. Phase 07 recheck (12 Dec 2026)
+
+- KIMORE: `https://vrai.dii.univpm.it/node/204704` timed out again (20 s, no response).
+- UI-PRMD: `https://webpages.uidaho.edu/ui-prmd/` redirects to `https://www.uidaho.edu/404.htm`,
+  which now returns HTTP 403.
+- Nothing was downloaded. `permissions.json` still has no records and `published_runs.json`
+  still lists no runs. Re-attempt using §4 once a host or the authors provide access.

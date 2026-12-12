@@ -1,6 +1,7 @@
 # P2 offline benchmark report: status, protocol and reproducibility
 
-Owner: P2 (Lee Mei Shuet) · Branch `feat/p2-ml-research` · Status as of 12 Dec 2026.
+Owner: P2 (Lee Mei Shuet) · Branch `feat/p2-ml-research` · Status as of 12 Dec 2026 (Phase 07).
+Reproduction steps: [REPRODUCTION.md](REPRODUCTION.md).
 This is P2-owned repository documentation. It does not modify the submitted proposal and does
 not claim that any other team deliverable is complete.
 
@@ -29,7 +30,7 @@ Details are in [DATA_ACCESS_AND_PROVENANCE.md](DATA_ACCESS_AND_PROVENANCE.md).
 
 | | KIMORE (`KIMORE_CTS_REGRESSION`) | UI-PRMD (`UIPRMD_M07_BINARY`) |
 |---|---|---|
-| Official source reachable (12 Dec 2026) | No (connection refused/timeout) | No (page redirects to 404) |
+| Official source reachable (12 Dec 2026, rechecked in Phase 07) | No (connection refused/timeout) | No (page redirects to 404, now HTTP 403) |
 | Terms verified | No | No (secondary sources say PDDL, not verified) |
 | Permission registry ([permissions.json](permissions.json)) | none | none |
 | Files obtained | none | none |
@@ -141,4 +142,28 @@ cited.
 | A5 (evaluation evidence) | MAE / macro-F1 with subject-cluster CI and paired differences | yes | yes | blocked |
 | A5 | Fail-closed aggregate publication and validator | yes | yes | nothing eligible to publish |
 | A5 | Data provenance and permission record | yes | n/a | permission **pending** |
-| — | Backend benchmark API / Research Lab UI | no (later phase) | — | — |
+| A5 | Read-only benchmark API (`GET /benchmark/runs`, `/runs/{id}`), fail-closed evidence reader | yes | yes (isolated app) | **awaiting P1 router registration**; serves `[]` until a run is published |
+| A5 | Research Lab UI at `/research` (comparison, explorer, error analysis, limitations, all data states) | yes | yes (fixtures; browser at 1440/1024/390/320 px) | shows the honest "not available" state until registration and real runs |
+
+## 10. Report-ready text (no results yet)
+
+**Methodology.** We benchmarked movement-quality models offline on public skeleton data under
+subject-independent evaluation. The primary task regresses the KIMORE Exercise 1
+recording-level total score from Kinect skeletons. The fallback task classifies UI-PRMD m07
+repetitions as correct or suboptimal. Each task uses five outer folds grouped by subject and
+frozen before any result. For each task we compare a data-free baseline (training-fold mean or
+majority class), a feature model (Ridge or balanced logistic regression tuned inside the
+training fold) and a 1D CNN trained from scratch with early stopping on held-out training
+subjects. We report out-of-fold MAE (regression) or Macro-F1 with per-class recall
+(classification), with 95% subject-cluster bootstrap intervals shared across models.
+
+**Results.** No real results are available. Neither official dataset distribution could be
+reached (rechecked 12 Dec 2026), and no data permission has been verified, so no model was
+trained or evaluated on real data. The pipeline, evidence validator, API and Research Lab were
+verified on synthetic and test-fixture data only. Those checks show that the software works.
+They say nothing about model performance.
+
+**Interpretation constraints.** When results exist they will be reported whatever their
+direction, including a CNN that does not beat its baseline. They are offline research
+benchmarks on small public datasets. They are not validated for clinical use and are never
+used as feedback on a RehaVerse session.
