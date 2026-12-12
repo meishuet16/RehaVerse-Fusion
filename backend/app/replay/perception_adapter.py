@@ -1,9 +1,11 @@
 """Provisional P3/P4 integration. No reference approval, auth, geometry or routes."""
 
-from dataclasses import dataclass
+import hashlib
+import json
+from dataclasses import asdict, dataclass, replace
 
 from app.contracts.models import ExerciseId, FuzzyResult, PauseResult, PoseSequence
-from app.perception import FeatureConfig, PreparedPair, prepare_pair
+from app.perception import FeatureConfig, PreparedPair, default_quality_config, prepare_pair
 from app.replay.angle_inputs import AngleSample, ReplayInputError
 from app.replay.angle_track import AngleTrack
 from app.replay.candidate_adapter import (
@@ -35,8 +37,50 @@ class IntegratedReplay:
     adapter_version: str = ADAPTER_VERSION
 
 
+@dataclass(frozen=True)
+class BoundPreparedPair:
+    """Private integrity binding, not an authentication or reference approval token."""
+
+    pair: PreparedPair
+    source_digest: str
+    prepared_digest: str
+
+
+def _digest(value) -> str:
+    return hashlib.sha256(
+        json.dumps(
+            value,
+            sort_keys=True,
+            separators=(",", ":"),
+            allow_nan=False,
+            default=lambda obj: obj.model_dump(mode="json"),
+        ).encode()
+    ).hexdigest()
+
+
+def _source_digest(reference, attempt, exercise, config, binding):
+    return _digest(
+        {
+            "reference": reference.model_dump(mode="json"),
+            "attempt": attempt.model_dump(mode="json"),
+            "exercise": exercise.value,
+            "feature_config": asdict(config),
+            "reference_binding": asdict(binding),
+            "quality_config": asdict(default_quality_config()),
+        }
+    )
+
+
+def prepare_bound_pair(reference, attempt, exercise, config, binding) -> BoundPreparedPair:
+    # Snapshot mutable nested Pydantic lists before P3 reads them. Only one geometry pass.
+    reference, attempt = reference.model_copy(deep=True), attempt.model_copy(deep=True)
+    digest = _source_digest(reference, attempt, exercise, config, binding)
+    pair = prepare_pair(reference, attempt, exercise, feature_config=config)
+    return BoundPreparedPair(pair, digest, _digest(asdict(pair)))
+
+
 def adapt_prepared(
-    pair: PreparedPair,
+    pair: BoundPreparedPair,
     reference: PoseSequence,
     attempt: PoseSequence,
     exercise: ExerciseId,
@@ -48,6 +92,17 @@ def adapt_prepared(
     Strict timestamp policy intentionally rejects equal timestamps accepted by the
     shared draft. Full internal intervals survive alongside scalar shared endpoints.
     """
+    if not isinstance(pair, BoundPreparedPair):
+        raise ReplayInputError(
+            "UNBOUND_PREPARED_PAIR", "use prepare_bound_pair or the single orchestration entry"
+        )
+    if pair.source_digest != _source_digest(
+        reference, attempt, exercise, config, binding
+    ) or pair.prepared_digest != _digest(asdict(pair.pair)):
+        raise ReplayInputError(
+            "SOURCE_BINDING_MISMATCH", "original inputs/configuration/prepared content changed"
+        )
+    pair = pair.pair
     if binding.exercise != exercise:
         raise ReplayInputError("INCOMPATIBLE_EXERCISE", "reference exercise binding differs")
     if config.active_sides != ("LEFT", "RIGHT"):
@@ -103,13 +158,33 @@ def adapt_prepared(
     replay = evaluate_angle_candidate(
         CandidateReference(binding.reference_id, binding.revision, binding.approved, excursions), ref, att
     )
+    if pair.reasons:
+        reasons = tuple(
+            dict.fromkeys(
+                pair.reasons
+                + tuple(
+                    name + "_" + reason
+                    for name, quality in (
+                        ("REFERENCE", pair.reference_quality),
+                        ("ATTEMPT", pair.attempt_quality),
+                    )
+                    for reason in quality.reason_codes
+                )
+            )
+        )
+        replay = replace(
+            replay,
+            reason_codes=reasons,
+            alignment_reason_codes=reasons,
+            pause=replace(replay.pause, reason=reasons[0]),
+        )
     longest = replay.pause.longest_interval
     pause = PauseResult(
         status=replay.pause.status,
         duration_ms=replay.pause.duration_ms,
         start_ms=longest.start_ms if longest else None,
         end_ms=longest.end_ms if longest else None,
-        reason_codes=list(replay.pause.reason_codes),
+        reason_codes=list(dict.fromkeys(replay.reason_codes + replay.pause.reason_codes)),
         algorithm_version=replay.pause.algorithm_version,
     )
     fuzzy, crisp = pair.priorities(pause)
@@ -123,5 +198,5 @@ def analyse_perception_pair(
     config: FeatureConfig,
     binding: ReferenceBinding,
 ) -> IntegratedReplay:
-    pair = prepare_pair(reference, attempt, exercise, feature_config=config)
+    pair = prepare_bound_pair(reference, attempt, exercise, config, binding)
     return adapt_prepared(pair, reference, attempt, exercise, config, binding)

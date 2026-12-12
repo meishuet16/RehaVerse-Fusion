@@ -5,8 +5,13 @@ from dataclasses import replace
 import pytest
 
 from app.contracts.models import ExerciseId
-from app.perception import FeatureConfig, prepare_pair
-from app.replay.perception_adapter import ReferenceBinding, adapt_prepared, analyse_perception_pair
+from app.perception import FeatureConfig
+from app.replay.perception_adapter import (
+    ReferenceBinding,
+    adapt_prepared,
+    analyse_perception_pair,
+    prepare_bound_pair,
+)
 from tests.test_perception import _pose_sequence, _repetition
 
 CONFIG = FeatureConfig(up_vector=(0, -1, 0))
@@ -58,12 +63,12 @@ def test_failures_and_original_identity(mode):
                 ]
             }
         )
-    pair = prepare_pair(ref, attempt, EXERCISE, feature_config=CONFIG)
+    pair = prepare_bound_pair(ref, attempt, EXERCISE, CONFIG, binding)
     if mode == "version":
-        pair.attempt_angles[0]["extractor_version"] = "wrong"
+        pair.pair.attempt_angles[0]["extractor_version"] = "wrong"
     if mode == "no_features":
-        pair = replace(pair, features=None)
-    if mode in ("duplicate_time", "version"):
+        pair = replace(pair, pair=replace(pair.pair, features=None))
+    if mode in ("duplicate_time", "version", "no_features"):
         with pytest.raises(ValueError):
             adapt_prepared(pair, ref, attempt, EXERCISE, CONFIG, binding)
         return
