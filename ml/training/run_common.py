@@ -96,7 +96,7 @@ def load_inputs(
 ) -> RunInputs | int:
     task = get_task(task_name, load_config(Path(dataset_config_arg) if dataset_config_arg else None))
     root = data_root(data_root_arg)
-    is_synthetic_task = task_name == "synthetic"
+    is_synthetic_task = task_name in ("synthetic", "synthetic_regression")
     grant = None if is_synthetic_task else training_grant(root, task.spec.dataset, permission_id)
     if not is_synthetic_task and not grant:
         print(

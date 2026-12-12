@@ -235,3 +235,24 @@ def test_small_validation_changes_do_not_reset_patience(monkeypatch):
     x, y, g = _fold_data()
     out = cnn_trainer.train_fold(x, y, g, x[:1], "binary", FAST, 7, held_out=["g1"])
     assert (out.best_epoch, out.epochs_run, out.val_subject_keys) == (1, 3, ["g1"])
+
+
+def test_synthetic_regression_all_models_share_verified_folds(tmp_path):
+    import run_baselines
+
+    from scripts import p2_evaluate
+
+    common = ["--task", "synthetic_regression", "--artifact-root", str(tmp_path)]
+    assert run_baselines.main([*common, "--run-id", "base"]) == 0
+    assert run_cnn.main([*common, "--run-id", "conv", "--config", str(_fast_config(tmp_path))]) == 0
+    paths = [tmp_path / p for p in ("base/train_fold_mean", "base/ridge", "conv/cnn1d")]
+    out = tmp_path / "evaluation.json"
+    args = ["evaluate", "--runs", *map(str, paths), "--out", str(out), "--n-boot", "100"]
+    assert p2_evaluate.main(args) == 0
+    report = json.loads(out.read_text())
+    assert report["is_synthetic"] and report["coverage"]["n_recordings"] == 48
+    assert all(len(m["per_fold"]) == 5 for m in report["models"].values())
+    for folder in paths:
+        csvfile = folder / "predictions.csv"
+        csvfile.write_text("\n".join(csvfile.read_text().splitlines()[:-1]))
+    assert p2_evaluate.main(args) == p2_evaluate.EXIT_NOT_COMPARABLE

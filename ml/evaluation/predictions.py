@@ -30,6 +30,7 @@ import numpy as np
 VERSION = "eval-v1"
 REQUIRED_COLUMNS = ("recording_key", "subject_key", "fold", "model", "y_true", "y_pred")
 MATCH_KEYS = (
+    "task_kind",
     "task_id",
     "dataset",
     "dataset_version",

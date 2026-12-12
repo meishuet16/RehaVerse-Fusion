@@ -12,7 +12,7 @@ from datasets.validation import ValidationResult, ValidationSpec, validate_datas
 
 ML_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_CONFIG = ML_ROOT / "configs" / "datasets_v2.json"
-DATASET_NAMES = ("kimore", "uiprmd", "synthetic")
+DATASET_NAMES = ("kimore", "uiprmd", "synthetic", "synthetic_regression")
 
 
 def load_config(path: Path | None = None) -> dict:
@@ -25,11 +25,12 @@ class SyntheticAdapter:
     name = synthetic.NAME
     task_id = "SYNTHETIC_DEV"
 
-    def __init__(self, seed: int = 0) -> None:
+    def __init__(self, seed: int, kind: LabelKind) -> None:
+        self.kind = kind
         self.seed = seed
 
     def load(self, root: Path) -> LoadResult:
-        recs = synthetic.make_recordings(n_subjects=12, per_subject=4, seed=self.seed)
+        recs = synthetic.make_recordings(n_subjects=12, per_subject=4, seed=self.seed, label_kind=self.kind)
         return LoadResult(synthetic.NAME, "dev", recs, [])
 
 
@@ -64,16 +65,17 @@ def get_task(name: str, config: dict, seed: int = 0) -> DatasetTask:
             label_mapping=uiprmd.LABELS,
         )
         return DatasetTask(name, uiprmd.UIPRMDAdapter(), spec, settings)
-    if name == "synthetic":
+    if name in ("synthetic", "synthetic_regression"):
+        regression = name == "synthetic_regression"
         spec = ValidationSpec(
             dataset=synthetic.NAME,
             exercise_id="dev",
-            label_kind=LabelKind.BINARY_CORRECT,
+            label_kind=LabelKind.CTS if regression else LabelKind.BINARY_CORRECT,
             expected_channels=synthetic.LAYOUT.channels,
             min_frames=settings["min_frames"],
-            label_mapping={0: "class0", 1: "class1"},
+            label_mapping=None if regression else {0: "class0", 1: "class1"},
         )
-        return DatasetTask(name, SyntheticAdapter(seed), spec, settings)
+        return DatasetTask(name, SyntheticAdapter(seed, spec.label_kind), spec, settings)
     raise KeyError(name)
 
 

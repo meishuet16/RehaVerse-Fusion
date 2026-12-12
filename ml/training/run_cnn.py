@@ -331,7 +331,7 @@ def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         prog="run_cnn", description="Train the scratch 1D CNN over frozen outer folds"
     )
-    p.add_argument("--task", required=True, choices=("kimore", "uiprmd", "synthetic"))
+    p.add_argument("--task", required=True, choices=("kimore", "uiprmd", "synthetic", "synthetic_regression"))
     p.add_argument("--data-root", help="dataset root (overrides REHAVERSE_ML_DATA_ROOT and ml/data)")
     p.add_argument("--split-manifest", help="frozen split manifest JSON")
     p.add_argument("--config", help="CNN config (default configs/cnn_v2.json)")

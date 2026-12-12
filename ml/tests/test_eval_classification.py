@@ -100,3 +100,12 @@ def test_regression_dispatch_and_worse_model_statement():
     assert "did not improve" in report["findings"][1]
     assert "worse than the reference" in report["findings"][0]
     assert report["error_analysis"]["fold_variability"]["cnn1d"]["n_reported_folds"] == 5
+
+
+def test_missing_pooled_support_is_json_null():
+    import json
+
+    y, subjects, folds, preds = _dataset()
+    report = evaluate(_matched(y * 0, preds, subjects, folds), n_boot=100)
+    assert report["models"]["cnn1d"]["recall"]["class1"]["estimate"] is None
+    json.dumps(report, allow_nan=False)

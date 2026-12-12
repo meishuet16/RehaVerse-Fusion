@@ -4,18 +4,40 @@
     "task_id": "KIMORE_CTS_REGRESSION",
     "min_frames": 30,
     "target_range": null,
-    "split": { "split_id": "kimore_ex1_subject5fold_v2", "n_folds": 5, "seed": 3103 }
+    "split": {
+      "split_id": "kimore_ex1_subject5fold_v2",
+      "n_folds": 5,
+      "seed": 3103
+    }
   },
   "uiprmd": {
     "task_id": "UIPRMD_M07_BINARY",
     "min_frames": 10,
     "target_range": null,
-    "split": { "split_id": "uiprmd_m07_subject5fold_v2", "n_folds": 5, "seed": 3103 }
+    "split": {
+      "split_id": "uiprmd_m07_subject5fold_v2",
+      "n_folds": 5,
+      "seed": 3103
+    }
   },
   "synthetic": {
     "task_id": "SYNTHETIC_DEV",
     "min_frames": 10,
     "target_range": null,
-    "split": { "split_id": "synthetic_dev_subject5fold_v2", "n_folds": 5, "seed": 3103 }
+    "split": {
+      "split_id": "synthetic_dev_subject5fold_v2",
+      "n_folds": 5,
+      "seed": 3103
+    }
+  },
+  "synthetic_regression": {
+    "task_id": "SYNTHETIC_DEV",
+    "min_frames": 10,
+    "target_range": null,
+    "split": {
+      "split_id": "synthetic_regression_subject5fold_v2",
+      "n_folds": 5,
+      "seed": 3103
+    }
   }
 }

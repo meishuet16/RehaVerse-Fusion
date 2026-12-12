@@ -61,6 +61,8 @@ def interval(
 ) -> dict:
     """Point estimate on all recordings plus a percentile interval over the shared draws."""
     estimate = float(stat(np.arange(n)))
+    if not np.isfinite(estimate):
+        estimate = None
     values = np.asarray([stat(idx) for idx in draws], dtype=np.float64)
     valid = values[np.isfinite(values)]
     if valid.size == 0:

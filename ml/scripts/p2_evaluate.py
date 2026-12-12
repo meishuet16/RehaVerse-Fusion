@@ -48,6 +48,8 @@ def _matched_and_report(args):
     sets = [load_prediction_set(Path(p)) for p in args.runs]
     task = sets[0].run_config.get("task_id")
     labels = LABELS[task][0] if task in LABELS else None
+    if task == "SYNTHETIC_DEV" and sets[0].run_config.get("task_kind") == "regression":
+        labels = None
     matched = match_prediction_sets(sets, labels=labels)
     return matched, evaluate(matched, args.n_boot, args.seed)
 
