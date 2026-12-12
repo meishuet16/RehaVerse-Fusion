@@ -120,3 +120,9 @@ torch 2.15.0+cpu, 4 threads, about 20 s wall time):
 
 This only shows the pipeline executes end to end on random data. It says nothing about
 performance, and no metrics were computed.
+
+## 9. Phase 04 status (12 Dec 2026): evaluation and publication ready, no results
+
+Matching, metrics, bootstrap, error analysis and fail-closed publication are implemented and
+tested. `permissions.json` has no records, so publication refuses every run. No real run
+exists, so no metric was computed or published. See `P2_BENCHMARK_REPORT.md`.
