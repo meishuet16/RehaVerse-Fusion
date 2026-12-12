@@ -4,6 +4,7 @@ import { validateSeries } from './originalTimeline';
 import { resolvePhasePath } from './phaseTimeline';
 import { bindDifferences } from './suppliedDifferences';
 import { suppliedPauseView } from './suppliedPause';
+import { replayLimitations } from './replayReadiness';
 
 /** Private decoded-view test contract. Not the unapproved server response schema. */
 export interface SavedReplaySelection {
@@ -170,6 +171,8 @@ export function validSavedSnapshot(
     if (typed.view.status !== 'ready' && typed.view.status !== 'incomplete') return false;
     const pause = suppliedPauseView(typed.view.input.pause, typed.view.input.attempt.at(-1)?.tMs ?? 0);
     if (input.pause.durationMs !== null && pause.durationMs === null) return false;
+    if (typed.view.status === 'ready' && replayLimitations(typed.view.input, typed.view.alignment).length)
+      return false;
     if (typed.view.alignment) {
       const pairs = resolvePhasePath(
         typed.view.input.reference,

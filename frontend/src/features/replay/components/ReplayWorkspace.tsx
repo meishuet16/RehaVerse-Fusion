@@ -7,6 +7,7 @@ import type { EvidenceEntry } from './EvidencePanel';
 import type { PhasePath } from '../lib/phaseTimeline';
 import type { SuppliedDifference } from '../lib/suppliedDifferences';
 import { validateSeries } from '../lib/originalTimeline';
+import { replayLimitations } from '../lib/replayReadiness';
 
 /** Controlled presentation boundary. P1 must supply authorised, validated snapshots.
  * Not a wire schema, auth check, quality engine, fetcher or production route.
@@ -127,6 +128,17 @@ export function ReplayWorkspace({
     validateSeries(state.input.attempt);
   } catch {
     return <p role="alert">{messages.malformed}</p>;
+  }
+  // A controlled caller cannot make absent replay components complete by labelling
+  // them ready. Preserve valid originals, but expose the limitation explicitly.
+  const limitations = replayLimitations(state.input, state.alignment);
+  if (state.status === 'ready' && limitations.length) {
+    return (
+      <Panels
+        key={selectedSourceKey}
+        state={{ ...state, status: 'incomplete', reason: limitations.join(' ') }}
+      />
+    );
   }
   return <Panels key={selectedSourceKey} state={state} />;
 }

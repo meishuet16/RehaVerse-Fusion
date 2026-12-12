@@ -31,7 +31,11 @@ function snapshot(name: keyof typeof producer.cases, status = 'incomplete') {
         attempt: source.frames,
         edges: [],
         provenance: 'SYNTHETIC',
-        pause: { durationMs: null, version: 'synthetic', reason: 'Unobserved intervals' },
+        pause: {
+          durationMs: status === 'ready' ? 0 : null,
+          version: 'synthetic',
+          reason: 'Unobserved intervals',
+        },
       },
       alignment: source.path,
     },

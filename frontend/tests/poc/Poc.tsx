@@ -32,7 +32,7 @@ export function Poc() {
       }
     : {
         sourceKey,
-        status: scenario === 'incomplete' ? 'incomplete' : 'ready',
+        status: ['incomplete', 'missing', 'no-alignment'].includes(scenario) ? 'incomplete' : 'ready',
         gate: 'ASSESSABLE',
         input,
         alignment: scenario === 'no-alignment' ? null : computedAlignment,
