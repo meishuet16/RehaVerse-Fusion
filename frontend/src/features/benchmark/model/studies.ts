@@ -49,10 +49,11 @@ export const STUDIES: StudyDefinition[] = [
     id: 'KIMORE_CTS_REGRESSION',
     dataset: 'KIMORE',
     shortName: 'KIMORE',
-    title: 'Score regression',
+    title: 'Total-score regression',
     role: 'Primary study',
     datasetDetail: 'KIMORE, Exercise 1 · Kinect skeleton sequences',
-    question: 'How closely can each model estimate the recording-level total score on unseen subjects?',
+    question:
+      'How closely can each model estimate the recording-level total score (TS) annotated in KIMORE, for subjects it has never seen?',
     protocol:
       'Five fixed subject-grouped folds; every recording is predicted once by a model that never saw its subject.',
     primaryMetric: {
@@ -60,7 +61,7 @@ export const STUDIES: StudyDefinition[] = [
       label: 'Mean absolute error',
       shortLabel: 'MAE',
       direction: 'lower',
-      unit: 'score points',
+      unit: 'TS points',
       digits: 2,
       fixedMax: null,
     },
