@@ -92,3 +92,15 @@ UI-PRMD fold feasibility: the paper reports 10 subjects, which gives 2 subjects 
 across 5 folds. Each subject has both correct and suboptimal episodes, so every fold should
 contain both classes. This is checked automatically by `make-folds` and has not been verified
 on real files.
+
+## 7. Phase 02 status (12 Dec 2026): baselines implemented, no real run
+
+Transforms (`prep-v1`), features (`feat-v1`), baselines (`baseline-v1`), feature models
+(`featmodel-v1`) and the fold runner (`runner-v1`) are implemented and tested on synthetic data.
+**No real baseline run was executed:** KIMORE access is pending, no UI-PRMD files are present,
+and the runner refuses real tasks while permission is pending (exit 5).
+
+A synthetic smoke run (`training/run_baselines.py --task synthetic`, 12 synthetic subjects,
+48 recordings, 5 subject folds) completed with 48/48 out-of-fold predictions for
+`majority_class` and `logreg`. This is a software check only. No metrics were computed or
+published.
