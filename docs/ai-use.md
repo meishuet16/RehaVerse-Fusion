@@ -256,3 +256,18 @@ posthoc input/config/seed/error/coverage/time evidence and individual F01–F12/
 status in P4_PHASE10_10_VERIFICATION.md/coverage CSV. No clinical claim, teammate
 approval, external message, production default change, push/merge or3D. Loh Su Ting
 must personally verify/explain contributions and confirm lecturer permitted AI use.
+
+## P4 status transition — 13 December 2026
+
+At the user's explicit instruction, independent work through Phase 10.10 is complete
+and P4 is INTEGRATION_PENDING. Preserved implementation baseline4c55d58 and every
+existing implementation commit, test and experiment. Documentation-only status and
+teammate review packet added; default pause unchanged, experimental candidate retained
+for future calibration. No new features/phases, runtime changes or experimental results.
+P1/P3 prerequisites/shared decisions and the Phase10.11/10.12 resume gates are in
+P4_STATUS.md; review checklist in P4_TEAMMATE_REVIEW.md. No PR submission, external
+message, review approval, push or merge claimed. Required teammate review remains
+mandatory before main merge. No new test-suite pass claimed: documentation links,
+owner scope and preservation checks only. No further independent coding unless a
+significant verified defect is discovered. AI-assisted documentation must be personally
+verified/explained by Loh Su Ting under the lecturer's permitted-use policy.
