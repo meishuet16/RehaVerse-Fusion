@@ -134,3 +134,29 @@ exists, so no metric was computed or published. See `P2_BENCHMARK_REPORT.md`.
   which now returns HTTP 403.
 - Nothing was downloaded. `permissions.json` still has no records and `published_runs.json`
   still lists no runs. Re-attempt using §4 once a host or the authors provide access.
+
+## 11. Current v0.2 decision · 12 December 2026
+
+This supersedes the v1 access assumptions above. No download date, archive version,
+checksum, usable count, recordings, exclusions or real splits are available.
+
+* [KIMORE project](https://vrai.dii.univpm.it/node/204704) timed out after 15 seconds
+  in curl. The [university abstract](https://iris.univpm.it/handle/11566/267561)
+  describes a free dataset but supplies no verified terms or recording join here.
+* The former Idaho URL redirected to /404.htm (403). The [authors' distribution](https://www.idahofallshighered.org/vakanski/ui-prmd.html)
+  explicitly identifies [PDDL 1.0](https://opendatacommons.org/licenses/pddl/1-0/).
+  It describes m07 shoulder abduction, positions in mm and segmented episodes.
+  Both Segmented Movements and Incorrect Segmented Movements links redirected
+  to OneDrive and returned HTTP 403, including direct download attempts.
+  No archive acquired. Paper naming, joint order, rate, delimiter, suffixes,
+  episode counts and coordinate convention still require file inspection.
+* Preserve KIMORE first. Escalate access to the team for authorised source files.
+  Neither host error proves permanent refusal. If KIMORE fails permission,
+  linkage or grouping, use verified raw m07 only. A3 also needs m07 independently.
+  No mirrors, RGB, depth, patient collection or aggregate release.
+* Proposal §6.1 reports two processed Vicon arrays of 63 × 229 × 117 finite
+  aligned/scaled angles. No files found in the project data locations to repeat
+  this check. Exclude them from scoring. See data_inventory.csv.
+* git check-ignore confirmed both ml/data/raw roots. Store local checksums,
+  identity mapping, original timings and split membership privately.
+  Keep publication registry empty pending separate review.
