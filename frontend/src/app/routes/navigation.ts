@@ -1,13 +1,12 @@
 import {
-  Columns2,
+  ClipboardCheck,
   FlaskConical,
   History,
-  House,
   PersonStanding,
-  Settings,
   ShieldCheck,
   type LucideIcon,
 } from 'lucide-react';
+import type { Role } from '../../features/auth';
 
 /** Canonical route paths. Change only through P1 (shared routing owner). */
 export const paths = {
@@ -21,36 +20,68 @@ export const paths = {
   settings: '/settings',
 } as const;
 
-export type NavGroup = 'practice' | 'workspaces' | 'preferences';
-
 export interface NavItem {
-  path: string;
+  /** Route path, optionally with a `?tab=` query for sections of one page. */
+  to: string;
   label: string;
   icon: LucideIcon;
-  group: NavGroup;
-  /** Shown as a lock badge. The real boundary is server-side authorisation. */
-  restricted?: boolean;
-  end?: boolean;
 }
 
-export const navItems: NavItem[] = [
-  { path: paths.overview, label: 'Overview', icon: House, group: 'practice', end: true },
-  { path: paths.exercises, label: 'Exercises', icon: PersonStanding, group: 'practice' },
-  { path: paths.motionMirror, label: 'MotionMirror', icon: Columns2, group: 'practice' },
-  { path: paths.sessions, label: 'My Sessions', icon: History, group: 'practice' },
-  {
-    path: paths.supervisor,
-    label: 'Supervisor Workspace',
-    icon: ShieldCheck,
-    group: 'workspaces',
-    restricted: true,
-  },
-  { path: paths.research, label: 'Research Lab', icon: FlaskConical, group: 'workspaces' },
-  { path: paths.settings, label: 'Settings', icon: Settings, group: 'preferences' },
-];
+export interface NavSection {
+  label: string;
+  items: NavItem[];
+}
 
-export const navGroupLabels: Record<NavGroup, string> = {
-  practice: 'Practice',
-  workspaces: 'Workspaces',
-  preferences: 'Preferences',
+export interface RoleNav {
+  /** Where this role lands after signing in. */
+  home: string;
+  sections: NavSection[];
+}
+
+/**
+ * Sidebar menu per role. This only decides what is shown: the real boundary is
+ * server-side authorisation. Settings lives in the account menu, not here.
+ */
+export const roleNav: Record<Role, RoleNav> = {
+  Trainee: {
+    home: paths.exercises,
+    sections: [
+      {
+        label: 'Practice',
+        items: [
+          { to: paths.exercises, label: 'Capture', icon: PersonStanding },
+          { to: paths.sessions, label: 'My Sessions', icon: History },
+        ],
+      },
+    ],
+  },
+  Supervisor: {
+    home: `${paths.supervisor}?tab=reviews`,
+    sections: [
+      {
+        label: 'Review',
+        items: [
+          { to: `${paths.supervisor}?tab=reviews`, label: 'Review Queue', icon: ShieldCheck },
+          { to: paths.sessions, label: 'Sessions', icon: History },
+        ],
+      },
+      {
+        label: 'Reference',
+        items: [{ to: `${paths.supervisor}?tab=references`, label: 'References', icon: ClipboardCheck }],
+      },
+    ],
+  },
+  Evaluator: {
+    home: paths.research,
+    sections: [
+      {
+        label: 'Research',
+        items: [{ to: paths.research, label: 'Benchmark', icon: FlaskConical }],
+      },
+    ],
+  },
 };
+
+export function homePathFor(role: Role): string {
+  return roleNav[role].home;
+}

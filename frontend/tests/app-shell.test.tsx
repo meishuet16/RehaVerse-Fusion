@@ -1,6 +1,7 @@
 import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
+import { evaluatorUser, supervisorUser } from '../src/features/auth';
 import { exercisesPayload, mockFetchJson, renderAt } from './utils';
 
 const routes: Array<[string, RegExp]> = [
@@ -20,21 +21,38 @@ describe('application shell', () => {
     expect(await screen.findByRole('heading', { level: 1, name: heading })).toBeInTheDocument();
   });
 
-  it('shows user-oriented navigation in the main sidebar', async () => {
+  it('shows only the trainee menu to a trainee', async () => {
     mockFetchJson(exercisesPayload);
     renderAt('/');
     const nav = screen.getAllByRole('navigation', { name: 'Main' })[0];
-    for (const label of [
-      'Overview',
-      'Exercises',
-      'MotionMirror',
-      'My Sessions',
-      'Research Lab',
-      'Settings',
-    ]) {
-      expect(within(nav).getByRole('link', { name: new RegExp(label) })).toBeInTheDocument();
+    expect(within(nav).getByRole('link', { name: 'Capture' })).toBeInTheDocument();
+    expect(within(nav).getByRole('link', { name: 'My Sessions' })).toBeInTheDocument();
+    expect(within(nav).queryByRole('link', { name: /review queue/i })).not.toBeInTheDocument();
+    expect(within(nav).queryByRole('link', { name: /benchmark/i })).not.toBeInTheDocument();
+    expect(within(nav).queryByRole('link', { name: /settings/i })).not.toBeInTheDocument();
+  });
+
+  it('shows the supervisor menu and lands on the review queue', async () => {
+    mockFetchJson(exercisesPayload);
+    renderAt('/', { user: supervisorUser });
+    const nav = screen.getAllByRole('navigation', { name: 'Main' })[0];
+    for (const label of ['Review Queue', 'Sessions', 'References']) {
+      expect(within(nav).getByRole('link', { name: label })).toBeInTheDocument();
     }
-    expect(within(nav).getByRole('link', { name: /supervisor workspace.*authorised/i })).toBeInTheDocument();
+    expect(within(nav).queryByRole('link', { name: 'Capture' })).not.toBeInTheDocument();
+    expect(
+      await screen.findByRole('heading', { level: 1, name: /^supervisor workspace$/i }),
+    ).toBeInTheDocument();
+    expect(within(nav).getByRole('link', { name: 'Review Queue' })).toHaveAttribute('aria-current', 'page');
+  });
+
+  it('shows the evaluator menu and lands on the benchmark', async () => {
+    mockFetchJson(exercisesPayload);
+    renderAt('/', { user: evaluatorUser });
+    const nav = screen.getAllByRole('navigation', { name: 'Main' })[0];
+    expect(within(nav).getByRole('link', { name: 'Benchmark' })).toBeInTheDocument();
+    expect(within(nav).queryByRole('link', { name: 'Capture' })).not.toBeInTheDocument();
+    expect(await screen.findByRole('heading', { level: 1, name: /^research lab$/i })).toBeInTheDocument();
   });
 
   it('navigates to Exercises from the primary action', async () => {
@@ -69,9 +87,15 @@ describe('application shell', () => {
 });
 
 describe('supervisor workspace boundary', () => {
-  it('does not render protected panels without an authorised identity', async () => {
+  it('does not render protected panels for a trainee', async () => {
     renderAt('/supervisor');
     expect(await screen.findByRole('heading', { name: /supervisor sign-in required/i })).toBeInTheDocument();
     expect(screen.queryByRole('tab', { name: /reference approval/i })).not.toBeInTheDocument();
+  });
+
+  it('opens the workspace for a supervisor account', async () => {
+    mockFetchJson({ data: [], request_id: 'x' });
+    renderAt('/supervisor?tab=references', { user: supervisorUser });
+    expect(await screen.findByRole('tab', { name: /reference approval/i })).toBeInTheDocument();
   });
 });

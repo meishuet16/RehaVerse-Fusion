@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useState, type ReactNode } from 'react';
 import { AuthContext, type AuthContextValue } from './AuthContext';
-import { DEMO_ACCOUNT, demoUser, type AuthUser } from './demoAccount';
+import { DEMO_PASSWORD, findDemoAccount, type AuthUser } from './demoAccount';
 
 const SESSION_KEY = 'rv-demo-session';
 
@@ -8,7 +8,7 @@ const SESSION_KEY = 'rv-demo-session';
 function loadSession(): AuthUser | null {
   try {
     const raw = window.localStorage.getItem(SESSION_KEY) ?? window.sessionStorage.getItem(SESSION_KEY);
-    return raw === DEMO_ACCOUNT.email ? demoUser : null;
+    return raw ? findDemoAccount(raw) : null;
   } catch {
     return null;
   }
@@ -35,16 +35,15 @@ export function AuthProvider({ children, initialUser }: AuthProviderProps) {
   );
 
   const signIn = useCallback<AuthContextValue['signIn']>((email, password, remember = false) => {
-    if (email.trim().toLowerCase() !== DEMO_ACCOUNT.email || password !== DEMO_ACCOUNT.password) {
-      return false;
-    }
+    const account = findDemoAccount(email);
+    if (!account || password !== DEMO_PASSWORD) return null;
     try {
-      (remember ? window.localStorage : window.sessionStorage).setItem(SESSION_KEY, DEMO_ACCOUNT.email);
+      (remember ? window.localStorage : window.sessionStorage).setItem(SESSION_KEY, account.email);
     } catch {
       /* storage unavailable: the session lasts until the page is closed */
     }
-    setUser(demoUser);
-    return true;
+    setUser(account);
+    return account;
   }, []);
 
   const signOut = useCallback(() => {

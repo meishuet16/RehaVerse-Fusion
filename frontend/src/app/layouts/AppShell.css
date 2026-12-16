@@ -93,7 +93,6 @@
 }
 .rv-sidebar .rv-brand__text,
 .rv-sidebar .rv-nav__label,
-.rv-sidebar .rv-nav__badge,
 .rv-sidebar .rv-nav__group-label > span,
 .rv-sidebar .rv-account__text,
 .rv-sidebar .rv-account__chevron,
@@ -103,7 +102,6 @@
 }
 .rv-sidebar--expanded .rv-brand__text,
 .rv-sidebar--expanded .rv-nav__label,
-.rv-sidebar--expanded .rv-nav__badge,
 .rv-sidebar--expanded .rv-nav__group-label > span,
 .rv-sidebar--expanded .rv-account__text,
 .rv-sidebar--expanded .rv-account__chevron,
@@ -336,17 +334,6 @@
 .rv-sidebar--expanded .rv-nav__group-label::after {
   opacity: 0;
 }
-.rv-nav__group:last-child {
-  margin-top: auto;
-  padding-top: var(--space-2);
-  border-top: 1px solid var(--color-border);
-}
-.rv-nav__group:last-child .rv-nav__group-label {
-  display: none;
-}
-.rv-drawer .rv-nav__group:last-child .rv-nav__group-label {
-  display: block;
-}
 .rv-nav__list {
   display: grid;
   gap: 4px;
@@ -395,16 +382,6 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-.rv-nav__badge {
-  display: inline-grid;
-  place-items: center;
-  color: currentColor;
-  opacity: 0.7;
-}
-.rv-nav__badge svg {
-  width: 14px;
-  height: 14px;
 }
 
 /* ---------- Top bar (small screens) ---------- */

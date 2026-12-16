@@ -3,6 +3,7 @@ import { useState, type CSSProperties, type FormEvent } from 'react';
 import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { BrandMark } from '../../shared/components';
 import { cx } from '../../shared/utils/cx';
+import { homePathFor } from '../../app/routes/navigation';
 import { useAuth } from './useAuth';
 import { useTypewriter } from './useTypewriter';
 import './LoginPage.css';
@@ -150,7 +151,7 @@ function SignInForm({
   const [failed, setFailed] = useState(false);
   const [showReset, setShowReset] = useState(false);
 
-  const from = (location.state as { from?: string } | null)?.from ?? '/';
+  const from = (location.state as { from?: string } | null)?.from;
 
   function submit(event: FormEvent) {
     event.preventDefault();
@@ -162,7 +163,8 @@ function SignInForm({
     setFailed(false);
     if (next.email || next.password) return;
 
-    if (signIn(email, password, remember)) navigate(from, { replace: true });
+    const account = signIn(email, password, remember);
+    if (account) navigate(from ?? homePathFor(account.role), { replace: true });
     else setFailed(true);
   }
 
@@ -364,7 +366,7 @@ export function LoginPage() {
   const [prefillEmail, setPrefillEmail] = useState('');
   const { typed, active } = useTypewriter(HEADLINE);
 
-  if (user) return <Navigate to="/" replace />;
+  if (user) return <Navigate to={homePathFor(user.role)} replace />;
 
   const photo = `url(${import.meta.env.BASE_URL}login-photo.jpg)`;
 

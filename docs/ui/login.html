@@ -169,13 +169,13 @@ const bad=(f,n,m)=>{const e=f.querySelector('[data-e='+n+']');if(e)e.textContent
 const okMail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
 const busy=(f,on,t)=>{const g=f.querySelector('.go');if(on){g.dataset.t=g.textContent;g.textContent=t;g.setAttribute('aria-busy','true')}else{g.textContent=g.dataset.t;g.removeAttribute('aria-busy')}};
 /* sign in. DEMO ONLY: one hardcoded account until the backend auth API exists (see docs/ui/README.md). */
-const DEMO_ACCOUNT={email:'demo@rehaverse.local',password:'demo1234'};
+const DEMO_ACCOUNTS=[{email:'demo@rehaverse.local',password:'demo1234'},{email:'supervisor@rehaverse.local',password:'demo1234'},{email:'evaluator@rehaverse.local',password:'demo1234'}];
 $('#fSign').addEventListener('submit',e=>{e.preventDefault();const f=e.target,b=$('#sBan');b.className='banner';reset(f);let x=false,first=null;
  if(!okMail(f.e.value.trim())){bad(f,'e',f.e.value.trim()?'Enter a valid email address.':'Enter your email.');x=true;first=first||f.e}
  if(!f.p.value){bad(f,'p','Enter your password.');x=true;first=first||f.p}
  if(x){first.focus();return}
  busy(f,1,'Signing in…');
- setTimeout(()=>{busy(f,0);if(f.e.value.trim().toLowerCase()===DEMO_ACCOUNT.email&&f.p.value===DEMO_ACCOUNT.password){b.textContent='Signed in. Opening your home page…';b.className='banner on ok'}else{b.textContent='Email or password is incorrect.';b.className='banner on bad';f.p.select()}},700)});
+ setTimeout(()=>{busy(f,0);if(DEMO_ACCOUNTS.some(a=>a.email===f.e.value.trim().toLowerCase()&&a.password===f.p.value)){b.textContent='Signed in. Opening your home page…';b.className='banner on ok'}else{b.textContent='Email or password is incorrect.';b.className='banner on bad';f.p.select()}},700)});
 /* create */
 const score=v=>{let s=0;if(v.length>=8)s++;if(/[a-z]/.test(v)&&/[A-Z]/.test(v))s++;if(/\d/.test(v))s++;if(/[^A-Za-z0-9]/.test(v)||v.length>=12)s++;return v?Math.max(1,s):0};
 const lab=['Use 8+ characters with letters and numbers.','Weak password','Fair password','Good password','Strong password'];

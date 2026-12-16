@@ -13,13 +13,13 @@ beforeEach(() => {
 
 describe('login', () => {
   it('sends signed-out visitors to the login page', async () => {
-    renderAt('/exercises', { signedIn: false });
+    renderAt('/exercises', { user: null });
     expect(await screen.findByRole('heading', { level: 1, name: 'Sign in' })).toBeInTheDocument();
     expect(screen.queryByRole('navigation', { name: 'Main' })).not.toBeInTheDocument();
   });
 
   it('rejects empty and wrong credentials without revealing which field was wrong', async () => {
-    renderAt('/login', { signedIn: false });
+    renderAt('/login', { user: null });
     await userEvent.click(screen.getByRole('button', { name: 'Sign in' }));
     expect(await screen.findByText('Enter your email.')).toBeInTheDocument();
     expect(screen.getByText('Enter your password.')).toBeInTheDocument();
@@ -32,17 +32,15 @@ describe('login', () => {
 
   it('signs the demo account in and opens the app', async () => {
     mockFetchJson(exercisesPayload);
-    renderAt('/login', { signedIn: false });
+    renderAt('/login', { user: null });
     await userEvent.type(screen.getByLabelText('Email'), EMAIL);
     await userEvent.type(screen.getByLabelText('Password'), PASSWORD);
     await userEvent.click(screen.getByRole('button', { name: 'Sign in' }));
-    expect(
-      await screen.findByRole('heading', { level: 1, name: /understand your movement/i }),
-    ).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { level: 1, name: /^exercises$/i })).toBeInTheDocument();
   });
 
   it('shows and hides the password with the eye button', async () => {
-    renderAt('/login', { signedIn: false });
+    renderAt('/login', { user: null });
     const field = screen.getByLabelText('Password');
     expect(field).toHaveAttribute('type', 'password');
     await userEvent.click(screen.getByRole('button', { name: 'Show password' }));
@@ -54,7 +52,7 @@ describe('login', () => {
 
 describe('create account', () => {
   it('validates the form, shows the strength hint only while typing, and sends the user back to sign in', async () => {
-    renderAt('/login', { signedIn: false });
+    renderAt('/login', { user: null });
     await userEvent.click(screen.getByRole('button', { name: 'Create account' }));
     expect(await screen.findByRole('heading', { level: 1, name: 'Create account' })).toBeInTheDocument();
     expect(screen.queryByText(/password$/i, { selector: 'p' })).not.toBeInTheDocument();
