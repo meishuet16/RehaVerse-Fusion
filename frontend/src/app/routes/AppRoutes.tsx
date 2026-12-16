@@ -1,9 +1,9 @@
 import { lazy, Suspense } from 'react';
-import { Outlet, Route, Routes } from 'react-router-dom';
-import { LoginPage, RequireAuth } from '../../features/auth';
+import { Navigate, Outlet, Route, Routes } from 'react-router-dom';
+import { LoginPage, RequireAuth, useAuth } from '../../features/auth';
 import { LoadingState } from '../../shared/components';
 import { AppShell } from '../layouts/AppShell';
-import { paths } from './navigation';
+import { homePathFor, paths } from './navigation';
 import { NotFoundPage } from './NotFoundPage';
 
 /*
@@ -21,6 +21,13 @@ const SettingsPage = lazy(() => import('../../features/settings'));
 
 const pageFallback = <LoadingState label="Loading page…" />;
 
+/** Trainees land on the welcome page; reviewers and evaluators go straight to their own workspace. */
+function HomeRoute() {
+  const { user } = useAuth();
+  if (user && user.role !== 'Trainee') return <Navigate to={homePathFor(user.role)} replace />;
+  return <OverviewPage />;
+}
+
 export function AppRoutes() {
   return (
     <Routes>
@@ -34,7 +41,7 @@ export function AppRoutes() {
               </Suspense>
             }
           >
-            <Route index element={<OverviewPage />} />
+            <Route index element={<HomeRoute />} />
             <Route path={paths.exercises} element={<ExercisesPage />} />
             <Route path={paths.motionMirror} element={<MotionMirrorPage />} />
             <Route path={paths.sessions} element={<SessionsPage />} />
