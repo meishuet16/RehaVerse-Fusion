@@ -5,37 +5,37 @@
  */
 :root {
   /* Brand — calm teal with a sage companion */
-  --rv-teal-50: #effaf7;
-  --rv-teal-100: #d9f1ea;
-  --rv-teal-200: #b3e2d6;
-  --rv-teal-300: #7fcbb9;
-  --rv-teal-400: #46ab96;
-  --rv-teal-500: #1f8f7c;
-  --rv-teal-600: #0e7869;
-  --rv-teal-700: #0b6257;
-  --rv-teal-800: #0b4e46;
-  --rv-teal-900: #0a3b35;
+  --rv-teal-50: #f6f6f4;
+  --rv-teal-100: #ededed;
+  --rv-teal-200: #dddddd;
+  --rv-teal-300: #c4c4c0;
+  --rv-teal-400: #9d9d9d;
+  --rv-teal-500: #626262;
+  --rv-teal-600: #111111;
+  --rv-teal-700: #111111;
+  --rv-teal-800: #242424;
+  --rv-teal-900: #111111;
 
-  --rv-sage-50: #f3f8f2;
-  --rv-sage-100: #e3efe1;
-  --rv-sage-300: #a9cba4;
-  --rv-sage-500: #5f9a62;
-  --rv-sage-700: #3f6d43;
+  --rv-sage-50: #fff1df;
+  --rv-sage-100: #fde5c8;
+  --rv-sage-300: #f0b877;
+  --rv-sage-500: #e39439;
+  --rv-sage-700: #bc691a;
 
   /* Neutrals — slightly green-tinted greys */
   --rv-gray-0: #ffffff;
-  --rv-gray-25: #fafbfa;
-  --rv-gray-50: #f5f7f6;
-  --rv-gray-100: #eef2f0;
-  --rv-gray-150: #e5eae8;
-  --rv-gray-200: #d9e0dd;
-  --rv-gray-300: #c2ccc8;
-  --rv-gray-400: #93a19c;
-  --rv-gray-500: #6b7a75;
-  --rv-gray-600: #50605a;
-  --rv-gray-700: #384642;
-  --rv-gray-800: #22302c;
-  --rv-gray-900: #13201d;
+  --rv-gray-25: #fbfbf9;
+  --rv-gray-50: #f6f6f4;
+  --rv-gray-100: #f0f0ee;
+  --rv-gray-150: #ebebe8;
+  --rv-gray-200: #e0e0dc;
+  --rv-gray-300: #cacac6;
+  --rv-gray-400: #9d9d9d;
+  --rv-gray-500: #767676;
+  --rv-gray-600: #626262;
+  --rv-gray-700: #343434;
+  --rv-gray-800: #242424;
+  --rv-gray-900: #111111;
 
   /* Semantic colour */
   --color-bg: var(--rv-gray-50);
@@ -54,26 +54,26 @@
   --color-primary-active: var(--rv-teal-800);
   --color-primary-soft: var(--rv-teal-50);
   --color-primary-muted: var(--rv-teal-100);
-  --color-primary-text: var(--rv-teal-700);
+  --color-primary-text: #111111;
 
   --color-accent: var(--rv-sage-500);
   --color-accent-soft: var(--rv-sage-50);
 
-  --color-info: #2b6797;
-  --color-info-soft: #ebf3f9;
+  --color-info: #216a8a;
+  --color-info-soft: #e8f3f8;
   --color-warning: #8a5a0f;
   --color-warning-soft: #fbf3e3;
   --color-danger: #a8323a;
   --color-danger-soft: #fbecec;
-  --color-success: var(--rv-sage-700);
-  --color-success-soft: var(--rv-sage-50);
+  --color-success: #217a51;
+  --color-success-soft: #e9f5ee;
 
   /* Motion comparison series — distinguishable without colour via line style */
   --color-series-reference: var(--rv-teal-600);
-  --color-series-attempt: #c0663a;
+  --color-series-attempt: #e39439;
 
-  --color-focus: #1f8f7c;
-  --focus-ring: 0 0 0 3px rgb(31 143 124 / 0.28);
+  --color-focus: #216a8a;
+  --focus-ring: 0 0 0 3px rgb(33 106 138 / 0.3);
 
   /* Typography */
   --font-sans:
@@ -126,7 +126,8 @@
   --shadow-lg: 0 12px 40px rgb(19 32 29 / 0.14);
 
   /* Layout */
-  --sidebar-width: 280px;
+  --sidebar-rail: 64px;
+  --sidebar-width: 256px;
   --topbar-height: 60px;
   --content-max: 1180px;
 

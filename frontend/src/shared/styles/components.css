@@ -58,7 +58,7 @@
   --_border: var(--color-primary);
   --_bg-hover: var(--color-primary-hover);
   box-shadow:
-    0 1px 2px rgb(11 98 87 / 0.25),
+    0 1px 2px rgb(0 0 0 / 0.25),
     inset 0 1px 0 rgb(255 255 255 / 0.12);
 }
 .rv-button--secondary {
@@ -141,11 +141,15 @@
   align-items: center;
   gap: var(--space-2);
   margin-bottom: var(--space-2);
-  color: var(--color-primary-text);
+  color: var(--rv-sage-700);
   font-size: var(--text-xs);
-  font-weight: var(--weight-semibold);
+  font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+}
+.rv-page-header__eyebrow::before {
+  content: '—';
+  color: var(--rv-sage-500);
 }
 .rv-page-header__title {
   font-size: var(--text-2xl);

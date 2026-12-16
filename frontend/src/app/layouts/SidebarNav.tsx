@@ -10,7 +10,7 @@ export function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
       {groups.map((group) => (
         <div key={group} className="rv-nav__group">
           <p className="rv-nav__group-label" id={`nav-group-${group}`}>
-            {navGroupLabels[group]}
+            <span>{navGroupLabels[group]}</span>
           </p>
           <ul className="rv-nav__list" aria-labelledby={`nav-group-${group}`}>
             {navItems
