@@ -35,17 +35,6 @@
   height: 16px;
   accent-color: var(--color-primary);
 }
-.rv-capture__record {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-3) var(--space-4);
-}
-.rv-capture__hint {
-  flex: 1 1 220px;
-  color: var(--color-text-subtle);
-  font-size: var(--text-sm);
-}
 
 /* ---------- Step rail ---------- */
 .rv-rail {
@@ -120,18 +109,21 @@
   white-space: nowrap;
 }
 
-/* ---------- Exercise options ---------- */
-.rv-options {
+/* ---------- Exercise photo cards ---------- */
+.rv-xcards,
+.rv-rcards {
   display: grid;
-  gap: var(--space-3);
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-4);
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.rv-option {
-  display: flex;
-  align-items: center;
-  gap: var(--space-4);
+.rv-xcard,
+.rv-rcard {
+  position: relative;
+  display: grid;
+  gap: var(--space-2);
   width: 100%;
   padding: var(--space-3);
   border: 1.5px solid var(--color-border-strong);
@@ -142,42 +134,189 @@
   text-align: left;
   cursor: pointer;
 }
-.rv-option:hover {
+.rv-xcard:hover,
+.rv-rcard:hover {
   border-color: var(--color-text-subtle);
 }
-.rv-option--selected {
+.rv-xcard--selected,
+.rv-rcard--selected {
   border-color: var(--color-primary);
   box-shadow: 0 0 0 3px var(--color-accent-soft);
 }
-.rv-option__body {
+.rv-xcard__media {
   display: grid;
-  flex: 1;
-  gap: 2px;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-sunken);
 }
-.rv-option__title {
+.rv-xcard__media--3d {
+  position: relative;
+  z-index: 1;
+  cursor: grab;
+}
+.rv-xcard__media--3d:active {
+  cursor: grabbing;
+}
+.rv-xcard__viewer {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.rv-xcard__viewer canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.rv-xcard__select {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.rv-xcard__select::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-lg);
+}
+.rv-xcard__select:focus-visible {
+  outline: none;
+}
+.rv-xcard__select:focus-visible::after {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+.rv-xcard__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.rv-xcard__title,
+.rv-rcard__title {
   font-weight: var(--weight-semibold);
 }
-.rv-option__summary {
-  color: var(--color-text-muted);
-  font-size: var(--text-sm);
-}
-.rv-option__check {
+.rv-xcard__check,
+.rv-rcard__check {
+  z-index: 2;
+  pointer-events: none;
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-4);
   display: grid;
-  flex: none;
   place-items: center;
-  width: 22px;
-  height: 22px;
+  width: 24px;
+  height: 24px;
   border: 1.5px solid var(--color-border-strong);
   border-radius: 50%;
+  background: var(--color-surface);
 }
-.rv-option--selected .rv-option__check {
+.rv-xcard--selected .rv-xcard__check,
+.rv-rcard--selected .rv-rcard__check {
   border-color: var(--color-primary);
   background: var(--color-primary);
   color: var(--color-text-inverse);
 }
-.rv-option__check svg {
-  width: 13px;
-  height: 13px;
+.rv-xcard__check svg,
+.rv-rcard__check svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* ---------- Reference cards ---------- */
+.rv-rcard__sketch {
+  width: 100%;
+  height: 56px;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-sunken);
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.rv-rcard__meta {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+.rv-rcard__badge {
+  justify-self: start;
+  padding: 1px var(--space-2);
+  border-radius: var(--radius-full);
+  background: #e8f5ee;
+  color: #1f7a4d;
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+}
+
+/* ---------- Camera: black stage with orange corner marks ---------- */
+.rv-capture .rv-camera-stage {
+  background: #171717;
+  color: #dddddd;
+}
+.rv-capture .rv-camera-stage__corners {
+  --c: var(--color-accent);
+}
+.rv-capture .rv-camera-stage__idle {
+  background: rgb(0 0 0 / 0.55);
+}
+.rv-capture .rv-camera-stage__button {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: #111111;
+}
+
+/* ---------- Record control ---------- */
+.rv-record {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  padding: var(--space-4) 0;
+}
+.rv-record__button {
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  padding: 0;
+  border: 4px solid var(--color-primary);
+  border-radius: 50%;
+  background: var(--color-surface);
+  cursor: pointer;
+}
+.rv-record__button:disabled {
+  border-color: var(--color-border-strong);
+  cursor: not-allowed;
+}
+.rv-record__dot {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #d93a2b;
+  transition: all 0.15s ease;
+}
+.rv-record__button:disabled .rv-record__dot {
+  background: var(--color-border-strong);
+}
+.rv-record__button--on .rv-record__dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+}
+.rv-record__timer {
+  margin: 0;
+  font-size: var(--text-2xl);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--weight-bold);
+}
+.rv-record__status {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  text-align: center;
 }
 
 /* ---------- Info tip ---------- */

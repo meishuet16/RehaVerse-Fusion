@@ -1,24 +1,23 @@
-import { ArrowLeft, ArrowRight, ClipboardCheck, Video } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ClipboardCheck } from 'lucide-react';
 import { useState } from 'react';
 import { Button, Card, EmptyState, PageHeader } from '../../shared/components';
+import { useAuth } from '../auth';
 import { CameraStage } from '../perception';
 import { ExerciseOptions } from './components/ExerciseOptions';
 import { InfoTip } from './components/InfoTip';
+import { RecordControl } from './components/RecordControl';
+import { ReferenceOptions } from './components/ReferenceOptions';
 import { StepRail, type RailStep } from './components/StepRail';
 import './ExercisesPage.css';
 
 const LAST_STEP = 3;
 
-/**
- * Approved references for the chosen exercise. The reference API is not connected yet, so none are
- * available and recording stays locked, as the requirements demand.
- */
-const approvedReferences: { id: string; name: string; version: string; source: string }[] = [];
-
 export default function ExercisesPage() {
   const [step, setStep] = useState(0);
   const [exerciseId, setExerciseId] = useState<string | null>(null);
-  const [referenceId] = useState<string | null>(null);
+  const [referenceId, setReferenceId] = useState<string | null>(null);
+  const { user } = useAuth();
+  const references = (user?.approvedReferences ?? []).filter((ref) => ref.exerciseId === exerciseId);
   const [privacyAck, setPrivacyAck] = useState(false);
 
   const hasReference = referenceId !== null;
@@ -52,7 +51,13 @@ export default function ExercisesPage() {
                 Choose an exercise
                 <InfoTip label="exercises">Only these two exercises are supported.</InfoTip>
               </h2>
-              <ExerciseOptions selectedId={exerciseId} onSelect={setExerciseId} />
+              <ExerciseOptions
+                selectedId={exerciseId}
+                onSelect={(id) => {
+                  setExerciseId(id);
+                  setReferenceId(null);
+                }}
+              />
             </section>
           )}
 
@@ -66,14 +71,20 @@ export default function ExercisesPage() {
               </h2>
               {exerciseId === null ? (
                 <EmptyState compact icon={<ClipboardCheck />} title="Choose an exercise first" />
-              ) : approvedReferences.length === 0 ? (
+              ) : references.length === 0 ? (
                 <EmptyState
                   compact
                   icon={<ClipboardCheck />}
                   title="No approved reference yet"
                   description="Ask a supervisor to approve one."
                 />
-              ) : null}
+              ) : (
+                <ReferenceOptions
+                  references={references}
+                  selectedId={referenceId}
+                  onSelect={setReferenceId}
+                />
+              )}
             </section>
           )}
 
@@ -103,19 +114,7 @@ export default function ExercisesPage() {
                 Record
                 <InfoTip label="recording">Do the movement slowly, then press stop.</InfoTip>
               </h2>
-              <div className="rv-capture__record">
-                <Button
-                  variant="primary"
-                  leadingIcon={<Video />}
-                  disabled={!canRecord}
-                  aria-describedby="record-hint"
-                >
-                  Start recording
-                </Button>
-                <p id="record-hint" className="rv-capture__hint">
-                  {canRecord ? 'Ready when you are.' : `Still needed: ${missing.join(', ')}.`}
-                </p>
-              </div>
+              <RecordControl ready={canRecord} missing={missing as string[]} />
             </section>
           )}
 
