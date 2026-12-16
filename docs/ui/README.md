@@ -9,7 +9,7 @@ Standalone HTML files used to agree the look of RehaVerse before it is built int
 
 ## Demo account (temporary, for the demo only)
 
-`login.html` has **no backend**. The sign-in is hardcoded to one demo account so the flow can be shown:
+The login page also runs in the real app (`npm run dev` in `frontend/`, then open http://localhost:5173). It lives in `frontend/src/features/auth/`. There is **no backend sign-in yet**: both `login.html` and the React page check one hardcoded demo account in the browser (`frontend/src/features/auth/demoAccount.ts`):
 
 | Field | Value |
 |---|---|
@@ -19,7 +19,8 @@ Standalone HTML files used to agree the look of RehaVerse before it is built int
 - Any other email or password shows "Email or password is incorrect."
 - Create account only validates the form, then returns to Sign in. It does **not** store anything.
 - The credentials are in plain text in the page source (`DEMO_ACCOUNT` in `login.html`). They are not real and must not be reused anywhere.
-- This is a stand-in until the backend auth API exists. Real accounts, hashed passwords, sessions and roles are P1 auth work (see `docs/architecture/AUTH_DESIGN.md`). Remove `DEMO_ACCOUNT` when that is wired in.
+- In the app, "Keep me signed in" stores a marker (never the password) in the browser, and **Sign out** is in the avatar menu at the bottom of the sidebar. Signed-out visitors are redirected to `/login`.
+- This is a stand-in until the backend auth API exists. Real accounts, hashed passwords, sessions and roles are P1 auth work (see `docs/architecture/AUTH_DESIGN.md`). Remove `demoAccount.ts` when that is wired in.
 
 ## Notes
 

@@ -2,6 +2,7 @@ import { Menu } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link, Outlet, useLocation } from 'react-router-dom';
 import { BrandMark, Button, Dialog } from '../../shared/components';
+import { AccountMenu } from './AccountMenu';
 import { paths } from '../routes/navigation';
 import { SidebarNav } from './SidebarNav';
 import './AppShell.css';
@@ -18,13 +19,26 @@ function Brand() {
   );
 }
 
-function SidebarFooter() {
+function SidebarFooter({
+  variant = 'popover',
+  onAccountOpenChange,
+  onNavigate,
+}: {
+  variant?: 'popover' | 'inline';
+  onAccountOpenChange?: (open: boolean) => void;
+  onNavigate?: () => void;
+}) {
   return (
-    <div className="rv-sidebar__footer">
-      <p className="rv-sidebar__disclaimer">
-        Movement comparison for practice and review. Not a medical device.
-      </p>
-    </div>
+    <>
+      <div className="rv-sidebar__account">
+        <AccountMenu variant={variant} onOpenChange={onAccountOpenChange} onNavigate={onNavigate} />
+      </div>
+      <div className="rv-sidebar__footer">
+        <p className="rv-sidebar__disclaimer">
+          Movement comparison for practice and review. Not a medical device.
+        </p>
+      </div>
+    </>
   );
 }
 
@@ -32,6 +46,8 @@ export function AppShell() {
   const [menuOpen, setMenuOpen] = useState(false);
   // The desktop sidebar is a slim icon rail that expands while hovered or focused.
   const [expanded, setExpanded] = useState(false);
+  // Keep the rail open while the account menu is open, so it does not collapse under the pointer.
+  const [accountOpen, setAccountOpen] = useState(false);
   const location = useLocation();
 
   // Move focus to the main region after navigation so screen-reader users land on new content.
@@ -47,7 +63,7 @@ export function AppShell() {
       </a>
 
       <aside
-        className={expanded ? 'rv-sidebar rv-sidebar--expanded' : 'rv-sidebar'}
+        className={expanded || accountOpen ? 'rv-sidebar rv-sidebar--expanded' : 'rv-sidebar'}
         aria-label="Application"
         onMouseEnter={() => setExpanded(true)}
         onMouseLeave={() => setExpanded(false)}
@@ -65,7 +81,7 @@ export function AppShell() {
           <Brand />
         </div>
         <SidebarNav />
-        <SidebarFooter />
+        <SidebarFooter onAccountOpenChange={setAccountOpen} />
       </aside>
 
       <header className="rv-topbar">
@@ -90,7 +106,7 @@ export function AppShell() {
       >
         <div className="rv-drawer">
           <SidebarNav onNavigate={() => setMenuOpen(false)} />
-          <SidebarFooter />
+          <SidebarFooter variant="inline" onNavigate={() => setMenuOpen(false)} />
         </div>
       </Dialog>
 

@@ -2,11 +2,15 @@ import { render } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { vi } from 'vitest';
 import { AppRoutes } from '../src/app/routes/AppRoutes';
+import { AuthProvider, demoUser } from '../src/features/auth';
 
-export function renderAt(path: string) {
+/** Renders the app at `path`. Signed in as the demo user unless `signedIn: false`. */
+export function renderAt(path: string, { signedIn = true }: { signedIn?: boolean } = {}) {
   return render(
     <MemoryRouter initialEntries={[path]}>
-      <AppRoutes />
+      <AuthProvider initialUser={signedIn ? demoUser : null}>
+        <AppRoutes />
+      </AuthProvider>
     </MemoryRouter>,
   );
 }

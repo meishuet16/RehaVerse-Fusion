@@ -11,6 +11,7 @@ import {
 
 /** Canonical route paths. Change only through P1 (shared routing owner). */
 export const paths = {
+  login: '/login',
   overview: '/',
   exercises: '/exercises',
   motionMirror: '/motion-mirror',
