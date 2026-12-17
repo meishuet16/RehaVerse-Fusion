@@ -346,3 +346,11 @@ Added the shared saved-session API consumer and P4 binding validation in
 passed. Real authorization, persistence and projection remain pending.
 See [verification](../replay/P4_PHASE10_12A_VERIFICATION.md). Loh Su Ting must
 verify and explain the AI-assisted contribution before submission.
+
+## Phase 10.12B — 17 December
+
+Added the P4 review transaction boundary and typed route factory in `21ee349`.
+The backend suite passed 386 tests and shared contract checks passed 20.
+Real P1 authorization, storage and deletion acceptance remain pending.
+See [verification](../replay/P4_PHASE10_12B_VERIFICATION.md). Loh Su Ting must
+verify and explain the AI-assisted contribution before submission.

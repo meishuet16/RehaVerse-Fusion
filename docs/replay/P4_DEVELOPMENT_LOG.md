@@ -537,3 +537,15 @@ P4 remains INTEGRATION_PENDING. P1 authorized retrieval, identity, persistence
 and route registration and P1/P3 approved projection remain outstanding.
 Test doubles do not establish production acceptance. See
 [verification](P4_PHASE10_12A_VERIFICATION.md).
+
+## Phase 10.12B — 17 December
+
+Added the P4 review service boundary and shared-v1 route factory in `21ee349`.
+The service reuses the domain planner and audit projection, checks access before
+receipt replay, and returns success after the transaction exits. The full
+backend suite passed 386 tests, targeted review checks passed 43, and shared
+contract checks passed 20. Ruff and shared export checks passed.
+
+P4 remains INTEGRATION_PENDING. P1 must provide the real authorized transaction,
+storage and linked deletion, and register the routes. The concurrency and
+rollback checks use isolated doubles. See [verification](P4_PHASE10_12B_VERIFICATION.md).

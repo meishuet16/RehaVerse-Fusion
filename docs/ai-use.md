@@ -339,3 +339,11 @@ Frontend 243, backend 359 and shared-contract 20 tests passed. No live service
 or persistence acceptance was verified. See
 [verification](replay/P4_PHASE10_12A_VERIFICATION.md). Loh Su Ting must verify
 and explain the contribution under the lecturer's AI-use policy.
+
+## P4 Phase 10.12B — review service
+
+ChatGPT/Codex assisted the review boundary, typed routes, isolated transaction
+tests and documentation. The backend suite passed 386 tests and shared-contract
+checks passed 20. Real authorization and persistence acceptance remain pending.
+See [verification](replay/P4_PHASE10_12B_VERIFICATION.md). Loh Su Ting must
+verify and explain the contribution under the lecturer's AI-use policy.

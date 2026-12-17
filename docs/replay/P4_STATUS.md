@@ -94,3 +94,9 @@ The saved-session API consumer and P4 binding checks are implemented. P4 remains
 **INTEGRATION_PENDING** until P1 supplies authorized retrieval and persistence,
 and P1/P3 supply the approved projection. Live acceptance is outstanding.
 See [Phase 10.12A verification](P4_PHASE10_12A_VERIFICATION.md).
+
+## Phase 10.12B review boundary
+
+The P4 service and typed router factory are ready for P1 integration. Production
+authorization, persistence, linked deletion and route registration remain
+**INTEGRATION_PENDING**. See [verification](P4_PHASE10_12B_VERIFICATION.md).
