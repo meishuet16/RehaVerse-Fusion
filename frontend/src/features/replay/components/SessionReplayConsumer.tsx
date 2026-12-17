@@ -17,6 +17,7 @@ function validSessionSnapshot(value: unknown, sessionId: string): value is Saved
   const view = (value as SavedReplaySnapshot).view;
   return (
     view.status === 'rejected' ||
+    view.status === 'unavailable' ||
     ((view.status === 'ready' || view.status === 'incomplete') && view.input.provenance === 'APPROVED_INPUT')
   );
 }

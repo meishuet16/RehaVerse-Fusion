@@ -16,6 +16,7 @@ export function replayLimitations(input: OriginalReplayProps, alignment: PhasePa
     reasons.push('Original-time pause interval markers are unavailable.');
   if (!alignment) reasons.push('Alignment is unavailable.');
   else {
+    if (alignment.coverage === 'PARTIAL') reasons.push('Alignment has partial observation coverage.');
     try {
       const pairs = resolvePhasePath(input.reference, input.attempt, alignment, input.maxObservationGapMs);
       if (pairs.some((pair) => pair.gapBefore)) reasons.push('Original observation coverage is incomplete.');

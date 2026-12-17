@@ -18,6 +18,7 @@ const failureText: Record<LoadFailure, string> = {
   conflict: 'Saved replay revision changed. Refresh the selected session before retrying.',
   network: 'Replay could not be loaded. Try again.',
   malformed: 'Replay unavailable: invalid saved payload.',
+  analysis_unavailable: 'Analysis is incomplete or could not be assessed. Replay is unavailable.',
 };
 export function ReplayRequestFailure({ failure, retry }: { failure?: LoadFailure; retry: () => void }) {
   return (

@@ -2,7 +2,14 @@ import { ApiError } from '../../../shared/services/apiClient';
 
 /** Injected-provider request lifecycle only; no unapproved URL, auth or payload schema. */
 export type LoadFailure =
-  'unauthenticated' | 'denied' | 'not_found' | 'deleted' | 'conflict' | 'network' | 'malformed';
+  | 'unauthenticated'
+  | 'denied'
+  | 'not_found'
+  | 'deleted'
+  | 'conflict'
+  | 'network'
+  | 'malformed'
+  | 'analysis_unavailable';
 export class ReplayLoadFailure extends Error {
   readonly kind: LoadFailure;
   constructor(kind: LoadFailure) {

@@ -6,7 +6,7 @@ import { DEFAULT_MAX_OBSERVATION_GAP_MS } from '../lib/observationPolicy';
 
 /** A display-only plot of supplied values, broken across missing observations. */
 export function DifferencePlot({
-  rows,
+  rows: suppliedRows,
   onSelect,
   axis = 'attempt-time',
 }: {
@@ -15,6 +15,12 @@ export function DifferencePlot({
   axis?: 'attempt-time' | 'phase';
 }) {
   const [absolute, setAbsolute] = useState(false);
+  const [side, setSide] = useState<'left' | 'right'>('left');
+  const bilateral = suppliedRows.some((row) => row.rightSignedDegrees !== undefined);
+  const rows =
+    side === 'right' && bilateral
+      ? suppliedRows.map((row) => ({ ...row, signedDegrees: row.rightSignedDegrees ?? null }))
+      : suppliedRows;
   const valid = (row: SuppliedDifference) =>
     validDifference(row) &&
     row.signedDegrees !== null &&
@@ -47,6 +53,15 @@ export function DifferencePlot({
         Signed = attempt minus DTW-paired reference; absolute = magnitude of that difference. Supplied values
         are estimates, not medical correctness or recovery scores.
       </p>
+      {bilateral && (
+        <label>
+          Anatomical side{' '}
+          <select value={side} onChange={(event) => setSide(event.target.value as 'left' | 'right')}>
+            <option value="left">Left</option>
+            <option value="right">Right</option>
+          </select>
+        </label>
+      )}
       <label>
         Difference display{' '}
         <select

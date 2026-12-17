@@ -9,14 +9,16 @@ import type { SuppliedDifference } from '../lib/suppliedDifferences';
 import { validateSeries } from '../lib/originalTimeline';
 import { replayLimitations } from '../lib/replayReadiness';
 import '../MotionMirrorPage.css';
+import type { Binding } from '../../../../../contracts/shared/v1/shared';
+import type { AnalysisProvenance } from '../lib/analysisProvenance';
 
 /** Controlled presentation boundary. P1 must supply authorised, validated snapshots.
  * Not a wire schema, auth check, quality engine, fetcher or production route.
  */
-export type ReplayViewState =
+export type ReplayViewState = (
   | {
       sourceKey: string;
-      status: 'loading' | 'rejected' | 'denied' | 'deleted' | 'malformed' | 'network';
+      status: 'loading' | 'rejected' | 'unavailable' | 'denied' | 'deleted' | 'malformed' | 'network';
       reason?: string;
     }
   | {
@@ -30,11 +32,29 @@ export type ReplayViewState =
       evidence: readonly EvidenceEntry[];
       liveModelEnabled?: boolean;
       liveModelApproved?: boolean;
-    };
+    }
+) & {
+  binding?: Binding;
+  analysisProvenance?: AnalysisProvenance;
+  summary?: {
+    alignmentStatus: 'AVAILABLE' | 'PARTIAL' | 'UNAVAILABLE';
+    rawCostDeg: number | null;
+    meanCostDeg: number | null;
+    referenceObserved: number;
+    referenceReceived: number;
+    attemptObserved: number;
+    attemptReceived: number;
+    referenceSource: string;
+    attemptSource: string;
+    projectionVersion: string | null;
+    featureVersion: string;
+  };
+};
 
 const messages = {
   loading: 'Loading selected session…',
   rejected: 'Unable to assess this attempt.',
+  unavailable: 'Replay unavailable.',
   denied: 'Permission denied. Replay and feedback are unavailable.',
   deleted: 'Session deleted. Replay and feedback are unavailable.',
   malformed: 'Replay unavailable: invalid payload.',
@@ -83,7 +103,7 @@ function Panels({ state }: { state: Extract<ReplayViewState, { status: 'ready' |
   );
 }
 
-export function ReplayWorkspace({
+function ReplayWorkspaceContent({
   selectedSourceKey,
   state,
 }: {
@@ -142,4 +162,67 @@ export function ReplayWorkspace({
     );
   }
   return <Panels key={selectedSourceKey} state={state} />;
+}
+
+export function ReplayWorkspace(props: { selectedSourceKey: string | null; state: ReplayViewState | null }) {
+  const state = props.state?.sourceKey === props.selectedSourceKey ? props.state : null;
+  const binding = state?.binding;
+  const summary = state?.summary;
+  const provenance = state?.analysisProvenance;
+  return (
+    <>
+      {binding && (
+        <header aria-label="Selected session">
+          <h2>{binding.exercise_id === 'FORWARD_ARM_RAISE' ? 'Forward arm raise' : 'Shoulder abduction'}</h2>
+          <p>
+            Session {binding.session_id} · Reference {binding.reference_id}, revision{' '}
+            {binding.reference_revision}
+          </p>
+        </header>
+      )}
+      {summary && (
+        <section aria-label="Analysis provenance">
+          <p>
+            Alignment: {summary.alignmentStatus}. Raw cost: {summary.rawCostDeg ?? 'unavailable'}; mean cost:{' '}
+            {summary.meanCostDeg ?? 'unavailable'}.
+          </p>
+          <p>
+            Observed frames — reference {summary.referenceObserved}/{summary.referenceReceived}, attempt{' '}
+            {summary.attemptObserved}/{summary.attemptReceived}.
+          </p>
+          <p>
+            Sources: {summary.referenceSource} / {summary.attemptSource}. Projection:{' '}
+            {summary.projectionVersion ?? 'unavailable'}. Features: {summary.featureVersion}.
+          </p>
+        </section>
+      )}
+      {provenance && (
+        <details>
+          <summary>Analysis versions and observation details</summary>
+          <p>
+            Alignment: {provenance.alignmentVersion} · {provenance.alignmentConfigVersion}
+          </p>
+          <p>
+            Pause: {provenance.pauseVersion} · {provenance.pauseConfigVersion}
+          </p>
+          <p>
+            Profile: {provenance.profileVersion} · Calibration:{' '}
+            {provenance.calibrationVersion ?? 'unavailable'}
+          </p>
+          <p>
+            Pipeline: {provenance.pipelineVersion} · Coordinates: {provenance.coordinateVersion} · Framing:{' '}
+            {provenance.framingRevision}
+          </p>
+          <p>
+            Quality versions: {provenance.reference.qualityVersion} / {provenance.attempt.qualityVersion}
+          </p>
+          <p>
+            Observation gaps: {provenance.reference.gapBeforeIds.length} reference,{' '}
+            {provenance.attempt.gapBeforeIds.length} attempt.
+          </p>
+        </details>
+      )}
+      <ReplayWorkspaceContent {...props} />
+    </>
+  );
 }
