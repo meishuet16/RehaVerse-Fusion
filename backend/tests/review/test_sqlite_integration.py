@@ -177,3 +177,39 @@ def test_retry_rollback_and_binding(integrated):
     assert [r.status_code for r in responses] == [200, 200]
     assert responses[0].json()["data"] == responses[1].json()["data"]
     assert world.count("reviews") == 1
+
+
+def test_receipt_requires_current_assignment_and_trainee_text_stays_private(integrated):
+    world, attested = integrated
+    sid, ref = saved(world)
+    view = attest(world, attested, sid, ref)
+    url = f"{API}/sessions/{sid}/reviews"
+    supervisor = world.client("supervisor")
+    body = request_body(view)
+    assert supervisor.post(url, json=body).status_code == 200
+    history = world.client("trainee").get(url)
+    assert history.status_code == 200, history.text
+    assert history.json()["data"]["events"] == []
+    assert body["text"] not in history.text
+    with world.db.transaction() as conn:
+        conn.execute("DELETE FROM assignments WHERE supervisor_id = ?", (world.ids["supervisor"],))
+    assert supervisor.get(url).status_code == 404
+    assert supervisor.post(url, json=body).status_code == 404
+    assert world.count("reviews") == 1
+    assert world.client("trainee").get(f"{API}/sessions/{sid}/replay").json()["data"] == view
+
+
+def test_default_backend_ignores_test_environment(settings, monkeypatch, tmp_path):
+    world = World(settings.model_copy(update={"feature_saved_replay": True}))
+    sid, ref = saved(world)
+    view = attest(world, set(), sid, ref)
+    import json
+
+    path = tmp_path / "test.json"
+    path.write_text(json.dumps([[sid, *ref, view["binding"]["analysis_id"]]]))
+    monkeypatch.setenv("P4_TEST_ATTESTATION", str(path))
+    url = f"{API}/sessions/{sid}/reviews"
+    supervisor = world.client("supervisor")
+    assert supervisor.get(url).status_code == 409
+    assert supervisor.post(url, json=request_body(view)).status_code == 409
+    assert world.count("reviews") == 0
