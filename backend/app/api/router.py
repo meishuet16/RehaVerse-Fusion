@@ -10,6 +10,7 @@ from fastapi import APIRouter
 from app.api import health
 from app.auth import router as auth
 from app.references import router as references
+from app.sessions import router as sessions
 
 API_PREFIX = "/api/v1"
 
@@ -17,7 +18,7 @@ api_router = APIRouter(prefix=API_PREFIX)
 api_router.include_router(health.router)
 api_router.include_router(auth.router)
 api_router.include_router(references.router)
-# P1: sessions.router            (/sessions, capture, analyse, save, delete)
+api_router.include_router(sessions.router)
 # P4: review.router              (/sessions/{id}/reviews), replay.router (/sessions/{id}/replay)
 # P2: benchmark.router           (/benchmark/runs)
-# P3: perception services are invoked by the P1 orchestrator, not a public /analyse route.
+# P3: perception services are invoked by the P1 orchestrator (app/sessions/orchestrator.py).

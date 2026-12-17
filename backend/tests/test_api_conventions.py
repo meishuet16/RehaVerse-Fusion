@@ -10,7 +10,7 @@ from app.main import create_app
 
 
 def test_unknown_route_returns_structured_404(client: TestClient) -> None:
-    response = client.get("/api/v1/sessions")
+    response = client.get("/api/v1/not-a-registered-route")
     assert response.status_code == 404
     body = response.json()
     assert body["error"]["code"] == "NOT_FOUND"
