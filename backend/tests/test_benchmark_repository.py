@@ -26,6 +26,52 @@ def test_valid_fixtures_load_in_deterministic_order(tmp_path: Path) -> None:
     assert runs[1].coverage.n_subjects == 10 and runs[1].metrics["macro_f1"] == 0.5
 
 
+@pytest.mark.parametrize(
+    "override",
+    [
+        {"macro_f1": 0.5},
+        {"recall_correct": 0.5},
+        {"recall_suboptimal": 0.5},
+    ],
+)
+def test_scores_must_match_pooled_confusion(tmp_path: Path, override: dict) -> None:
+    manifest = uiprmd_manifest()
+    metrics = manifest["metrics"]
+    metrics.update(
+        confusion_00=15,
+        confusion_01=5,
+        confusion_10=15,
+        confusion_11=5,
+        recall_correct=0.75,
+        recall_suboptimal=0.25,
+        macro_f1=(0.6 + 1 / 3) / 2,
+    )
+    folder = write_run(tmp_path, manifest)
+    write_index(tmp_path, [folder])
+    repo = BenchmarkRepository(tmp_path)
+    assert len(repo.list_runs()) == 1
+    metrics.update(override)
+    write_run(tmp_path, manifest)
+    assert repo.list_runs() == []
+
+
+def test_absent_class_has_undefined_recall_and_zero_f1(tmp_path: Path) -> None:
+    manifest = uiprmd_manifest()
+    manifest["metrics"].update(
+        confusion_00=0,
+        confusion_01=0,
+        confusion_10=0,
+        confusion_11=40,
+    )
+    folder = write_run(tmp_path, manifest)
+    write_index(tmp_path, [folder])
+    repo = BenchmarkRepository(tmp_path)
+    assert repo.list_runs() == []
+    manifest["metrics"] = {k: v for k, v in manifest["metrics"].items() if not k.startswith("recall_correct")}
+    write_run(tmp_path, manifest)
+    assert len(repo.list_runs()) == 1
+
+
 def test_empty_index_is_a_legitimate_empty_collection(tmp_path: Path) -> None:
     write_index(tmp_path, [])
     assert BenchmarkRepository(tmp_path).list_runs() == []
