@@ -497,3 +497,16 @@ executable schemas, tests, decision record and technical boundaries remain.
 Frontend build passed, backend 352 passed, cross-module/contract 29 passed
 and 2 conditional live tests skipped. Both schema exports and synthetic fixture
 freshness checks passed. No application code changed.
+
+## Session-specific MotionMirror
+
+Replaced the placeholder page with a session-specific replay consumer and
+preserved the existing query route. Added the proposed path helper and route
+contract tests for P1 coordination. The supervisor continues to use the same
+replay workspace. Replay styles now load with the workspace for both entry
+points. No shared routing, Sidebar, session page, backend or algorithms changed.
+
+Frontend lint, typecheck and production build passed. Vitest with two workers
+passed 212 tests across 26 files. Tests use isolated synthetic fixtures.
+Production retrieval, display projection and P1 route/link registration remain
+pending. No P1 approval or live access verification is claimed.

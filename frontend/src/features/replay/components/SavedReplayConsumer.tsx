@@ -19,6 +19,14 @@ const failureText: Record<LoadFailure, string> = {
   network: 'Replay could not be loaded. Try again.',
   malformed: 'Replay unavailable: invalid saved payload.',
 };
+export function ReplayRequestFailure({ failure, retry }: { failure?: LoadFailure; retry: () => void }) {
+  return (
+    <>
+      <p role="alert">{failureText[failure ?? 'malformed']}</p>
+      <Button onClick={retry}>Retry replay</Button>
+    </>
+  );
+}
 function selectedFromKey(key: string): SavedReplaySelection {
   // Key is locally generated from validated props, never parsed from a URL.
   const [sessionId, analysisId, referenceId, referenceRevision] = JSON.parse(key);
@@ -51,17 +59,6 @@ export function SavedReplayConsumer({
   if (request.currentId !== key || state.status === 'loading' || state.status === 'empty')
     return <p role="status">Loading saved replay…</p>;
   if (state.status === 'error' || !state.data)
-    return (
-      <>
-        <p role="alert">{failureText[state.failure ?? 'malformed']}</p>
-        <Button
-          onClick={() => {
-            void request.select(key);
-          }}
-        >
-          Retry replay
-        </Button>
-      </>
-    );
+    return <ReplayRequestFailure failure={state.failure} retry={() => void request.select(key)} />;
   return <ReplayWorkspace selectedSourceKey={key} state={state.data.view} />;
 }

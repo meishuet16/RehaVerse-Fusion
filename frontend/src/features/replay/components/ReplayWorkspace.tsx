@@ -8,6 +8,7 @@ import type { PhasePath } from '../lib/phaseTimeline';
 import type { SuppliedDifference } from '../lib/suppliedDifferences';
 import { validateSeries } from '../lib/originalTimeline';
 import { replayLimitations } from '../lib/replayReadiness';
+import '../MotionMirrorPage.css';
 
 /** Controlled presentation boundary. P1 must supply authorised, validated snapshots.
  * Not a wire schema, auth check, quality engine, fetcher or production route.

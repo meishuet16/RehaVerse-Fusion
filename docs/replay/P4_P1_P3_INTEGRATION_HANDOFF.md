@@ -128,3 +128,34 @@ root and `python -m pytest tests/replay/test_perception_integration.py
  tests/replay/test_phase10_10_binding.py -q` from backend. Frontend saved replay
 and review tests are `p4-saved-phase08.test.tsx` and `p4-review-phase10.test.tsx`.
 These checks use synthetic inputs.
+
+## Session-specific MotionMirror integration
+
+The confirmed shared v1 navigation baseline is `/motion-mirror?sessionId=:id`.
+P4 also supports the proposed `/sessions/:sessionId/motion-mirror` parameter
+through `MotionMirrorPage` and exports `motionMirrorPath` and
+`motionMirrorRoutePattern` from the replay feature. P1 must confirm the final
+route and register it in the shared router before links use that path. The
+existing query route remains supported. Conflicting or repeated identifiers are
+rejected. The Sidebar is unchanged.
+
+P1 should connect the completed analysis action and My Sessions View Replay
+action to the chosen route using the saved session ID. The supervisor selection
+already uses `ReplayWorkspace` in the MotionMirror tab. Keep that shared player
+and evidence presentation when connecting the authorised review queue. A link to
+the standalone page can use the same route after P1 confirms it.
+
+The page accepts a `SavedReplayProvider` for integration. P1 must supply the
+authenticated, authorised retrieval and approved display projection, resolve
+the saved analysis and exact reference revision, and decode them into the
+private P4 snapshot. The provider must respect cancellation. The page checks
+session identity, snapshot validity and projection provenance, clears old
+content on selection changes, and displays safe failure states. It has no
+production provider until the service is available. Client validation does not
+replace server authorization. No synthetic session is registered in production.
+
+The route tests register a router and use synthetic fixtures only in the test
+environment. They cover the three entry-point contracts, query compatibility,
+missing and conflicting IDs, loading, rejection, access failures, mismatched
+snapshots and stale responses. Actual P1 page links, route registration and
+server access require integration verification.
