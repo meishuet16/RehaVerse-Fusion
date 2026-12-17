@@ -11,7 +11,7 @@ from app.db.connection import Database
 
 def test_migrations_apply_once(database: Database) -> None:
     first = migrate.apply_pending(database)
-    assert [m.version for m in first] == [1]
+    assert [m.version for m in first] == [1, 2, 3, 4]
     assert migrate.apply_pending(database) == []
     assert migrate.pending(database) == []
 
@@ -55,3 +55,11 @@ def test_database_location_is_configurable(tmp_path: Path) -> None:
     target = tmp_path / "nested" / "custom.db"
     migrate.apply_pending(Database(target))
     assert target.exists()
+
+
+def test_incomplete_migration_statement_is_rejected(database: Database, tmp_path: Path) -> None:
+    directory = tmp_path / "migrations"
+    directory.mkdir()
+    (directory / "0001_broken.sql").write_text("CREATE TABLE half (id INTEGER PRIMARY KEY")
+    with pytest.raises(ValueError, match="incomplete"):
+        migrate.apply_pending(database, directory)
