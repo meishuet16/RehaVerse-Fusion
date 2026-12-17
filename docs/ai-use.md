@@ -400,3 +400,12 @@ passed 282 frontend, 423 backend and 34 root tests with 12 root skips.
 Typecheck, lint, build, schema checks and isolated Edge navigation passed.
 Loh Su Ting must verify and explain the changes and confirm compliance with
 the lecturer's AI-use policy. Personal sign-off has not been recorded.
+
+## P4 Phase 11B remediation and gap experiment
+
+The cumulative [handoff](replay/P4_PHASE11B_REMEDIATION_HANDOFF.md) records the
+PR #12 review fixes and the separate experimental gap policy. ChatGPT/Codex
+assisted the merge resolution, API/CI fixes, regression tests, synthetic
+experiment and documentation. The experiment has no human data and is not
+production validation. Loh Su Ting must verify and explain the work and confirm
+compliance with the lecturer's AI-use policy.

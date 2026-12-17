@@ -616,3 +616,13 @@ backend read and review boundaries enforce the same policy. P1 must supply
 server-verified provenance and the real services. P1/P3 projection remains
 pending. See [verification](P4_PHASE11B1_VERIFICATION.md) for test results
 and the original review finding. No production acceptance is claimed.
+
+## Phase 11B remediation and gap experiment
+
+PR #12 was updated at `0f84369` after merging main at `1f5452c`. The separate
+experimental branch retains the strict production default. The gap evaluation
+and outstanding P1/P3 decisions are documented in the
+[remediation handoff](P4_PHASE11B_REMEDIATION_HANDOFF.md). The final backend run
+passed 432 tests including nine gap tests. The remediation frontend run passed
+295 tests, with 34 root checks passed and 12 skipped. Live acceptance remains
+pending.
