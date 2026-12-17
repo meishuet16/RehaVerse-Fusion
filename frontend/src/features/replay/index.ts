@@ -2,6 +2,8 @@
 export { default } from './MotionMirrorPage';
 export { MotionMirrorSessionPage } from './MotionMirrorPage';
 export { motionMirrorPath, motionMirrorRoutePattern } from './lib/motionMirrorRoute';
+export { MotionMirrorAction } from './components/MotionMirrorAction';
+export { loadSavedSessions } from './lib/savedSessionApi';
 export { adaptSharedReplay } from './lib/sharedAnalysisAdapter';
 export type { DisplayProjection } from './lib/sharedAnalysisAdapter';
 export { createSharedReplayProvider } from './lib/sharedReplayProvider';

@@ -12,6 +12,7 @@ import {
 } from '../../shared/components';
 import { CameraStage } from '../perception';
 import { SessionStepper, type StepState } from './components/SessionStepper';
+import { CompletedAnalysisReplayAction } from './components/CompletedAnalysisReplayAction';
 import './ExercisesPage.css';
 
 export default function ExercisesPage() {
@@ -102,6 +103,8 @@ export default function ExercisesPage() {
             <p id="record-hint" className="rv-capture__hint">
               Recording becomes available after you select an approved reference.
             </p>
+            <CompletedAnalysisReplayAction />
+            <p className="rv-capture__hint">MotionMirror becomes available after an analysis is saved.</p>
           </div>
         </Card>
       </div>

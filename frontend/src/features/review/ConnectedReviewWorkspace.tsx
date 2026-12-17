@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import type { SessionView } from '../../../../contracts/shared/v1/shared';
 import { useAuth } from '../auth';
-import { adaptSharedReplay, validSavedSnapshot } from '../replay';
+import { adaptSharedReplay, MotionMirrorAction, validSavedSnapshot } from '../replay';
 import type { DisplayProjection } from '../replay';
 import { ApiError } from '../../shared/services/apiClient';
 import { ReviewQueuePanel } from './ReviewQueuePanel';
@@ -135,6 +135,7 @@ function SelectedSession({
         submit={submit}
         refresh={refresh}
       />
+      {selection && <MotionMirrorAction sessionId={selection.session.binding.session_id} />}
       {!selection &&
         (error ? (
           <>

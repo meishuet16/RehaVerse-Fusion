@@ -11,8 +11,8 @@ import {
   isSharedAnalysisV1,
   isSharedReviewHistoryV1,
   isSharedReviewReceiptV1,
-  isSharedSessionListResponseV1,
   isSharedSessionResponseV1,
+  loadSavedSessions,
   validSavedSnapshot,
 } from '../../replay';
 import type { DisplayProjection, SavedReplaySnapshot } from '../../replay';
@@ -38,14 +38,7 @@ function path(id: string) {
 }
 
 export async function loadReviewSessions(signal: AbortSignal): Promise<SessionView[]> {
-  const response = await apiGetEnvelope<unknown>('/sessions', { signal });
-  if (
-    !isSharedSessionListResponseV1(response) ||
-    response.data.some((s) => !timestamp(s.created_at)) ||
-    new Set(response.data.map((s) => s.binding.session_id)).size !== response.data.length
-  )
-    invalid();
-  return response.data.filter((s) => s.status === 'SAVED');
+  return loadSavedSessions(signal);
 }
 
 export function decodeHistory(value: unknown, analysis: AnalysisView): ReviewHistory {

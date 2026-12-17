@@ -320,6 +320,15 @@ are synthetic. P1 routing and live authorization were not verified.
 Loh Su Ting must verify and explain the contribution under the lecturer's
 AI-use policy.
 
+## P4 Phase 11B-1 — Navigation
+
+ChatGPT/Codex assisted the navigation changes, isolated browser and component
+tests, and verification documentation. The frontend suite passed 266 tests,
+and typecheck, lint, build and isolated Edge navigation passed. Production
+session services and the approved projection remain unavailable. Loh Su Ting
+must verify and explain the contribution and confirm the lecturer's AI-use
+policy. Personal sign-off has not been recorded.
+
 ## Phase 10.11 shared-contract integration
 
 ChatGPT/Codex assisted source inspection, shared-v1 adapter and generated

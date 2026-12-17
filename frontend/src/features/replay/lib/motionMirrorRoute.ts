@@ -21,6 +21,24 @@ export function motionMirrorPath(sessionId: string): string | null {
   }
 }
 
+/** Accept return locations only for the application pages that launch replay. */
+export function motionMirrorReturnPath(state: unknown): string | null {
+  if (!state || typeof state !== 'object' || !('motionMirrorReturnTo' in state)) return null;
+  const value = state.motionMirrorReturnTo;
+  if (typeof value !== 'string' || !value.startsWith('/') || value.startsWith('//')) return null;
+  try {
+    const url = new URL(value, 'https://rehaverse.invalid');
+    if (
+      url.origin !== 'https://rehaverse.invalid' ||
+      !['/exercises', '/sessions', '/supervisor'].includes(url.pathname)
+    )
+      return null;
+    return url.pathname + url.search + url.hash;
+  } catch {
+    return null;
+  }
+}
+
 /** Reject ambiguous selections on the confirmed query route. */
 export function motionMirrorSelection(
   queryIds: readonly string[],

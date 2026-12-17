@@ -1,12 +1,12 @@
-import { ArrowRight } from 'lucide-react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { useMemo } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useLocation, useSearchParams } from 'react-router-dom';
 import { paths } from '../../app/routes/navigation';
 import { useAuth } from '../auth';
 import { ButtonLink, Notice, PageHeader } from '../../shared/components';
 import { SessionReplayConsumer } from './components/SessionReplayConsumer';
 import type { SavedReplayProvider } from './components/SavedReplayConsumer';
-import { motionMirrorSelection } from './lib/motionMirrorRoute';
+import { motionMirrorReturnPath, motionMirrorSelection } from './lib/motionMirrorRoute';
 import { createSavedSessionApiProvider } from './lib/savedSessionApi';
 import type { DisplayProjection } from './lib/sharedAnalysisAdapter';
 
@@ -24,6 +24,8 @@ export function MotionMirrorSessionPage({
   provider?: SavedReplayProvider;
   accessKey?: string | null;
 }) {
+  const location = useLocation();
+  const returnTo = motionMirrorReturnPath(location.state);
   return (
     <>
       <PageHeader
@@ -31,8 +33,13 @@ export function MotionMirrorSessionPage({
         title="MotionMirror"
         description="Compare a saved movement with its reference, side by side."
         actions={
-          <ButtonLink to={paths.sessions} variant="secondary" trailingIcon={<ArrowRight />}>
-            Choose a session
+          <ButtonLink
+            to={returnTo ?? paths.sessions}
+            variant="secondary"
+            leadingIcon={returnTo ? <ArrowLeft /> : undefined}
+            trailingIcon={returnTo ? undefined : <ArrowRight />}
+          >
+            {returnTo ? 'Back to previous view' : 'Choose a session'}
           </ButtonLink>
         }
       />

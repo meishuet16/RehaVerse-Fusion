@@ -594,3 +594,16 @@ Temporary discussion and planning documents were archived locally under
 `_requirements/p4-archive/through-11a/` with SHA-256 verification. Their
 previous tracked versions remain in Git history at `c27e7ef`. See the
 [current integration handoff](P4_INTEGRATION_STATUS.md).
+
+## P4 Phase 11B-1 — Frontend navigation
+
+Added saved-session replay links, supervisor standalone navigation and return
+links. Capture has no completed save workflow, so its reusable action remains
+disabled until a real saved ID is supplied. The existing Sidebar and routes
+remain unchanged. See [verification](P4_PHASE11B1_VERIFICATION.md) for
+commands, test results and production dependencies.
+
+The final frontend suite passed 266 tests. Typecheck, lint, build and the
+isolated Edge navigation run passed. The initial suite had two router-context
+failures, resolved by moving the supervisor link into the connected workspace.
+P1 session services and P1/P3 approved projection remain pending.
