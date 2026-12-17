@@ -454,3 +454,13 @@ remaining formatting/review blockers: [P4_MAIN_CONFLICT_RESOLUTION.md](P4_MAIN_C
 P4 remains INTEGRATION_PENDING; no new phase, algorithm or production service.
 Codex assisted resolution/tests/docs; responsible member Loh Su Ting must verify
 and explain this contribution. No teammate approval or main merge claimed.
+
+## Parallel integration handoff
+
+Prepared P1/P3 guides, agent prompts, C0 approval checklist and source inventory
+in `8d5d456`. P4 remains INTEGRATION_PENDING. P1 and P3 can reuse the existing
+bound adapter within their own modules after the relevant decisions are agreed.
+No shared decision was marked approved. No production service or algorithm was
+changed. See [verification](P4_PARALLEL_HANDOFF_VERIFICATION.md) for the 141
+backend and 51 frontend targeted passes and synthetic example checks. Full suite
+was not rerun. Remaining P4 work is listed in the verification record.

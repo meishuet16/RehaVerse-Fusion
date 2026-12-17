@@ -282,3 +282,12 @@ See docs/replay/P4_MAIN_CONFLICT_RESOLUTION.md for commands, the corrected initi
 ML collection invocation and review blockers. Loh Su Ting must personally verify
 and explain the material under the lecturer's AI-use policy. No new phase or
 production readiness, teammate approval or main merge is claimed.
+
+## Parallel integration handoff
+
+Codex assisted source inspection, P1/P3 integration guides, agent prompts,
+shared decision checklist and verification documentation. Targeted backend
+and frontend tests passed 141 and 51 cases respectively. Both documented
+synthetic Python examples were executed successfully. No production changes,
+new algorithm or approval was introduced. Responsible member Loh Su Ting must
+verify and explain the material under the lecturer's AI-use policy.
