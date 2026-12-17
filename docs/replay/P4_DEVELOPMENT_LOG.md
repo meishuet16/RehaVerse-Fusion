@@ -561,3 +561,19 @@ The browser check exposed and verified a fix for generated validator interop.
 P1 authorized session and review routes, supervisor assignment and atomic
 persistence, plus the P1/P3 display projection, remain pending. No live
 persistence acceptance is claimed. See [verification](P4_PHASE10_12C_VERIFICATION.md).
+
+## Phase 11A — contract regression and acceptance preparation
+
+`1996b89` added actual synthetic P3/P4 producer-to-consumer regression cases
+for both exercise IDs. `2f91c6a` added opt-in real-service review, access,
+deletion and restart checkpoints, plus the independently annotated pause
+record evaluator. No production services or algorithms changed.
+
+Frontend 257 tests and backend 386 tests passed. Root checks passed 34 with
+12 live tests skipped. Typecheck, lint, build and schema checks passed. The full
+Prettier check failed on 59 existing files outside P4 changes. Appendix B
+retained cost 0 and pause 1500 ms. See [verification](P4_PHASE11A_VERIFICATION.md).
+
+A1–A8 final acceptance remains open. P1 authorization, session and review
+routes, persistence and linked deletion remain blocked. P1/P3 approved
+projection, independent A4 annotation and target-device checks are pending.

@@ -109,3 +109,11 @@ P4 remains **INTEGRATION_PENDING**. P1 must register authorized session and
 review services with real identity, assignment checks and atomic persistence.
 P1/P3 projection delivery and live acceptance remain outstanding.
 See [verification](P4_PHASE10_12C_VERIFICATION.md).
+
+## Phase 11A — acceptance preparation
+
+Contract regression and acceptance preparation are complete in `1996b89` and
+`2f91c6a`. P4 remains **INTEGRATION_PENDING**. Real service, camera,
+independent annotation and target-device evidence remain blocked.
+See [verification](P4_PHASE11A_VERIFICATION.md) and
+[acceptance plan](P4_PHASE11A_ACCEPTANCE_PLAN.md).

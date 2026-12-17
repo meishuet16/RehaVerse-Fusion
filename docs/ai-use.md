@@ -356,3 +356,12 @@ Frontend 254 and backend review 82 tests passed. Screenshots use synthetic
 responses. Real authorization and persistence remain unverified.
 Loh Su Ting must verify and explain the contribution under the lecturer's
 AI-use policy.
+
+## P4 Phase 11A — contract and acceptance preparation
+
+ChatGPT/Codex assisted the coverage audit, synthetic producer-consumer tests,
+opt-in live test preparation, annotation evaluator, records and documentation.
+Frontend 257, backend 386 and root 34 tests passed. Twelve live checks were
+skipped. Full frontend formatting failed on 59 existing files. The responsible
+student Loh Su Ting must verify and explain the work and confirm compliance
+with the lecturer's AI-use policy.

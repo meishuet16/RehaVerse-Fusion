@@ -362,3 +362,11 @@ workspace in `bd2990b` and `16f7921`. Frontend 254 tests and backend review
 82 tests passed. The browser checks used isolated synthetic responses.
 P1 authorization and persistence and P1/P3 display projection remain pending.
 See [verification](../replay/P4_PHASE10_12C_VERIFICATION.md).
+
+## Phase 11A — contract regression and acceptance preparation
+
+Prepared shared producer-consumer tests, opt-in real-service acceptance tests,
+the A4 evaluator and A1/A2/A7/device records in `1996b89` and `2f91c6a`.
+Frontend 257, backend 386 and root 34 tests passed. Twelve live checks were
+skipped. Production acceptance and target-device checks remain pending.
+See [verification](../replay/P4_PHASE11A_VERIFICATION.md).
