@@ -44,9 +44,12 @@ class Settings(BaseSettings):
     raw_video_storage_enabled: Literal[False] = False
     retention_days: int = Field(default=30, ge=1, le=30)
 
+    auth_session_minutes: int = Field(default=120, ge=5, le=720)
+
     # Gated extensions stay off until their go/no-go decision (21 Dec 2026).
     feature_watch_import: Literal[False] = False
     feature_live_classifier: Literal[False] = False
+    feature_3d_replay: Literal[False] = False
 
 
 @lru_cache
