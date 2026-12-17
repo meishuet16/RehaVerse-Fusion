@@ -113,3 +113,22 @@ Do not create a second clock or alignment. Projection and edge mapping require
 P3/P1 approval. Preserve gaps and original timing. See
 [renderer handoff](P4_RENDERER_HANDOFF.md) and `frontend/tests/p4-playback.test.tsx`,
 `p4-renderer.test.tsx`. P4 retains the 2D regression suite.
+
+## C0 request and response examples
+
+The proposed session create request and response are in
+[`session-create.json`](../../contracts/candidate/v1/examples/session-create.json)
+and [`session-created.json`](../../contracts/candidate/v1/examples/session-created.json).
+The proposed replay envelope is
+[`replay-unavailable.json`](../../contracts/candidate/v1/examples/replay-unavailable.json).
+Use the [C0 API table](../contracts/SHARED_INTERFACE_CONTRACT_V1_CANDIDATE.md)
+for review requests, receipts and conflict handling. These are proposals.
+Validate the server response against the approved schema before mapping to
+the private consumer. Map 401 to sign-in, 403/404 to unavailable access,
+409 to refresh and 422 to invalid input. Never treat a 404 as confirmed deletion.
+
+From the repository root with the backend environment run
+`python -m pytest tests/contracts/test_c0_candidate.py -q`.
+From frontend run `npm test -- --maxWorkers=2 tests/p4-saved-phase08.test.tsx
+tests/p4-review-phase10.test.tsx`. Production services still need their own
+authorization, transaction, deletion and navigation tests.

@@ -22,3 +22,21 @@ orientation, visibility and calibration. The private display space is 0–100.
 Confirm persistence, transaction and linked deletion with P1/P4 before writing
 domain migrations. Review changes to shared contracts with every affected owner.
 Tests listed above are existing coverage, not proof of production acceptance.
+
+## Decision review record
+
+All eight decisions remain unapproved. The proposed resolutions above are
+reflected in the isolated [C0 candidate](../contracts/SHARED_INTERFACE_CONTRACT_V1_CANDIDATE.md).
+P1 records each owner's actual decision and date in the shared decision log.
+The following impact and migration notes are for review.
+
+| ID | Rationale and compatibility impact | Migration and approval owner |
+|---|---|---|
+| D-01 | Bind pause to actual P3 features and original time. Existing private adapter already provides this. | P3/P4 approve the bound input; no algorithm change. Adapt callers after approval. |
+| D-02 | Full intervals and per-side values preserve evidence. Scalar fields alone lose detail. | P1/P3/P4 approve versioned additions and explicit scalar mapping. Migrate stored results only with provenance. |
+| D-03 | Positional masks need an ID vector to prevent sparse-ID mistakes. Strict times reject some draft inputs. | P1/P3/P4 approve slot and gap policy. Reject ambiguous old data; do not renumber it. |
+| D-04 | Separate absolute and relative lean to avoid changing fuzzy meaning. | P3/P1/P4 approve calibrated profile and rule input. Version changes to persisted features. |
+| D-05 | Common landmarks verify geometry across modules. Existing synthetic tests are not acceptance. | All owners approve manifest and expected results. Add versioned fixtures without replacing historical evidence. |
+| D-06 | Saved selection must identify a real authorized resource. Current base paths remain. | P1 with P4 approve route/query and navigation tests. No DB migration needed. |
+| D-07 | Generated schema and types prevent drift. Candidate wire fields differ from active draft. | P1 coordinates all producers/consumers. Approve version and rollout before updating active models or storage. |
+| D-08 | Server actor and assignment prevent client role spoofing. Browser demo is insufficient. | P1/P4 approve access and concealment; P2 reviews evaluator access. New P1-owned migrations and real auth tests required. |

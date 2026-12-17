@@ -295,3 +295,14 @@ mandatory before main merge. No new test-suite pass claimed: documentation links
 owner scope and preservation checks only. No further independent coding unless a
 significant verified defect is discovered. AI-assisted documentation must be personally
 verified/explained by Loh Su Ting under the lecturer's permitted-use policy.
+
+## C0 interface-first handoff
+
+Prepared the proposed C0 contract, isolated Pydantic and generated JSON Schema
+and TypeScript, synthetic examples, compatibility tests, P1/P3 guides and
+phase plan. Candidate commit `16677f7` contains the schema and tests.
+29 contract tests and 40 focused frontend tests passed. The candidate TypeScript
+and export checks passed. See `docs/contracts/C0_COMPATIBILITY_AND_VERIFICATION.md`
+for limitations and initial corrected failures. D-01 through D-08 remain
+unapproved. P4 remains INTEGRATION_PENDING. Responsible member Loh Su Ting must
+verify and explain the AI-assisted material under the lecturer's policy.

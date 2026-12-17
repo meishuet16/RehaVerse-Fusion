@@ -464,3 +464,14 @@ No shared decision was marked approved. No production service or algorithm was
 changed. See [verification](P4_PARALLEL_HANDOFF_VERIFICATION.md) for the 141
 backend and 51 frontend targeted passes and synthetic example checks. Full suite
 was not rerun. Remaining P4 work is listed in the verification record.
+
+## C0 interface-first handoff
+
+Branch `feat/p4-shared-contract-c0` starts from main `4fd6c55` with the
+parallel handoff commits preserved. The only existing issue found was P2's
+#1, so the suggested P4 branch name was used. Candidate schemas, examples and
+contract tests are isolated from active production contracts. See
+[verification](../contracts/C0_COMPATIBILITY_AND_VERIFICATION.md) for results
+and [roadmap](P4_C0_INTERFACE_FIRST_ROADMAP.md) for remaining dependencies.
+P4 remains INTEGRATION_PENDING. No owner approval, production integration,
+merge or push is claimed.

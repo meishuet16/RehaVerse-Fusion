@@ -291,3 +291,14 @@ and frontend tests passed 141 and 51 cases respectively. Both documented
 synthetic Python examples were executed successfully. No production changes,
 new algorithm or approval was introduced. Responsible member Loh Su Ting must
 verify and explain the material under the lecturer's AI-use policy.
+
+## C0 interface-first handoff
+
+ChatGPT/Codex assisted the source and requirements audit, isolated Pydantic
+candidate, schema and TypeScript export, synthetic examples, compatibility
+tests, guides and roadmap. Targeted contract tests passed 29 cases and
+frontend tests passed 40 cases. Candidate TypeScript and export checks passed.
+Initial mapping and TypeScript invocation failures were corrected. See
+[verification](contracts/C0_COMPATIBILITY_AND_VERIFICATION.md). Responsible
+member Loh Su Ting must personally verify and explain this work under the
+lecturer's AI-use policy. Permission and sign-off are unconfirmed.

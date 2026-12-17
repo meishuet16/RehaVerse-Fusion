@@ -87,3 +87,19 @@ edges, visibility and versioning for P4's private 0–100 display frames.
 Do not project by per-frame min/max scaling. Supply original time and explicit
 continuity. Test left/right, both exercises, missing joints and occlusions
 with common fixtures under D-05. P1 owns capture/session orchestration.
+
+## Candidate mapping and verification
+
+The P1 orchestration supplies reference and attempt sequences and a trusted
+reference binding. The [C0 submission example](../../contracts/candidate/v1/examples/analysis-submission.json)
+shows the proposed request. The [unavailable response](../../contracts/candidate/v1/examples/replay-unavailable.json)
+shows how to preserve a rejected result. Neither endpoint exists yet.
+P3 returns `PreparedPair` to the bound adapter, which returns
+`IntegratedReplay`. Map that result only after agreement on the
+[candidate schema](../contracts/SHARED_INTERFACE_CONTRACT_V1_CANDIDATE.md).
+Use `ReplayInputError.code` for invalid binding and retain quality reasons
+for unavailable measurements. Do not expose private digests as credentials.
+
+From the repository root run `python -m pytest tests/contracts/test_c0_candidate.py -q`
+with the backend environment. Run the P3 and P4 tests in their own modules
+when producer or adapter behavior changes.
