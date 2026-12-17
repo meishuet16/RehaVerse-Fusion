@@ -409,3 +409,13 @@ assisted the merge resolution, API/CI fixes, regression tests, synthetic
 experiment and documentation. The experiment has no human data and is not
 production validation. Loh Su Ting must verify and explain the work and confirm
 compliance with the lecturer's AI-use policy.
+
+## P4 Phase 11B-2 — Synthetic pause research
+
+ChatGPT/Codex assisted Loh Su Ting with deterministic scenario generation,
+experimental detectors, evaluation, regression tests and documentation.
+The frozen synthetic evaluation did not meet the 85% coverage target.
+The production algorithm is unchanged. See
+[P4 research](replay/P4_PHASE11B2_RESEARCH.md). No human recordings were used.
+Loh Su Ting must personally verify and explain the work under the lecturer's
+AI-use policy.

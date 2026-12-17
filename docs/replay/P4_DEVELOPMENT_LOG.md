@@ -626,3 +626,13 @@ and outstanding P1/P3 decisions are documented in the
 passed 432 tests including nine gap tests. The remediation frontend run passed
 295 tests, with 34 root checks passed and 12 skipped. Live acceptance remains
 pending.
+
+## Phase 11B-2 — Pause research
+
+Added M4 and M5 research-only methods, froze configurations using development
+and validation data, and evaluated 200 locked synthetic cases. M4 achieved
+58% numeric coverage and M5 60.5%. Both missed the 85% target. The current
+production algorithm remains the default. See
+[P4_PHASE11B2_RESEARCH.md](P4_PHASE11B2_RESEARCH.md) for methods, limitations,
+commands and evidence. The separate real-backend branch contains the
+integration work and interface proposal. Status remains INTEGRATION_PENDING.
