@@ -3,3 +3,4 @@ coverage
 node_modules
 package-lock.json
 src/features/replay/lib/sharedAnalysisValidator.js
+tests/fixtures/p4-shared-producer.json
