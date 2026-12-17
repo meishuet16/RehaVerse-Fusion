@@ -78,3 +78,15 @@ capture rates, irregular timestamps, missing and duplicate IDs, long gaps,
 hidden motion, failed quality gates, partial save and reload, replay binding,
 review authorization and backward-compatible readers. P1 and P3 own approval
 of their respective contracts. P4 owns the mapping and regression suite.
+
+## Draft group message
+
+P4 has completed the synthetic comparison and the isolated SQLite/HTTP
+integration. M4 is the preferred research candidate, but coverage and false
+pauses still miss our targets, so the production default stays unchanged.
+P1, could you confirm server-verified recording provenance, independent
+attempt cadence and an authorized partial-save path? P1/P3, could you confirm
+the versioned display projection and original per-slot quality evidence?
+P3, any reduced-feature priority path needs its own version and evaluation.
+The attached proposal outlines the fields and compatibility rules. Please
+review the affected boundaries before we change shared contracts.
