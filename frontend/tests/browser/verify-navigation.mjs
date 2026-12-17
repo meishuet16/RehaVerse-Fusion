@@ -108,11 +108,13 @@ try {
     }
   }
   const find = (selector, text) =>
-    `Array.from(document.querySelectorAll(${JSON.stringify(selector)})).find(e => (e.getAttribute('aria-label') || e.textContent).trim() === ${JSON.stringify(text)})`;
+    text === null
+      ? `document.querySelector(${JSON.stringify(selector)})`
+      : `Array.from(document.querySelectorAll(${JSON.stringify(selector)})).find(e => (e.getAttribute('aria-label') || e.textContent).trim() === ${JSON.stringify(text)})`;
   async function click(selector, text) {
     const expr = find(selector, text);
     await waitFor(`!!(${expr})`, text);
-    const sidebar = selector === 'nav a' || text.startsWith('Account menu');
+    const sidebar = selector === 'nav a' || text?.startsWith('Account menu');
     const position = `(() => { const e = ${expr}; e.scrollIntoView({block:'center'}); const r = e.getBoundingClientRect(); return {x:${sidebar ? 'r.x+Math.min(20,r.width/2)' : 'r.right-Math.min(8,r.width/2)'},y:r.y+r.height/2}; })()`;
     const point = await evaluate(position);
     await send('Input.dispatchMouseEvent', { type: 'mouseMoved', ...point });
@@ -163,7 +165,7 @@ try {
       const original = window.fetch.bind(window);
       window.fetch = async (input, init) => {
         const url = new URL(typeof input === 'string' ? input : input.url, location.href);
-        if (!url.pathname.startsWith('/api/v1/sessions')) return original(input, init);
+        if (!url.pathname.startsWith('/api/v1/sessions') && url.pathname !== '/api/v1/exercises') return original(input, init);
         const { navigationResponse } = await import('/tests/browser/navigationFixtures.ts');
         return navigationResponse(url.pathname);
       };
@@ -173,6 +175,13 @@ try {
   await send('Page.navigate', { url: base + '/login' });
   await signIn('demo@rehaverse.local');
   await waitFor(`location.pathname === '/exercises'`, 'trainee capture');
+  await click('button.rv-xcard__select', null);
+  await click('button', 'Continue');
+  await click('button.rv-rcard', null);
+  await click('button', 'Continue');
+  await waitFor(`!!document.querySelector('input[type=checkbox]')`, 'camera setup');
+  await click('label.rv-capture__consent', null);
+  await click('button', 'Continue');
   await waitFor(
     `!!document.querySelector('button[disabled]') && document.body.innerText.includes('MotionMirror becomes available')`,
     'capture unavailable action',

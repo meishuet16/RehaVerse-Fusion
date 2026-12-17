@@ -5,6 +5,19 @@ export function navigationResponse(path: string): Response {
   const json = (data: unknown, status = 200) =>
     new Response(JSON.stringify(data), { status, headers: { 'Content-Type': 'application/json' } });
   const envelope = (data: unknown) => json({ data, request_id: null });
+  if (path === '/api/v1/exercises')
+    return envelope([
+      {
+        exercise_id: 'FORWARD_ARM_RAISE',
+        label: 'Forward Arm Raise',
+        summary: 'Raise one arm forward and upward in front of the body.',
+      },
+      {
+        exercise_id: 'SHOULDER_ABDUCTION',
+        label: 'Shoulder Abduction',
+        summary: 'Raise one arm out to the side and upward.',
+      },
+    ]);
   const analyses = ['first', 'second'].map((id) => {
     const { data } = fixture();
     data.binding.session_id = id;

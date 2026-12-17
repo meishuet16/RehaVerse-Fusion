@@ -26,7 +26,11 @@ export class ApiError extends Error {
   }
 }
 
-function isErrorBody(value: unknown): value is ApiErrorBody {
+function validRequestId(value: unknown): string | null {
+  return typeof value === 'string' && value.trim().length > 0 ? value : null;
+}
+
+function isErrorBody(value: unknown): value is Pick<ApiErrorBody, 'error'> {
   return (
     typeof value === 'object' &&
     value !== null &&
@@ -36,9 +40,7 @@ function isErrorBody(value: unknown): value is ApiErrorBody {
     'code' in value.error &&
     typeof value.error.code === 'string' &&
     'message' in value.error &&
-    typeof value.error.message === 'string' &&
-    'request_id' in value &&
-    (value.request_id === null || typeof value.request_id === 'string')
+    typeof value.error.message === 'string'
   );
 }
 
@@ -61,12 +63,13 @@ async function requestBody(
     throw new ApiError(0, 'NETWORK_UNAVAILABLE', 'The RehaVerse service could not be reached.', null);
   }
 
-  const requestId = response.headers.get('x-request-id');
+  const requestId = validRequestId(response.headers.get('x-request-id'));
   const body: unknown = await response.json().catch(() => null);
 
   if (!response.ok) {
     if (isErrorBody(body)) {
-      throw new ApiError(response.status, body.error.code, body.error.message, body.request_id ?? requestId);
+      const bodyId = 'request_id' in body ? validRequestId(body.request_id) : null;
+      throw new ApiError(response.status, body.error.code, body.error.message, bodyId ?? requestId);
     }
     throw new ApiError(
       response.status,

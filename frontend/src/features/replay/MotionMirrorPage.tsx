@@ -21,8 +21,8 @@ export function MotionMirrorSessionPage({
   accessKey,
 }: {
   selection: ReturnType<typeof motionMirrorSelection>;
-  provider?: SavedReplayProvider;
-  accessKey?: string | null;
+  provider: SavedReplayProvider;
+  accessKey: string | null;
 }) {
   const location = useLocation();
   const returnTo = motionMirrorReturnPath(location.state);
@@ -49,12 +49,10 @@ export function MotionMirrorSessionPage({
         <Notice title="No session selected" tone="neutral">
           Choose a saved session to view its replay.
         </Notice>
-      ) : provider && accessKey !== null ? (
-        <SessionReplayConsumer key={accessKey} sessionId={selection.sessionId} provider={provider} />
       ) : accessKey === null ? (
         <p role="alert">Sign-in required. Replay is unavailable.</p>
       ) : (
-        <p role="status">Saved replay is unavailable until session retrieval is connected.</p>
+        <SessionReplayConsumer key={accessKey} sessionId={selection.sessionId} provider={provider} />
       )}
       <Notice title="How to read MotionMirror" tone="neutral">
         The reference uses a solid line and the attempt a dashed line. Differences are estimates from webcam
