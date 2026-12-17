@@ -48,7 +48,7 @@ describe('login', () => {
     await userEvent.type(screen.getByLabelText('Email'), EMAIL);
     await userEvent.type(screen.getByLabelText('Password'), PASSWORD);
     await userEvent.click(screen.getByRole('button', { name: 'Sign in' }));
-    expect(await screen.findByRole('heading', { level: 1, name: /^exercises$/i })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { level: 1, name: /^capture$/i })).toBeInTheDocument();
 
     const [, init] = fetchMock.mock.calls.find(([url]) => String(url).endsWith('/auth/login'))!;
     expect(init?.method).toBe('POST');
@@ -93,7 +93,7 @@ describe('login', () => {
       '/exercises': { body: exercisesPayload },
     });
     renderAt('/exercises', { restore: true });
-    expect(await screen.findByRole('heading', { level: 1, name: /^exercises$/i })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { level: 1, name: /^capture$/i })).toBeInTheDocument();
   });
 
   it('sends a visitor with no server session to the login page', async () => {

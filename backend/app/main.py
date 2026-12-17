@@ -19,9 +19,10 @@ from app.api.router import API_PREFIX, api_router
 from app.core.config import Settings, get_settings
 from app.core.errors import register_error_handlers
 from app.core.logging import configure_logging
-from app.core.middleware import RequestContextMiddleware
+from app.core.middleware import BodyLimitMiddleware, RequestContextMiddleware
 from app.db import migrate
 from app.db.connection import Database
+from app.sessions.router import replay_router
 
 logger = logging.getLogger("rehaverse")
 
@@ -54,6 +55,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.database = database
 
     register_error_handlers(app)
+    # Added first so it is innermost: a 413 still gets CORS headers and a request id.
+    app.add_middleware(BodyLimitMiddleware, max_bytes=settings.max_body_bytes)
     app.add_middleware(
         CORSMiddleware,
         allow_origins=settings.cors_origins,
@@ -65,6 +68,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     # Added last so it wraps everything, including CORS and error responses.
     app.add_middleware(RequestContextMiddleware)
     app.include_router(api_router)
+    if settings.feature_saved_replay:
+        app.include_router(replay_router, prefix=API_PREFIX)
     return app
 
 

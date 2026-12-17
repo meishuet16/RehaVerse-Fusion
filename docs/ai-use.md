@@ -317,3 +317,13 @@ OpenAI Codex assisted Lee Mei Shuet with the post-merge audit, benchmark reader 
 tests, design and traceability draft. Source comparison and local checks are recorded
 in [P2 verification](experiments/p2/VERIFICATION.md). Lee Mei Shuet remains responsible
 for course-policy confirmation, verification and explanation before submission.
+
+## P1 backend core — 17 December 2026
+
+Claude Code (Anthropic) assisted Wong Jia Hui with the P1 backend: migrations, local
+authentication, reference and session APIs, the analysis orchestrator, save/delete, tests and
+documentation. Verification: Ruff, the full backend and cross-module pytest suites, schema and
+fixture checks, and a local HTTP run on synthetic inputs; scope and open findings are in
+[the P1 contribution note](contributions/P1_BACKEND.md). No camera, participant or clinical
+evidence is claimed. Wong Jia Hui must personally review and be able to explain the work
+under the lecturer's AI-use policy.

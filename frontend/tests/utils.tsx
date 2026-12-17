@@ -8,6 +8,29 @@ export const demoUser: AuthUser = {
   displayName: 'Demo User',
   role: 'Trainee',
   email: 'demo@rehaverse.local',
+  approvedReferences: [
+    {
+      id: 'ref-far-v3',
+      exerciseId: 'FORWARD_ARM_RAISE',
+      name: 'Forward raise, slow',
+      version: 'v3',
+      source: 'Recorded by supervisor',
+    },
+    {
+      id: 'ref-far-v1',
+      exerciseId: 'FORWARD_ARM_RAISE',
+      name: 'Forward raise, standard',
+      version: 'v1',
+      source: 'Synthetic sample',
+    },
+    {
+      id: 'ref-sab-v2',
+      exerciseId: 'SHOULDER_ABDUCTION',
+      name: 'Side raise, standard',
+      version: 'v2',
+      source: 'Recorded by supervisor',
+    },
+  ],
 };
 export const supervisorUser: AuthUser = { displayName: 'Demo Supervisor', role: 'Supervisor' };
 export const evaluatorUser: AuthUser = { displayName: 'Demo Evaluator', role: 'Evaluator' };
@@ -43,11 +66,13 @@ export const exercisesPayload = {
 };
 
 export function mockFetchJson(body: unknown, status = 200) {
-  const fetchMock = vi.fn().mockResolvedValue(
-    new Response(JSON.stringify(body), {
-      status,
-      headers: { 'Content-Type': 'application/json', 'X-Request-ID': 'test-request' },
-    }),
+  const fetchMock = vi.fn().mockImplementation(() =>
+    Promise.resolve(
+      new Response(JSON.stringify(body), {
+        status,
+        headers: { 'Content-Type': 'application/json', 'X-Request-ID': 'test-request' },
+      }),
+    ),
   );
   vi.stubGlobal('fetch', fetchMock);
   return fetchMock;
