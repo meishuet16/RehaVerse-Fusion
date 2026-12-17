@@ -627,3 +627,10 @@ Schema checks, lint, typecheck and build passed. See
 [the interface proposal](P4_PHASE11B2_INTERFACE_PROPOSAL.md).
 Status remains INTEGRATION_PENDING. Trusted provenance, approved projection,
 independent attempt cadence and PR #17 remain pending. No human data was used.
+
+## Phase 11B-2 — Upstream refresh
+
+PR #12 and #16 merged into main at 0579c10 during verification. The integration
+branch now includes that main revision. PR #17 at 89faee4 is open with changes
+requested; its latest hook and auth changes require owner re-review and
+Capture integration verification. The P4 integration remains pending.

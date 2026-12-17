@@ -1,7 +1,7 @@
 # P4 Phase 11B-2 — Real backend integration
 
 Status **INTEGRATION_PENDING**. The integration branch includes P1 PR #16 at
-5e042644d7edfd34e61808a580042d8993321558. PR #16 remains unmerged. This is
+5e042644d7edfd34e61808a580042d8993321558. PR #16 and PR #12 have since merged into main at 0579c10270f6abbd319515ea4630aecd30d7b344. This is
 integration evidence against that revision, with feature gates preserved.
 
 ## Implementation
@@ -44,8 +44,8 @@ provenance. P1 must also supply independent attempt capture cadence and
 expected slot metadata. P1 currently passes reference capture FPS to both
 sequence conversions. P4 measures elapsed time from original timestamps.
 
-PR #17 remains unmergeable with requested changes on logout failure, HTTP
-errors, save gating and Capture integration. Its fixes and owner approval are
+PR #17 at 89faee4 remains open with changes requested. Its latest revision addresses logout failure, HTTP
+errors and save gating in the hook. Capture integration and owner re-review remain
 outside this branch. Production acceptance and full playback are unverified.
 
 ## Reproduce
