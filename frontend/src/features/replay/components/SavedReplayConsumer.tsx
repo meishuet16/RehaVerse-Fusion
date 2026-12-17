@@ -6,18 +6,18 @@ import { savedReplayKey, validSavedSelection, validSavedSnapshot } from '../lib/
 import type { SavedReplaySelection, SavedReplaySnapshot } from '../lib/savedReplaySnapshot';
 import { ReplayWorkspace } from './ReplayWorkspace';
 
-/** Future P1 adapter must use shared apiGet plus approved decoding/auth. No URL is
- * selected or session route registered here while the server contract is blocked.
- */
+/** Provider results are decoded P4 presentation snapshots, never raw wire data. */
 export type SavedReplayProvider = (sessionId: string, signal: AbortSignal) => Promise<unknown>;
 const failureText: Record<LoadFailure, string> = {
   unauthenticated: 'Sign-in required. Replay is unavailable.',
   denied: 'Permission denied. Replay is unavailable.',
-  not_found: 'Replay resource unavailable. It may be missing, deleted or inaccessible.',
+  not_found: 'Replay resource unavailable. It may be missing or inaccessible.',
   deleted: 'Session deleted. Replay content cleared.',
   conflict: 'Saved replay revision changed. Refresh the selected session before retrying.',
   network: 'Replay could not be loaded. Try again.',
   malformed: 'Replay unavailable: invalid saved payload.',
+  invalid_input: 'The requested replay is invalid. Check the selected session.',
+  service_unavailable: 'Replay service is unavailable. Try again later.',
   analysis_unavailable: 'Analysis is incomplete or could not be assessed. Replay is unavailable.',
 };
 export function ReplayRequestFailure({ failure, retry }: { failure?: LoadFailure; retry: () => void }) {

@@ -27,14 +27,29 @@ export class ApiError extends Error {
 }
 
 function isErrorBody(value: unknown): value is ApiErrorBody {
-  return typeof value === 'object' && value !== null && 'error' in value;
+  return (
+    typeof value === 'object' &&
+    value !== null &&
+    'error' in value &&
+    typeof value.error === 'object' &&
+    value.error !== null &&
+    'code' in value.error &&
+    typeof value.error.code === 'string' &&
+    'message' in value.error &&
+    typeof value.error.message === 'string' &&
+    'request_id' in value &&
+    (value.request_id === null || typeof value.request_id === 'string')
+  );
 }
 
 export async function apiGet<T>(path: string, init?: RequestInit): Promise<T> {
   return apiRequest<T>(path, { ...init, method: 'GET' });
 }
 
-export async function apiRequest<T>(path: string, init: RequestInit = {}): Promise<T> {
+async function requestBody(
+  path: string,
+  init: RequestInit,
+): Promise<{ body: unknown; requestId: string | null }> {
   let response: Response;
   try {
     response = await fetch(`${API_BASE_URL}${path}`, {
@@ -61,5 +76,33 @@ export async function apiRequest<T>(path: string, init: RequestInit = {}): Promi
     );
   }
 
+  return { body, requestId };
+}
+
+/** Read a complete success envelope for consumers that validate the wire contract. */
+export interface ApiEnvelope<T> {
+  data: T;
+  request_id: string | null;
+}
+
+export async function apiGetEnvelope<T>(path: string, init?: RequestInit): Promise<ApiEnvelope<T>> {
+  const { body, requestId } = await requestBody(path, { ...init, method: 'GET' });
+  if (
+    typeof body !== 'object' ||
+    body === null ||
+    Array.isArray(body) ||
+    !('data' in body) ||
+    !('request_id' in body) ||
+    !(body.request_id === null || typeof body.request_id === 'string') ||
+    Object.keys(body).some((key) => key !== 'data' && key !== 'request_id')
+  )
+    throw new ApiError(502, 'INVALID_RESPONSE', 'The service returned an invalid response.', requestId);
+  return body as ApiEnvelope<T>;
+}
+
+export async function apiRequest<T>(path: string, init: RequestInit = {}): Promise<T> {
+  const { body, requestId } = await requestBody(path, init);
+  if (body === null || typeof body !== 'object' || !('data' in body))
+    throw new ApiError(502, 'INVALID_RESPONSE', 'The service returned an invalid response.', requestId);
   return (body as ApiSuccess<T>).data;
 }

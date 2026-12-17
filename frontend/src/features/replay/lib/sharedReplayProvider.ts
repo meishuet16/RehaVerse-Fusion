@@ -5,9 +5,7 @@ import { isSharedSessionResponseV1 } from './sharedAnalysisSchema';
 import { ReplayLoadFailure } from './latestReplayRequest';
 import { validSessionRouteId } from './motionMirrorRoute';
 
-/** In-process integration hooks. P1 supplies authenticated loaders using the
- * agreed transport. Each resource must be authorised independently.
- */
+/** Each loader must use the shared transport. The server authorises each resource. */
 export interface SharedReplayLoaders {
   session: (id: string, signal: AbortSignal) => Promise<unknown>;
   replay: (id: string, signal: AbortSignal) => Promise<unknown>;
@@ -41,8 +39,7 @@ export function createSharedReplayProvider(
       !Number.isSafeInteger(view.binding.reference_revision)
     )
       throw new ReplayLoadFailure('malformed');
-    if (view.status === 'UNASSESSABLE' || view.status === 'ANALYSIS_INCOMPLETE')
-      throw new ReplayLoadFailure('analysis_unavailable');
+    if (view.status !== 'SAVED') throw new ReplayLoadFailure('analysis_unavailable');
     const replay = await loaders.replay(id, signal);
     signal.throwIfAborted();
     const review = loaders.authorisedReview ? await loaders.authorisedReview(id, signal) : undefined;

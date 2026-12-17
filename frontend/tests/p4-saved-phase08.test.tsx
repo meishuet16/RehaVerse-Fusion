@@ -166,7 +166,7 @@ describe('Phase 08 saved consumer cancellation and shared-client failures', () =
   it.each([
     [401, /Sign-in required/],
     [403, /Permission denied/],
-    [404, /missing, deleted or inaccessible/],
+    [404, /missing or inaccessible/],
     [409, /revision changed/],
     [500, /could not be loaded/],
   ] as const)('withholds old content for HTTP %s', async (status, message) => {

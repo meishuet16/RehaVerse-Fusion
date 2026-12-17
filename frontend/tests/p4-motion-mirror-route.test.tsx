@@ -1,4 +1,5 @@
-import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render as testingRender, screen, waitFor } from '@testing-library/react';
+import type { ReactElement, ReactNode } from 'react';
 import { Link, MemoryRouter, Route, Routes } from 'react-router-dom';
 import { describe, expect, it, vi } from 'vitest';
 import MotionMirrorPage from '../src/features/replay/MotionMirrorPage';
@@ -12,6 +13,14 @@ import type { SavedReplaySnapshot } from '../src/features/replay/lib/savedReplay
 import type { SavedReplayProvider } from '../src/features/replay/components/SavedReplayConsumer';
 import { ApiError } from '../src/shared/services/apiClient';
 import { computedAlignment, syntheticComparison } from './poc/syntheticSketch';
+import { AuthProvider, demoUser } from '../src/features/auth';
+
+function render(ui: ReactElement) {
+  function Wrapper({ children }: { children: ReactNode }) {
+    return <AuthProvider initialUser={demoUser}>{children}</AuthProvider>;
+  }
+  return testingRender(ui, { wrapper: Wrapper });
+}
 
 // Test-only presentation fixture. Production providers must supply an authorised projection.
 function fixture(sessionId = 'session-1'): SavedReplaySnapshot {
@@ -86,9 +95,13 @@ describe('P1 route integration contract (test-only route registration)', () => {
     mount('/motion-mirror?sessionId=session-1', provider);
     expect(await screen.findByRole('tab', { name: 'Evidence' })).toBeInTheDocument();
   });
-  it('shows a pending integration state without a provider', () => {
+  it('shows an honest unavailable state when the real endpoint is absent', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => new Response('{}', { status: 404 })),
+    );
     mount('/sessions/session-1/motion-mirror');
-    expect(screen.getByRole('status')).toHaveTextContent('unavailable');
+    expect(await screen.findByRole('alert')).toHaveTextContent('resource unavailable');
     expect(screen.queryByRole('tab', { name: 'Original timing' })).not.toBeInTheDocument();
   });
   it.each([
@@ -96,7 +109,8 @@ describe('P1 route integration contract (test-only route registration)', () => {
     [403, 'Permission denied'],
     [404, 'resource unavailable'],
     [409, 'revision changed'],
-    [503, 'could not be loaded'],
+    [422, 'requested replay is invalid'],
+    [503, 'service is unavailable'],
     [0, 'could not be loaded'],
   ])('handles service status %i without displaying replay', async (status, message) => {
     const provider = vi.fn(async () => {
