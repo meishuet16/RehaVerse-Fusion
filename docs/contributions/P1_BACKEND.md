@@ -1,6 +1,6 @@
 # P1 contribution note — backend core (17 December 2026)
 
-Responsible member: Wong Jia Hui (P1). Branch: `feat/p1-backend-core`.
+Responsible member: Wong Jia Hui (P1). Branch: `feat/p1-backend-api`.
 
 ## Scope
 
