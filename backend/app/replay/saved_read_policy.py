@@ -4,7 +4,13 @@ No repository, route, role header or persisted replay payload. P1 must approve a
 derive these facts from authenticated identity and stored resources in one read.
 """
 
+from __future__ import annotations
+
 from dataclasses import dataclass
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from contracts.shared.v1.models import AnalysisView
 
 
 @dataclass(frozen=True)
@@ -82,3 +88,33 @@ def check_saved_replay_read(facts: SavedReplayFacts) -> SavedReplayReadDecision:
         (),
         (facts.session_id, facts.analysis_id, facts.reference_id, facts.reference_revision),
     )
+
+
+class SavedAnalysisBindingError(ValueError):
+    """A safe policy code for the owning route to map to its error envelope."""
+
+
+def validate_saved_analysis(
+    analysis: AnalysisView, facts: SavedReplayFacts, expected_exercise: str
+) -> AnalysisView:
+    """Check a canonical, already Pydantic-validated analysis against P1 facts.
+
+    P1 supplies facts from its authorized, consistent storage read. This helper
+    cannot establish identity, assignment, or reference approval itself.
+    """
+    decision = check_saved_replay_read(facts)
+    if decision.status != "READY" or decision.binding is None:
+        raise SavedAnalysisBindingError(decision.reason_codes[0])
+    binding = analysis.binding
+    if (
+        (binding.session_id, binding.analysis_id, binding.reference_id, binding.reference_revision)
+        != decision.binding
+        or expected_exercise not in ("FORWARD_ARM_RAISE", "SHOULDER_ABDUCTION")
+        or binding.exercise_id != expected_exercise
+        or analysis.profile.exercise_id != expected_exercise
+        or analysis.prepared.binding != binding
+    ):
+        raise SavedAnalysisBindingError("RESOURCE_BINDING_MISMATCH")
+    if analysis.reference_quality.status != "ASSESSABLE" or analysis.attempt_quality.status != "ASSESSABLE":
+        raise SavedAnalysisBindingError("QUALITY_UNAVAILABLE")
+    return analysis
