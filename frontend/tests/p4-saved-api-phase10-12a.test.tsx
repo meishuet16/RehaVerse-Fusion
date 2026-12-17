@@ -42,10 +42,6 @@ function mount(url: string) {
         <Link to="/motion-mirror?sessionId=second">Second session</Link>
         <Routes>
           <Route path="/motion-mirror" element={<MotionMirrorPage projection={projection} />} />
-          <Route
-            path="/sessions/:sessionId/motion-mirror"
-            element={<MotionMirrorPage projection={projection} />}
-          />
         </Routes>
       </MemoryRouter>
     </AuthProvider>,
@@ -59,14 +55,14 @@ describe('saved replay API consumer with isolated HTTP doubles', () => {
       return json(url.endsWith('/replay') ? data.replay : data.session);
     });
     vi.stubGlobal('fetch', fetcher);
-    const first = mount('/sessions/first/motion-mirror');
+    const first = mount('/motion-mirror?sessionId=first');
     expect(await screen.findByRole('heading', { name: 'Forward arm raise' })).toBeInTheDocument();
     expect(fetcher.mock.calls.map(([url]) => url)).toEqual([
       '/api/v1/sessions/first',
       '/api/v1/sessions/first/replay',
     ]);
     first.unmount();
-    mount('/sessions/first/motion-mirror');
+    mount('/motion-mirror?sessionId=first');
     expect(await screen.findByRole('tab', { name: 'Original timing' })).toBeInTheDocument();
     expect(fetcher).toHaveBeenCalledTimes(4);
     expect(localStorage.length).toBe(0);
@@ -178,7 +174,7 @@ describe('saved replay API consumer with isolated HTTP doubles', () => {
         return json(responses('first').session);
       }),
     );
-    mount('/sessions/first/motion-mirror');
+    mount('/motion-mirror?sessionId=first');
     await waitFor(() => expect(finish).toBeDefined());
     fireEvent.click(screen.getByRole('button', { name: 'Sign out' }));
     expect(pendingSignal?.aborted).toBe(true);
@@ -192,7 +188,7 @@ describe('saved replay API consumer with isolated HTTP doubles', () => {
       const data = responses('first');
       const fetcher = vi.fn(async () => json({ ...data.session, data: { ...data.session.data, status } }));
       vi.stubGlobal('fetch', fetcher);
-      mount('/sessions/first/motion-mirror');
+      mount('/motion-mirror?sessionId=first');
       expect(await screen.findByRole('alert')).toHaveTextContent('Analysis is incomplete');
       expect(fetcher).toHaveBeenCalledTimes(1);
     },

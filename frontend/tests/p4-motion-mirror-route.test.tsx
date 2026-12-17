@@ -48,7 +48,6 @@ function mount(url: string, provider?: SavedReplayProvider) {
     <MemoryRouter initialEntries={[url]}>
       <Routes>
         <Route path={motionMirrorRoutePattern} element={<MotionMirrorPage provider={provider} />} />
-        <Route path="/motion-mirror" element={<MotionMirrorPage provider={provider} />} />
       </Routes>
     </MemoryRouter>,
   );
@@ -56,13 +55,15 @@ function mount(url: string, provider?: SavedReplayProvider) {
 
 describe('P1 route integration contract (test-only route registration)', () => {
   it('builds a session-specific path and rejects invalid or ambiguous identifiers', () => {
-    expect(motionMirrorPath('session-1')).toBe('/sessions/session-1/motion-mirror');
-    expect(motionMirrorPath('a b')).toBe('/sessions/a%20b/motion-mirror');
+    expect(motionMirrorPath('session-1')).toBe('/motion-mirror?sessionId=session-1');
+    expect(motionMirrorPath('a b')).toBe('/motion-mirror?sessionId=a%20b');
+    const encoded = motionMirrorPath('a&b=1');
+    expect(new URL(encoded!, 'http://localhost').searchParams.get('sessionId')).toBe('a&b=1');
     for (const id of ['', ' ', '.', '..', 'a\nb']) expect(motionMirrorPath(id)).toBeNull();
-    expect(motionMirrorSelection(undefined, [])).toEqual({ kind: 'missing' });
-    expect(motionMirrorSelection('a', ['b'])).toEqual({ kind: 'invalid' });
-    expect(motionMirrorSelection(undefined, ['a', 'a'])).toEqual({ kind: 'invalid' });
-    expect(motionMirrorSelection('a', ['a'])).toEqual({ kind: 'selected', sessionId: 'a' });
+    expect(motionMirrorSelection([])).toEqual({ kind: 'missing' });
+    expect(motionMirrorSelection(['a', 'b'])).toEqual({ kind: 'invalid' });
+    expect(motionMirrorSelection(['a', 'a'])).toEqual({ kind: 'invalid' });
+    expect(motionMirrorSelection(['a'])).toEqual({ kind: 'selected', sessionId: 'a' });
   });
   it.each(['Completed analysis', 'My Sessions: View Replay', 'Supervisor: selected session'])(
     'accepts the %s entry point using the same route',
@@ -88,7 +89,7 @@ describe('P1 route integration contract (test-only route registration)', () => {
     expect(screen.getByText('No session selected')).toBeInTheDocument();
     expect(provider).not.toHaveBeenCalled();
     missing.unmount();
-    const invalid = mount('/sessions/a/motion-mirror?sessionId=b', provider);
+    const invalid = mount('/motion-mirror?sessionId=a&sessionId=b', provider);
     expect(screen.getByRole('alert')).toHaveTextContent('conflicting');
     expect(provider).not.toHaveBeenCalled();
     invalid.unmount();
@@ -100,7 +101,7 @@ describe('P1 route integration contract (test-only route registration)', () => {
       'fetch',
       vi.fn(async () => new Response('{}', { status: 404 })),
     );
-    mount('/sessions/session-1/motion-mirror');
+    mount('/motion-mirror?sessionId=session-1');
     expect(await screen.findByRole('alert')).toHaveTextContent('resource unavailable');
     expect(screen.queryByRole('tab', { name: 'Original timing' })).not.toBeInTheDocument();
   });
@@ -116,7 +117,7 @@ describe('P1 route integration contract (test-only route registration)', () => {
     const provider = vi.fn(async () => {
       throw new ApiError(status, 'TEST', 'private details', null);
     });
-    mount('/sessions/session-1/motion-mirror', provider);
+    mount('/motion-mirror?sessionId=session-1', provider);
     expect(await screen.findByRole('alert')).toHaveTextContent(message);
     expect(screen.queryByText('private details')).not.toBeInTheDocument();
     expect(screen.queryByRole('tab', { name: 'Evidence' })).not.toBeInTheDocument();
@@ -132,16 +133,16 @@ describe('P1 route integration contract (test-only route registration)', () => {
       status: 'rejected',
       reason: 'Analysis unavailable',
     };
-    const display = mount('/sessions/session-1/motion-mirror', async () => rejected);
+    const display = mount('/motion-mirror?sessionId=session-1', async () => rejected);
     expect(await screen.findByRole('alert')).toHaveTextContent('Analysis unavailable');
     display.unmount();
-    const wrong = mount('/sessions/session-1/motion-mirror', async () => fixture('other'));
+    const wrong = mount('/motion-mirror?sessionId=session-1', async () => fixture('other'));
     expect(await screen.findByRole('alert')).toHaveTextContent('invalid saved payload');
     wrong.unmount();
     const synthetic = fixture();
     if (synthetic.view.status !== 'ready') throw new Error('fixture');
     synthetic.view.input.provenance = 'SYNTHETIC';
-    mount('/sessions/session-1/motion-mirror', async () => synthetic);
+    mount('/motion-mirror?sessionId=session-1', async () => synthetic);
     expect(await screen.findByRole('alert')).toHaveTextContent('invalid saved payload');
   });
   it('clears old content and ignores a late response when the selected session changes', async () => {

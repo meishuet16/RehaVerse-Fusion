@@ -1,6 +1,6 @@
 import { ArrowRight } from 'lucide-react';
 import { useMemo } from 'react';
-import { useParams, useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
 import { paths } from '../../app/routes/navigation';
 import { useAuth } from '../auth';
 import { ButtonLink, Notice, PageHeader } from '../../shared/components';
@@ -57,7 +57,7 @@ export function MotionMirrorSessionPage({
   );
 }
 
-/** Supports the existing query route and the proposed P1 path parameter. */
+/** Session-specific page on the confirmed shared-v1 query route. */
 export default function MotionMirrorPage({
   provider,
   projection,
@@ -66,9 +66,8 @@ export default function MotionMirrorPage({
   projection?: DisplayProjection;
 }) {
   const { user } = useAuth();
-  const { sessionId } = useParams<{ sessionId: string }>();
   const [params] = useSearchParams();
-  const selection = motionMirrorSelection(sessionId, params.getAll('sessionId'));
+  const selection = motionMirrorSelection(params.getAll('sessionId'));
   const connectedProvider = useMemo(
     () => provider ?? (projection ? createSavedSessionApiProvider(projection) : savedSessionApiProvider),
     [provider, projection],
