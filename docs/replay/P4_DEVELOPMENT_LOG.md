@@ -510,3 +510,17 @@ Frontend lint, typecheck and production build passed. Vitest with two workers
 passed 212 tests across 26 files. Tests use isolated synthetic fixtures.
 Production retrieval, display projection and P1 route/link registration remain
 pending. No P1 approval or live access verification is claimed.
+
+## Phase 10.11
+
+Implemented shared-v1 validation and conversion into the existing replay
+workspace, preserving original identities, masks, gaps and provenance.
+Added bilateral difference display, optional authorised review evidence,
+projection version checks and isolated contract tests. The canonical query
+route and Sidebar remain unchanged.
+
+Frontend 221 passed, lint, typecheck and build passed. Backend replay 153 passed
+and shared contract 20 passed. The synthetic headless layout and keyboard
+checks passed. See [verification](P4_PHASE10_11_VERIFICATION.md) for commands,
+the corrected regression and outstanding live integration dependencies.
+No default pause or experimental algorithm changed.

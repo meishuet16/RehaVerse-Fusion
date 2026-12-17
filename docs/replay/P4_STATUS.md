@@ -79,3 +79,10 @@ P1's atomic transaction and tests retries, conflicts, rollback and deletion.
 Phase 11 records integrated access, replay, privacy and acceptance evidence.
 Commit each P4 step after focused tests. Preserve the default pause and the
 experimental algorithm. Optional 3D remains P1's responsibility.
+
+## Phase 10.11 independent implementation
+
+The shared-v1 adapter, replay presentation and isolated contract tests are
+implemented. Live service integration remains **INTEGRATION_PENDING**.
+See [Phase 10.11 verification](P4_PHASE10_11_VERIFICATION.md) for the projection,
+authorization, navigation and delivery blockers. Phase 10.12 has not started.

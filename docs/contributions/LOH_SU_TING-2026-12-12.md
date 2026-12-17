@@ -328,3 +328,13 @@ executable schemas, tests, decision record and technical boundaries remain.
 Frontend build passed, backend 352 passed, cross-module/contract 29 passed
 and 2 conditional live tests skipped. Both schema exports and synthetic fixture
 freshness checks passed. No application code changed.
+
+## Phase 10.11 — 17 December
+
+Prepared the shared-v1 replay adapter, versioned projection boundary,
+presentation and synthetic contract tests. Preserved the existing Sidebar and
+playback engine. Frontend 221, backend replay 153 and shared contract 20 tests
+passed. The isolated browser layout and keyboard checks passed.
+Live authorization, projection delivery and P1 navigation remain pending.
+See [verification](../replay/P4_PHASE10_11_VERIFICATION.md). Loh Su Ting must
+verify and explain the AI-assisted contribution before submission.
