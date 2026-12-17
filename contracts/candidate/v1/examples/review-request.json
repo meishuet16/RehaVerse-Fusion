@@ -1,0 +1,11 @@
+{
+  "action": "CORRECT",
+  "statement_id": "synthetic-statement",
+  "text": "The observed pause needs another review.",
+  "reason": "The source interval is incomplete.",
+  "analysis_id": "synthetic-analysis",
+  "reference_revision": 1,
+  "expected_revision": 0,
+  "idempotency_key": "synthetic-request-1",
+  "supersedes_id": null
+}

@@ -1,0 +1,1776 @@
+{
+  "$defs": {
+    "Alignment": {
+      "additionalProperties": false,
+      "properties": {
+        "algorithm_version": {
+          "minLength": 1,
+          "title": "Algorithm Version",
+          "type": "string"
+        },
+        "attempt_gap_before_ids": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Attempt Gap Before Ids",
+          "type": "array"
+        },
+        "config_version": {
+          "minLength": 1,
+          "title": "Config Version",
+          "type": "string"
+        },
+        "mean_cost_deg": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Mean Cost Deg"
+        },
+        "pairs": {
+          "items": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "type": "array"
+          },
+          "title": "Pairs",
+          "type": "array"
+        },
+        "raw_cost_deg": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Raw Cost Deg"
+        },
+        "reason_codes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Reason Codes",
+          "type": "array"
+        },
+        "reference_gap_before_ids": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Reference Gap Before Ids",
+          "type": "array"
+        },
+        "status": {
+          "enum": [
+            "AVAILABLE",
+            "PARTIAL",
+            "UNAVAILABLE"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "pairs",
+        "raw_cost_deg",
+        "mean_cost_deg",
+        "reference_gap_before_ids",
+        "attempt_gap_before_ids",
+        "algorithm_version",
+        "config_version",
+        "reason_codes"
+      ],
+      "title": "Alignment",
+      "type": "object"
+    },
+    "AnalysisSubmission": {
+      "additionalProperties": false,
+      "properties": {
+        "attempt": {
+          "$ref": "#/$defs/Sequence"
+        },
+        "exercise_id": {
+          "enum": [
+            "FORWARD_ARM_RAISE",
+            "SHOULDER_ABDUCTION"
+          ],
+          "title": "Exercise Id",
+          "type": "string"
+        },
+        "idempotency_key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Idempotency Key",
+          "type": "string"
+        },
+        "reference_id": {
+          "minLength": 1,
+          "title": "Reference Id",
+          "type": "string"
+        },
+        "reference_revision": {
+          "minimum": 1,
+          "title": "Reference Revision",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "reference_id",
+        "reference_revision",
+        "exercise_id",
+        "attempt",
+        "idempotency_key"
+      ],
+      "title": "AnalysisSubmission",
+      "type": "object"
+    },
+    "AnalysisView": {
+      "additionalProperties": false,
+      "properties": {
+        "alignment": {
+          "$ref": "#/$defs/Alignment"
+        },
+        "attempt": {
+          "$ref": "#/$defs/Sequence"
+        },
+        "attempt_quality": {
+          "$ref": "#/$defs/Quality"
+        },
+        "binding": {
+          "$ref": "#/$defs/Binding"
+        },
+        "calibration_version": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Calibration Version"
+        },
+        "feature_version": {
+          "minLength": 1,
+          "title": "Feature Version",
+          "type": "string"
+        },
+        "features": {
+          "items": {
+            "$ref": "#/$defs/Feature"
+          },
+          "title": "Features",
+          "type": "array"
+        },
+        "fired_rules": {
+          "items": {
+            "$ref": "#/$defs/FiredRule"
+          },
+          "title": "Fired Rules",
+          "type": "array"
+        },
+        "pause": {
+          "$ref": "#/$defs/Pause"
+        },
+        "prepared": {
+          "$ref": "#/$defs/PreparedInputs"
+        },
+        "priority": {
+          "anyOf": [
+            {
+              "enum": [
+                "LOW",
+                "MEDIUM",
+                "HIGH"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Priority"
+        },
+        "profile": {
+          "$ref": "#/$defs/CalibrationProfile"
+        },
+        "reason_codes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Reason Codes",
+          "type": "array"
+        },
+        "reference": {
+          "$ref": "#/$defs/Sequence"
+        },
+        "reference_quality": {
+          "$ref": "#/$defs/Quality"
+        },
+        "statements": {
+          "items": {
+            "$ref": "#/$defs/Statement"
+          },
+          "title": "Statements",
+          "type": "array"
+        },
+        "trunk_lean_abs_deg": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Trunk Lean Abs Deg"
+        },
+        "trunk_lean_rel_deg": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Trunk Lean Rel Deg"
+        }
+      },
+      "required": [
+        "binding",
+        "reference",
+        "attempt",
+        "reference_quality",
+        "attempt_quality",
+        "features",
+        "trunk_lean_abs_deg",
+        "trunk_lean_rel_deg",
+        "feature_version",
+        "calibration_version",
+        "pause",
+        "alignment",
+        "priority",
+        "fired_rules",
+        "statements",
+        "reason_codes",
+        "prepared",
+        "profile"
+      ],
+      "title": "AnalysisView",
+      "type": "object"
+    },
+    "AngleRow": {
+      "additionalProperties": false,
+      "properties": {
+        "extractor_version": {
+          "minLength": 1,
+          "title": "Extractor Version",
+          "type": "string"
+        },
+        "frame_index": {
+          "minimum": 0,
+          "title": "Frame Index",
+          "type": "integer"
+        },
+        "left_deg": {
+          "anyOf": [
+            {
+              "maximum": 180,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Left Deg"
+        },
+        "right_deg": {
+          "anyOf": [
+            {
+              "maximum": 180,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Right Deg"
+        },
+        "t_ms": {
+          "minimum": 0,
+          "title": "T Ms",
+          "type": "number"
+        }
+      },
+      "required": [
+        "frame_index",
+        "t_ms",
+        "left_deg",
+        "right_deg",
+        "extractor_version"
+      ],
+      "title": "AngleRow",
+      "type": "object"
+    },
+    "Binding": {
+      "additionalProperties": false,
+      "properties": {
+        "analysis_id": {
+          "minLength": 1,
+          "title": "Analysis Id",
+          "type": "string"
+        },
+        "exercise_id": {
+          "enum": [
+            "FORWARD_ARM_RAISE",
+            "SHOULDER_ABDUCTION"
+          ],
+          "title": "Exercise Id",
+          "type": "string"
+        },
+        "reference_id": {
+          "minLength": 1,
+          "title": "Reference Id",
+          "type": "string"
+        },
+        "reference_revision": {
+          "minimum": 1,
+          "title": "Reference Revision",
+          "type": "integer"
+        },
+        "session_id": {
+          "minLength": 1,
+          "title": "Session Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "session_id",
+        "analysis_id",
+        "reference_id",
+        "reference_revision",
+        "exercise_id"
+      ],
+      "title": "Binding",
+      "type": "object"
+    },
+    "CalibrationProfile": {
+      "additionalProperties": false,
+      "properties": {
+        "coordinate_version": {
+          "minLength": 1,
+          "title": "Coordinate Version",
+          "type": "string"
+        },
+        "display_edges": {
+          "items": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "type": "array"
+          },
+          "title": "Display Edges",
+          "type": "array"
+        },
+        "display_mirrored": {
+          "title": "Display Mirrored",
+          "type": "boolean"
+        },
+        "exercise_id": {
+          "enum": [
+            "FORWARD_ARM_RAISE",
+            "SHOULDER_ABDUCTION"
+          ],
+          "title": "Exercise Id",
+          "type": "string"
+        },
+        "framing_revision": {
+          "minLength": 1,
+          "title": "Framing Revision",
+          "type": "string"
+        },
+        "left": {
+          "$ref": "#/$defs/JointTriplet"
+        },
+        "pipeline_version": {
+          "minLength": 1,
+          "title": "Pipeline Version",
+          "type": "string"
+        },
+        "projection_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Projection Version"
+        },
+        "right": {
+          "$ref": "#/$defs/JointTriplet"
+        },
+        "up_vector": {
+          "anyOf": [
+            {
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Up Vector"
+        },
+        "version": {
+          "minLength": 1,
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "version",
+        "exercise_id",
+        "coordinate_version",
+        "pipeline_version",
+        "framing_revision",
+        "left",
+        "right",
+        "up_vector",
+        "display_edges",
+        "projection_version",
+        "display_mirrored"
+      ],
+      "title": "CalibrationProfile",
+      "type": "object"
+    },
+    "DeletionReceipt": {
+      "additionalProperties": false,
+      "properties": {
+        "deleted": {
+          "const": true,
+          "title": "Deleted",
+          "type": "boolean"
+        },
+        "session_id": {
+          "minLength": 1,
+          "title": "Session Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "session_id",
+        "deleted"
+      ],
+      "title": "DeletionReceipt",
+      "type": "object"
+    },
+    "DeletionResponse": {
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "$ref": "#/$defs/DeletionReceipt"
+        },
+        "request_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Request Id"
+        }
+      },
+      "required": [
+        "data",
+        "request_id"
+      ],
+      "title": "DeletionResponse",
+      "type": "object"
+    },
+    "ErrorDetail": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "enum": [
+            "BAD_REQUEST",
+            "UNAUTHENTICATED",
+            "FORBIDDEN",
+            "NOT_FOUND",
+            "CONFLICT",
+            "INVALID_DATA",
+            "SERVICE_UNAVAILABLE"
+          ],
+          "title": "Code",
+          "type": "string"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "title": "ErrorDetail",
+      "type": "object"
+    },
+    "ErrorEnvelope": {
+      "additionalProperties": false,
+      "properties": {
+        "error": {
+          "$ref": "#/$defs/ErrorDetail"
+        },
+        "request_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Request Id"
+        }
+      },
+      "required": [
+        "error",
+        "request_id"
+      ],
+      "title": "ErrorEnvelope",
+      "type": "object"
+    },
+    "Feature": {
+      "additionalProperties": false,
+      "properties": {
+        "attempt_excursion_deg": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Attempt Excursion Deg"
+        },
+        "reference_excursion_deg": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Reference Excursion Deg"
+        },
+        "side": {
+          "enum": [
+            "LEFT",
+            "RIGHT"
+          ],
+          "title": "Side",
+          "type": "string"
+        }
+      },
+      "required": [
+        "side",
+        "reference_excursion_deg",
+        "attempt_excursion_deg"
+      ],
+      "title": "Feature",
+      "type": "object"
+    },
+    "FiredRule": {
+      "additionalProperties": false,
+      "properties": {
+        "rule_id": {
+          "minLength": 1,
+          "title": "Rule Id",
+          "type": "string"
+        },
+        "strength": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Strength",
+          "type": "number"
+        },
+        "version": {
+          "minLength": 1,
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "rule_id",
+        "strength",
+        "version"
+      ],
+      "title": "FiredRule",
+      "type": "object"
+    },
+    "Frame": {
+      "additionalProperties": false,
+      "properties": {
+        "capture_issue": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Capture Issue"
+        },
+        "detected": {
+          "title": "Detected",
+          "type": "boolean"
+        },
+        "frame_index": {
+          "minimum": 0,
+          "title": "Frame Index",
+          "type": "integer"
+        },
+        "landmarks": {
+          "items": {
+            "$ref": "#/$defs/Point"
+          },
+          "title": "Landmarks",
+          "type": "array"
+        },
+        "t_ms": {
+          "minimum": 0,
+          "title": "T Ms",
+          "type": "number"
+        }
+      },
+      "required": [
+        "frame_index",
+        "t_ms",
+        "detected",
+        "landmarks",
+        "capture_issue"
+      ],
+      "title": "Frame",
+      "type": "object"
+    },
+    "HistoryResponse": {
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "$ref": "#/$defs/ReviewHistory"
+        },
+        "request_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Request Id"
+        }
+      },
+      "required": [
+        "data",
+        "request_id"
+      ],
+      "title": "HistoryResponse",
+      "type": "object"
+    },
+    "JointTriplet": {
+      "additionalProperties": false,
+      "properties": {
+        "elbow": {
+          "minimum": 0,
+          "title": "Elbow",
+          "type": "integer"
+        },
+        "hip": {
+          "minimum": 0,
+          "title": "Hip",
+          "type": "integer"
+        },
+        "shoulder": {
+          "minimum": 0,
+          "title": "Shoulder",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "shoulder",
+        "elbow",
+        "hip"
+      ],
+      "title": "JointTriplet",
+      "type": "object"
+    },
+    "Pause": {
+      "additionalProperties": false,
+      "properties": {
+        "algorithm_version": {
+          "minLength": 1,
+          "title": "Algorithm Version",
+          "type": "string"
+        },
+        "config_version": {
+          "minLength": 1,
+          "title": "Config Version",
+          "type": "string"
+        },
+        "intervals": {
+          "items": {
+            "$ref": "#/$defs/PauseInterval"
+          },
+          "title": "Intervals",
+          "type": "array"
+        },
+        "longest_ms": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Longest Ms"
+        },
+        "reason_codes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Reason Codes",
+          "type": "array"
+        },
+        "status": {
+          "enum": [
+            "MEASURED",
+            "UNAVAILABLE"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "longest_ms",
+        "intervals",
+        "reason_codes",
+        "algorithm_version",
+        "config_version"
+      ],
+      "title": "Pause",
+      "type": "object"
+    },
+    "PauseInterval": {
+      "additionalProperties": false,
+      "properties": {
+        "end_frame_id": {
+          "minimum": 0,
+          "title": "End Frame Id",
+          "type": "integer"
+        },
+        "end_ms": {
+          "minimum": 0,
+          "title": "End Ms",
+          "type": "number"
+        },
+        "start_frame_id": {
+          "minimum": 0,
+          "title": "Start Frame Id",
+          "type": "integer"
+        },
+        "start_ms": {
+          "minimum": 0,
+          "title": "Start Ms",
+          "type": "number"
+        }
+      },
+      "required": [
+        "start_frame_id",
+        "end_frame_id",
+        "start_ms",
+        "end_ms"
+      ],
+      "title": "PauseInterval",
+      "type": "object"
+    },
+    "Point": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minimum": 0,
+          "title": "Id",
+          "type": "integer"
+        },
+        "presence": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Presence"
+        },
+        "visibility": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Visibility"
+        },
+        "x": {
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "title": "Y",
+          "type": "number"
+        },
+        "z": {
+          "title": "Z",
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "x",
+        "y",
+        "z",
+        "visibility",
+        "presence"
+      ],
+      "title": "Point",
+      "type": "object"
+    },
+    "PreparedInputs": {
+      "additionalProperties": false,
+      "properties": {
+        "attempt_angles": {
+          "items": {
+            "$ref": "#/$defs/AngleRow"
+          },
+          "title": "Attempt Angles",
+          "type": "array"
+        },
+        "binding": {
+          "$ref": "#/$defs/Binding"
+        },
+        "calibration_version": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Calibration Version"
+        },
+        "feature_version": {
+          "minLength": 1,
+          "title": "Feature Version",
+          "type": "string"
+        },
+        "prepared_digest": {
+          "minLength": 1,
+          "title": "Prepared Digest",
+          "type": "string"
+        },
+        "reason_codes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Reason Codes",
+          "type": "array"
+        },
+        "reference_angles": {
+          "items": {
+            "$ref": "#/$defs/AngleRow"
+          },
+          "title": "Reference Angles",
+          "type": "array"
+        },
+        "source_digest": {
+          "minLength": 1,
+          "title": "Source Digest",
+          "type": "string"
+        }
+      },
+      "required": [
+        "binding",
+        "reference_angles",
+        "attempt_angles",
+        "feature_version",
+        "calibration_version",
+        "source_digest",
+        "prepared_digest",
+        "reason_codes"
+      ],
+      "title": "PreparedInputs",
+      "type": "object"
+    },
+    "Quality": {
+      "additionalProperties": false,
+      "properties": {
+        "config_version": {
+          "minLength": 1,
+          "title": "Config Version",
+          "type": "string"
+        },
+        "gap_before_ids": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Gap Before Ids",
+          "type": "array"
+        },
+        "reason_codes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Reason Codes",
+          "type": "array"
+        },
+        "received_frame_ids": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Received Frame Ids",
+          "type": "array"
+        },
+        "status": {
+          "enum": [
+            "ASSESSABLE",
+            "UNASSESSABLE"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "valid_mask": {
+          "items": {
+            "type": "boolean"
+          },
+          "title": "Valid Mask",
+          "type": "array"
+        }
+      },
+      "required": [
+        "status",
+        "received_frame_ids",
+        "valid_mask",
+        "reason_codes",
+        "config_version",
+        "gap_before_ids"
+      ],
+      "title": "Quality",
+      "type": "object"
+    },
+    "ReferenceResponse": {
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "$ref": "#/$defs/ReferenceView"
+        },
+        "request_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Request Id"
+        }
+      },
+      "required": [
+        "data",
+        "request_id"
+      ],
+      "title": "ReferenceResponse",
+      "type": "object"
+    },
+    "ReferenceView": {
+      "additionalProperties": false,
+      "properties": {
+        "approval_status": {
+          "enum": [
+            "DRAFT",
+            "APPROVED",
+            "WITHDRAWN"
+          ],
+          "title": "Approval Status",
+          "type": "string"
+        },
+        "exercise_id": {
+          "enum": [
+            "FORWARD_ARM_RAISE",
+            "SHOULDER_ABDUCTION"
+          ],
+          "title": "Exercise Id",
+          "type": "string"
+        },
+        "provenance": {
+          "minLength": 1,
+          "title": "Provenance",
+          "type": "string"
+        },
+        "reference_id": {
+          "minLength": 1,
+          "title": "Reference Id",
+          "type": "string"
+        },
+        "revision": {
+          "minimum": 1,
+          "title": "Revision",
+          "type": "integer"
+        },
+        "sequence": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Sequence"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "reference_id",
+        "revision",
+        "exercise_id",
+        "approval_status",
+        "sequence",
+        "provenance"
+      ],
+      "title": "ReferenceView",
+      "type": "object"
+    },
+    "ReplayResponse": {
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "$ref": "#/$defs/AnalysisView"
+        },
+        "request_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Request Id"
+        }
+      },
+      "required": [
+        "data",
+        "request_id"
+      ],
+      "title": "ReplayResponse",
+      "type": "object"
+    },
+    "ReviewHistory": {
+      "additionalProperties": false,
+      "properties": {
+        "binding": {
+          "$ref": "#/$defs/Binding"
+        },
+        "events": {
+          "items": {
+            "$ref": "#/$defs/ReviewReceipt"
+          },
+          "title": "Events",
+          "type": "array"
+        },
+        "original_statements": {
+          "items": {
+            "$ref": "#/$defs/Statement"
+          },
+          "title": "Original Statements",
+          "type": "array"
+        },
+        "revision": {
+          "minimum": 0,
+          "title": "Revision",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "binding",
+        "revision",
+        "original_statements",
+        "events"
+      ],
+      "title": "ReviewHistory",
+      "type": "object"
+    },
+    "ReviewReceipt": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "enum": [
+            "NOTE",
+            "CORRECT",
+            "DISMISS"
+          ],
+          "title": "Action",
+          "type": "string"
+        },
+        "binding": {
+          "$ref": "#/$defs/Binding"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "event_id": {
+          "minLength": 1,
+          "title": "Event Id",
+          "type": "string"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        },
+        "reviewer_pseudonym": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Reviewer Pseudonym"
+        },
+        "revision": {
+          "minimum": 1,
+          "title": "Revision",
+          "type": "integer"
+        },
+        "statement_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Statement Id"
+        },
+        "supersedes_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Supersedes Id"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "event_id",
+        "binding",
+        "revision",
+        "created_at",
+        "action",
+        "statement_id",
+        "text",
+        "reason",
+        "reviewer_pseudonym",
+        "supersedes_id"
+      ],
+      "title": "ReviewReceipt",
+      "type": "object"
+    },
+    "ReviewRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "enum": [
+            "NOTE",
+            "CORRECT",
+            "DISMISS"
+          ],
+          "title": "Action",
+          "type": "string"
+        },
+        "analysis_id": {
+          "minLength": 1,
+          "title": "Analysis Id",
+          "type": "string"
+        },
+        "expected_revision": {
+          "minimum": 0,
+          "title": "Expected Revision",
+          "type": "integer"
+        },
+        "idempotency_key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Idempotency Key",
+          "type": "string"
+        },
+        "reason": {
+          "maxLength": 1000,
+          "title": "Reason",
+          "type": "string"
+        },
+        "reference_revision": {
+          "minimum": 1,
+          "title": "Reference Revision",
+          "type": "integer"
+        },
+        "statement_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Statement Id"
+        },
+        "supersedes_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Supersedes Id"
+        },
+        "text": {
+          "maxLength": 2000,
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "action",
+        "statement_id",
+        "text",
+        "reason",
+        "analysis_id",
+        "reference_revision",
+        "expected_revision",
+        "idempotency_key",
+        "supersedes_id"
+      ],
+      "title": "ReviewRequest",
+      "type": "object"
+    },
+    "ReviewResponse": {
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "$ref": "#/$defs/ReviewReceipt"
+        },
+        "request_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Request Id"
+        }
+      },
+      "required": [
+        "data",
+        "request_id"
+      ],
+      "title": "ReviewResponse",
+      "type": "object"
+    },
+    "Sequence": {
+      "additionalProperties": false,
+      "properties": {
+        "coordinate_space": {
+          "const": "WORLD_M",
+          "title": "Coordinate Space",
+          "type": "string"
+        },
+        "coordinate_version": {
+          "minLength": 1,
+          "title": "Coordinate Version",
+          "type": "string"
+        },
+        "frames": {
+          "items": {
+            "$ref": "#/$defs/Frame"
+          },
+          "title": "Frames",
+          "type": "array"
+        },
+        "framing_revision": {
+          "minLength": 1,
+          "title": "Framing Revision",
+          "type": "string"
+        },
+        "pipeline_version": {
+          "minLength": 1,
+          "title": "Pipeline Version",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "1.0-candidate",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "source": {
+          "enum": [
+            "CAMERA",
+            "SYNTHETIC",
+            "APPROVED_RECORDING"
+          ],
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema_version",
+        "source",
+        "coordinate_space",
+        "pipeline_version",
+        "framing_revision",
+        "coordinate_version",
+        "frames"
+      ],
+      "title": "Sequence",
+      "type": "object"
+    },
+    "SessionCreate": {
+      "additionalProperties": false,
+      "properties": {
+        "exercise_id": {
+          "enum": [
+            "FORWARD_ARM_RAISE",
+            "SHOULDER_ABDUCTION"
+          ],
+          "title": "Exercise Id",
+          "type": "string"
+        },
+        "idempotency_key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Idempotency Key",
+          "type": "string"
+        },
+        "reference_id": {
+          "minLength": 1,
+          "title": "Reference Id",
+          "type": "string"
+        },
+        "reference_revision": {
+          "minimum": 1,
+          "title": "Reference Revision",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "reference_id",
+        "reference_revision",
+        "exercise_id",
+        "idempotency_key"
+      ],
+      "title": "SessionCreate",
+      "type": "object"
+    },
+    "SessionCreated": {
+      "additionalProperties": false,
+      "properties": {
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "exercise_id": {
+          "enum": [
+            "FORWARD_ARM_RAISE",
+            "SHOULDER_ABDUCTION"
+          ],
+          "title": "Exercise Id",
+          "type": "string"
+        },
+        "reference_id": {
+          "minLength": 1,
+          "title": "Reference Id",
+          "type": "string"
+        },
+        "reference_revision": {
+          "minimum": 1,
+          "title": "Reference Revision",
+          "type": "integer"
+        },
+        "session_id": {
+          "minLength": 1,
+          "title": "Session Id",
+          "type": "string"
+        },
+        "status": {
+          "const": "CREATED",
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "session_id",
+        "reference_id",
+        "reference_revision",
+        "exercise_id",
+        "status",
+        "created_at"
+      ],
+      "title": "SessionCreated",
+      "type": "object"
+    },
+    "SessionCreatedResponse": {
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "$ref": "#/$defs/SessionCreated"
+        },
+        "request_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Request Id"
+        }
+      },
+      "required": [
+        "data",
+        "request_id"
+      ],
+      "title": "SessionCreatedResponse",
+      "type": "object"
+    },
+    "SessionListResponse": {
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "items": {
+            "$ref": "#/$defs/SessionView"
+          },
+          "title": "Data",
+          "type": "array"
+        },
+        "request_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Request Id"
+        }
+      },
+      "required": [
+        "data",
+        "request_id"
+      ],
+      "title": "SessionListResponse",
+      "type": "object"
+    },
+    "SessionResponse": {
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "$ref": "#/$defs/SessionView"
+        },
+        "request_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Request Id"
+        }
+      },
+      "required": [
+        "data",
+        "request_id"
+      ],
+      "title": "SessionResponse",
+      "type": "object"
+    },
+    "SessionView": {
+      "additionalProperties": false,
+      "properties": {
+        "binding": {
+          "$ref": "#/$defs/Binding"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "ANALYSED",
+            "SAVED",
+            "UNASSESSABLE",
+            "ANALYSIS_INCOMPLETE"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "binding",
+        "status",
+        "created_at"
+      ],
+      "title": "SessionView",
+      "type": "object"
+    },
+    "SourceRef": {
+      "additionalProperties": false,
+      "properties": {
+        "field": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Field"
+        },
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "feature",
+            "rule",
+            "model",
+            "review"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "resolved": {
+          "title": "Resolved",
+          "type": "boolean"
+        },
+        "version": {
+          "minLength": 1,
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "id",
+        "field",
+        "version",
+        "resolved"
+      ],
+      "title": "SourceRef",
+      "type": "object"
+    },
+    "Statement": {
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "enum": [
+            "MEASURED",
+            "FUZZY_RULE",
+            "LEARNED_ESTIMATE"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "source_refs": {
+          "items": {
+            "$ref": "#/$defs/SourceRef"
+          },
+          "title": "Source Refs",
+          "type": "array"
+        },
+        "statement_id": {
+          "minLength": 1,
+          "title": "Statement Id",
+          "type": "string"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "uncertainty": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Uncertainty"
+        }
+      },
+      "required": [
+        "statement_id",
+        "source",
+        "text",
+        "source_refs",
+        "uncertainty"
+      ],
+      "title": "Statement",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "deletion": {
+      "$ref": "#/$defs/DeletionResponse"
+    },
+    "error": {
+      "$ref": "#/$defs/ErrorEnvelope"
+    },
+    "history": {
+      "$ref": "#/$defs/HistoryResponse"
+    },
+    "reference": {
+      "$ref": "#/$defs/ReferenceResponse"
+    },
+    "replay": {
+      "$ref": "#/$defs/ReplayResponse"
+    },
+    "review_request": {
+      "$ref": "#/$defs/ReviewRequest"
+    },
+    "review_response": {
+      "$ref": "#/$defs/ReviewResponse"
+    },
+    "session": {
+      "$ref": "#/$defs/SessionResponse"
+    },
+    "session_create": {
+      "$ref": "#/$defs/SessionCreate"
+    },
+    "session_created": {
+      "$ref": "#/$defs/SessionCreatedResponse"
+    },
+    "sessions": {
+      "$ref": "#/$defs/SessionListResponse"
+    },
+    "submission": {
+      "$ref": "#/$defs/AnalysisSubmission"
+    }
+  },
+  "required": [
+    "replay",
+    "review_request",
+    "review_response",
+    "history",
+    "error",
+    "session",
+    "sessions",
+    "reference",
+    "submission",
+    "deletion",
+    "session_create",
+    "session_created"
+  ],
+  "title": "CandidateSchemas",
+  "type": "object",
+  "x-status": "PROPOSED"
+}
