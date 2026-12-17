@@ -1,0 +1,1238 @@
+FFFFFFFFFFFFFFFFFFF                                                      [100%]
+================================== FAILURES ===================================
+_____ test_actual_landmark_to_pause_dtw_fuzzy_and_percentile_sensitivity ______
+
+    def test_actual_landmark_to_pause_dtw_fuzzy_and_percentile_sensitivity():
+        ref, attempt = sequences()
+>       normal = analyse_perception_pair(ref, ref, EXERCISE, CONFIG, BINDING)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\replay\test_perception_integration.py:30: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+app\replay\perception_adapter.py:195: in analyse_perception_pair
+    pair = prepare_bound_pair(reference, attempt, exercise, config, binding)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app\replay\perception_adapter.py:73: in prepare_bound_pair
+    return BoundPreparedPair(pair, digest, _digest(asdict(pair)))
+                                           ^^^^^^^^^^^^^^^^^^^^^
+app\replay\perception_adapter.py:51: in _digest
+    json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\SCSM11\AppData\Local\Programs\Python\Python313\Lib\json\__init__.py:242: in dumps
+    **kw).encode(obj)
+          ^^^^^^^^^^^
+C:\Users\SCSM11\AppData\Local\Programs\Python\Python313\Lib\json\encoder.py:202: in encode
+    chunks = self.iterencode(o, _one_shot=True)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\SCSM11\AppData\Local\Programs\Python\Python313\Lib\json\encoder.py:263: in iterencode
+    return _iterencode(o, 0)
+           ^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <json.encoder.JSONEncoder object at 0x0000021E30666350>
+o = QualityResult(status=<QualityStatus.ASSESSABLE: 'ASSESSABLE'>, reason_codes=[], usable_count=61, total_count=61, usabl... True, True, True, True, True, True, True, True, True, True, True, True, True], config_version='quality-p3-v0.3-draft')
+
+    def default(self, o):
+        """Implement this method in a subclass such that it returns
+        a serializable object for ``o``, or calls the base implementation
+        (to raise a ``TypeError``).
+    
+        For example, to support arbitrary iterators, you could
+        implement default like this::
+    
+            def default(self, o):
+                try:
+                    iterable = iter(o)
+                except TypeError:
+                    pass
+                else:
+                    return list(iterable)
+                # Let the base class default method raise the TypeError
+                return super().default(o)
+    
+        """
+>       raise TypeError(f'Object of type {o.__class__.__name__} '
+                        f'is not JSON serializable')
+E       TypeError: Object of type QualityResult is not JSON serializable
+
+C:\Users\SCSM11\AppData\Local\Programs\Python\Python313\Lib\json\encoder.py:182: TypeError
+________________ test_failures_and_original_identity[rejected] ________________
+
+mode = 'rejected'
+
+    @pytest.mark.parametrize(
+        "mode", ["rejected", "missing", "duplicate_time", "version", "no_features", "unapproved", "sparse"]
+    )
+    def test_failures_and_original_identity(mode):
+        ref, attempt = sequences()
+        binding = BINDING
+        if mode == "rejected":
+            attempt = _pose_sequence([0.0] * 5)
+        if mode == "missing":
+            attempt.frames[30] = attempt.frames[30].model_copy(update={"landmarks": [], "detected": False})
+        if mode == "duplicate_time":
+            attempt.frames[30] = attempt.frames[30].model_copy(update={"t_ms": attempt.frames[29].t_ms})
+        if mode == "unapproved":
+            binding = replace(binding, approved=False)
+        if mode == "sparse":
+            attempt = attempt.model_copy(
+                update={
+                    "frames": [
+                        f.model_copy(update={"frame_index": 100 + f.frame_index * 7}) for f in attempt.frames
+                    ]
+                }
+            )
+>       pair = prepare_bound_pair(ref, attempt, EXERCISE, CONFIG, binding)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\replay\test_perception_integration.py:66: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+app\replay\perception_adapter.py:73: in prepare_bound_pair
+    return BoundPreparedPair(pair, digest, _digest(asdict(pair)))
+                                           ^^^^^^^^^^^^^^^^^^^^^
+app\replay\perception_adapter.py:51: in _digest
+    json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\SCSM11\AppData\Local\Programs\Python\Python313\Lib\json\__init__.py:242: in dumps
+    **kw).encode(obj)
+          ^^^^^^^^^^^
+C:\Users\SCSM11\AppData\Local\Programs\Python\Python313\Lib\json\encoder.py:202: in encode
+    chunks = self.iterencode(o, _one_shot=True)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\SCSM11\AppData\Local\Programs\Python\Python313\Lib\json\encoder.py:263: in iterencode
+    return _iterencode(o, 0)
+           ^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <json.encoder.JSONEncoder object at 0x0000021E30748640>
+o = QualityResult(status=<QualityStatus.UNASSESSABLE: 'UNASSESSABLE'>, reason_codes=['INSUFFICIENT_DATA', 'INSUFFICIENT_DU...=5, total_count=5, usable_ratio=1.0, valid_mask=[True, True, True, True, True], config_version='quality-p3-v0.3-draft')
+
+    def default(self, o):
+        """Implement this method in a subclass such that it returns
+        a serializable object for ``o``, or calls the base implementation
+        (to raise a ``TypeError``).
+    
+        For example, to support arbitrary iterators, you could
+        implement default like this::
+    
+            def default(self, o):
+                try:
+                    iterable = iter(o)
+                except TypeError:
+                    pass
+                else:
+                    return list(iterable)
+                # Let the base class default method raise the TypeError
+                return super().default(o)
+    
+        """
+>       raise TypeError(f'Object of type {o.__class__.__name__} '
+                        f'is not JSON serializable')
+E       TypeError: Object of type QualityResult is not JSON serializable
+
+C:\Users\SCSM11\AppData\Local\Programs\Python\Python313\Lib\json\encoder.py:182: TypeError
+________________ test_failures_and_original_identity[missing] _________________
+
+mode = 'missing'
+
+    @pytest.mark.parametrize(
+        "mode", ["rejected", "missing", "duplicate_time", "version", "no_features", "unapproved", "sparse"]
+    )
+    def test_failures_and_original_identity(mode):
+        ref, attempt = sequences()
+        binding = BINDING
+        if mode == "rejected":
+            attempt = _pose_sequence([0.0] * 5)
+        if mode == "missing":
+            attempt.frames[30] = attempt.frames[30].model_copy(update={"landmarks": [], "detected": False})
+        if mode == "duplicate_time":
+            attempt.frames[30] = attempt.frames[30].model_copy(update={"t_ms": attempt.frames[29].t_ms})
+        if mode == "unapproved":
+            binding = replace(binding, approved=False)
+        if mode == "sparse":
+            attempt = attempt.model_copy(
+                update={
+                    "frames": [
+                        f.model_copy(update={"frame_index": 100 + f.frame_index * 7}) for f in attempt.frames
+                    ]
+                }
+            )
+>       pair = prepare_bound_pair(ref, attempt, EXERCISE, CONFIG, binding)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\replay\test_perception_integration.py:66: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+app\replay\perception_adapter.py:73: in prepare_bound_pair
+    return BoundPreparedPair(pair, digest, _digest(asdict(pair)))
+                                           ^^^^^^^^^^^^^^^^^^^^^
+app\replay\perception_adapter.py:51: in _digest
+    json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\SCSM11\AppData\Local\Programs\Python\Python313\Lib\json\__init__.py:242: in dumps
+    **kw).encode(obj)
+          ^^^^^^^^^^^
+C:\Users\SCSM11\AppData\Local\Programs\Python\Python313\Lib\json\encoder.py:202: in encode
+    chunks = self.iterencode(o, _one_shot=True)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\SCSM11\AppData\Local\Programs\Python\Python313\Lib\json\encoder.py:263: in iterencode
+    return _iterencode(o, 0)
+           ^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <json.encoder.JSONEncoder object at 0x0000021E303B7680>
+o = QualityResult(status=<QualityStatus.ASSESSABLE: 'ASSESSABLE'>, reason_codes=['FRAME_NOT_DETECTED', 'MISSING_REQUIRED_L... True, True, True, True, True, True, True, True, True, True, True, True, True], config_version='quality-p3-v0.3-draft')
+
+    def default(self, o):
+        """Implement this method in a subclass such that it returns
+        a serializable object for ``o``, or calls the base implementation
+        (to raise a ``TypeError``).
+    
+        For example, to support arbitrary iterators, you could
+        implement default like this::
+    
+            def default(self, o):
+                try:
+                    iterable = iter(o)
+                except TypeError:
+                    pass
+                else:
+                    return list(iterable)
+                # Let the base class default method raise the TypeError
+                return super().default(o)
+    
+        """
+>       raise TypeError(f'Object of type {o.__class__.__name__} '
+                        f'is not JSON serializable')
+E       TypeError: Object of type QualityResult is not JSON serializable
+
+C:\Users\SCSM11\AppData\Local\Programs\Python\Python313\Lib\json\encoder.py:182: TypeError
+_____________ test_failures_and_original_identity[duplicate_time] _____________
+
+mode = 'duplicate_time'
+
+    @pytest.mark.parametrize(
+        "mode", ["rejected", "missing", "duplicate_time", "version", "no_features", "unapproved", "sparse"]
+    )
+    def test_failures_and_original_identity(mode):
+        ref, attempt = sequences()
+        binding = BINDING
+        if mode == "rejected":
+            attempt = _pose_sequence([0.0] * 5)
+        if mode == "missing":
+            attempt.frames[30] = attempt.frames[30].model_copy(update={"landmarks": [], "detected": False})
+        if mode == "duplicate_time":
+            attempt.frames[30] = attempt.frames[30].model_copy(update={"t_ms": attempt.frames[29].t_ms})
+        if mode == "unapproved":
+            binding = replace(binding, approved=False)
+        if mode == "sparse":
+            attempt = attempt.model_copy(
+                update={
+                    "frames": [
+                        f.model_copy(update={"frame_index": 100 + f.frame_index * 7}) for f in attempt.frames
+                    ]
+                }
+            )
+>       pair = prepare_bound_pair(ref, attempt, EXERCISE, CONFIG, binding)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\replay\test_perception_integration.py:66: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+app\replay\perception_adapter.py:73: in prepare_bound_pair
+    return BoundPreparedPair(pair, digest, _digest(asdict(pair)))
+                                           ^^^^^^^^^^^^^^^^^^^^^
+app\replay\perception_adapter.py:51: in _digest
+    json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\SCSM11\AppData\Local\Programs\Python\Python313\Lib\json\__init__.py:242: in dumps
+    **kw).encode(obj)
+          ^^^^^^^^^^^
+C:\Users\SCSM11\AppData\Local\Programs\Python\Python313\Lib\json\encoder.py:202: in encode
+    chunks = self.iterencode(o, _one_shot=True)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\SCSM11\AppData\Local\Programs\Python\Python313\Lib\json\encoder.py:263: in iterencode
+    return _iterencode(o, 0)
+           ^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <json.encoder.JSONEncoder object at 0x0000021E31D31450>
+o = QualityResult(status=<QualityStatus.UNASSESSABLE: 'UNASSESSABLE'>, reason_codes=['INVALID_TIMESTAMP'], usable_count=10... True, True, True, True, True, True, True, True, True, True, True, True, True], config_version='quality-p3-v0.3-draft')
+
+    def default(self, o):
+        """Implement this method in a subclass such that it returns
+        a serializable object for ``o``, or calls the base implementation
+        (to raise a ``TypeError``).
+    
+        For example, to support arbitrary iterators, you could
+        implement default like this::
+    
+            def default(self, o):
+                try:
+                    iterable = iter(o)
+                except TypeError:
+                    pass
+                else:
+                    return list(iterable)
+                # Let the base class default method raise the TypeError
+                return super().default(o)
+    
+        """
+>       raise TypeError(f'Object of type {o.__class__.__name__} '
+                        f'is not JSON serializable')
+E       TypeError: Object of type QualityResult is not JSON serializable
+
+C:\Users\SCSM11\AppData\Local\Programs\Python\Python313\Lib\json\encoder.py:182: TypeError
+________________ test_failures_and_original_identity[version] _________________
+
+mode = 'version'
+
+    @pytest.mark.parametrize(
+        "mode", ["rejected", "missing", "duplicate_time", "version", "no_features", "unapproved", "sparse"]
+    )
+    def test_failures_and_original_identity(mode):
+        ref, attempt = sequences()
+        binding = BINDING
+        if mode == "rejected":
+            attempt = _pose_sequence([0.0] * 5)
+        if mode == "missing":
+            attempt.frames[30] = attempt.frames[30].model_copy(update={"landmarks": [], "detected": False})
+        if mode == "duplicate_time":
+            attempt.frames[30] = attempt.frames[30].model_copy(update={"t_ms": attempt.frames[29].t_ms})
+        if mode == "unapproved":
+            binding = replace(binding, approved=False)
+        if mode == "sparse":
+            attempt = attempt.model_copy(
+                update={
+                    "frames": [
+                        f.model_copy(update={"frame_index": 100 + f.frame_index * 7}) for f in attempt.frames
+                    ]
+                }
+            )
+>       pair = prepare_bound_pair(ref, attempt, EXERCISE, CONFIG, binding)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\replay\test_perception_integration.py:66: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+app\replay\perception_adapter.py:73: in prepare_bound_pair
+    return BoundPreparedPair(pair, digest, _digest(asdict(pair)))
+                                           ^^^^^^^^^^^^^^^^^^^^^
+app\replay\perception_adapter.py:51: in _digest
+    json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\SCSM11\AppData\Local\Programs\Python\Python313\Lib\json\__init__.py:242: in dumps
+    **kw).encode(obj)
+          ^^^^^^^^^^^
+C:\Users\SCSM11\AppData\Local\Programs\Python\Python313\Lib\json\encoder.py:202: in encode
+    chunks = self.iterencode(o, _one_shot=True)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\SCSM11\AppData\Local\Programs\Python\Python313\Lib\json\encoder.py:263: in iterencode
+    return _iterencode(o, 0)
+           ^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <json.encoder.JSONEncoder object at 0x0000021E306CB5C0>
+o = QualityResult(status=<QualityStatus.ASSESSABLE: 'ASSESSABLE'>, reason_codes=[], usable_count=106, total_count=106, usa... True, True, True, True, True, True, True, True, True, True, True, True, True], config_version='quality-p3-v0.3-draft')
+
+    def default(self, o):
+        """Implement this method in a subclass such that it returns
+        a serializable object for ``o``, or calls the base implementation
+        (to raise a ``TypeError``).
+    
+        For example, to support arbitrary iterators, you could
+        implement default like this::
+    
+            def default(self, o):
+                try:
+                    iterable = iter(o)
+                except TypeError:
+                    pass
+                else:
+                    return list(iterable)
+                # Let the base class default method raise the TypeError
+                return super().default(o)
+    
+        """
+>       raise TypeError(f'Object of type {o.__class__.__name__} '
+                        f'is not JSON serializable')
+E       TypeError: Object of type QualityResult is not JSON serializable
+
+C:\Users\SCSM11\AppData\Local\Programs\Python\Python313\Lib\json\encoder.py:182: TypeError
+______________ test_failures_and_original_identity[no_features] _______________
+
+mode = 'no_features'
+
+    @pytest.mark.parametrize(
+        "mode", ["rejected", "missing", "duplicate_time", "version", "no_features", "unapproved", "sparse"]
+    )
+    def test_failures_and_original_identity(mode):
+        ref, attempt = sequences()
+        binding = BINDING
+        if mode == "rejected":
+            attempt = _pose_sequence([0.0] * 5)
+        if mode == "missing":
+            attempt.frames[30] = attempt.frames[30].model_copy(update={"landmarks": [], "detected": False})
+        if mode == "duplicate_time":
+            attempt.frames[30] = attempt.frames[30].model_copy(update={"t_ms": attempt.frames[29].t_ms})
+        if mode == "unapproved":
+            binding = replace(binding, approved=False)
+        if mode == "sparse":
+            attempt = attempt.model_copy(
+                update={
+                    "frames": [
+                        f.model_copy(update={"frame_index": 100 + f.frame_index * 7}) for f in attempt.frames
+                    ]
+                }
+            )
+>       pair = prepare_bound_pair(ref, attempt, EXERCISE, CONFIG, binding)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\replay\test_perception_integration.py:66: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+app\replay\perception_adapter.py:73: in prepare_bound_pair
+    return BoundPreparedPair(pair, digest, _digest(asdict(pair)))
+                                           ^^^^^^^^^^^^^^^^^^^^^
+app\replay\perception_adapter.py:51: in _digest
+    json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\SCSM11\AppData\Local\Programs\Python\Python313\Lib\json\__init__.py:242: in dumps
+    **kw).encode(obj)
+          ^^^^^^^^^^^
+C:\Users\SCSM11\AppData\Local\Programs\Python\Python313\Lib\json\encoder.py:202: in encode
+    chunks = self.iterencode(o, _one_shot=True)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\SCSM11\AppData\Local\Programs\Python\Python313\Lib\json\encoder.py:263: in iterencode
+    return _iterencode(o, 0)
+           ^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <json.encoder.JSONEncoder object at 0x0000021E31FCC750>
+o = QualityResult(status=<QualityStatus.ASSESSABLE: 'ASSESSABLE'>, reason_codes=[], usable_count=106, total_count=106, usa... True, True, True, True, True, True, True, True, True, True, True, True, True], config_version='quality-p3-v0.3-draft')
+
+    def default(self, o):
+        """Implement this method in a subclass such that it returns
+        a serializable object for ``o``, or calls the base implementation
+        (to raise a ``TypeError``).
+    
+        For example, to support arbitrary iterators, you could
+        implement default like this::
+    
+            def default(self, o):
+                try:
+                    iterable = iter(o)
+                except TypeError:
+                    pass
+                else:
+                    return list(iterable)
+                # Let the base class default method raise the TypeError
+                return super().default(o)
+    
+        """
+>       raise TypeError(f'Object of type {o.__class__.__name__} '
+                        f'is not JSON serializable')
+E       TypeError: Object of type QualityResult is not JSON serializable
+
+C:\Users\SCSM11\AppData\Local\Programs\Python\Python313\Lib\json\encoder.py:182: TypeError
+_______________ test_failures_and_original_identity[unapproved] _______________
+
+mode = 'unapproved'
+
+    @pytest.mark.parametrize(
+        "mode", ["rejected", "missing", "duplicate_time", "version", "no_features", "unapproved", "sparse"]
+    )
+    def test_failures_and_original_identity(mode):
+        ref, attempt = sequences()
+        binding = BINDING
+        if mode == "rejected":
+            attempt = _pose_sequence([0.0] * 5)
+        if mode == "missing":
+            attempt.frames[30] = attempt.frames[30].model_copy(update={"landmarks": [], "detected": False})
+        if mode == "duplicate_time":
+            attempt.frames[30] = attempt.frames[30].model_copy(update={"t_ms": attempt.frames[29].t_ms})
+        if mode == "unapproved":
+            binding = replace(binding, approved=False)
+        if mode == "sparse":
+            attempt = attempt.model_copy(
+                update={
+                    "frames": [
+                        f.model_copy(update={"frame_index": 100 + f.frame_index * 7}) for f in attempt.frames
+                    ]
+                }
+            )
+>       pair = prepare_bound_pair(ref, attempt, EXERCISE, CONFIG, binding)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\replay\test_perception_integration.py:66: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+app\replay\perception_adapter.py:73: in prepare_bound_pair
+    return BoundPreparedPair(pair, digest, _digest(asdict(pair)))
+                                           ^^^^^^^^^^^^^^^^^^^^^
+app\replay\perception_adapter.py:51: in _digest
+    json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\SCSM11\AppData\Local\Programs\Python\Python313\Lib\json\__init__.py:242: in dumps
+    **kw).encode(obj)
+          ^^^^^^^^^^^
+C:\Users\SCSM11\AppData\Local\Programs\Python\Python313\Lib\json\encoder.py:202: in encode
+    chunks = self.iterencode(o, _one_shot=True)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\SCSM11\AppData\Local\Programs\Python\Python313\Lib\json\encoder.py:263: in iterencode
+    return _iterencode(o, 0)
+           ^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <json.encoder.JSONEncoder object at 0x0000021E3201ADD0>
+o = QualityResult(status=<QualityStatus.ASSESSABLE: 'ASSESSABLE'>, reason_codes=[], usable_count=106, total_count=106, usa... True, True, True, True, True, True, True, True, True, True, True, True, True], config_version='quality-p3-v0.3-draft')
+
+    def default(self, o):
+        """Implement this method in a subclass such that it returns
+        a serializable object for ``o``, or calls the base implementation
+        (to raise a ``TypeError``).
+    
+        For example, to support arbitrary iterators, you could
+        implement default like this::
+    
+            def default(self, o):
+                try:
+                    iterable = iter(o)
+                except TypeError:
+                    pass
+                else:
+                    return list(iterable)
+                # Let the base class default method raise the TypeError
+                return super().default(o)
+    
+        """
+>       raise TypeError(f'Object of type {o.__class__.__name__} '
+                        f'is not JSON serializable')
+E       TypeError: Object of type QualityResult is not JSON serializable
+
+C:\Users\SCSM11\AppData\Local\Programs\Python\Python313\Lib\json\encoder.py:182: TypeError
+_________________ test_failures_and_original_identity[sparse] _________________
+
+mode = 'sparse'
+
+    @pytest.mark.parametrize(
+        "mode", ["rejected", "missing", "duplicate_time", "version", "no_features", "unapproved", "sparse"]
+    )
+    def test_failures_and_original_identity(mode):
+        ref, attempt = sequences()
+        binding = BINDING
+        if mode == "rejected":
+            attempt = _pose_sequence([0.0] * 5)
+        if mode == "missing":
+            attempt.frames[30] = attempt.frames[30].model_copy(update={"landmarks": [], "detected": False})
+        if mode == "duplicate_time":
+            attempt.frames[30] = attempt.frames[30].model_copy(update={"t_ms": attempt.frames[29].t_ms})
+        if mode == "unapproved":
+            binding = replace(binding, approved=False)
+        if mode == "sparse":
+            attempt = attempt.model_copy(
+                update={
+                    "frames": [
+                        f.model_copy(update={"frame_index": 100 + f.frame_index * 7}) for f in attempt.frames
+                    ]
+                }
+            )
+>       pair = prepare_bound_pair(ref, attempt, EXERCISE, CONFIG, binding)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\replay\test_perception_integration.py:66: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+app\replay\perception_adapter.py:73: in prepare_bound_pair
+    return BoundPreparedPair(pair, digest, _digest(asdict(pair)))
+                                           ^^^^^^^^^^^^^^^^^^^^^
+app\replay\perception_adapter.py:51: in _digest
+    json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\SCSM11\AppData\Local\Programs\Python\Python313\Lib\json\__init__.py:242: in dumps
+    **kw).encode(obj)
+          ^^^^^^^^^^^
+C:\Users\SCSM11\AppData\Local\Programs\Python\Python313\Lib\json\encoder.py:202: in encode
+    chunks = self.iterencode(o, _one_shot=True)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\SCSM11\AppData\Local\Programs\Python\Python313\Lib\json\encoder.py:263: in iterencode
+    return _iterencode(o, 0)
+           ^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <json.encoder.JSONEncoder object at 0x0000021E3041A390>
+o = QualityResult(status=<QualityStatus.UNASSESSABLE: 'UNASSESSABLE'>, reason_codes=['LOW_USABLE_RATIO'], usable_count=106... True, True, True, True, True, True, True, True, True, True, True, True, True], config_version='quality-p3-v0.3-draft')
+
+    def default(self, o):
+        """Implement this method in a subclass such that it returns
+        a serializable object for ``o``, or calls the base implementation
+        (to raise a ``TypeError``).
+    
+        For example, to support arbitrary iterators, you could
+        implement default like this::
+    
+            def default(self, o):
+                try:
+                    iterable = iter(o)
+                except TypeError:
+                    pass
+                else:
+                    return list(iterable)
+                # Let the base class default method raise the TypeError
+                return super().default(o)
+    
+        """
+>       raise TypeError(f'Object of type {o.__class__.__name__} '
+                        f'is not JSON serializable')
+E       TypeError: Object of type QualityResult is not JSON serializable
+
+C:\Users\SCSM11\AppData\Local\Programs\Python\Python313\Lib\json\encoder.py:182: TypeError
+_________________ test_reference_exercise_binding_is_required _________________
+
+    def test_reference_exercise_binding_is_required():
+        ref, attempt = sequences()
+        with pytest.raises(ValueError, match="INCOMPATIBLE_EXERCISE"):
+>           analyse_perception_pair(ref, attempt, ExerciseId.SHOULDER_ABDUCTION, CONFIG, BINDING)
+
+tests\replay\test_perception_integration.py:88: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+app\replay\perception_adapter.py:195: in analyse_perception_pair
+    pair = prepare_bound_pair(reference, attempt, exercise, config, binding)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app\replay\perception_adapter.py:73: in prepare_bound_pair
+    return BoundPreparedPair(pair, digest, _digest(asdict(pair)))
+                                           ^^^^^^^^^^^^^^^^^^^^^
+app\replay\perception_adapter.py:51: in _digest
+    json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\SCSM11\AppData\Local\Programs\Python\Python313\Lib\json\__init__.py:242: in dumps
+    **kw).encode(obj)
+          ^^^^^^^^^^^
+C:\Users\SCSM11\AppData\Local\Programs\Python\Python313\Lib\json\encoder.py:202: in encode
+    chunks = self.iterencode(o, _one_shot=True)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\SCSM11\AppData\Local\Programs\Python\Python313\Lib\json\encoder.py:263: in iterencode
+    return _iterencode(o, 0)
+           ^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <json.encoder.JSONEncoder object at 0x0000021E3073B5F0>
+o = QualityResult(status=<QualityStatus.ASSESSABLE: 'ASSESSABLE'>, reason_codes=[], usable_count=106, total_count=106, usa... True, True, True, True, True, True, True, True, True, True, True, True, True], config_version='quality-p3-v0.3-draft')
+
+    def default(self, o):
+        """Implement this method in a subclass such that it returns
+        a serializable object for ``o``, or calls the base implementation
+        (to raise a ``TypeError``).
+    
+        For example, to support arbitrary iterators, you could
+        implement default like this::
+    
+            def default(self, o):
+                try:
+                    iterable = iter(o)
+                except TypeError:
+                    pass
+                else:
+                    return list(iterable)
+                # Let the base class default method raise the TypeError
+                return super().default(o)
+    
+        """
+>       raise TypeError(f'Object of type {o.__class__.__name__} '
+                        f'is not JSON serializable')
+E       TypeError: Object of type QualityResult is not JSON serializable
+
+C:\Users\SCSM11\AppData\Local\Programs\Python\Python313\Lib\json\encoder.py:182: TypeError
+_________ test_missing_vertical_calibration_withholds_actual_priority _________
+
+    def test_missing_vertical_calibration_withholds_actual_priority():
+        ref, attempt = sequences()
+>       result = analyse_perception_pair(ref, attempt, EXERCISE, FeatureConfig(), BINDING)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\replay\test_perception_integration.py:93: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+app\replay\perception_adapter.py:195: in analyse_perception_pair
+    pair = prepare_bound_pair(reference, attempt, exercise, config, binding)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app\replay\perception_adapter.py:73: in prepare_bound_pair
+    return BoundPreparedPair(pair, digest, _digest(asdict(pair)))
+                                           ^^^^^^^^^^^^^^^^^^^^^
+app\replay\perception_adapter.py:51: in _digest
+    json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\SCSM11\AppData\Local\Programs\Python\Python313\Lib\json\__init__.py:242: in dumps
+    **kw).encode(obj)
+          ^^^^^^^^^^^
+C:\Users\SCSM11\AppData\Local\Programs\Python\Python313\Lib\json\encoder.py:202: in encode
+    chunks = self.iterencode(o, _one_shot=True)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\SCSM11\AppData\Local\Programs\Python\Python313\Lib\json\encoder.py:263: in iterencode
+    return _iterencode(o, 0)
+           ^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <json.encoder.JSONEncoder object at 0x0000021E3072BE30>
+o = QualityResult(status=<QualityStatus.ASSESSABLE: 'ASSESSABLE'>, reason_codes=[], usable_count=106, total_count=106, usa... True, True, True, True, True, True, True, True, True, True, True, True, True], config_version='quality-p3-v0.3-draft')
+
+    def default(self, o):
+        """Implement this method in a subclass such that it returns
+        a serializable object for ``o``, or calls the base implementation
+        (to raise a ``TypeError``).
+    
+        For example, to support arbitrary iterators, you could
+        implement default like this::
+    
+            def default(self, o):
+                try:
+                    iterable = iter(o)
+                except TypeError:
+                    pass
+                else:
+                    return list(iterable)
+                # Let the base class default method raise the TypeError
+                return super().default(o)
+    
+        """
+>       raise TypeError(f'Object of type {o.__class__.__name__} '
+                        f'is not JSON serializable')
+E       TypeError: Object of type QualityResult is not JSON serializable
+
+C:\Users\SCSM11\AppData\Local\Programs\Python\Python313\Lib\json\encoder.py:182: TypeError
+_______ test_raw_prepared_pair_cannot_be_mixed_with_different_landmarks _______
+
+    def test_raw_prepared_pair_cannot_be_mixed_with_different_landmarks():
+        ref, _ = sequences()
+        altered = _pose_sequence([angle * 2 / 3 for angle in _repetition(90)])
+        original = prepare_pair(ref, ref, EXERCISE, feature_config=CONFIG)
+>       correct = adapter.analyse_perception_pair(ref, altered, EXERCISE, CONFIG, BINDING)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\replay\test_phase10_10_binding.py:15: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+app\replay\perception_adapter.py:195: in analyse_perception_pair
+    pair = prepare_bound_pair(reference, attempt, exercise, config, binding)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app\replay\perception_adapter.py:73: in prepare_bound_pair
+    return BoundPreparedPair(pair, digest, _digest(asdict(pair)))
+                                           ^^^^^^^^^^^^^^^^^^^^^
+app\replay\perception_adapter.py:51: in _digest
+    json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\SCSM11\AppData\Local\Programs\Python\Python313\Lib\json\__init__.py:242: in dumps
+    **kw).encode(obj)
+          ^^^^^^^^^^^
+C:\Users\SCSM11\AppData\Local\Programs\Python\Python313\Lib\json\encoder.py:202: in encode
+    chunks = self.iterencode(o, _one_shot=True)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\SCSM11\AppData\Local\Programs\Python\Python313\Lib\json\encoder.py:263: in iterencode
+    return _iterencode(o, 0)
+           ^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <json.encoder.JSONEncoder object at 0x0000021E3062D7F0>
+o = QualityResult(status=<QualityStatus.ASSESSABLE: 'ASSESSABLE'>, reason_codes=[], usable_count=61, total_count=61, usabl... True, True, True, True, True, True, True, True, True, True, True, True, True], config_version='quality-p3-v0.3-draft')
+
+    def default(self, o):
+        """Implement this method in a subclass such that it returns
+        a serializable object for ``o``, or calls the base implementation
+        (to raise a ``TypeError``).
+    
+        For example, to support arbitrary iterators, you could
+        implement default like this::
+    
+            def default(self, o):
+                try:
+                    iterable = iter(o)
+                except TypeError:
+                    pass
+                else:
+                    return list(iterable)
+                # Let the base class default method raise the TypeError
+                return super().default(o)
+    
+        """
+>       raise TypeError(f'Object of type {o.__class__.__name__} '
+                        f'is not JSON serializable')
+E       TypeError: Object of type QualityResult is not JSON serializable
+
+C:\Users\SCSM11\AppData\Local\Programs\Python\Python313\Lib\json\encoder.py:182: TypeError
+_ test_private_binding_covers_actual_sources_configs_and_prepared_provenance[coordinates] _
+
+change = 'coordinates'
+
+    @pytest.mark.parametrize("change", ["coordinates", "swapped", "revision", "config", "mask", "matching"])
+    def test_private_binding_covers_actual_sources_configs_and_prepared_provenance(change):
+        ref, attempt = sequences()
+>       bound = adapter.prepare_bound_pair(ref, attempt, EXERCISE, CONFIG, BINDING)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\replay\test_phase10_10_binding.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+app\replay\perception_adapter.py:73: in prepare_bound_pair
+    return BoundPreparedPair(pair, digest, _digest(asdict(pair)))
+                                           ^^^^^^^^^^^^^^^^^^^^^
+app\replay\perception_adapter.py:51: in _digest
+    json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\SCSM11\AppData\Local\Programs\Python\Python313\Lib\json\__init__.py:242: in dumps
+    **kw).encode(obj)
+          ^^^^^^^^^^^
+C:\Users\SCSM11\AppData\Local\Programs\Python\Python313\Lib\json\encoder.py:202: in encode
+    chunks = self.iterencode(o, _one_shot=True)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\SCSM11\AppData\Local\Programs\Python\Python313\Lib\json\encoder.py:263: in iterencode
+    return _iterencode(o, 0)
+           ^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <json.encoder.JSONEncoder object at 0x0000021E309F1D90>
+o = QualityResult(status=<QualityStatus.ASSESSABLE: 'ASSESSABLE'>, reason_codes=[], usable_count=106, total_count=106, usa... True, True, True, True, True, True, True, True, True, True, True, True, True], config_version='quality-p3-v0.3-draft')
+
+    def default(self, o):
+        """Implement this method in a subclass such that it returns
+        a serializable object for ``o``, or calls the base implementation
+        (to raise a ``TypeError``).
+    
+        For example, to support arbitrary iterators, you could
+        implement default like this::
+    
+            def default(self, o):
+                try:
+                    iterable = iter(o)
+                except TypeError:
+                    pass
+                else:
+                    return list(iterable)
+                # Let the base class default method raise the TypeError
+                return super().default(o)
+    
+        """
+>       raise TypeError(f'Object of type {o.__class__.__name__} '
+                        f'is not JSON serializable')
+E       TypeError: Object of type QualityResult is not JSON serializable
+
+C:\Users\SCSM11\AppData\Local\Programs\Python\Python313\Lib\json\encoder.py:182: TypeError
+_ test_private_binding_covers_actual_sources_configs_and_prepared_provenance[swapped] _
+
+change = 'swapped'
+
+    @pytest.mark.parametrize("change", ["coordinates", "swapped", "revision", "config", "mask", "matching"])
+    def test_private_binding_covers_actual_sources_configs_and_prepared_provenance(change):
+        ref, attempt = sequences()
+>       bound = adapter.prepare_bound_pair(ref, attempt, EXERCISE, CONFIG, BINDING)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\replay\test_phase10_10_binding.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+app\replay\perception_adapter.py:73: in prepare_bound_pair
+    return BoundPreparedPair(pair, digest, _digest(asdict(pair)))
+                                           ^^^^^^^^^^^^^^^^^^^^^
+app\replay\perception_adapter.py:51: in _digest
+    json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\SCSM11\AppData\Local\Programs\Python\Python313\Lib\json\__init__.py:242: in dumps
+    **kw).encode(obj)
+          ^^^^^^^^^^^
+C:\Users\SCSM11\AppData\Local\Programs\Python\Python313\Lib\json\encoder.py:202: in encode
+    chunks = self.iterencode(o, _one_shot=True)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\SCSM11\AppData\Local\Programs\Python\Python313\Lib\json\encoder.py:263: in iterencode
+    return _iterencode(o, 0)
+           ^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <json.encoder.JSONEncoder object at 0x0000021E309F1520>
+o = QualityResult(status=<QualityStatus.ASSESSABLE: 'ASSESSABLE'>, reason_codes=[], usable_count=106, total_count=106, usa... True, True, True, True, True, True, True, True, True, True, True, True, True], config_version='quality-p3-v0.3-draft')
+
+    def default(self, o):
+        """Implement this method in a subclass such that it returns
+        a serializable object for ``o``, or calls the base implementation
+        (to raise a ``TypeError``).
+    
+        For example, to support arbitrary iterators, you could
+        implement default like this::
+    
+            def default(self, o):
+                try:
+                    iterable = iter(o)
+                except TypeError:
+                    pass
+                else:
+                    return list(iterable)
+                # Let the base class default method raise the TypeError
+                return super().default(o)
+    
+        """
+>       raise TypeError(f'Object of type {o.__class__.__name__} '
+                        f'is not JSON serializable')
+E       TypeError: Object of type QualityResult is not JSON serializable
+
+C:\Users\SCSM11\AppData\Local\Programs\Python\Python313\Lib\json\encoder.py:182: TypeError
+_ test_private_binding_covers_actual_sources_configs_and_prepared_provenance[revision] _
+
+change = 'revision'
+
+    @pytest.mark.parametrize("change", ["coordinates", "swapped", "revision", "config", "mask", "matching"])
+    def test_private_binding_covers_actual_sources_configs_and_prepared_provenance(change):
+        ref, attempt = sequences()
+>       bound = adapter.prepare_bound_pair(ref, attempt, EXERCISE, CONFIG, BINDING)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\replay\test_phase10_10_binding.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+app\replay\perception_adapter.py:73: in prepare_bound_pair
+    return BoundPreparedPair(pair, digest, _digest(asdict(pair)))
+                                           ^^^^^^^^^^^^^^^^^^^^^
+app\replay\perception_adapter.py:51: in _digest
+    json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\SCSM11\AppData\Local\Programs\Python\Python313\Lib\json\__init__.py:242: in dumps
+    **kw).encode(obj)
+          ^^^^^^^^^^^
+C:\Users\SCSM11\AppData\Local\Programs\Python\Python313\Lib\json\encoder.py:202: in encode
+    chunks = self.iterencode(o, _one_shot=True)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\SCSM11\AppData\Local\Programs\Python\Python313\Lib\json\encoder.py:263: in iterencode
+    return _iterencode(o, 0)
+           ^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <json.encoder.JSONEncoder object at 0x0000021E309F2180>
+o = QualityResult(status=<QualityStatus.ASSESSABLE: 'ASSESSABLE'>, reason_codes=[], usable_count=106, total_count=106, usa... True, True, True, True, True, True, True, True, True, True, True, True, True], config_version='quality-p3-v0.3-draft')
+
+    def default(self, o):
+        """Implement this method in a subclass such that it returns
+        a serializable object for ``o``, or calls the base implementation
+        (to raise a ``TypeError``).
+    
+        For example, to support arbitrary iterators, you could
+        implement default like this::
+    
+            def default(self, o):
+                try:
+                    iterable = iter(o)
+                except TypeError:
+                    pass
+                else:
+                    return list(iterable)
+                # Let the base class default method raise the TypeError
+                return super().default(o)
+    
+        """
+>       raise TypeError(f'Object of type {o.__class__.__name__} '
+                        f'is not JSON serializable')
+E       TypeError: Object of type QualityResult is not JSON serializable
+
+C:\Users\SCSM11\AppData\Local\Programs\Python\Python313\Lib\json\encoder.py:182: TypeError
+_ test_private_binding_covers_actual_sources_configs_and_prepared_provenance[config] _
+
+change = 'config'
+
+    @pytest.mark.parametrize("change", ["coordinates", "swapped", "revision", "config", "mask", "matching"])
+    def test_private_binding_covers_actual_sources_configs_and_prepared_provenance(change):
+        ref, attempt = sequences()
+>       bound = adapter.prepare_bound_pair(ref, attempt, EXERCISE, CONFIG, BINDING)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\replay\test_phase10_10_binding.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+app\replay\perception_adapter.py:73: in prepare_bound_pair
+    return BoundPreparedPair(pair, digest, _digest(asdict(pair)))
+                                           ^^^^^^^^^^^^^^^^^^^^^
+app\replay\perception_adapter.py:51: in _digest
+    json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\SCSM11\AppData\Local\Programs\Python\Python313\Lib\json\__init__.py:242: in dumps
+    **kw).encode(obj)
+          ^^^^^^^^^^^
+C:\Users\SCSM11\AppData\Local\Programs\Python\Python313\Lib\json\encoder.py:202: in encode
+    chunks = self.iterencode(o, _one_shot=True)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\SCSM11\AppData\Local\Programs\Python\Python313\Lib\json\encoder.py:263: in iterencode
+    return _iterencode(o, 0)
+           ^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <json.encoder.JSONEncoder object at 0x0000021E309F2060>
+o = QualityResult(status=<QualityStatus.ASSESSABLE: 'ASSESSABLE'>, reason_codes=[], usable_count=106, total_count=106, usa... True, True, True, True, True, True, True, True, True, True, True, True, True], config_version='quality-p3-v0.3-draft')
+
+    def default(self, o):
+        """Implement this method in a subclass such that it returns
+        a serializable object for ``o``, or calls the base implementation
+        (to raise a ``TypeError``).
+    
+        For example, to support arbitrary iterators, you could
+        implement default like this::
+    
+            def default(self, o):
+                try:
+                    iterable = iter(o)
+                except TypeError:
+                    pass
+                else:
+                    return list(iterable)
+                # Let the base class default method raise the TypeError
+                return super().default(o)
+    
+        """
+>       raise TypeError(f'Object of type {o.__class__.__name__} '
+                        f'is not JSON serializable')
+E       TypeError: Object of type QualityResult is not JSON serializable
+
+C:\Users\SCSM11\AppData\Local\Programs\Python\Python313\Lib\json\encoder.py:182: TypeError
+_ test_private_binding_covers_actual_sources_configs_and_prepared_provenance[mask] _
+
+change = 'mask'
+
+    @pytest.mark.parametrize("change", ["coordinates", "swapped", "revision", "config", "mask", "matching"])
+    def test_private_binding_covers_actual_sources_configs_and_prepared_provenance(change):
+        ref, attempt = sequences()
+>       bound = adapter.prepare_bound_pair(ref, attempt, EXERCISE, CONFIG, BINDING)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\replay\test_phase10_10_binding.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+app\replay\perception_adapter.py:73: in prepare_bound_pair
+    return BoundPreparedPair(pair, digest, _digest(asdict(pair)))
+                                           ^^^^^^^^^^^^^^^^^^^^^
+app\replay\perception_adapter.py:51: in _digest
+    json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\SCSM11\AppData\Local\Programs\Python\Python313\Lib\json\__init__.py:242: in dumps
+    **kw).encode(obj)
+          ^^^^^^^^^^^
+C:\Users\SCSM11\AppData\Local\Programs\Python\Python313\Lib\json\encoder.py:202: in encode
+    chunks = self.iterencode(o, _one_shot=True)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\SCSM11\AppData\Local\Programs\Python\Python313\Lib\json\encoder.py:263: in iterencode
+    return _iterencode(o, 0)
+           ^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <json.encoder.JSONEncoder object at 0x0000021E309F1C70>
+o = QualityResult(status=<QualityStatus.ASSESSABLE: 'ASSESSABLE'>, reason_codes=[], usable_count=106, total_count=106, usa... True, True, True, True, True, True, True, True, True, True, True, True, True], config_version='quality-p3-v0.3-draft')
+
+    def default(self, o):
+        """Implement this method in a subclass such that it returns
+        a serializable object for ``o``, or calls the base implementation
+        (to raise a ``TypeError``).
+    
+        For example, to support arbitrary iterators, you could
+        implement default like this::
+    
+            def default(self, o):
+                try:
+                    iterable = iter(o)
+                except TypeError:
+                    pass
+                else:
+                    return list(iterable)
+                # Let the base class default method raise the TypeError
+                return super().default(o)
+    
+        """
+>       raise TypeError(f'Object of type {o.__class__.__name__} '
+                        f'is not JSON serializable')
+E       TypeError: Object of type QualityResult is not JSON serializable
+
+C:\Users\SCSM11\AppData\Local\Programs\Python\Python313\Lib\json\encoder.py:182: TypeError
+_ test_private_binding_covers_actual_sources_configs_and_prepared_provenance[matching] _
+
+change = 'matching'
+
+    @pytest.mark.parametrize("change", ["coordinates", "swapped", "revision", "config", "mask", "matching"])
+    def test_private_binding_covers_actual_sources_configs_and_prepared_provenance(change):
+        ref, attempt = sequences()
+>       bound = adapter.prepare_bound_pair(ref, attempt, EXERCISE, CONFIG, BINDING)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\replay\test_phase10_10_binding.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+app\replay\perception_adapter.py:73: in prepare_bound_pair
+    return BoundPreparedPair(pair, digest, _digest(asdict(pair)))
+                                           ^^^^^^^^^^^^^^^^^^^^^
+app\replay\perception_adapter.py:51: in _digest
+    json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\SCSM11\AppData\Local\Programs\Python\Python313\Lib\json\__init__.py:242: in dumps
+    **kw).encode(obj)
+          ^^^^^^^^^^^
+C:\Users\SCSM11\AppData\Local\Programs\Python\Python313\Lib\json\encoder.py:202: in encode
+    chunks = self.iterencode(o, _one_shot=True)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\SCSM11\AppData\Local\Programs\Python\Python313\Lib\json\encoder.py:263: in iterencode
+    return _iterencode(o, 0)
+           ^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <json.encoder.JSONEncoder object at 0x0000021E309F1490>
+o = QualityResult(status=<QualityStatus.ASSESSABLE: 'ASSESSABLE'>, reason_codes=[], usable_count=106, total_count=106, usa... True, True, True, True, True, True, True, True, True, True, True, True, True], config_version='quality-p3-v0.3-draft')
+
+    def default(self, o):
+        """Implement this method in a subclass such that it returns
+        a serializable object for ``o``, or calls the base implementation
+        (to raise a ``TypeError``).
+    
+        For example, to support arbitrary iterators, you could
+        implement default like this::
+    
+            def default(self, o):
+                try:
+                    iterable = iter(o)
+                except TypeError:
+                    pass
+                else:
+                    return list(iterable)
+                # Let the base class default method raise the TypeError
+                return super().default(o)
+    
+        """
+>       raise TypeError(f'Object of type {o.__class__.__name__} '
+                        f'is not JSON serializable')
+E       TypeError: Object of type QualityResult is not JSON serializable
+
+C:\Users\SCSM11\AppData\Local\Programs\Python\Python313\Lib\json\encoder.py:182: TypeError
+_______ test_quality_failure_keeps_the_actual_source_reasons[REFERENCE] _______
+
+side = 'REFERENCE'
+
+    @pytest.mark.parametrize("side", ["REFERENCE", "ATTEMPT"])
+    def test_quality_failure_keeps_the_actual_source_reasons(side):
+        ref, attempt = sequences()
+        short = _pose_sequence([0.0] * 5)
+        if side == "REFERENCE":
+            ref = short
+        else:
+            attempt = short
+>       result = adapter.analyse_perception_pair(ref, attempt, EXERCISE, CONFIG, BINDING)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\replay\test_phase10_10_binding.py:54: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+app\replay\perception_adapter.py:195: in analyse_perception_pair
+    pair = prepare_bound_pair(reference, attempt, exercise, config, binding)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app\replay\perception_adapter.py:73: in prepare_bound_pair
+    return BoundPreparedPair(pair, digest, _digest(asdict(pair)))
+                                           ^^^^^^^^^^^^^^^^^^^^^
+app\replay\perception_adapter.py:51: in _digest
+    json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\SCSM11\AppData\Local\Programs\Python\Python313\Lib\json\__init__.py:242: in dumps
+    **kw).encode(obj)
+          ^^^^^^^^^^^
+C:\Users\SCSM11\AppData\Local\Programs\Python\Python313\Lib\json\encoder.py:202: in encode
+    chunks = self.iterencode(o, _one_shot=True)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\SCSM11\AppData\Local\Programs\Python\Python313\Lib\json\encoder.py:263: in iterencode
+    return _iterencode(o, 0)
+           ^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <json.encoder.JSONEncoder object at 0x0000021E309F1490>
+o = QualityResult(status=<QualityStatus.ASSESSABLE: 'ASSESSABLE'>, reason_codes=[], usable_count=106, total_count=106, usa... True, True, True, True, True, True, True, True, True, True, True, True, True], config_version='quality-p3-v0.3-draft')
+
+    def default(self, o):
+        """Implement this method in a subclass such that it returns
+        a serializable object for ``o``, or calls the base implementation
+        (to raise a ``TypeError``).
+    
+        For example, to support arbitrary iterators, you could
+        implement default like this::
+    
+            def default(self, o):
+                try:
+                    iterable = iter(o)
+                except TypeError:
+                    pass
+                else:
+                    return list(iterable)
+                # Let the base class default method raise the TypeError
+                return super().default(o)
+    
+        """
+>       raise TypeError(f'Object of type {o.__class__.__name__} '
+                        f'is not JSON serializable')
+E       TypeError: Object of type QualityResult is not JSON serializable
+
+C:\Users\SCSM11\AppData\Local\Programs\Python\Python313\Lib\json\encoder.py:182: TypeError
+________ test_quality_failure_keeps_the_actual_source_reasons[ATTEMPT] ________
+
+side = 'ATTEMPT'
+
+    @pytest.mark.parametrize("side", ["REFERENCE", "ATTEMPT"])
+    def test_quality_failure_keeps_the_actual_source_reasons(side):
+        ref, attempt = sequences()
+        short = _pose_sequence([0.0] * 5)
+        if side == "REFERENCE":
+            ref = short
+        else:
+            attempt = short
+>       result = adapter.analyse_perception_pair(ref, attempt, EXERCISE, CONFIG, BINDING)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\replay\test_phase10_10_binding.py:54: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+app\replay\perception_adapter.py:195: in analyse_perception_pair
+    pair = prepare_bound_pair(reference, attempt, exercise, config, binding)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app\replay\perception_adapter.py:73: in prepare_bound_pair
+    return BoundPreparedPair(pair, digest, _digest(asdict(pair)))
+                                           ^^^^^^^^^^^^^^^^^^^^^
+app\replay\perception_adapter.py:51: in _digest
+    json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\SCSM11\AppData\Local\Programs\Python\Python313\Lib\json\__init__.py:242: in dumps
+    **kw).encode(obj)
+          ^^^^^^^^^^^
+C:\Users\SCSM11\AppData\Local\Programs\Python\Python313\Lib\json\encoder.py:202: in encode
+    chunks = self.iterencode(o, _one_shot=True)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\SCSM11\AppData\Local\Programs\Python\Python313\Lib\json\encoder.py:263: in iterencode
+    return _iterencode(o, 0)
+           ^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <json.encoder.JSONEncoder object at 0x0000021E309F2690>
+o = QualityResult(status=<QualityStatus.UNASSESSABLE: 'UNASSESSABLE'>, reason_codes=['INSUFFICIENT_DATA', 'INSUFFICIENT_DU...=5, total_count=5, usable_ratio=1.0, valid_mask=[True, True, True, True, True], config_version='quality-p3-v0.3-draft')
+
+    def default(self, o):
+        """Implement this method in a subclass such that it returns
+        a serializable object for ``o``, or calls the base implementation
+        (to raise a ``TypeError``).
+    
+        For example, to support arbitrary iterators, you could
+        implement default like this::
+    
+            def default(self, o):
+                try:
+                    iterable = iter(o)
+                except TypeError:
+                    pass
+                else:
+                    return list(iterable)
+                # Let the base class default method raise the TypeError
+                return super().default(o)
+    
+        """
+>       raise TypeError(f'Object of type {o.__class__.__name__} '
+                        f'is not JSON serializable')
+E       TypeError: Object of type QualityResult is not JSON serializable
+
+C:\Users\SCSM11\AppData\Local\Programs\Python\Python313\Lib\json\encoder.py:182: TypeError
+=========================== short test summary info ===========================
+FAILED tests/replay/test_perception_integration.py::test_actual_landmark_to_pause_dtw_fuzzy_and_percentile_sensitivity
+FAILED tests/replay/test_perception_integration.py::test_failures_and_original_identity[rejected]
+FAILED tests/replay/test_perception_integration.py::test_failures_and_original_identity[missing]
+FAILED tests/replay/test_perception_integration.py::test_failures_and_original_identity[duplicate_time]
+FAILED tests/replay/test_perception_integration.py::test_failures_and_original_identity[version]
+FAILED tests/replay/test_perception_integration.py::test_failures_and_original_identity[no_features]
+FAILED tests/replay/test_perception_integration.py::test_failures_and_original_identity[unapproved]
+FAILED tests/replay/test_perception_integration.py::test_failures_and_original_identity[sparse]
+FAILED tests/replay/test_perception_integration.py::test_reference_exercise_binding_is_required
+FAILED tests/replay/test_perception_integration.py::test_missing_vertical_calibration_withholds_actual_priority
+FAILED tests/replay/test_phase10_10_binding.py::test_raw_prepared_pair_cannot_be_mixed_with_different_landmarks
+FAILED tests/replay/test_phase10_10_binding.py::test_private_binding_covers_actual_sources_configs_and_prepared_provenance[coordinates]
+FAILED tests/replay/test_phase10_10_binding.py::test_private_binding_covers_actual_sources_configs_and_prepared_provenance[swapped]
+FAILED tests/replay/test_phase10_10_binding.py::test_private_binding_covers_actual_sources_configs_and_prepared_provenance[revision]
+FAILED tests/replay/test_phase10_10_binding.py::test_private_binding_covers_actual_sources_configs_and_prepared_provenance[config]
+FAILED tests/replay/test_phase10_10_binding.py::test_private_binding_covers_actual_sources_configs_and_prepared_provenance[mask]
+FAILED tests/replay/test_phase10_10_binding.py::test_private_binding_covers_actual_sources_configs_and_prepared_provenance[matching]
+FAILED tests/replay/test_phase10_10_binding.py::test_quality_failure_keeps_the_actual_source_reasons[REFERENCE]
+FAILED tests/replay/test_phase10_10_binding.py::test_quality_failure_keeps_the_actual_source_reasons[ATTEMPT]
+19 failed in 0.87s

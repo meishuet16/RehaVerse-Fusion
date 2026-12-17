@@ -1,0 +1,6 @@
+{
+  "reference_id": "synthetic-reference",
+  "reference_revision": 1,
+  "exercise_id": "FORWARD_ARM_RAISE",
+  "idempotency_key": "synthetic-create"
+}

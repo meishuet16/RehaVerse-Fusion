@@ -1,0 +1,239 @@
+
+== Python lint
+All checks passed!
+150 files already formatted
+
+== Backend tests
+============================= test session starts =============================
+platform win32 -- Python 3.13.14, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\Users\SCSM11\Documents\UTM used\Y3S1\Y3S1 Cognitive Computing\Project\RehaVerse-Fusion\backend
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0
+collected 320 items
+
+tests\replay\test_phase01_inputs.py .................                    [  5%]
+tests\replay\test_phase02_dtw.py ..............                          [  9%]
+tests\replay\test_phase03_pause.py ......................                [ 16%]
+tests\replay\test_phase04_candidate.py ................................. [ 26%]
+..                                                                       [ 27%]
+tests\replay\test_phase08_saved_policy.py ...................            [ 33%]
+tests\replay\test_phase10_1_hardening.py ..............                  [ 37%]
+tests\test_api_conventions.py ........                                   [ 40%]
+tests\test_benchmark_api.py ......                                       [ 42%]
+tests\test_benchmark_mapping.py ...                                      [ 43%]
+tests\test_benchmark_repository.py .........................             [ 50%]
+tests\test_benchmark_security.py ......................                  [ 57%]
+tests\test_contracts.py ............                                     [ 61%]
+tests\test_database.py .......                                           [ 63%]
+tests\test_exercises.py ..                                               [ 64%]
+tests\test_health.py .....                                               [ 65%]
+tests\test_perception.py ........                                        [ 68%]
+tests\test_replay_angles.py .....................                        [ 75%]
+tests\test_replay_pause_boundaries.py ........                           [ 77%]
+tests\test_replay_sampling.py .......                                    [ 79%]
+tests\test_replay_track.py ..........                                    [ 82%]
+tests\test_review_domain.py ................                             [ 87%]
+tests\test_review_phase09.py .......................................     [100%]
+
+============================= 320 passed in 3.51s =============================
+
+== Contract schema
+Contract schema is up to date.
+
+== Synthetic fixtures
+Synthetic fixtures are up to date.
+
+== Cross-module tests
+============================= test session starts =============================
+platform win32 -- Python 3.13.14, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\Users\SCSM11\Documents\UTM used\Y3S1\Y3S1 Cognitive Computing\Project\RehaVerse-Fusion
+plugins: anyio-4.16.0
+collected 11 items
+
+tests\contracts\test_backend_contract_schema.py ...                      [ 27%]
+tests\contracts\test_fixtures.py .....                                   [ 72%]
+tests\contracts\test_requirements_isolation.py .                         [ 81%]
+tests\integration\test_live_smoke.py ss                                  [100%]
+
+======================== 9 passed, 2 skipped in 2.27s =========================
+
+== ML tests
+============================= test session starts =============================
+platform win32 -- Python 3.13.14, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\Users\SCSM11\Documents\UTM used\Y3S1\Y3S1 Cognitive Computing\Project\RehaVerse-Fusion\ml
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0
+collected 26 items / 14 errors
+
+=================================== ERRORS ====================================
+__________________ ERROR collecting tests/test_baselines.py ___________________
+ImportError while importing test module 'C:\Users\SCSM11\Documents\UTM used\Y3S1\Y3S1 Cognitive Computing\Project\RehaVerse-Fusion\ml\tests\test_baselines.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Users\SCSM11\AppData\Local\Programs\Python\Python313\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_baselines.py:7: in <module>
+    import numpy as np
+E   ModuleNotFoundError: No module named 'numpy'
+_____________________ ERROR collecting tests/test_cnn.py ______________________
+ImportError while importing test module 'C:\Users\SCSM11\Documents\UTM used\Y3S1\Y3S1 Cognitive Computing\Project\RehaVerse-Fusion\ml\tests\test_cnn.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Users\SCSM11\AppData\Local\Programs\Python\Python313\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_cnn.py:17: in <module>
+    import numpy as np
+E   ModuleNotFoundError: No module named 'numpy'
+_______________ ERROR collecting tests/test_dataset_adapters.py _______________
+ImportError while importing test module 'C:\Users\SCSM11\Documents\UTM used\Y3S1\Y3S1 Cognitive Computing\Project\RehaVerse-Fusion\ml\tests\test_dataset_adapters.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Users\SCSM11\AppData\Local\Programs\Python\Python313\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_dataset_adapters.py:7: in <module>
+    import numpy as np
+E   ModuleNotFoundError: No module named 'numpy'
+_________________ ERROR collecting tests/test_dataset_cli.py __________________
+ImportError while importing test module 'C:\Users\SCSM11\Documents\UTM used\Y3S1\Y3S1 Cognitive Computing\Project\RehaVerse-Fusion\ml\tests\test_dataset_cli.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Users\SCSM11\AppData\Local\Programs\Python\Python313\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_dataset_cli.py:13: in <module>
+    import p2_dataset as cli
+scripts\p2_dataset.py:33: in <module>
+    from datasets.base import DatasetUnavailableError
+datasets\base.py:27: in <module>
+    import numpy as np
+E   ModuleNotFoundError: No module named 'numpy'
+________________ ERROR collecting tests/test_datasets_base.py _________________
+ImportError while importing test module 'C:\Users\SCSM11\Documents\UTM used\Y3S1\Y3S1 Cognitive Computing\Project\RehaVerse-Fusion\ml\tests\test_datasets_base.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Users\SCSM11\AppData\Local\Programs\Python\Python313\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_datasets_base.py:5: in <module>
+    import numpy as np
+E   ModuleNotFoundError: No module named 'numpy'
+_____________ ERROR collecting tests/test_eval_classification.py ______________
+ImportError while importing test module 'C:\Users\SCSM11\Documents\UTM used\Y3S1\Y3S1 Cognitive Computing\Project\RehaVerse-Fusion\ml\tests\test_eval_classification.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Users\SCSM11\AppData\Local\Programs\Python\Python313\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_eval_classification.py:5: in <module>
+    import numpy as np
+E   ModuleNotFoundError: No module named 'numpy'
+_______________ ERROR collecting tests/test_eval_predictions.py _______________
+ImportError while importing test module 'C:\Users\SCSM11\Documents\UTM used\Y3S1\Y3S1 Cognitive Computing\Project\RehaVerse-Fusion\ml\tests\test_eval_predictions.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Users\SCSM11\AppData\Local\Programs\Python\Python313\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_eval_predictions.py:11: in <module>
+    from evaluation.predictions import ComparabilityError, load_prediction_set, match_prediction_sets
+evaluation\predictions.py:28: in <module>
+    import numpy as np
+E   ModuleNotFoundError: No module named 'numpy'
+_________________ ERROR collecting tests/test_eval_publish.py _________________
+ImportError while importing test module 'C:\Users\SCSM11\Documents\UTM used\Y3S1\Y3S1 Cognitive Computing\Project\RehaVerse-Fusion\ml\tests\test_eval_publish.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Users\SCSM11\AppData\Local\Programs\Python\Python313\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_eval_publish.py:11: in <module>
+    from test_eval_predictions import CONFIG, _rows, write_set
+tests\test_eval_predictions.py:11: in <module>
+    from evaluation.predictions import ComparabilityError, load_prediction_set, match_prediction_sets
+evaluation\predictions.py:28: in <module>
+    import numpy as np
+E   ModuleNotFoundError: No module named 'numpy'
+_______________ ERROR collecting tests/test_eval_regression.py ________________
+ImportError while importing test module 'C:\Users\SCSM11\Documents\UTM used\Y3S1\Y3S1 Cognitive Computing\Project\RehaVerse-Fusion\ml\tests\test_eval_regression.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Users\SCSM11\AppData\Local\Programs\Python\Python313\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_eval_regression.py:5: in <module>
+    import numpy as np
+E   ModuleNotFoundError: No module named 'numpy'
+________________ ERROR collecting tests/test_feature_models.py ________________
+ImportError while importing test module 'C:\Users\SCSM11\Documents\UTM used\Y3S1\Y3S1 Cognitive Computing\Project\RehaVerse-Fusion\ml\tests\test_feature_models.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Users\SCSM11\AppData\Local\Programs\Python\Python313\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_feature_models.py:5: in <module>
+    import numpy as np
+E   ModuleNotFoundError: No module named 'numpy'
+___________________ ERROR collecting tests/test_features.py ___________________
+ImportError while importing test module 'C:\Users\SCSM11\Documents\UTM used\Y3S1\Y3S1 Cognitive Computing\Project\RehaVerse-Fusion\ml\tests\test_features.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Users\SCSM11\AppData\Local\Programs\Python\Python313\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_features.py:7: in <module>
+    import numpy as np
+E   ModuleNotFoundError: No module named 'numpy'
+________________ ERROR collecting tests/test_preprocessing.py _________________
+ImportError while importing test module 'C:\Users\SCSM11\Documents\UTM used\Y3S1\Y3S1 Cognitive Computing\Project\RehaVerse-Fusion\ml\tests\test_preprocessing.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Users\SCSM11\AppData\Local\Programs\Python\Python313\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_preprocessing.py:5: in <module>
+    import numpy as np
+E   ModuleNotFoundError: No module named 'numpy'
+________________ ERROR collecting tests/test_run_baselines.py _________________
+ImportError while importing test module 'C:\Users\SCSM11\Documents\UTM used\Y3S1\Y3S1 Cognitive Computing\Project\RehaVerse-Fusion\ml\tests\test_run_baselines.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Users\SCSM11\AppData\Local\Programs\Python\Python313\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_run_baselines.py:14: in <module>
+    import run_baselines as runner
+training\run_baselines.py:37: in <module>
+    import sklearn
+E   ModuleNotFoundError: No module named 'sklearn'
+__________________ ERROR collecting tests/test_validation.py __________________
+ImportError while importing test module 'C:\Users\SCSM11\Documents\UTM used\Y3S1\Y3S1 Cognitive Computing\Project\RehaVerse-Fusion\ml\tests\test_validation.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Users\SCSM11\AppData\Local\Programs\Python\Python313\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_validation.py:7: in <module>
+    import numpy as np
+E   ModuleNotFoundError: No module named 'numpy'
+=========================== short test summary info ===========================
+ERROR tests/test_baselines.py
+ERROR tests/test_cnn.py
+ERROR tests/test_dataset_adapters.py
+ERROR tests/test_dataset_cli.py
+ERROR tests/test_datasets_base.py
+ERROR tests/test_eval_classification.py
+ERROR tests/test_eval_predictions.py
+ERROR tests/test_eval_publish.py
+ERROR tests/test_eval_regression.py
+ERROR tests/test_feature_models.py
+ERROR tests/test_features.py
+ERROR tests/test_preprocessing.py
+ERROR tests/test_run_baselines.py
+ERROR tests/test_validation.py
+!!!!!!!!!!!!!!!!!! Interrupted: 14 errors during collection !!!!!!!!!!!!!!!!!!!
+============================= 14 errors in 0.58s ==============================

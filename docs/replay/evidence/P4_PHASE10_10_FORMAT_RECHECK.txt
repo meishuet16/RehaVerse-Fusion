@@ -1,0 +1,40 @@
+
+> rehaverse-fusion-frontend@0.1.0 format:check
+> prettier --check .
+
+Checking formatting...
+[warn] public/models/README.md
+[warn] src/features/benchmark/api/benchmarkApi.ts
+[warn] src/features/benchmark/api/useBenchmarkData.ts
+[warn] src/features/benchmark/components/DataStatePanel.tsx
+[warn] src/features/benchmark/components/ExperimentExplorer.tsx
+[warn] src/features/benchmark/components/FindingsPanel.tsx
+[warn] src/features/benchmark/components/MetricChart.tsx
+[warn] src/features/benchmark/components/RunDetails.tsx
+[warn] src/features/benchmark/components/StudyContext.tsx
+[warn] src/features/benchmark/components/StudyDetails.tsx
+[warn] src/features/benchmark/components/StudyPanel.tsx
+[warn] src/features/benchmark/model/comparison.ts
+[warn] src/features/benchmark/model/groups.ts
+[warn] src/features/benchmark/model/metricNames.ts
+[warn] src/features/benchmark/model/studies.ts
+[warn] src/features/benchmark/model/studyNotes.ts
+[warn] src/features/benchmark/model/validation.ts
+[warn] src/features/benchmark/ResearchLabPage.css
+[warn] src/features/benchmark/ResearchLabPage.tsx
+[warn] src/features/perception/CameraStage.css
+[warn] src/features/perception/CameraStage.tsx
+[warn] src/features/perception/index.ts
+[warn] src/features/perception/MediaPipePoseAdapter.ts
+[warn] src/features/perception/PerceptionResult.tsx
+[warn] src/features/perception/README.md
+[warn] src/features/perception/types.ts
+[warn] tests/benchmarkFixtures.ts
+[warn] tests/perception-camera.test.tsx
+[warn] tests/research-lab-a11y.test.tsx
+[warn] tests/research-lab-analysis.test.tsx
+[warn] tests/research-lab-comparison.test.tsx
+[warn] tests/research-lab-data.test.tsx
+[warn] tests/research-lab-explorer.test.tsx
+[warn] tests/research-lab-layout.test.tsx
+[warn] Code style issues found in 34 files. Run Prettier with --write to fix.

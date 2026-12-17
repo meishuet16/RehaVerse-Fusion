@@ -67,3 +67,18 @@ metrics.csv (metric, value, n_boot, seed), manifest.json and evidence.json. Join
 version and split, compare identical eligible populations only. Cite the matching commit and
 discuss a permitted failure with its denominator. Reproduce using REPRODUCTION.md.
 The synthetic omission and negative-result tests are engineering examples only.
+
+## Phase A checkpoint · 17 December 2026
+
+At 4981e06 the central GET still returns structured 404. The independent router tests
+cover empty, permitted SYNTHETIC fixtures, unknown IDs, unavailable evidence and read-only
+access. When a binary confusion matrix exists, P2 now checks pooled Macro-F1 and any
+reported class recall against its counts. Contradictory runs are excluded individually.
+An unreadable registry or inconsistent comparison population makes the service unavailable.
+
+Shared v1.0 is the team baseline. Individual sign-offs were not supplied. CAMERA,
+SYNTHETIC and APPROVED_RECORDING remain distinct. Camera origin confers no release permission.
+P1 still owns registration, identity, session access and persistence. P3 supplies mapping
+and calibration. P4's router factory alone cannot establish production availability.
+See the [current handoff](../../replay/P4_P1_P3_INTEGRATION_HANDOFF.md) and
+[P2 design draft](PROJECT_DESIGN_CONTRIBUTION.md). No shared changes are needed here.

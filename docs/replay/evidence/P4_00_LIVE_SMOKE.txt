@@ -1,0 +1,9 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.14, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\Users\SCSM11\Documents\UTM used\Y3S1\Y3S1 Cognitive Computing\Project\RehaVerse-Fusion
+plugins: anyio-4.16.0
+collected 2 items
+
+tests\integration\test_live_smoke.py ..                                  [100%]
+
+============================== 2 passed in 0.24s ==============================

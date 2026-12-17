@@ -1,0 +1,138 @@
+
+== Python lint
+All checks passed!
+152 files already formatted
+
+== Backend tests
+============================= test session starts =============================
+platform win32 -- Python 3.13.14, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\Users\SCSM11\Documents\UTM used\Y3S1\Y3S1 Cognitive Computing\Project\RehaVerse-Fusion\backend
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0
+collected 328 items
+
+tests\replay\test_perception_integration.py ........                     [  2%]
+tests\replay\test_phase01_inputs.py .................                    [  7%]
+tests\replay\test_phase02_dtw.py ..............                          [ 11%]
+tests\replay\test_phase03_pause.py ......................                [ 18%]
+tests\replay\test_phase04_candidate.py ................................. [ 28%]
+..                                                                       [ 29%]
+tests\replay\test_phase08_saved_policy.py ...................            [ 35%]
+tests\replay\test_phase10_1_hardening.py ..............                  [ 39%]
+tests\test_api_conventions.py ........                                   [ 41%]
+tests\test_benchmark_api.py ......                                       [ 43%]
+tests\test_benchmark_mapping.py ...                                      [ 44%]
+tests\test_benchmark_repository.py .........................             [ 52%]
+tests\test_benchmark_security.py ......................                  [ 58%]
+tests\test_contracts.py ............                                     [ 62%]
+tests\test_database.py .......                                           [ 64%]
+tests\test_exercises.py ..                                               [ 65%]
+tests\test_health.py .....                                               [ 66%]
+tests\test_perception.py ........                                        [ 69%]
+tests\test_replay_angles.py .....................                        [ 75%]
+tests\test_replay_pause_boundaries.py ........                           [ 78%]
+tests\test_replay_sampling.py .......                                    [ 80%]
+tests\test_replay_track.py ..........                                    [ 83%]
+tests\test_review_domain.py ................                             [ 88%]
+tests\test_review_phase09.py .......................................     [100%]
+
+============================= 328 passed in 2.96s =============================
+
+== Contract schema
+Contract schema is up to date.
+
+== Synthetic fixtures
+Synthetic fixtures are up to date.
+
+== Cross-module tests
+============================= test session starts =============================
+platform win32 -- Python 3.13.14, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\Users\SCSM11\Documents\UTM used\Y3S1\Y3S1 Cognitive Computing\Project\RehaVerse-Fusion
+plugins: anyio-4.16.0
+collected 11 items
+
+tests\contracts\test_backend_contract_schema.py ...                      [ 27%]
+tests\contracts\test_fixtures.py .....                                   [ 72%]
+tests\contracts\test_requirements_isolation.py .                         [ 81%]
+tests\integration\test_live_smoke.py ss                                  [100%]
+
+======================== 9 passed, 2 skipped in 0.16s =========================
+
+== ML tests
+============================= test session starts =============================
+platform win32 -- Python 3.13.14, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\Users\SCSM11\Documents\UTM used\Y3S1\Y3S1 Cognitive Computing\Project\RehaVerse-Fusion\ml
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0
+collected 140 items / 1 skipped
+
+tests\test_baselines.py ..........                                       [  7%]
+tests\test_common.py .........                                           [ 13%]
+tests\test_data_workspace.py ......                                      [ 17%]
+tests\test_dataset_adapters.py ..............                            [ 27%]
+tests\test_dataset_cli.py .......                                        [ 32%]
+tests\test_datasets_base.py .....                                        [ 36%]
+tests\test_eval_classification.py .......                                [ 41%]
+tests\test_eval_predictions.py .........                                 [ 47%]
+tests\test_eval_publish.py ........                                      [ 53%]
+tests\test_eval_regression.py ......                                     [ 57%]
+tests\test_feature_models.py .....                                       [ 61%]
+tests\test_features.py ....                                              [ 64%]
+tests\test_preprocessing.py ...........                                  [ 72%]
+tests\test_run_baselines.py ........                                     [ 77%]
+tests\test_splits.py ...........                                         [ 85%]
+tests\test_validation.py ....................                            [100%]
+
+=========================== short test summary info ===========================
+SKIPPED [1] tests\test_cnn.py:20: full research environment (requirements.txt) required
+======================= 140 passed, 1 skipped in 11.22s =======================
+
+== Frontend lint
+
+> rehaverse-fusion-frontend@0.1.0 lint
+> eslint .
+
+
+== Frontend format
+
+> rehaverse-fusion-frontend@0.1.0 format:check
+> prettier --check .
+
+Checking formatting...
+[warn] public/models/README.md
+[warn] src/features/benchmark/api/benchmarkApi.ts
+[warn] src/features/benchmark/api/useBenchmarkData.ts
+[warn] src/features/benchmark/components/DataStatePanel.tsx
+[warn] src/features/benchmark/components/ExperimentExplorer.tsx
+[warn] src/features/benchmark/components/FindingsPanel.tsx
+[warn] src/features/benchmark/components/MetricChart.tsx
+[warn] src/features/benchmark/components/RunDetails.tsx
+[warn] src/features/benchmark/components/StudyContext.tsx
+[warn] src/features/benchmark/components/StudyDetails.tsx
+[warn] src/features/benchmark/components/StudyPanel.tsx
+[warn] src/features/benchmark/model/comparison.ts
+[warn] src/features/benchmark/model/groups.ts
+[warn] src/features/benchmark/model/metricNames.ts
+[warn] src/features/benchmark/model/studies.ts
+[warn] src/features/benchmark/model/studyNotes.ts
+[warn] src/features/benchmark/model/validation.ts
+[warn] src/features/benchmark/ResearchLabPage.css
+[warn] src/features/benchmark/ResearchLabPage.tsx
+[warn] src/features/perception/CameraStage.css
+[warn] src/features/perception/CameraStage.tsx
+[warn] src/features/perception/index.ts
+[warn] src/features/perception/MediaPipePoseAdapter.ts
+[warn] src/features/perception/PerceptionResult.tsx
+[warn] src/features/perception/README.md
+[warn] src/features/perception/types.ts
+[warn] tests/benchmarkFixtures.ts
+[warn] tests/perception-camera.test.tsx
+[warn] tests/research-lab-a11y.test.tsx
+[warn] tests/research-lab-analysis.test.tsx
+[warn] tests/research-lab-comparison.test.tsx
+[warn] tests/research-lab-data.test.tsx
+[warn] tests/research-lab-explorer.test.tsx
+[warn] tests/research-lab-layout.test.tsx
+[warn] Code style issues found in 34 files. Run Prettier with --write to fix.

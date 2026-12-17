@@ -1,0 +1,102 @@
+
+== Python lint
+All checks passed!
+89 files already formatted
+
+== Backend tests
+============================= test session starts =============================
+platform win32 -- Python 3.13.14, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\Users\SCSM11\Documents\UTM used\Y3S1\Y3S1 Cognitive Computing\Project\RehaVerse-Fusion\backend
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0
+collected 255 items
+
+tests\replay\test_phase01_inputs.py .................                    [  6%]
+tests\replay\test_phase02_dtw.py ..............                          [ 12%]
+tests\replay\test_phase03_pause.py ......................                [ 20%]
+tests\replay\test_phase04_candidate.py ................................. [ 33%]
+..                                                                       [ 34%]
+tests\replay\test_phase08_saved_policy.py ...................            [ 41%]
+tests\replay\test_phase10_1_hardening.py .............                   [ 47%]
+tests\test_api_conventions.py ........                                   [ 50%]
+tests\test_contracts.py ............                                     [ 54%]
+tests\test_database.py .......                                           [ 57%]
+tests\test_exercises.py ..                                               [ 58%]
+tests\test_health.py .....                                               [ 60%]
+tests\test_replay_angles.py .....................                        [ 68%]
+tests\test_replay_pause_boundaries.py ........                           [ 71%]
+tests\test_replay_sampling.py FF.....                                    [ 74%]
+tests\test_replay_track.py ..........                                    [ 78%]
+tests\test_review_domain.py ................                             [ 84%]
+tests\test_review_phase09.py .......................................     [100%]
+
+================================== FAILURES ===================================
+_____ test_timestamp_selection_endpoints_mapping_bound_and_repeatability ______
+
+    def test_timestamp_selection_endpoints_mapping_bound_and_repeatability():
+        source = track()
+>       selected = select_by_time(source)
+                   ^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_replay_sampling.py:22: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+track = AngleTrack(samples=(AngleSample(frame_id=0, t_ms=0.0, angles_deg=(0,), continuous_from_previous=True), AngleSample(fra...ctive_sides=('LEFT',), exercise='FORWARD_ARM_RAISE', feature_version='synthetic-v1', coordinate_profile='test-profile')
+limit = 300, max_gap_ms = 250.0
+
+    def select_by_time(
+        track: AngleTrack, limit: int = 300, max_gap_ms: float = DEFAULT_MAX_OBSERVATION_GAP_MS
+    ) -> tuple[AngleSample, ...]:
+        if type(limit) is not int or not 2 <= limit <= 300:
+            raise ValueError("selection limit must be an integer between 2 and 300")
+        if len(track.samples) > 10000:
+            raise ValueError("internal source limit is 10000 samples")
+        if any(s.angles_deg is None for s in track.samples) or observation_gap_before_ids(
+            track.samples, max_gap_ms
+        ):
+>           raise ValueError("missing-data or discontinuous adapter policy is not approved")
+E           ValueError: missing-data or discontinuous adapter policy is not approved
+
+app\replay\track_alignment.py:22: ValueError
+______ test_no_resampling_for_small_exact_fixture_and_duplicate_targets _______
+
+    def test_no_resampling_for_small_exact_fixture_and_duplicate_targets():
+        small = track(61)
+        assert select_by_time(small) is small.samples
+        sparse_time = replace(
+            track(4),
+            samples=(
+                AngleSample(0, 0, (0,)),
+                AngleSample(1, 1, (0,)),
+                AngleSample(2, 2, (0,)),
+                AngleSample(3, 10000, (0,)),
+            ),
+        )
+>       assert select_by_time(sparse_time, 3)[-1].frame_id == 3
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_replay_sampling.py:47: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+track = AngleTrack(samples=(AngleSample(frame_id=0, t_ms=0, angles_deg=(0,), continuous_from_previous=True), AngleSample(frame...ctive_sides=('LEFT',), exercise='FORWARD_ARM_RAISE', feature_version='synthetic-v1', coordinate_profile='test-profile')
+limit = 3, max_gap_ms = 250.0
+
+    def select_by_time(
+        track: AngleTrack, limit: int = 300, max_gap_ms: float = DEFAULT_MAX_OBSERVATION_GAP_MS
+    ) -> tuple[AngleSample, ...]:
+        if type(limit) is not int or not 2 <= limit <= 300:
+            raise ValueError("selection limit must be an integer between 2 and 300")
+        if len(track.samples) > 10000:
+            raise ValueError("internal source limit is 10000 samples")
+        if any(s.angles_deg is None for s in track.samples) or observation_gap_before_ids(
+            track.samples, max_gap_ms
+        ):
+>           raise ValueError("missing-data or discontinuous adapter policy is not approved")
+E           ValueError: missing-data or discontinuous adapter policy is not approved
+
+app\replay\track_alignment.py:22: ValueError
+=========================== short test summary info ===========================
+FAILED tests/test_replay_sampling.py::test_timestamp_selection_endpoints_mapping_bound_and_repeatability
+FAILED tests/test_replay_sampling.py::test_no_resampling_for_small_exact_fixture_and_duplicate_targets
+======================== 2 failed, 253 passed in 1.39s ========================

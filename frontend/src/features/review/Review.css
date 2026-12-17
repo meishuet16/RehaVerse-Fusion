@@ -1,0 +1,48 @@
+.rv-review,
+.rv-review-selection,
+.rv-review-queue {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.rv-review > *,
+.rv-review-selection > * {
+  margin-bottom: var(--space-4);
+}
+.rv-review__form,
+.rv-review__form label {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+}
+.rv-review__form {
+  gap: var(--space-4);
+}
+.rv-review__form textarea {
+  width: 100%;
+  min-height: 96px;
+  resize: vertical;
+  padding: var(--space-3);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+.rv-review__form select {
+  max-width: 100%;
+}
+.rv-review__form .rv-review__confirmation {
+  display: flex;
+  align-items: flex-start;
+}
+.rv-review article {
+  margin-top: var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+.rv-assigned-review-queue .rv-button {
+  max-width: 100%;
+  height: auto;
+  min-height: 42px;
+  white-space: normal;
+  text-align: left;
+}

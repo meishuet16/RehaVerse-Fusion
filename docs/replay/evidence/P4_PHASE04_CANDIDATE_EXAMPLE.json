@@ -1,0 +1,2488 @@
+{
+  "provenance": "SYNTHETIC_TEST_BOUNDARY_FACTS_NOT_C0_OR_GEOMETRY_APPROVAL",
+  "bilateral_note": "SYNTHETIC ONLY; equal LEFT/RIGHT channels are test replication, not measured bilateral motion",
+  "command": "P4_PHASE04_EXAMPLE=<output> python -m pytest tests/replay/test_phase04_candidate.py -q",
+  "reference_binding": {
+    "reference_id": "synthetic-reference",
+    "revision": 2,
+    "approved": true,
+    "excursions": {
+      "active_sides": [
+        "LEFT",
+        "RIGHT"
+      ],
+      "excursions_deg": [
+        81.0,
+        81.0
+      ],
+      "exercise": "FORWARD_ARM_RAISE",
+      "feature_version": "synthetic-angle-feature-v1",
+      "coordinate_profile": "SYNTHETIC_NO_LANDMARK_GEOMETRY"
+    }
+  },
+  "reference_input": {
+    "track": {
+      "samples": [
+        {
+          "frame_id": 100,
+          "t_ms": 0.0,
+          "angles_deg": [
+            0.0,
+            0.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 103,
+          "t_ms": 33.333,
+          "angles_deg": [
+            3.0,
+            3.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 106,
+          "t_ms": 66.667,
+          "angles_deg": [
+            6.0,
+            6.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 109,
+          "t_ms": 100.0,
+          "angles_deg": [
+            9.0,
+            9.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 112,
+          "t_ms": 133.333,
+          "angles_deg": [
+            12.0,
+            12.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 115,
+          "t_ms": 166.667,
+          "angles_deg": [
+            15.0,
+            15.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 118,
+          "t_ms": 200.0,
+          "angles_deg": [
+            18.0,
+            18.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 121,
+          "t_ms": 233.333,
+          "angles_deg": [
+            21.0,
+            21.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 124,
+          "t_ms": 266.667,
+          "angles_deg": [
+            24.0,
+            24.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 127,
+          "t_ms": 300.0,
+          "angles_deg": [
+            27.0,
+            27.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 130,
+          "t_ms": 333.333,
+          "angles_deg": [
+            30.0,
+            30.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 133,
+          "t_ms": 366.667,
+          "angles_deg": [
+            33.0,
+            33.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 136,
+          "t_ms": 400.0,
+          "angles_deg": [
+            36.0,
+            36.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 139,
+          "t_ms": 433.333,
+          "angles_deg": [
+            39.0,
+            39.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 142,
+          "t_ms": 466.667,
+          "angles_deg": [
+            42.0,
+            42.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 145,
+          "t_ms": 500.0,
+          "angles_deg": [
+            45.0,
+            45.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 148,
+          "t_ms": 533.333,
+          "angles_deg": [
+            48.0,
+            48.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 151,
+          "t_ms": 566.667,
+          "angles_deg": [
+            51.0,
+            51.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 154,
+          "t_ms": 600.0,
+          "angles_deg": [
+            54.0,
+            54.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 157,
+          "t_ms": 633.333,
+          "angles_deg": [
+            57.0,
+            57.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 160,
+          "t_ms": 666.667,
+          "angles_deg": [
+            60.0,
+            60.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 163,
+          "t_ms": 700.0,
+          "angles_deg": [
+            63.0,
+            63.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 166,
+          "t_ms": 733.333,
+          "angles_deg": [
+            66.0,
+            66.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 169,
+          "t_ms": 766.667,
+          "angles_deg": [
+            69.0,
+            69.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 172,
+          "t_ms": 800.0,
+          "angles_deg": [
+            72.0,
+            72.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 175,
+          "t_ms": 833.333,
+          "angles_deg": [
+            75.0,
+            75.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 178,
+          "t_ms": 866.667,
+          "angles_deg": [
+            78.0,
+            78.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 181,
+          "t_ms": 900.0,
+          "angles_deg": [
+            81.0,
+            81.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 184,
+          "t_ms": 933.333,
+          "angles_deg": [
+            84.0,
+            84.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 187,
+          "t_ms": 966.667,
+          "angles_deg": [
+            87.0,
+            87.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 190,
+          "t_ms": 1000.0,
+          "angles_deg": [
+            90.0,
+            90.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 193,
+          "t_ms": 1033.333,
+          "angles_deg": [
+            87.0,
+            87.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 196,
+          "t_ms": 1066.667,
+          "angles_deg": [
+            84.0,
+            84.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 199,
+          "t_ms": 1100.0,
+          "angles_deg": [
+            81.0,
+            81.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 202,
+          "t_ms": 1133.333,
+          "angles_deg": [
+            78.0,
+            78.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 205,
+          "t_ms": 1166.667,
+          "angles_deg": [
+            75.0,
+            75.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 208,
+          "t_ms": 1200.0,
+          "angles_deg": [
+            72.0,
+            72.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 211,
+          "t_ms": 1233.333,
+          "angles_deg": [
+            69.0,
+            69.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 214,
+          "t_ms": 1266.667,
+          "angles_deg": [
+            66.0,
+            66.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 217,
+          "t_ms": 1300.0,
+          "angles_deg": [
+            63.0,
+            63.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 220,
+          "t_ms": 1333.333,
+          "angles_deg": [
+            60.0,
+            60.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 223,
+          "t_ms": 1366.667,
+          "angles_deg": [
+            57.0,
+            57.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 226,
+          "t_ms": 1400.0,
+          "angles_deg": [
+            54.0,
+            54.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 229,
+          "t_ms": 1433.333,
+          "angles_deg": [
+            51.0,
+            51.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 232,
+          "t_ms": 1466.667,
+          "angles_deg": [
+            48.0,
+            48.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 235,
+          "t_ms": 1500.0,
+          "angles_deg": [
+            45.0,
+            45.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 238,
+          "t_ms": 1533.333,
+          "angles_deg": [
+            42.0,
+            42.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 241,
+          "t_ms": 1566.667,
+          "angles_deg": [
+            39.0,
+            39.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 244,
+          "t_ms": 1600.0,
+          "angles_deg": [
+            36.0,
+            36.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 247,
+          "t_ms": 1633.333,
+          "angles_deg": [
+            33.0,
+            33.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 250,
+          "t_ms": 1666.667,
+          "angles_deg": [
+            30.0,
+            30.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 253,
+          "t_ms": 1700.0,
+          "angles_deg": [
+            27.0,
+            27.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 256,
+          "t_ms": 1733.333,
+          "angles_deg": [
+            24.0,
+            24.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 259,
+          "t_ms": 1766.667,
+          "angles_deg": [
+            21.0,
+            21.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 262,
+          "t_ms": 1800.0,
+          "angles_deg": [
+            18.0,
+            18.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 265,
+          "t_ms": 1833.333,
+          "angles_deg": [
+            15.0,
+            15.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 268,
+          "t_ms": 1866.667,
+          "angles_deg": [
+            12.0,
+            12.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 271,
+          "t_ms": 1900.0,
+          "angles_deg": [
+            9.0,
+            9.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 274,
+          "t_ms": 1933.333,
+          "angles_deg": [
+            6.0,
+            6.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 277,
+          "t_ms": 1966.667,
+          "angles_deg": [
+            3.0,
+            3.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 280,
+          "t_ms": 2000.0,
+          "angles_deg": [
+            0.0,
+            0.0
+          ],
+          "continuous_from_previous": true
+        }
+      ],
+      "active_sides": [
+        "LEFT",
+        "RIGHT"
+      ],
+      "exercise": "FORWARD_ARM_RAISE",
+      "feature_version": "synthetic-angle-feature-v1",
+      "coordinate_profile": "SYNTHETIC_NO_LANDMARK_GEOMETRY"
+    },
+    "mask_frame_ids": [
+      100,
+      103,
+      106,
+      109,
+      112,
+      115,
+      118,
+      121,
+      124,
+      127,
+      130,
+      133,
+      136,
+      139,
+      142,
+      145,
+      148,
+      151,
+      154,
+      157,
+      160,
+      163,
+      166,
+      169,
+      172,
+      175,
+      178,
+      181,
+      184,
+      187,
+      190,
+      193,
+      196,
+      199,
+      202,
+      205,
+      208,
+      211,
+      214,
+      217,
+      220,
+      223,
+      226,
+      229,
+      232,
+      235,
+      238,
+      241,
+      244,
+      247,
+      250,
+      253,
+      256,
+      259,
+      262,
+      265,
+      268,
+      271,
+      274,
+      277,
+      280
+    ],
+    "received_mask": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "mask_basis": "RECEIVED_POSITION",
+    "mask_policy_version": "synthetic-position-mask-v1",
+    "quality_status": "ASSESSABLE",
+    "quality_config_version": "synthetic-gate-fact-v1",
+    "pipeline_version": "synthetic-producer-v1",
+    "reference_id": "synthetic-reference",
+    "reference_revision": 2
+  },
+  "attempt_input": {
+    "track": {
+      "samples": [
+        {
+          "frame_id": 1000,
+          "t_ms": 0.0,
+          "angles_deg": [
+            0.0,
+            0.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1007,
+          "t_ms": 33.333,
+          "angles_deg": [
+            3.0,
+            3.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1014,
+          "t_ms": 66.667,
+          "angles_deg": [
+            6.0,
+            6.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1021,
+          "t_ms": 100.0,
+          "angles_deg": [
+            9.0,
+            9.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1028,
+          "t_ms": 133.333,
+          "angles_deg": [
+            12.0,
+            12.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1035,
+          "t_ms": 166.667,
+          "angles_deg": [
+            15.0,
+            15.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1042,
+          "t_ms": 200.0,
+          "angles_deg": [
+            18.0,
+            18.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1049,
+          "t_ms": 233.333,
+          "angles_deg": [
+            21.0,
+            21.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1056,
+          "t_ms": 266.667,
+          "angles_deg": [
+            24.0,
+            24.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1063,
+          "t_ms": 300.0,
+          "angles_deg": [
+            27.0,
+            27.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1070,
+          "t_ms": 333.333,
+          "angles_deg": [
+            30.0,
+            30.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1077,
+          "t_ms": 366.667,
+          "angles_deg": [
+            33.0,
+            33.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1084,
+          "t_ms": 400.0,
+          "angles_deg": [
+            36.0,
+            36.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1091,
+          "t_ms": 433.333,
+          "angles_deg": [
+            39.0,
+            39.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1098,
+          "t_ms": 466.667,
+          "angles_deg": [
+            42.0,
+            42.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1105,
+          "t_ms": 500.0,
+          "angles_deg": [
+            45.0,
+            45.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1112,
+          "t_ms": 533.333,
+          "angles_deg": [
+            45.0,
+            45.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1119,
+          "t_ms": 566.667,
+          "angles_deg": [
+            45.0,
+            45.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1126,
+          "t_ms": 600.0,
+          "angles_deg": [
+            45.0,
+            45.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1133,
+          "t_ms": 633.333,
+          "angles_deg": [
+            45.0,
+            45.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1140,
+          "t_ms": 666.667,
+          "angles_deg": [
+            45.0,
+            45.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1147,
+          "t_ms": 700.0,
+          "angles_deg": [
+            45.0,
+            45.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1154,
+          "t_ms": 733.333,
+          "angles_deg": [
+            45.0,
+            45.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1161,
+          "t_ms": 766.667,
+          "angles_deg": [
+            45.0,
+            45.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1168,
+          "t_ms": 800.0,
+          "angles_deg": [
+            45.0,
+            45.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1175,
+          "t_ms": 833.333,
+          "angles_deg": [
+            45.0,
+            45.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1182,
+          "t_ms": 866.667,
+          "angles_deg": [
+            45.0,
+            45.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1189,
+          "t_ms": 900.0,
+          "angles_deg": [
+            45.0,
+            45.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1196,
+          "t_ms": 933.333,
+          "angles_deg": [
+            45.0,
+            45.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1203,
+          "t_ms": 966.667,
+          "angles_deg": [
+            45.0,
+            45.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1210,
+          "t_ms": 1000.0,
+          "angles_deg": [
+            45.0,
+            45.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1217,
+          "t_ms": 1033.333,
+          "angles_deg": [
+            45.0,
+            45.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1224,
+          "t_ms": 1066.667,
+          "angles_deg": [
+            45.0,
+            45.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1231,
+          "t_ms": 1100.0,
+          "angles_deg": [
+            45.0,
+            45.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1238,
+          "t_ms": 1133.333,
+          "angles_deg": [
+            45.0,
+            45.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1245,
+          "t_ms": 1166.667,
+          "angles_deg": [
+            45.0,
+            45.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1252,
+          "t_ms": 1200.0,
+          "angles_deg": [
+            45.0,
+            45.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1259,
+          "t_ms": 1233.333,
+          "angles_deg": [
+            45.0,
+            45.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1266,
+          "t_ms": 1266.667,
+          "angles_deg": [
+            45.0,
+            45.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1273,
+          "t_ms": 1300.0,
+          "angles_deg": [
+            45.0,
+            45.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1280,
+          "t_ms": 1333.333,
+          "angles_deg": [
+            45.0,
+            45.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1287,
+          "t_ms": 1366.667,
+          "angles_deg": [
+            45.0,
+            45.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1294,
+          "t_ms": 1400.0,
+          "angles_deg": [
+            45.0,
+            45.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1301,
+          "t_ms": 1433.333,
+          "angles_deg": [
+            45.0,
+            45.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1308,
+          "t_ms": 1466.667,
+          "angles_deg": [
+            45.0,
+            45.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1315,
+          "t_ms": 1500.0,
+          "angles_deg": [
+            45.0,
+            45.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1322,
+          "t_ms": 1533.333,
+          "angles_deg": [
+            45.0,
+            45.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1329,
+          "t_ms": 1566.667,
+          "angles_deg": [
+            45.0,
+            45.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1336,
+          "t_ms": 1600.0,
+          "angles_deg": [
+            45.0,
+            45.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1343,
+          "t_ms": 1633.333,
+          "angles_deg": [
+            45.0,
+            45.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1350,
+          "t_ms": 1666.667,
+          "angles_deg": [
+            45.0,
+            45.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1357,
+          "t_ms": 1700.0,
+          "angles_deg": [
+            45.0,
+            45.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1364,
+          "t_ms": 1733.333,
+          "angles_deg": [
+            45.0,
+            45.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1371,
+          "t_ms": 1766.667,
+          "angles_deg": [
+            45.0,
+            45.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1378,
+          "t_ms": 1800.0,
+          "angles_deg": [
+            45.0,
+            45.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1385,
+          "t_ms": 1833.333,
+          "angles_deg": [
+            45.0,
+            45.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1392,
+          "t_ms": 1866.667,
+          "angles_deg": [
+            45.0,
+            45.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1399,
+          "t_ms": 1900.0,
+          "angles_deg": [
+            45.0,
+            45.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1406,
+          "t_ms": 1933.333,
+          "angles_deg": [
+            45.0,
+            45.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1413,
+          "t_ms": 1966.667,
+          "angles_deg": [
+            45.0,
+            45.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1420,
+          "t_ms": 2000.0,
+          "angles_deg": [
+            45.0,
+            45.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1427,
+          "t_ms": 2033.333,
+          "angles_deg": [
+            48.0,
+            48.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1434,
+          "t_ms": 2066.667,
+          "angles_deg": [
+            51.0,
+            51.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1441,
+          "t_ms": 2100.0,
+          "angles_deg": [
+            54.0,
+            54.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1448,
+          "t_ms": 2133.333,
+          "angles_deg": [
+            57.0,
+            57.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1455,
+          "t_ms": 2166.667,
+          "angles_deg": [
+            60.0,
+            60.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1462,
+          "t_ms": 2200.0,
+          "angles_deg": [
+            63.0,
+            63.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1469,
+          "t_ms": 2233.333,
+          "angles_deg": [
+            66.0,
+            66.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1476,
+          "t_ms": 2266.667,
+          "angles_deg": [
+            69.0,
+            69.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1483,
+          "t_ms": 2300.0,
+          "angles_deg": [
+            72.0,
+            72.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1490,
+          "t_ms": 2333.333,
+          "angles_deg": [
+            75.0,
+            75.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1497,
+          "t_ms": 2366.667,
+          "angles_deg": [
+            78.0,
+            78.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1504,
+          "t_ms": 2400.0,
+          "angles_deg": [
+            81.0,
+            81.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1511,
+          "t_ms": 2433.333,
+          "angles_deg": [
+            84.0,
+            84.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1518,
+          "t_ms": 2466.667,
+          "angles_deg": [
+            87.0,
+            87.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1525,
+          "t_ms": 2500.0,
+          "angles_deg": [
+            90.0,
+            90.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1532,
+          "t_ms": 2533.333,
+          "angles_deg": [
+            87.0,
+            87.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1539,
+          "t_ms": 2566.667,
+          "angles_deg": [
+            84.0,
+            84.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1546,
+          "t_ms": 2600.0,
+          "angles_deg": [
+            81.0,
+            81.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1553,
+          "t_ms": 2633.333,
+          "angles_deg": [
+            78.0,
+            78.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1560,
+          "t_ms": 2666.667,
+          "angles_deg": [
+            75.0,
+            75.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1567,
+          "t_ms": 2700.0,
+          "angles_deg": [
+            72.0,
+            72.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1574,
+          "t_ms": 2733.333,
+          "angles_deg": [
+            69.0,
+            69.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1581,
+          "t_ms": 2766.667,
+          "angles_deg": [
+            66.0,
+            66.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1588,
+          "t_ms": 2800.0,
+          "angles_deg": [
+            63.0,
+            63.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1595,
+          "t_ms": 2833.333,
+          "angles_deg": [
+            60.0,
+            60.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1602,
+          "t_ms": 2866.667,
+          "angles_deg": [
+            57.0,
+            57.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1609,
+          "t_ms": 2900.0,
+          "angles_deg": [
+            54.0,
+            54.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1616,
+          "t_ms": 2933.333,
+          "angles_deg": [
+            51.0,
+            51.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1623,
+          "t_ms": 2966.667,
+          "angles_deg": [
+            48.0,
+            48.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1630,
+          "t_ms": 3000.0,
+          "angles_deg": [
+            45.0,
+            45.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1637,
+          "t_ms": 3033.333,
+          "angles_deg": [
+            42.0,
+            42.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1644,
+          "t_ms": 3066.667,
+          "angles_deg": [
+            39.0,
+            39.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1651,
+          "t_ms": 3100.0,
+          "angles_deg": [
+            36.0,
+            36.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1658,
+          "t_ms": 3133.333,
+          "angles_deg": [
+            33.0,
+            33.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1665,
+          "t_ms": 3166.667,
+          "angles_deg": [
+            30.0,
+            30.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1672,
+          "t_ms": 3200.0,
+          "angles_deg": [
+            27.0,
+            27.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1679,
+          "t_ms": 3233.333,
+          "angles_deg": [
+            24.0,
+            24.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1686,
+          "t_ms": 3266.667,
+          "angles_deg": [
+            21.0,
+            21.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1693,
+          "t_ms": 3300.0,
+          "angles_deg": [
+            18.0,
+            18.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1700,
+          "t_ms": 3333.333,
+          "angles_deg": [
+            15.0,
+            15.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1707,
+          "t_ms": 3366.667,
+          "angles_deg": [
+            12.0,
+            12.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1714,
+          "t_ms": 3400.0,
+          "angles_deg": [
+            9.0,
+            9.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1721,
+          "t_ms": 3433.333,
+          "angles_deg": [
+            6.0,
+            6.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1728,
+          "t_ms": 3466.667,
+          "angles_deg": [
+            3.0,
+            3.0
+          ],
+          "continuous_from_previous": true
+        },
+        {
+          "frame_id": 1735,
+          "t_ms": 3500.0,
+          "angles_deg": [
+            0.0,
+            0.0
+          ],
+          "continuous_from_previous": true
+        }
+      ],
+      "active_sides": [
+        "LEFT",
+        "RIGHT"
+      ],
+      "exercise": "FORWARD_ARM_RAISE",
+      "feature_version": "synthetic-angle-feature-v1",
+      "coordinate_profile": "SYNTHETIC_NO_LANDMARK_GEOMETRY"
+    },
+    "mask_frame_ids": [
+      1000,
+      1007,
+      1014,
+      1021,
+      1028,
+      1035,
+      1042,
+      1049,
+      1056,
+      1063,
+      1070,
+      1077,
+      1084,
+      1091,
+      1098,
+      1105,
+      1112,
+      1119,
+      1126,
+      1133,
+      1140,
+      1147,
+      1154,
+      1161,
+      1168,
+      1175,
+      1182,
+      1189,
+      1196,
+      1203,
+      1210,
+      1217,
+      1224,
+      1231,
+      1238,
+      1245,
+      1252,
+      1259,
+      1266,
+      1273,
+      1280,
+      1287,
+      1294,
+      1301,
+      1308,
+      1315,
+      1322,
+      1329,
+      1336,
+      1343,
+      1350,
+      1357,
+      1364,
+      1371,
+      1378,
+      1385,
+      1392,
+      1399,
+      1406,
+      1413,
+      1420,
+      1427,
+      1434,
+      1441,
+      1448,
+      1455,
+      1462,
+      1469,
+      1476,
+      1483,
+      1490,
+      1497,
+      1504,
+      1511,
+      1518,
+      1525,
+      1532,
+      1539,
+      1546,
+      1553,
+      1560,
+      1567,
+      1574,
+      1581,
+      1588,
+      1595,
+      1602,
+      1609,
+      1616,
+      1623,
+      1630,
+      1637,
+      1644,
+      1651,
+      1658,
+      1665,
+      1672,
+      1679,
+      1686,
+      1693,
+      1700,
+      1707,
+      1714,
+      1721,
+      1728,
+      1735
+    ],
+    "received_mask": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "mask_basis": "RECEIVED_POSITION",
+    "mask_policy_version": "synthetic-position-mask-v1",
+    "quality_status": "ASSESSABLE",
+    "quality_config_version": "synthetic-gate-fact-v1",
+    "pipeline_version": "synthetic-producer-v1",
+    "reference_id": "synthetic-reference",
+    "reference_revision": 2
+  },
+  "executed_output": {
+    "status": "AVAILABLE",
+    "pause": {
+      "status": "MEASURED",
+      "duration_ms": 1500.0,
+      "reason_codes": [],
+      "algorithm_version": "p4-internal-angle-pause-v2",
+      "config": {
+        "max_velocity_deg_s": 5.0,
+        "min_hold_ms": 300.0,
+        "max_gap_ms": 250.0,
+        "interior_low": 0.1,
+        "interior_high": 0.9,
+        "min_active_fraction": 0.1,
+        "min_observed_samples": 2,
+        "config_version": "p4-internal-pause-config-v1"
+      },
+      "intervals": [
+        {
+          "start_frame_id": 1105,
+          "end_frame_id": 1420,
+          "start_ms": 500.0,
+          "end_ms": 2000.0,
+          "duration_ms": 1500.0
+        }
+      ],
+      "intervals_are_partial_diagnostics": false
+    },
+    "alignment_status": "AVAILABLE",
+    "alignment": {
+      "frame_pairs": [
+        [
+          100,
+          1000
+        ],
+        [
+          103,
+          1007
+        ],
+        [
+          106,
+          1014
+        ],
+        [
+          109,
+          1021
+        ],
+        [
+          112,
+          1028
+        ],
+        [
+          115,
+          1035
+        ],
+        [
+          118,
+          1042
+        ],
+        [
+          121,
+          1049
+        ],
+        [
+          124,
+          1056
+        ],
+        [
+          127,
+          1063
+        ],
+        [
+          130,
+          1070
+        ],
+        [
+          133,
+          1077
+        ],
+        [
+          136,
+          1084
+        ],
+        [
+          139,
+          1091
+        ],
+        [
+          142,
+          1098
+        ],
+        [
+          145,
+          1105
+        ],
+        [
+          145,
+          1112
+        ],
+        [
+          145,
+          1119
+        ],
+        [
+          145,
+          1126
+        ],
+        [
+          145,
+          1133
+        ],
+        [
+          145,
+          1140
+        ],
+        [
+          145,
+          1147
+        ],
+        [
+          145,
+          1154
+        ],
+        [
+          145,
+          1161
+        ],
+        [
+          145,
+          1168
+        ],
+        [
+          145,
+          1175
+        ],
+        [
+          145,
+          1182
+        ],
+        [
+          145,
+          1189
+        ],
+        [
+          145,
+          1196
+        ],
+        [
+          145,
+          1203
+        ],
+        [
+          145,
+          1210
+        ],
+        [
+          145,
+          1217
+        ],
+        [
+          145,
+          1224
+        ],
+        [
+          145,
+          1231
+        ],
+        [
+          145,
+          1238
+        ],
+        [
+          145,
+          1245
+        ],
+        [
+          145,
+          1252
+        ],
+        [
+          145,
+          1259
+        ],
+        [
+          145,
+          1266
+        ],
+        [
+          145,
+          1273
+        ],
+        [
+          145,
+          1280
+        ],
+        [
+          145,
+          1287
+        ],
+        [
+          145,
+          1294
+        ],
+        [
+          145,
+          1301
+        ],
+        [
+          145,
+          1308
+        ],
+        [
+          145,
+          1315
+        ],
+        [
+          145,
+          1322
+        ],
+        [
+          145,
+          1329
+        ],
+        [
+          145,
+          1336
+        ],
+        [
+          145,
+          1343
+        ],
+        [
+          145,
+          1350
+        ],
+        [
+          145,
+          1357
+        ],
+        [
+          145,
+          1364
+        ],
+        [
+          145,
+          1371
+        ],
+        [
+          145,
+          1378
+        ],
+        [
+          145,
+          1385
+        ],
+        [
+          145,
+          1392
+        ],
+        [
+          145,
+          1399
+        ],
+        [
+          145,
+          1406
+        ],
+        [
+          145,
+          1413
+        ],
+        [
+          145,
+          1420
+        ],
+        [
+          148,
+          1427
+        ],
+        [
+          151,
+          1434
+        ],
+        [
+          154,
+          1441
+        ],
+        [
+          157,
+          1448
+        ],
+        [
+          160,
+          1455
+        ],
+        [
+          163,
+          1462
+        ],
+        [
+          166,
+          1469
+        ],
+        [
+          169,
+          1476
+        ],
+        [
+          172,
+          1483
+        ],
+        [
+          175,
+          1490
+        ],
+        [
+          178,
+          1497
+        ],
+        [
+          181,
+          1504
+        ],
+        [
+          184,
+          1511
+        ],
+        [
+          187,
+          1518
+        ],
+        [
+          190,
+          1525
+        ],
+        [
+          193,
+          1532
+        ],
+        [
+          196,
+          1539
+        ],
+        [
+          199,
+          1546
+        ],
+        [
+          202,
+          1553
+        ],
+        [
+          205,
+          1560
+        ],
+        [
+          208,
+          1567
+        ],
+        [
+          211,
+          1574
+        ],
+        [
+          214,
+          1581
+        ],
+        [
+          217,
+          1588
+        ],
+        [
+          220,
+          1595
+        ],
+        [
+          223,
+          1602
+        ],
+        [
+          226,
+          1609
+        ],
+        [
+          229,
+          1616
+        ],
+        [
+          232,
+          1623
+        ],
+        [
+          235,
+          1630
+        ],
+        [
+          238,
+          1637
+        ],
+        [
+          241,
+          1644
+        ],
+        [
+          244,
+          1651
+        ],
+        [
+          247,
+          1658
+        ],
+        [
+          250,
+          1665
+        ],
+        [
+          253,
+          1672
+        ],
+        [
+          256,
+          1679
+        ],
+        [
+          259,
+          1686
+        ],
+        [
+          262,
+          1693
+        ],
+        [
+          265,
+          1700
+        ],
+        [
+          268,
+          1707
+        ],
+        [
+          271,
+          1714
+        ],
+        [
+          274,
+          1721
+        ],
+        [
+          277,
+          1728
+        ],
+        [
+          280,
+          1735
+        ]
+      ],
+      "raw_cost_deg": 0.0,
+      "mean_path_cost_deg": 0.0,
+      "algorithm_version": "p4-internal-angle-dtw-v1",
+      "config": {
+        "max_selected_samples": 300,
+        "max_source_samples": 10000,
+        "missing_policy": "reject",
+        "config_version": "p4-internal-dtw-config-v1"
+      },
+      "excluded_reference_ids": [],
+      "excluded_attempt_ids": [],
+      "reference_gap_before_ids": [],
+      "attempt_gap_before_ids": []
+    },
+    "alignment_reason_codes": [],
+    "reason_codes": [],
+    "pause_config": {
+      "max_velocity_deg_s": 5.0,
+      "min_hold_ms": 300.0,
+      "max_gap_ms": 250.0,
+      "interior_low": 0.1,
+      "interior_high": 0.9,
+      "min_active_fraction": 0.1,
+      "min_observed_samples": 2,
+      "config_version": "p4-internal-pause-config-v1"
+    },
+    "alignment_config": {
+      "max_selected_samples": 300,
+      "max_source_samples": 10000,
+      "missing_policy": "reject",
+      "config_version": "p4-internal-dtw-config-v1"
+    },
+    "candidate_version": "p4-internal-angle-candidate-v1",
+    "contract_status": "INTERNAL_NOT_C0_APPROVED",
+    "reference_id": "synthetic-reference",
+    "reference_revision": 2,
+    "producer_versions": [
+      [
+        "pipeline",
+        "synthetic-producer-v1"
+      ],
+      [
+        "feature",
+        "synthetic-angle-feature-v1"
+      ],
+      [
+        "coordinate_profile",
+        "SYNTHETIC_NO_LANDMARK_GEOMETRY"
+      ],
+      [
+        "mask_policy",
+        "synthetic-position-mask-v1"
+      ],
+      [
+        "quality_config",
+        "synthetic-gate-fact-v1"
+      ]
+    ]
+  },
+  "executed_rejection": {
+    "status": "UNAVAILABLE",
+    "pause": {
+      "status": "UNAVAILABLE",
+      "duration_ms": null,
+      "reason_codes": [
+        "ATTEMPT_GATE_REJECTED"
+      ],
+      "algorithm_version": "p4-internal-angle-pause-v2",
+      "config": {
+        "max_velocity_deg_s": 5.0,
+        "min_hold_ms": 300.0,
+        "max_gap_ms": 250.0,
+        "interior_low": 0.1,
+        "interior_high": 0.9,
+        "min_active_fraction": 0.1,
+        "min_observed_samples": 2,
+        "config_version": "p4-internal-pause-config-v1"
+      },
+      "intervals": [],
+      "intervals_are_partial_diagnostics": true
+    },
+    "alignment_status": "UNAVAILABLE",
+    "alignment": null,
+    "alignment_reason_codes": [
+      "ATTEMPT_GATE_REJECTED"
+    ],
+    "reason_codes": [
+      "ATTEMPT_GATE_REJECTED"
+    ],
+    "pause_config": {
+      "max_velocity_deg_s": 5.0,
+      "min_hold_ms": 300.0,
+      "max_gap_ms": 250.0,
+      "interior_low": 0.1,
+      "interior_high": 0.9,
+      "min_active_fraction": 0.1,
+      "min_observed_samples": 2,
+      "config_version": "p4-internal-pause-config-v1"
+    },
+    "alignment_config": {
+      "max_selected_samples": 300,
+      "max_source_samples": 10000,
+      "missing_policy": "reject",
+      "config_version": "p4-internal-dtw-config-v1"
+    },
+    "candidate_version": "p4-internal-angle-candidate-v1",
+    "contract_status": "INTERNAL_NOT_C0_APPROVED",
+    "reference_id": null,
+    "reference_revision": null,
+    "producer_versions": []
+  },
+  "fixture_sha256_lf": {
+    "angle_reference_61.json": "5beebf63d77459d24eea830ae8953aec93e5bf4cae20d07b70d66ec02549efb9",
+    "angle_paused_106.json": "1b76c34332fd948d4ee853fc7adcfc3c85088e0e68632062441cc35c3b3408da"
+  },
+  "source_sha256_lf": {
+    "candidate_adapter.py": "da2125019e03f346660e2c9edaa99e7b84d09f4c22d08f8268289310f165a311",
+    "angle_track.py": "698dbeb50e791dcbd8c8147f681e2af9df16d74a2a40a3d40dea5f4e05469da6",
+    "angle_inputs.py": "4e10bf839d0c13ad056d1a58d817938380c59dc1e0be3b4502ffe3d2fe634327",
+    "angle_pause.py": "5b90ac6f7279883a1d822a4af0a63e01426ad3e9131174ae0cb52b2f81b771b5",
+    "angle_dtw.py": "5b7282bcf3ba9d7a083448ba2957832f08d1cb456791eae24ffb8cc99b1b61d3",
+    "track_pause.py": "c0191fb5b4bf01d9964eadf099238b2de1db0aecd0870eb6cd928073d84d0181",
+    "track_alignment.py": "49c3a315174bf9c95e1cf8dd9ccdbd29079371065f079839a30cc44fbfda7783"
+  }
+}

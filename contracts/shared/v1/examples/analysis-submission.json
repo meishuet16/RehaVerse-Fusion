@@ -1,0 +1,23 @@
+{
+  "reference_id": "synthetic-reference",
+  "reference_revision": 1,
+  "exercise_id": "FORWARD_ARM_RAISE",
+  "attempt": {
+    "schema_version": "1.0",
+    "source": "SYNTHETIC",
+    "coordinate_space": "WORLD_M",
+    "pipeline_version": "synthetic-v1",
+    "framing_revision": "synthetic-v1",
+    "coordinate_version": "synthetic-v1",
+    "frames": [
+      {
+        "frame_index": 0,
+        "t_ms": 0,
+        "detected": false,
+        "landmarks": [],
+        "capture_issue": "POSE_NOT_DETECTED"
+      }
+    ]
+  },
+  "idempotency_key": "synthetic-submit"
+}

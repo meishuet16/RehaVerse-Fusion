@@ -1,0 +1,8 @@
+{
+  "node": "v24.14.0",
+  "availableParallelism": 12,
+  "logicalCPUs": 12,
+  "totalGiB": 7.192588806152344,
+  "freeGiB": 1.0104484558105469,
+  "VITEST_MAX_WORKERS": null
+}

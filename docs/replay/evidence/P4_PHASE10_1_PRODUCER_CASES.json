@@ -1,0 +1,413 @@
+{
+  "provenance": "SYNTHETIC_TEST_ONLY_NO_GEOMETRY_OR_C0_APPROVAL",
+  "cases": {
+    "endpoints": {
+      "frames": [
+        {
+          "frameId": 0,
+          "tMs": 0,
+          "usable": false,
+          "continuousFromPrevious": true,
+          "points": []
+        },
+        {
+          "frameId": 1,
+          "tMs": 100,
+          "usable": true,
+          "continuousFromPrevious": true,
+          "points": []
+        },
+        {
+          "frameId": 2,
+          "tMs": 200,
+          "usable": true,
+          "continuousFromPrevious": true,
+          "points": []
+        },
+        {
+          "frameId": 3,
+          "tMs": 300,
+          "usable": false,
+          "continuousFromPrevious": true,
+          "points": []
+        }
+      ],
+      "path": {
+        "algorithmVersion": "p4-internal-angle-dtw-v1",
+        "pairs": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "coverage": "PARTIAL",
+      "excluded": [
+        0,
+        3
+      ],
+      "gaps": [
+        1
+      ],
+      "rawCost": 0.0
+    },
+    "interior": {
+      "frames": [
+        {
+          "frameId": 0,
+          "tMs": 0,
+          "usable": true,
+          "continuousFromPrevious": true,
+          "points": []
+        },
+        {
+          "frameId": 1,
+          "tMs": 100,
+          "usable": false,
+          "continuousFromPrevious": true,
+          "points": []
+        },
+        {
+          "frameId": 2,
+          "tMs": 200,
+          "usable": true,
+          "continuousFromPrevious": true,
+          "points": []
+        },
+        {
+          "frameId": 3,
+          "tMs": 300,
+          "usable": true,
+          "continuousFromPrevious": true,
+          "points": []
+        }
+      ],
+      "path": {
+        "algorithmVersion": "p4-internal-angle-dtw-v1",
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ]
+        ]
+      },
+      "coverage": "PARTIAL",
+      "excluded": [
+        1
+      ],
+      "gaps": [
+        2
+      ],
+      "rawCost": 0.0
+    },
+    "timestamp_gap": {
+      "frames": [
+        {
+          "frameId": 0,
+          "tMs": 0,
+          "usable": true,
+          "continuousFromPrevious": true,
+          "points": []
+        },
+        {
+          "frameId": 1,
+          "tMs": 100,
+          "usable": true,
+          "continuousFromPrevious": true,
+          "points": []
+        },
+        {
+          "frameId": 2,
+          "tMs": 1600,
+          "usable": true,
+          "continuousFromPrevious": true,
+          "points": []
+        },
+        {
+          "frameId": 3,
+          "tMs": 1700,
+          "usable": true,
+          "continuousFromPrevious": true,
+          "points": []
+        }
+      ],
+      "path": {
+        "algorithmVersion": "p4-internal-angle-dtw-v1",
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            3,
+            3
+          ]
+        ]
+      },
+      "coverage": "PARTIAL",
+      "excluded": [],
+      "gaps": [
+        2
+      ],
+      "rawCost": 0.0
+    },
+    "dense_downsample": {
+      "frames": [
+        {
+          "frameId": 0,
+          "tMs": 0,
+          "usable": true,
+          "continuousFromPrevious": true,
+          "points": []
+        },
+        {
+          "frameId": 7,
+          "tMs": 100,
+          "usable": true,
+          "continuousFromPrevious": true,
+          "points": []
+        },
+        {
+          "frameId": 14,
+          "tMs": 200,
+          "usable": true,
+          "continuousFromPrevious": true,
+          "points": []
+        },
+        {
+          "frameId": 21,
+          "tMs": 300,
+          "usable": true,
+          "continuousFromPrevious": true,
+          "points": []
+        },
+        {
+          "frameId": 28,
+          "tMs": 400,
+          "usable": true,
+          "continuousFromPrevious": true,
+          "points": []
+        },
+        {
+          "frameId": 35,
+          "tMs": 500,
+          "usable": true,
+          "continuousFromPrevious": true,
+          "points": []
+        },
+        {
+          "frameId": 42,
+          "tMs": 600,
+          "usable": true,
+          "continuousFromPrevious": true,
+          "points": []
+        },
+        {
+          "frameId": 49,
+          "tMs": 700,
+          "usable": true,
+          "continuousFromPrevious": true,
+          "points": []
+        },
+        {
+          "frameId": 56,
+          "tMs": 800,
+          "usable": true,
+          "continuousFromPrevious": true,
+          "points": []
+        },
+        {
+          "frameId": 63,
+          "tMs": 900,
+          "usable": true,
+          "continuousFromPrevious": true,
+          "points": []
+        },
+        {
+          "frameId": 70,
+          "tMs": 1000,
+          "usable": true,
+          "continuousFromPrevious": true,
+          "points": []
+        },
+        {
+          "frameId": 77,
+          "tMs": 1100,
+          "usable": true,
+          "continuousFromPrevious": true,
+          "points": []
+        },
+        {
+          "frameId": 84,
+          "tMs": 1200,
+          "usable": true,
+          "continuousFromPrevious": true,
+          "points": []
+        },
+        {
+          "frameId": 91,
+          "tMs": 1300,
+          "usable": true,
+          "continuousFromPrevious": true,
+          "points": []
+        },
+        {
+          "frameId": 98,
+          "tMs": 1400,
+          "usable": true,
+          "continuousFromPrevious": true,
+          "points": []
+        },
+        {
+          "frameId": 105,
+          "tMs": 1500,
+          "usable": true,
+          "continuousFromPrevious": true,
+          "points": []
+        },
+        {
+          "frameId": 112,
+          "tMs": 1600,
+          "usable": true,
+          "continuousFromPrevious": true,
+          "points": []
+        },
+        {
+          "frameId": 119,
+          "tMs": 1700,
+          "usable": true,
+          "continuousFromPrevious": true,
+          "points": []
+        },
+        {
+          "frameId": 126,
+          "tMs": 1800,
+          "usable": true,
+          "continuousFromPrevious": true,
+          "points": []
+        },
+        {
+          "frameId": 133,
+          "tMs": 1900,
+          "usable": true,
+          "continuousFromPrevious": true,
+          "points": []
+        },
+        {
+          "frameId": 140,
+          "tMs": 2000,
+          "usable": true,
+          "continuousFromPrevious": true,
+          "points": []
+        },
+        {
+          "frameId": 147,
+          "tMs": 2100,
+          "usable": true,
+          "continuousFromPrevious": true,
+          "points": []
+        },
+        {
+          "frameId": 154,
+          "tMs": 2200,
+          "usable": true,
+          "continuousFromPrevious": true,
+          "points": []
+        },
+        {
+          "frameId": 161,
+          "tMs": 2300,
+          "usable": true,
+          "continuousFromPrevious": true,
+          "points": []
+        },
+        {
+          "frameId": 168,
+          "tMs": 2400,
+          "usable": true,
+          "continuousFromPrevious": true,
+          "points": []
+        },
+        {
+          "frameId": 175,
+          "tMs": 2500,
+          "usable": true,
+          "continuousFromPrevious": true,
+          "points": []
+        },
+        {
+          "frameId": 182,
+          "tMs": 2600,
+          "usable": true,
+          "continuousFromPrevious": true,
+          "points": []
+        },
+        {
+          "frameId": 189,
+          "tMs": 2700,
+          "usable": true,
+          "continuousFromPrevious": true,
+          "points": []
+        },
+        {
+          "frameId": 196,
+          "tMs": 2800,
+          "usable": true,
+          "continuousFromPrevious": true,
+          "points": []
+        },
+        {
+          "frameId": 203,
+          "tMs": 2900,
+          "usable": true,
+          "continuousFromPrevious": true,
+          "points": []
+        },
+        {
+          "frameId": 210,
+          "tMs": 3000,
+          "usable": true,
+          "continuousFromPrevious": true,
+          "points": []
+        }
+      ],
+      "path": {
+        "algorithmVersion": "p4-internal-angle-dtw-v1",
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            105,
+            105
+          ],
+          [
+            210,
+            210
+          ]
+        ]
+      },
+      "coverage": "FULLY_OBSERVED",
+      "excluded": [],
+      "gaps": [],
+      "rawCost": 0.0
+    }
+  }
+}

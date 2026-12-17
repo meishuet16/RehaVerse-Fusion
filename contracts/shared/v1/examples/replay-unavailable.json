@@ -1,0 +1,147 @@
+{
+  "data": {
+    "binding": {
+      "session_id": "synthetic-session",
+      "analysis_id": "synthetic-analysis",
+      "reference_id": "synthetic-reference",
+      "reference_revision": 1,
+      "exercise_id": "FORWARD_ARM_RAISE"
+    },
+    "reference": {
+      "schema_version": "1.0",
+      "source": "SYNTHETIC",
+      "coordinate_space": "WORLD_M",
+      "pipeline_version": "synthetic-v1",
+      "framing_revision": "synthetic-v1",
+      "coordinate_version": "synthetic-v1",
+      "frames": [
+        {
+          "frame_index": 0,
+          "t_ms": 0,
+          "detected": false,
+          "landmarks": [],
+          "capture_issue": "POSE_NOT_DETECTED"
+        }
+      ]
+    },
+    "attempt": {
+      "schema_version": "1.0",
+      "source": "SYNTHETIC",
+      "coordinate_space": "WORLD_M",
+      "pipeline_version": "synthetic-v1",
+      "framing_revision": "synthetic-v1",
+      "coordinate_version": "synthetic-v1",
+      "frames": [
+        {
+          "frame_index": 0,
+          "t_ms": 0,
+          "detected": false,
+          "landmarks": [],
+          "capture_issue": "POSE_NOT_DETECTED"
+        }
+      ]
+    },
+    "reference_quality": {
+      "status": "UNASSESSABLE",
+      "received_frame_ids": [
+        0
+      ],
+      "valid_mask": [
+        false
+      ],
+      "reason_codes": [
+        "NO_USABLE_FRAMES"
+      ],
+      "config_version": "synthetic-v1",
+      "gap_before_ids": []
+    },
+    "attempt_quality": {
+      "status": "UNASSESSABLE",
+      "received_frame_ids": [
+        0
+      ],
+      "valid_mask": [
+        false
+      ],
+      "reason_codes": [
+        "NO_USABLE_FRAMES"
+      ],
+      "config_version": "synthetic-v1",
+      "gap_before_ids": []
+    },
+    "features": [],
+    "trunk_lean_abs_deg": null,
+    "trunk_lean_rel_deg": null,
+    "feature_version": "synthetic-v1",
+    "calibration_version": null,
+    "pause": {
+      "status": "UNAVAILABLE",
+      "longest_ms": null,
+      "intervals": [],
+      "reason_codes": [
+        "QUALITY_REJECTED"
+      ],
+      "algorithm_version": "p4-internal-angle-pause-v2",
+      "config_version": "p4-internal-pause-config-v1"
+    },
+    "alignment": {
+      "status": "UNAVAILABLE",
+      "pairs": [],
+      "raw_cost_deg": null,
+      "mean_cost_deg": null,
+      "reference_gap_before_ids": [],
+      "attempt_gap_before_ids": [],
+      "algorithm_version": "p4-internal-angle-dtw-v1",
+      "config_version": "p4-internal-dtw-config-v2",
+      "reason_codes": [
+        "QUALITY_REJECTED"
+      ]
+    },
+    "priority": null,
+    "fired_rules": [],
+    "statements": [],
+    "reason_codes": [
+      "QUALITY_REJECTED"
+    ],
+    "prepared": {
+      "binding": {
+        "session_id": "synthetic-session",
+        "analysis_id": "synthetic-analysis",
+        "reference_id": "synthetic-reference",
+        "reference_revision": 1,
+        "exercise_id": "FORWARD_ARM_RAISE"
+      },
+      "reference_angles": [],
+      "attempt_angles": [],
+      "feature_version": "synthetic-v1",
+      "calibration_version": null,
+      "source_digest": "example-only",
+      "prepared_digest": "example-only",
+      "reason_codes": [
+        "QUALITY_REJECTED"
+      ]
+    },
+    "profile": {
+      "version": "synthetic-v1",
+      "exercise_id": "FORWARD_ARM_RAISE",
+      "coordinate_version": "synthetic-v1",
+      "pipeline_version": "synthetic-v1",
+      "framing_revision": "synthetic-v1",
+      "left": {
+        "shoulder": 11,
+        "elbow": 13,
+        "hip": 23
+      },
+      "right": {
+        "shoulder": 12,
+        "elbow": 14,
+        "hip": 24
+      },
+      "up_vector": null,
+      "display_edges": [],
+      "projection_version": null,
+      "display_mirrored": false
+    }
+  },
+  "request_id": "synthetic-request"
+}

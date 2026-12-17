@@ -1,0 +1,14 @@
+{
+  "data": {
+    "binding": {
+      "session_id": "synthetic-session",
+      "analysis_id": "synthetic-analysis",
+      "reference_id": "synthetic-reference",
+      "reference_revision": 1,
+      "exercise_id": "FORWARD_ARM_RAISE"
+    },
+    "status": "UNASSESSABLE",
+    "created_at": "2026-12-17T00:00:00Z"
+  },
+  "request_id": null
+}

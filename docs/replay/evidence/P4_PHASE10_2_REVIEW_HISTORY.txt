@@ -1,0 +1,89 @@
+- main:
+  - paragraph: P4 SYNTHETIC UI HARNESS
+  - heading "Supervisor review component story" [level=1]
+  - paragraph: No sign-in, real identities, server saves or persistence. Every review outcome here is simulated.
+  - paragraph: Synthetic review story only
+  - generic: Queue, reviewer pseudonym, review timestamps and commit confirmations are test doubles. Nothing is saved to a server or browser storage. The actual protected Supervisor Workspace remains unavailable.
+  - text: Review test scenario
+  - combobox "Review test scenario":
+    - option "ready" [selected]
+    - option "read-only"
+    - option "network"
+    - option "conflict"
+    - option "denied-response"
+    - option "deleted-response"
+    - option "queue-loading"
+    - option "queue-denied"
+    - option "queue-error"
+    - option "empty"
+  - region "Session review workspace":
+    - region "Assigned saved sessions":
+      - list:
+        - button "SYNTHETIC saved-session queue example"
+    - tablist "Saved session details":
+      - tab "Feedback and review" [selected]
+      - tab "MotionMirror"
+    - tabpanel "Feedback and review":
+      - heading "Saved session review" [level=2]
+      - paragraph: Session SYNTHETIC-REVIEW-10; analysis SYNTHETIC-ANALYSIS-10; reference revision 1
+      - region "Original automated feedback":
+        - article:
+          - heading "MEASURED" [level=3]
+          - paragraph: "Synthetic original-time pause: 1.500 s."
+          - paragraph: "Version: p4-internal-angle-pause-v2"
+          - paragraph: Known synthetic angle sequence; no clinical validation.
+          - list:
+            - listitem: "experiment: P4_PHASE03_PAUSE_EXPERIMENT; paused_attempt.duration_ms; p4-internal-angle-pause-v2"
+          - paragraph: "Human review status: Dismissed. Original automated statement retained."
+      - region "Human review history":
+        - article:
+          - heading "Human note — NOTE" [level=3]
+          - paragraph: "Source: HUMAN_NOTE — SIMULATED-UI-ONLY"
+          - paragraph:
+            - text: Synthetic reviewer pseudonym —
+            - time: 2026-12-12T00:00:00Z
+          - paragraph: Synthetic review verification note
+          - paragraph
+          - paragraph: General note
+          - paragraph: "Server sequence: 1"
+        - article:
+          - heading "Human note — CORRECT" [level=3]
+          - paragraph: "Source: HUMAN_NOTE — SIMULATED-UI-ONLY"
+          - paragraph:
+            - text: Synthetic reviewer pseudonym —
+            - time: 2026-12-12T00:00:00Z
+            - text: — Superseded
+          - paragraph: Synthetic correction
+          - paragraph: Harness validation only
+          - paragraph: "Statement: synthetic-statement"
+          - paragraph: "Server sequence: 2"
+        - article:
+          - heading "Human note — DISMISS" [level=3]
+          - paragraph: "Source: HUMAN_NOTE — SIMULATED-UI-ONLY"
+          - paragraph:
+            - text: Synthetic reviewer pseudonym —
+            - time: 2026-12-12T00:00:00Z
+          - paragraph
+          - paragraph: Synthetic dismissal only
+          - paragraph: "Statement: synthetic-statement"
+          - paragraph: "Server sequence: 3"
+      - form "Feedback review":
+        - text: Action
+        - combobox "Action":
+          - option "Add note"
+          - option "Correct statement"
+          - option "Dismiss statement" [selected]
+        - text: Statement
+        - combobox "Statement":
+          - option "Choose a statement"
+          - 'option "Synthetic original-time pause: 1.500 s." [selected]'
+        - text: Review text
+        - textbox "Review text"
+        - text: Explanation
+        - textbox "Explanation"
+        - paragraph: Human notes remain separate from the original automated output.
+        - checkbox "Confirm this human dismissal; the original remains in the audit. Dismiss does not delete the session."
+        - text: Confirm this human dismissal; the original remains in the audit. Dismiss does not delete the session.
+        - button "Save review" [active]
+        - button "Refresh session"
+        - status: Review saved.

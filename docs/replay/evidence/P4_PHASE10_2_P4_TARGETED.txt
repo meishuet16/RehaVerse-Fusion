@@ -1,0 +1,17 @@
+
+> rehaverse-fusion-frontend@0.1.0 test
+> vitest run tests/p4-final-phase10-2.test.tsx tests/p4-hardening-phase10-1.test.tsx tests/p4-phase07.test.tsx tests/p4-saved-phase08.test.tsx tests/p4-review-phase10.test.tsx --maxWorkers=2
+
+
+ RUN  v5.1.2 C:/Users/SCSM11/Documents/UTM used/Y3S1/Y3S1 Cognitive Computing/Project/RehaVerse-Fusion/frontend
+
+
+ Test Files  5 passed (5)
+      Tests  82 passed (82)
+   Start at  11:10:15
+   Duration  11.15s (environment 61%, tests 17%, setup 12%, import 7%, transform 3%)
+
+Environment  jsdom was created 5 times · 11.12s total, 61% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+

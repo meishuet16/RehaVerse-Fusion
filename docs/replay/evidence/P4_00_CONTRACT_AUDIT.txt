@@ -1,0 +1,389 @@
+P4 Phase 00 draft-contract observations (not feature acceptance tests)
+analysis_assessable: REJECTED; 21 validation errors
+[
+  {
+    "location": [
+      "quality",
+      "diagnostics"
+    ],
+    "type": "extra_forbidden"
+  },
+  {
+    "location": [
+      "features",
+      "range_deficit_deg"
+    ],
+    "type": "model_type"
+  },
+  {
+    "location": [
+      "features",
+      "trunk_lean_deg"
+    ],
+    "type": "model_type"
+  },
+  {
+    "location": [
+      "features",
+      "pause_duration_ms"
+    ],
+    "type": "model_type"
+  },
+  {
+    "location": [
+      "features",
+      "reference_range_deg"
+    ],
+    "type": "model_type"
+  },
+  {
+    "location": [
+      "features",
+      "observed_range_deg"
+    ],
+    "type": "model_type"
+  },
+  {
+    "location": [
+      "features",
+      "reference_trunk_lean_deg"
+    ],
+    "type": "extra_forbidden"
+  },
+  {
+    "location": [
+      "features",
+      "trunk_lean_difference_deg"
+    ],
+    "type": "extra_forbidden"
+  },
+  {
+    "location": [
+      "features",
+      "units"
+    ],
+    "type": "extra_forbidden"
+  },
+  {
+    "location": [
+      "features",
+      "interval_ms"
+    ],
+    "type": "extra_forbidden"
+  },
+  {
+    "location": [
+      "features",
+      "uncertainty"
+    ],
+    "type": "extra_forbidden"
+  },
+  {
+    "location": [
+      "fuzzy",
+      "fired_rules",
+      0,
+      "rule_id"
+    ],
+    "type": "missing"
+  },
+  {
+    "location": [
+      "fuzzy",
+      "fired_rules",
+      0,
+      "antecedents"
+    ],
+    "type": "list_type"
+  },
+  {
+    "location": [
+      "fuzzy",
+      "fired_rules",
+      0,
+      "id"
+    ],
+    "type": "extra_forbidden"
+  },
+  {
+    "location": [
+      "fuzzy",
+      "fired_rules",
+      0,
+      "consequent"
+    ],
+    "type": "extra_forbidden"
+  },
+  {
+    "location": [
+      "fuzzy",
+      "defuzzified_value"
+    ],
+    "type": "extra_forbidden"
+  },
+  {
+    "location": [
+      "statements",
+      0,
+      "source_refs",
+      0
+    ],
+    "type": "string_type"
+  },
+  {
+    "location": [
+      "statements",
+      1,
+      "source_refs",
+      0
+    ],
+    "type": "string_type"
+  },
+  {
+    "location": [
+      "schema_version"
+    ],
+    "type": "extra_forbidden"
+  },
+  {
+    "location": [
+      "status"
+    ],
+    "type": "extra_forbidden"
+  },
+  {
+    "location": [
+      "provenance"
+    ],
+    "type": "extra_forbidden"
+  }
+]
+analysis_unassessable: REJECTED; 16 validation errors
+[
+  {
+    "location": [
+      "quality",
+      "diagnostics"
+    ],
+    "type": "extra_forbidden"
+  },
+  {
+    "location": [
+      "features",
+      "range_deficit_deg"
+    ],
+    "type": "model_type"
+  },
+  {
+    "location": [
+      "features",
+      "trunk_lean_deg"
+    ],
+    "type": "model_type"
+  },
+  {
+    "location": [
+      "features",
+      "pause_duration_ms"
+    ],
+    "type": "model_type"
+  },
+  {
+    "location": [
+      "features",
+      "reference_range_deg"
+    ],
+    "type": "model_type"
+  },
+  {
+    "location": [
+      "features",
+      "observed_range_deg"
+    ],
+    "type": "model_type"
+  },
+  {
+    "location": [
+      "features",
+      "reference_trunk_lean_deg"
+    ],
+    "type": "extra_forbidden"
+  },
+  {
+    "location": [
+      "features",
+      "trunk_lean_difference_deg"
+    ],
+    "type": "extra_forbidden"
+  },
+  {
+    "location": [
+      "features",
+      "units"
+    ],
+    "type": "extra_forbidden"
+  },
+  {
+    "location": [
+      "features",
+      "interval_ms"
+    ],
+    "type": "extra_forbidden"
+  },
+  {
+    "location": [
+      "features",
+      "uncertainty"
+    ],
+    "type": "extra_forbidden"
+  },
+  {
+    "location": [
+      "features",
+      "reason_codes"
+    ],
+    "type": "extra_forbidden"
+  },
+  {
+    "location": [
+      "fuzzy",
+      "defuzzified_value"
+    ],
+    "type": "extra_forbidden"
+  },
+  {
+    "location": [
+      "schema_version"
+    ],
+    "type": "extra_forbidden"
+  },
+  {
+    "location": [
+      "status"
+    ],
+    "type": "extra_forbidden"
+  },
+  {
+    "location": [
+      "provenance"
+    ],
+    "type": "extra_forbidden"
+  }
+]
+analysis_incomplete: REJECTED; 16 validation errors
+[
+  {
+    "location": [
+      "quality",
+      "diagnostics"
+    ],
+    "type": "extra_forbidden"
+  },
+  {
+    "location": [
+      "features",
+      "range_deficit_deg"
+    ],
+    "type": "model_type"
+  },
+  {
+    "location": [
+      "features",
+      "trunk_lean_deg"
+    ],
+    "type": "model_type"
+  },
+  {
+    "location": [
+      "features",
+      "pause_duration_ms"
+    ],
+    "type": "model_type"
+  },
+  {
+    "location": [
+      "features",
+      "reference_range_deg"
+    ],
+    "type": "model_type"
+  },
+  {
+    "location": [
+      "features",
+      "observed_range_deg"
+    ],
+    "type": "model_type"
+  },
+  {
+    "location": [
+      "features",
+      "reference_trunk_lean_deg"
+    ],
+    "type": "extra_forbidden"
+  },
+  {
+    "location": [
+      "features",
+      "trunk_lean_difference_deg"
+    ],
+    "type": "extra_forbidden"
+  },
+  {
+    "location": [
+      "features",
+      "units"
+    ],
+    "type": "extra_forbidden"
+  },
+  {
+    "location": [
+      "features",
+      "interval_ms"
+    ],
+    "type": "extra_forbidden"
+  },
+  {
+    "location": [
+      "features",
+      "uncertainty"
+    ],
+    "type": "extra_forbidden"
+  },
+  {
+    "location": [
+      "features",
+      "reason_codes"
+    ],
+    "type": "extra_forbidden"
+  },
+  {
+    "location": [
+      "fuzzy",
+      "defuzzified_value"
+    ],
+    "type": "extra_forbidden"
+  },
+  {
+    "location": [
+      "schema_version"
+    ],
+    "type": "extra_forbidden"
+  },
+  {
+    "location": [
+      "status"
+    ],
+    "type": "extra_forbidden"
+  },
+  {
+    "location": [
+      "provenance"
+    ],
+    "type": "extra_forbidden"
+  }
+]
+OBSERVED ACCEPTED: equal timestamps and sparse original IDs
+OBSERVED ACCEPTED: inconsistent mask/counters/ratio
+OBSERVED ACCEPTED: UNAVAILABLE pause with duration zero
+OBSERVED ACCEPTED: negative measured pause duration
+Schema acceptance is not domain correctness. No shared model changed.

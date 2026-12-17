@@ -1,0 +1,7 @@
+{
+  "error": {
+    "code": "CONFLICT",
+    "message": "The review revision changed. Refresh before retrying."
+  },
+  "request_id": "synthetic-request"
+}

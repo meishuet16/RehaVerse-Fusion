@@ -27,3 +27,23 @@ See [benchmark report](P2_BENCHMARK_REPORT.md) for both SYNTHETIC checks and
 [reproduction guide](REPRODUCTION.md) for commands. Software checks cannot validate
 real labels, cohort fairness, clinical applicability, pilot deletion, supervision or Watch sync.
 No P1 registration, P3 m07 evaluation, P4 acceptance, lecturer clearance or peer sign-off is implied.
+
+## Phase A · 17 December 2026
+
+Base 4981e06, reader change de9af1c. All fixture evidence is SYNTHETIC. Before the fix,
+three contradictory score cases failed the new rejection assertions. After the fix all
+three and an absent-class case passed. No published runs. No acquisition or training on
+participant data. The temporary directory used a writable D: folder after a pytest
+permission error. A literal wildcard collected nothing and was replaced by -k benchmark.
+
+| Environment and command | Local result |
+|---|---|
+| powershell -ExecutionPolicy Bypass -File scripts/test-all.ps1 | Ruff lint and format (160 files), backend 356 passed, schema and fixtures current, cross-module 29 passed and 2 live skips. Stopped with 14 collection errors because backend Python lacks NumPy. |
+| backend/.venv from backend, python -m pytest -q tests -k benchmark | 61 passed, included in 356. Real app 404 and readiness 200. |
+| backend/.venv from root, python -m pytest tests -q -rs with REHAVERSE_SMOKE=1, Uvicorn 18731 and Vite 18732 on loopback | 31 passed including readiness and proxy, superseding the two skips |
+| ml/.venv from ml, OMP and MKL threads 2, python -m pytest -q -rs and python scripts/p2_evaluate.py validate | 160 passed, validator found no published runs |
+| frontend, npm run lint, npm run typecheck, npm run test, npm run build | Passed, 198 tests across 25 files including Research Lab |
+| frontend, npm run format:check | Windows worktree flagged 131 files. Same check passed on LF git archive of unchanged origin/main frontend using installed Prettier. No frontend edits. |
+
+The monolithic script remains environment-dependent. Separate checks above use the
+existing research environment. GitHub CI uses a lightweight ML job without PyTorch.
