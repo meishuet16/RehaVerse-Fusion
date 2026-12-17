@@ -128,6 +128,8 @@ def api(monkeypatch):
     models = importlib.import_module("contracts.shared.v1.models")
     data = json.loads((ROOT / "contracts/shared/v1/examples/replay-unavailable.json").read_text())["data"]
     for side in ("reference", "attempt"):
+        # Simulated approved wire labels for this isolated transaction double.
+        data[side]["source"] = "APPROVED_RECORDING"
         data[side + "_quality"].update(status="ASSESSABLE", valid_mask=[True], reason_codes=[])
     data["statements"] = [
         {
@@ -166,6 +168,36 @@ def post(client, payload, actor="supervisor"):
 
 def get(client, actor="supervisor"):
     return client.get(PATH, headers={"x-test-actor": actor} if actor else {})
+
+
+@pytest.mark.parametrize(
+    "reference,attempt",
+    [
+        ("APPROVED_RECORDING", "CAMERA"),
+        ("CAMERA", "APPROVED_RECORDING"),
+        ("CAMERA", "CAMERA"),
+        ("SYNTHETIC", "APPROVED_RECORDING"),
+        ("APPROVED_RECORDING", "SYNTHETIC"),
+        ("SYNTHETIC", "SYNTHETIC"),
+        (None, "APPROVED_RECORDING"),
+        ("APPROVED_RECORDING", "UNKNOWN"),
+    ],
+)
+def test_review_rejects_unverified_sources_before_read_or_write(api, reference, attempt):
+    client, backend, payload = api
+    original = backend.resource.analysis
+    analysis = original.model_copy(
+        update={
+            "reference": original.reference.model_copy(update={"source": reference}),
+            "attempt": original.attempt.model_copy(update={"source": attempt}),
+        }
+    )
+    backend.resource = replace(backend.resource, analysis=analysis)
+    assert get(client).status_code == 409
+    assert post(client, payload).status_code == 409
+    assert not backend.history and not backend.receipts
+    assert backend.resource.analysis.reference.source == reference
+    assert backend.resource.analysis.attempt.source == attempt
 
 
 def test_note_correction_dismissal_and_original_evidence(api):

@@ -107,7 +107,7 @@ function SelectedSession({
   const submit = useCallback(
     async (draft: Parameters<typeof submitReview>[1], signal: AbortSignal) => {
       if (!selection) return { ok: false as const, kind: 'denied' as const };
-      const result = await submitReview(selection.session.binding, draft, signal);
+      const result = await submitReview(selection.analysis, draft, signal);
       if (!signal.aborted && !result.ok && result.kind === 'denied') {
         setSelection(null);
         setError('Session review is unavailable or access was denied.');

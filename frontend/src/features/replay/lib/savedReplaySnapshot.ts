@@ -135,6 +135,16 @@ export function validSavedSnapshot(
   if (!record(value.view) || value.view.sourceKey !== savedReplayKey(selected)) return false;
   const view = value.view;
   if (
+    record(summary) &&
+    record(view.input) &&
+    ((view.input.provenance === 'APPROVED_INPUT' &&
+      (summary.referenceSource !== 'APPROVED_RECORDING' || summary.attemptSource !== 'APPROVED_RECORDING')) ||
+      (view.input.provenance === 'SYNTHETIC' &&
+        summary.referenceSource !== 'SYNTHETIC' &&
+        summary.attemptSource !== 'SYNTHETIC'))
+  )
+    return false;
+  if (
     (view.reason !== undefined && typeof view.reason !== 'string') ||
     (view.liveModelEnabled !== undefined && typeof view.liveModelEnabled !== 'boolean') ||
     (view.liveModelApproved !== undefined && typeof view.liveModelApproved !== 'boolean')

@@ -22,8 +22,6 @@ function server() {
     a.data.binding.session_id = id;
     a.data.binding.analysis_id = 'analysis-' + id;
     a.data.prepared.binding = { ...a.data.binding };
-    a.data.reference.source = 'CAMERA';
-    a.data.attempt.source = 'CAMERA';
     analyses.set(id, a);
     histories.set(id, {
       binding: a.data.binding,

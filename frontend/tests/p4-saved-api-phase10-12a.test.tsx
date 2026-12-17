@@ -10,10 +10,6 @@ function responses(id: string) {
   const replay = fixture();
   replay.data.binding.session_id = id;
   replay.data.prepared.binding = { ...replay.data.binding };
-  // The production consumer rejects SYNTHETIC provenance. This simulated CAMERA
-  // response exercises that boundary without any real recording.
-  replay.data.reference.source = 'CAMERA';
-  replay.data.attempt.source = 'CAMERA';
   return {
     session: {
       data: { binding: replay.data.binding, status: 'SAVED', created_at: '2026-12-17T12:00:00Z' },

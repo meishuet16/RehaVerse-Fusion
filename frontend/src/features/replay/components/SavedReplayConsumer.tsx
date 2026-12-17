@@ -46,7 +46,12 @@ export function SavedReplayConsumer({
     () =>
       new LatestReplayRequest<SavedReplaySnapshot>(
         (id, signal) => provider(selectedFromKey(id).sessionId, signal),
-        (value, id): value is SavedReplaySnapshot => validSavedSnapshot(value, selectedFromKey(id)),
+        (value, id): value is SavedReplaySnapshot =>
+          validSavedSnapshot(value, selectedFromKey(id)) &&
+          (value.view.status === 'rejected' ||
+            value.view.status === 'unavailable' ||
+            ((value.view.status === 'ready' || value.view.status === 'incomplete') &&
+              value.view.input.provenance === 'APPROVED_INPUT')),
       ),
     [provider],
   );

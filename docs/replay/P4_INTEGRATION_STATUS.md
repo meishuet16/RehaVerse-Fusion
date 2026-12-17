@@ -1,3 +1,7 @@
+> Current status remains **INTEGRATION_PENDING**. Phase 11B-1 navigation and the
+> PR #12 provenance fix are documented in [verification](P4_PHASE11B1_VERIFICATION.md).
+> The historical handoff below retains its original baseline.
+
 # P4 integration handoff through Phase 11A
 
 Status **INTEGRATION_PENDING**. Shared Interface Contract v1 is the confirmed

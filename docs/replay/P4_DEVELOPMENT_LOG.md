@@ -607,3 +607,12 @@ The final frontend suite passed 266 tests. Typecheck, lint, build and the
 isolated Edge navigation run passed. The initial suite had two router-context
 failures, resolved by moving the supervisor link into the connected workspace.
 P1 session services and P1/P3 approved projection remain pending.
+
+## PR #12 provenance review fix
+
+Required approved recording sources on both sides of saved replay and review.
+CAMERA remains unverified and SYNTHETIC remains labelled synthetic. The
+backend read and review boundaries enforce the same policy. P1 must supply
+server-verified provenance and the real services. P1/P3 projection remains
+pending. See [verification](P4_PHASE11B1_VERIFICATION.md) for test results
+and the original review finding. No production acceptance is claimed.

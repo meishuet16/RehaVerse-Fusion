@@ -13,6 +13,7 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING, Protocol
 
 from app.core.errors import AppError
+from app.replay.saved_read_policy import has_approved_sequence_sources
 from app.review.domain import (
     PlannedReview,
     ReviewAuditEntry,
@@ -186,6 +187,7 @@ def _context(tx: ReviewTransaction, request: object, session_id: str, *, write: 
         or resource.analysis.profile.exercise_id != binding.exercise_id
         or resource.analysis.reference_quality.status != "ASSESSABLE"
         or resource.analysis.attempt_quality.status != "ASSESSABLE"
+        or not has_approved_sequence_sources(resource.analysis)
     ):
         raise _error(409, "CONFLICT", "The saved analysis or reference binding is unavailable.")
     statements = resource.analysis.statements

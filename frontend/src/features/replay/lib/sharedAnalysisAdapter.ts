@@ -15,6 +15,7 @@ import { isSharedAnalysisV1, isSharedReviewHistoryV1 } from './sharedAnalysisSch
 import { ReplayLoadFailure } from './latestReplayRequest';
 import { replayLimitations } from './replayReadiness';
 import { resolvePhasePath } from './phaseTimeline';
+import { classifySequenceProvenance } from './analysisProvenance';
 
 /** Inject only an approved, versioned projection. Coordinates returned here
  * are display coordinates. No world-to-screen transform is defined by P4.
@@ -353,7 +354,6 @@ export function adaptSharedReplay(
     throw new ReplayLoadFailure('malformed');
   const analysis = response.data;
   validateSource(analysis, expected);
-  const humanEvidence = reviewEvidence(authorizedReviewResponse, analysis);
   const selection = {
     sessionId: expected.session_id,
     analysisId: expected.analysis_id,
@@ -409,6 +409,21 @@ export function adaptSharedReplay(
     reference: observation(analysis.reference_quality, analysis.alignment.reference_gap_before_ids),
     attempt: observation(analysis.attempt_quality, analysis.alignment.attempt_gap_before_ids),
   };
+  if (classifySequenceProvenance(analysis.reference.source, analysis.attempt.source) !== 'approved') {
+    return snapshot({
+      sourceKey,
+      binding: analysis.binding,
+      analysisProvenance,
+      status: 'unavailable',
+      reason:
+        'Saved replay requires approved recordings. Sources: ' +
+        analysis.reference.source +
+        ' / ' +
+        analysis.attempt.source +
+        '.',
+    });
+  }
+  const humanEvidence = reviewEvidence(authorizedReviewResponse, analysis);
   const base = { sourceKey, binding: analysis.binding, summary, analysisProvenance };
   if (
     analysis.reference_quality.status === 'UNASSESSABLE' ||
@@ -507,9 +522,7 @@ export function adaptSharedReplay(
     reference,
     attempt,
     edges: profile.display_edges,
-    provenance: (analysis.reference.source === 'SYNTHETIC' || analysis.attempt.source === 'SYNTHETIC'
-      ? 'SYNTHETIC'
-      : 'APPROVED_INPUT') as 'SYNTHETIC' | 'APPROVED_INPUT',
+    provenance: 'APPROVED_INPUT' as const,
     pause: {
       durationMs: analysis.pause.longest_ms,
       version: analysis.pause.algorithm_version,

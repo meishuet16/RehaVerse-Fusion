@@ -8,6 +8,7 @@ import type {
 import { ApiError, apiGetEnvelope, apiPostEnvelope } from '../../../shared/services/apiClient';
 import {
   adaptSharedReplay,
+  hasApprovedSequenceSources,
   isSharedAnalysisV1,
   isSharedReviewHistoryV1,
   isSharedReviewReceiptV1,
@@ -42,6 +43,7 @@ export async function loadReviewSessions(signal: AbortSignal): Promise<SessionVi
 }
 
 export function decodeHistory(value: unknown, analysis: AnalysisView): ReviewHistory {
+  if (!hasApprovedSequenceSources(analysis)) invalid();
   if (
     !value ||
     typeof value !== 'object' ||
@@ -141,20 +143,17 @@ export async function loadReviewSelection(
   if (session.binding.session_id !== id || !timestamp(session.created_at)) invalid();
   if (session.status !== 'SAVED')
     throw new ApiError(409, 'ANALYSIS_UNAVAILABLE', 'Saved analysis unavailable.', null);
-  const [replay, historyResponse] = await Promise.all([
-    apiGetEnvelope<unknown>(path(id) + '/replay', { signal }),
-    apiGetEnvelope<unknown>(path(id) + '/reviews', { signal }),
-  ]);
+  const replay = await apiGetEnvelope<unknown>(path(id) + '/replay', { signal });
   if (!replay || !isSharedAnalysisV1(replay.data)) invalid();
   const analysis = replay.data;
   if (
     !sameBinding(session.binding, analysis.binding) ||
     analysis.reference_quality.status !== 'ASSESSABLE' ||
     analysis.attempt_quality.status !== 'ASSESSABLE' ||
-    analysis.reference.source === 'SYNTHETIC' ||
-    analysis.attempt.source === 'SYNTHETIC'
+    !hasApprovedSequenceSources(analysis)
   )
     invalid();
+  const historyResponse = await apiGetEnvelope<unknown>(path(id) + '/reviews', { signal });
   const history = decodeHistory(historyResponse, analysis);
   const snapshot = adaptSharedReplay(replay, session.binding, projection, historyResponse);
   if (
@@ -167,6 +166,7 @@ export async function loadReviewSelection(
 }
 
 export async function refreshReviewHistory(id: string, analysis: AnalysisView, signal: AbortSignal) {
+  if (!hasApprovedSequenceSources(analysis) || analysis.binding.session_id !== id) invalid();
   return decodeHistory(await apiGetEnvelope<unknown>(path(id) + '/reviews', { signal }), analysis);
 }
 
@@ -185,11 +185,21 @@ function validReceipt(receipt: WireReceipt, binding: Binding, draft: ReviewDraft
 }
 
 export async function submitReview(
-  binding: Binding,
+  analysis: AnalysisView,
   draft: ReviewDraft,
   signal: AbortSignal,
 ): Promise<ReviewOutcome> {
-  if (draft.analysisId !== binding.analysis_id || draft.referenceRevision !== binding.reference_revision)
+  if (!isSharedAnalysisV1(analysis)) return { ok: false, kind: 'validation' };
+  const binding = analysis.binding;
+  if (
+    !hasApprovedSequenceSources(analysis) ||
+    analysis.reference_quality.status !== 'ASSESSABLE' ||
+    analysis.attempt_quality.status !== 'ASSESSABLE' ||
+    !sameBinding(binding, analysis.prepared.binding) ||
+    binding.exercise_id !== analysis.profile.exercise_id ||
+    draft.analysisId !== binding.analysis_id ||
+    draft.referenceRevision !== binding.reference_revision
+  )
     return { ok: false, kind: 'validation' };
   try {
     const response = await apiPostEnvelope<unknown>(

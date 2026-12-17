@@ -5,6 +5,7 @@ export { motionMirrorPath, motionMirrorRoutePattern } from './lib/motionMirrorRo
 export { MotionMirrorAction } from './components/MotionMirrorAction';
 export { loadSavedSessions } from './lib/savedSessionApi';
 export { adaptSharedReplay } from './lib/sharedAnalysisAdapter';
+export { hasApprovedSequenceSources } from './lib/analysisProvenance';
 export type { DisplayProjection } from './lib/sharedAnalysisAdapter';
 export { createSharedReplayProvider } from './lib/sharedReplayProvider';
 export type { SharedReplayLoaders } from './lib/sharedReplayProvider';

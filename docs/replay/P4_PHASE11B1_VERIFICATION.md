@@ -60,3 +60,34 @@ synthetic production providers were added.
 
 P1 owns the minimal Capture and My Sessions page changes and should review
 them alongside the existing navigation. No production acceptance is claimed.
+
+## PR #12 provenance review fix
+
+[The inline finding](https://github.com/meishuet16/RehaVerse-Fusion/pull/12#discussion_r4957874504)
+identified that the adapter treated every non-synthetic sequence as approved,
+while the review consumer only rejected synthetic input. CAMERA carries no
+server-verified consent or approval fact in shared v1.
+
+Both reference and attempt must be APPROVED_RECORDING for saved replay and
+review eligibility. SYNTHETIC remains explicitly synthetic and CAMERA remains
+unverified. Neither can open saved playback or submit a review. Missing or
+invalid sources fail validation. The adapter preserves source labels and
+withholds playback and feedback for unverified inputs. The backend saved-read
+and review policies enforce the same rule after authorization, binding and
+quality checks. Synthetic PoC players remain isolated and labelled.
+
+P1 must verify provenance and consent in the authorized server-side capture
+and storage workflow before assigning APPROVED_RECORDING. P1 and P3 still
+need the approved display projection and joint mapping. Real session and
+review routes, identity, transactions and linked deletion remain pending.
+The shared v1 contract is unchanged. Status remains INTEGRATION_PENDING.
+
+The final working-tree verification passed 282 frontend tests, 423 backend
+tests and 34 root contract/integration tests with 12 skipped. The source
+matrix covers both sides, mixed sources, invalid labels, blocked review
+submission and inconsistent snapshot labels. Ruff, frontend lint and
+typecheck, build, targeted formatting, schema and validator freshness checks
+passed. Edge navigation passed with isolated HTTP doubles. The full frontend
+format check previously reported 59 existing files. Live acceptance remains
+unverified. An initial snapshot initialization error and two synthetic producer
+expectations failed during development and were corrected before the final run.

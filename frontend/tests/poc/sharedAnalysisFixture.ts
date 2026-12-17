@@ -2,8 +2,8 @@ import exampleText from '../../../contracts/shared/v1/examples/replay-unavailabl
 import type { AnalysisView, Binding } from '../../../contracts/shared/v1/shared';
 import type { DisplayProjection } from '../../src/features/replay/lib/sharedAnalysisAdapter';
 
-// Isolated synthetic display fixture. The points are predeclared screen values,
-// and this test projector is never registered in the application.
+// Isolated synthetic display fixture. The points are predeclared screen values.
+// Wire source labels simulate an approved server response only in tests.
 export const projection: DisplayProjection = {
   version: 'test-display-v1',
   project: (frame) =>
@@ -26,6 +26,7 @@ export function fixture(exercise: Binding['exercise_id'] = 'FORWARD_ARM_RAISE') 
     [12, 14],
   ];
   for (const side of ['reference', 'attempt'] as const) {
+    a[side].source = 'APPROVED_RECORDING';
     a[side].frames = [10, 20, 30, 40].map((id, i) => ({
       frame_index: id,
       t_ms: i * 100,

@@ -10,8 +10,6 @@ export function navigationResponse(path: string): Response {
     data.binding.session_id = id;
     data.binding.analysis_id = 'analysis-' + id;
     data.prepared.binding = { ...data.binding };
-    data.reference.source = 'CAMERA';
-    data.attempt.source = 'CAMERA';
     return data;
   });
   const sessions = analyses.map((analysis) => ({

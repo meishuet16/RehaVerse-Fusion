@@ -127,6 +127,8 @@ describe('shared v1 analysis to P4 replay', () => {
       adaptSharedReplay(response, response.data.binding, { ...projection, version: 'wrong' }).view.status,
     ).toBe('unavailable');
     const rejected = JSON.parse(exampleText);
+    rejected.data.reference.source = 'APPROVED_RECORDING';
+    rejected.data.attempt.source = 'APPROVED_RECORDING';
     const result = adaptSharedReplay(rejected, rejected.data.binding, projection);
     expect(result.view.status).toBe('rejected');
     expect(validSavedSnapshot(result, result)).toBe(true);

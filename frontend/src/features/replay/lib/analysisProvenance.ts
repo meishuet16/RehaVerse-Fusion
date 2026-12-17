@@ -1,4 +1,23 @@
 /** Original shared-v1 provenance retained in the private replay view. */
+export type SequenceProvenance = 'approved' | 'synthetic' | 'unverified' | 'invalid';
+
+/** A camera source does not establish server-verified recording approval. */
+export function classifySequenceProvenance(reference: unknown, attempt: unknown): SequenceProvenance {
+  const sources = [reference, attempt];
+  if (!sources.every((s) => s === 'APPROVED_RECORDING' || s === 'CAMERA' || s === 'SYNTHETIC'))
+    return 'invalid';
+  if (sources.includes('SYNTHETIC')) return 'synthetic';
+  if (sources.every((s) => s === 'APPROVED_RECORDING')) return 'approved';
+  return 'unverified';
+}
+
+export function hasApprovedSequenceSources(analysis: {
+  reference?: { source?: unknown } | null;
+  attempt?: { source?: unknown } | null;
+}): boolean {
+  return classifySequenceProvenance(analysis.reference?.source, analysis.attempt?.source) === 'approved';
+}
+
 export interface AnalysisProvenance {
   sourceDigest: string;
   preparedDigest: string;

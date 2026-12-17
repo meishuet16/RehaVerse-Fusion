@@ -32,7 +32,8 @@ function snapshot(target = selection): SavedReplaySnapshot {
       sourceKey: key,
       status: 'ready',
       gate: 'ASSESSABLE',
-      input: { ...syntheticComparison(), sourceKey: key },
+      // Test-only simulation of an approved saved response using synthetic coordinates.
+      input: { ...syntheticComparison(), sourceKey: key, provenance: 'APPROVED_INPUT' },
       alignment: computedAlignment,
       evidence: [],
     },

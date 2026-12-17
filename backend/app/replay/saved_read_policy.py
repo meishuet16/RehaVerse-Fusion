@@ -94,6 +94,14 @@ class SavedAnalysisBindingError(ValueError):
     """A safe policy code for the owning route to map to its error envelope."""
 
 
+def has_approved_sequence_sources(analysis: AnalysisView) -> bool:
+    """Require both stored sequence sources; CAMERA alone establishes no approval."""
+    return all(
+        getattr(getattr(analysis, side, None), "source", None) == "APPROVED_RECORDING"
+        for side in ("reference", "attempt")
+    )
+
+
 def validate_saved_analysis(
     analysis: AnalysisView, facts: SavedReplayFacts, expected_exercise: str
 ) -> AnalysisView:
@@ -117,4 +125,6 @@ def validate_saved_analysis(
         raise SavedAnalysisBindingError("RESOURCE_BINDING_MISMATCH")
     if analysis.reference_quality.status != "ASSESSABLE" or analysis.attempt_quality.status != "ASSESSABLE":
         raise SavedAnalysisBindingError("QUALITY_UNAVAILABLE")
+    if not has_approved_sequence_sources(analysis):
+        raise SavedAnalysisBindingError("PROVENANCE_UNVERIFIED")
     return analysis

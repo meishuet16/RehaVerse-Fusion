@@ -38,6 +38,8 @@ def analysis():
         binding=binding,
         prepared=SimpleNamespace(binding=binding),
         profile=SimpleNamespace(exercise_id=binding.exercise_id),
+        reference=SimpleNamespace(source="APPROVED_RECORDING"),
+        attempt=SimpleNamespace(source="APPROVED_RECORDING"),
         reference_quality=SimpleNamespace(status="ASSESSABLE"),
         attempt_quality=SimpleNamespace(status="ASSESSABLE"),
     )
@@ -72,3 +74,17 @@ def test_unassessable_payload_cannot_pass_a_ready_fact():
     result.attempt_quality.status = "UNASSESSABLE"
     with pytest.raises(SavedAnalysisBindingError, match="QUALITY_UNAVAILABLE"):
         validate_saved_analysis(result, FACTS, "FORWARD_ARM_RAISE")
+
+
+@pytest.mark.parametrize("reference", ["APPROVED_RECORDING", "CAMERA", "SYNTHETIC", None, "UNKNOWN"])
+@pytest.mark.parametrize("attempt", ["APPROVED_RECORDING", "CAMERA", "SYNTHETIC", None, "UNKNOWN"])
+def test_saved_read_requires_both_approved_sources(reference, attempt):
+    result = analysis()
+    result.reference.source = reference
+    result.attempt.source = attempt
+    if reference == attempt == "APPROVED_RECORDING":
+        assert validate_saved_analysis(result, FACTS, "FORWARD_ARM_RAISE") is result
+    else:
+        with pytest.raises(SavedAnalysisBindingError, match="PROVENANCE_UNVERIFIED"):
+            validate_saved_analysis(result, FACTS, "FORWARD_ARM_RAISE")
+    assert result.reference.source == reference and result.attempt.source == attempt
