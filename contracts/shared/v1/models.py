@@ -1,4 +1,4 @@
-"""C0 review candidate. Never imported by production routes or persistence."""
+"""Shared contract v1. Runtime routes and persistence integrate it separately."""
 
 from typing import Annotated, Literal
 
@@ -50,7 +50,7 @@ class Frame(Record):
 
 
 class Sequence(Record):
-    schema_version: Literal["1.0-candidate"]
+    schema_version: Literal["1.0"]
     source: Literal["CAMERA", "SYNTHETIC", "APPROVED_RECORDING"]
     coordinate_space: Literal["WORLD_M"]
     pipeline_version: Id
@@ -413,7 +413,7 @@ class HistoryResponse(Record):
     request_id: str | None
 
 
-class CandidateSchemas(Record):
+class SharedContractSchemas(Record):
     replay: ReplayResponse
     review_request: ReviewRequest
     review_response: ReviewResponse

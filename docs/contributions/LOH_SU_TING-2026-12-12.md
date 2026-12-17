@@ -306,3 +306,15 @@ and export checks passed. See `docs/contracts/C0_COMPATIBILITY_AND_VERIFICATION.
 for limitations and initial corrected failures. D-01 through D-08 remain
 unapproved. P4 remains INTEGRATION_PENDING. Responsible member Loh Su Ting must
 verify and explain the AI-assisted material under the lecturer's policy.
+
+## Shared contract confirmation and handoff package
+
+The requester confirmed shared v1 as the team integration baseline. The contract,
+P1/P3 guides, decision record and phase plan now use that status. Individual
+signatures were not supplied. The shared model, schema and TypeScript live in
+`contracts/shared/v1/`. Runtime service adoption and owner migrations remain open.
+The access policy uses 401 without identity, 404 for concealed resources and 403
+for role-gated actions without resource disclosure.
+
+Export freshness, Ruff and 29 contract tests passed. Shared TypeScript compiled.
+The handoff ZIP contains the two guides and their supporting contract materials.

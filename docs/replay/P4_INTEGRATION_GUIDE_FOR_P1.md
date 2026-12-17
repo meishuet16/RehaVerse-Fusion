@@ -1,9 +1,10 @@
 # P4 integration guide for P1
 
 Source baseline `4fd6c55`. P4 remains INTEGRATION_PENDING. The interfaces below
-exist in source. Private types are not approved HTTP or storage contracts. See
-[the approval checklist](P4_SHARED_INTERFACE_APPROVAL_CHECKLIST.md) before wiring
-production. P1 owns orchestration, auth, persistence and app routes. P4 owns replay
+exist in source. Use the confirmed [shared contract](../contracts/SHARED_INTERFACE_CONTRACT_V1.md)
+for HTTP data. Private types remain internal. See the
+[integration checklist](P4_SHARED_INTERFACE_APPROVAL_CHECKLIST.md) for implementation
+details. P1 owns orchestration, auth, persistence and app routes. P4 owns replay
 and review behaviour. Coordinate changes to P4 with its owner.
 
 ## Analysis and persistence
@@ -25,11 +26,11 @@ capture boundaries before analysis. Preserve both original sequences and produce
 versions. Inspect quality, result status and reason codes. Input errors raise
 `ValueError` / `ReplayInputError`; quality rejection produces unavailable
 results. Never substitute zero for missing pause or priority. Persist only after
-agreement on versioned DTOs. Keep the original analysis immutable and store its
+implementation of the shared v1 DTOs. Keep the original analysis immutable and store its
 session and exact reference revision, original frame IDs/times, masks, alignment
 path and coverage, pause intervals and algorithm/config versions. The shared
 `PauseResult` exposes the longest interval and duration; the private
-`IntegratedReplay.replay.pause` retains interval detail. Agree how to serialize
+`IntegratedReplay.replay.pause` retains interval detail. Use the shared schema to serialize
 it under D-02/D-07 before storage. No domain migration or save endpoint exists yet.
 Tests `backend/tests/replay/test_perception_integration.py` and
 `test_phase10_10_binding.py` cover the actual wrapper and rejection.
@@ -45,8 +46,8 @@ referenceId and referenceRevision. The consumer validates private snapshot ident
 versions and view, cancels stale requests and renders unavailable states on failure.
 See `components/SavedReplayConsumer.tsx` and `lib/savedReplaySnapshot.ts` under
 the replay feature. A future provider must use the existing shared HTTP client,
-approved response decoding and server authorization. The private snapshot is not
-the server wire format. Translate only after the DTO is agreed.
+shared response decoding and server authorization. The private snapshot is not
+the server wire format. Translate the shared response into the private view.
 
 `ReplayWorkspace` takes `{selectedSourceKey: string | null, state:
 ReplayViewState | null}`. It checks source identity and quality before showing
@@ -58,7 +59,7 @@ Learned evidence is gated. Never infer a live model result. Tests include
 `p4-integrated-evidence.test.tsx`.
 
 The sessions page is currently an empty state. P1 must supply real authorised
-list/detail data and agree a route/query convention under D-06. Resolve the
+list/detail data and use the route/query convention under D-06. Resolve the
 selected ID through the server and bind the response to the selected analysis
 and reference revision. Existing `/motion-mirror` does not load a saved session.
 Do not put pose data or authority in the URL. Clear old content on selection,
@@ -82,7 +83,7 @@ returns an uncommitted `PlannedReview`, and the third projects permitted
 history. `ReviewProblem.code` identifies failures. Context and disclosure
 permissions must come from server records. `Database.transaction()` in
 `app.db.connection` provides an IMMEDIATE transaction, not domain storage.
-P1 and P4 must agree a new migration and repository for immutable originals,
+P1 and P4 implement a new migration and repository for immutable originals,
 review sequence and actor-scoped idempotency receipts. Recheck authorization,
 resource binding and revision inside the transaction, load full history, plan,
 append and commit atomically. Return success only after commit. Reject changed
@@ -109,26 +110,25 @@ React clock lifecycle. `lib/originalTimeline.ts` selects original frames and
 `lib/phaseTimeline.ts` resolves supplied path pairs. A renderer consumes the
 selected `DisplayFrame` and `DisplayEdge` from `lib/displayFrames.ts`.
 P1 may connect optional 3D rendering to those frames and the same clock.
-Do not create a second clock or alignment. Projection and edge mapping require
-P3/P1 approval. Preserve gaps and original timing. See
+Do not create a second clock or alignment. P3/P1 supply the versioned projection and edge mapping. Preserve gaps and original timing. See
 [renderer handoff](P4_RENDERER_HANDOFF.md) and `frontend/tests/p4-playback.test.tsx`,
 `p4-renderer.test.tsx`. P4 retains the 2D regression suite.
 
 ## C0 request and response examples
 
-The proposed session create request and response are in
-[`session-create.json`](../../contracts/candidate/v1/examples/session-create.json)
-and [`session-created.json`](../../contracts/candidate/v1/examples/session-created.json).
-The proposed replay envelope is
-[`replay-unavailable.json`](../../contracts/candidate/v1/examples/replay-unavailable.json).
-Use the [C0 API table](../contracts/SHARED_INTERFACE_CONTRACT_V1_CANDIDATE.md)
-for review requests, receipts and conflict handling. These are proposals.
+The shared session create request and response are in
+[`session-create.json`](../../contracts/shared/v1/examples/session-create.json)
+and [`session-created.json`](../../contracts/shared/v1/examples/session-created.json).
+The shared replay envelope is
+[`replay-unavailable.json`](../../contracts/shared/v1/examples/replay-unavailable.json).
+Use the [C0 API table](../contracts/SHARED_INTERFACE_CONTRACT_V1.md)
+for review requests, receipts and conflict handling. These define the shared wire shapes.
 Validate the server response against the approved schema before mapping to
 the private consumer. Map 401 to sign-in, 403/404 to unavailable access,
 409 to refresh and 422 to invalid input. Never treat a 404 as confirmed deletion.
 
 From the repository root with the backend environment run
-`python -m pytest tests/contracts/test_c0_candidate.py -q`.
+`python -m pytest tests/contracts/test_shared_contract_v1.py -q`.
 From frontend run `npm test -- --maxWorkers=2 tests/p4-saved-phase08.test.tsx
 tests/p4-review-phase10.test.tsx`. Production services still need their own
 authorization, transaction, deletion and navigation tests.

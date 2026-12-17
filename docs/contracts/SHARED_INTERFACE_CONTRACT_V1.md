@@ -1,13 +1,16 @@
-# Shared interface contract v1 candidate
+# Shared interface contract v1
 
-Status **PROPOSED**. Baseline main `4fd6c55`. P1 coordinates approval with P2,
-P3 and P4. No C0 freeze or production endpoint is implied. The existing
-`backend/app/contracts/models.py`, TypeScript view and v1 schema remain active.
-The isolated candidate is in `contracts/candidate/v1/models.py`.
-Generate its JSON Schema and TypeScript with `python scripts/export_c0_candidate.py`.
-Use `--check` to detect drift. These exports share one source. Cross-field
-Python validators are not fully expressed in JSON Schema or TypeScript.
-Validate at the server boundary and in the approved client decoder.
+Status **CONFIRMED**. The requester confirmed the shared contract as the
+team's integration baseline on 17 December 2026. Named individual sign-offs
+were not supplied. Baseline main was `4fd6c55`. P1 coordinates implementation
+with P2, P3 and P4. The canonical contract source is
+`contracts/shared/v1/models.py`. Generate JSON Schema and TypeScript with
+`python scripts/export_shared_contract.py` and verify with `--check`.
+Cross-field Python validators are not fully expressed in JSON Schema or
+TypeScript. Validate at the server boundary and in the client decoder.
+The existing runtime models remain in place until their owners integrate
+this contract. The shared v1 namespace differs from the older runtime v1
+shape, so adapters must explicitly map fields during rollout. The routes and services below still need implementation.
 
 ## Data conventions
 
@@ -16,7 +19,7 @@ Validate at the server boundary and in the approved client decoder.
   capture profile. IDs are opaque server-issued strings. A Binding identifies
   session, analysis, reference, immutable positive reference revision and exercise.
 - Frames carry original nonnegative integer IDs and elapsed milliseconds from
-  capture origin. Both strictly increase in this candidate. Sparse IDs do not
+  capture origin. Both strictly increase in this contract. Sparse IDs do not
   prove missing slots. Preserve failed detections with empty landmarks.
   Do not fabricate frames for gaps. The received ID vector binds each mask
   position to an original frame. Gap-before IDs identify discontinuities.
@@ -24,11 +27,11 @@ Validate at the server boundary and in the approved client decoder.
   shoulder/elbow/hip IDs are 11/13/23 and right 12/14/24. Wrists 15/16
   support framing. Angles are degrees. Image coordinates, world coordinates
   and 0–100 display coordinates are distinct. Mirror only the display.
-  P1/P3 must approve coordinate transform, vertical, view and edge mapping.
+  P1/P3 supply the versioned coordinate transform, vertical calibration, view and edge mapping during implementation.
 - Retain source, pipeline, framing, coordinate, feature, quality, calibration,
   rule, pause and alignment versions. Audit times are timezone-aware ISO 8601,
   emitted in UTC. No direct personal identifiers in movement records.
-- The candidate wire version is `1.0-candidate`. Reject unknown versions and
+- The shared wire version is `1.0`. Reject unknown versions and
   unexpected fields. Numeric values must be finite. Null means unavailable.
   Unassessable quality withholds alignment and priority. Partial coverage
   remains visible. A measured zero pause requires sufficient observation.
@@ -43,7 +46,7 @@ per-side features and angle rows. `app.replay.perception_adapter` provides
 `adapt_prepared(bound, reference, attempt, exercise, config, binding)`.
 Prefer `analyse_perception_pair` for the combined operation. Binding digests
 detect source/config changes. They do not prove identity or approval. P1
-supplies approved reference facts from storage. The candidate `PreparedInputs`
+supplies approved reference facts from storage. The shared `PreparedInputs`
 records original IDs, timestamps, left/right angles, versions and digests.
 Quality reasons remain attached to rejected results.
 
@@ -52,15 +55,15 @@ original interval IDs and times, longest duration and algorithm/config version.
 The shared scalar PauseResult currently exposes only the longest interval.
 P3's `PreparedPair.priorities(pause)` consumes the actual scalar result.
 The adapter retains full intervals in its private replay result. Keep the
-default algorithm and experimental candidate separate. A proposed conversion
+default algorithm and experimental candidate separate. The conversion
 must retain their provenance and never replace a missing pause with zero.
 
 `AnalysisView` carries the two source sequences, quality masks, feature
 excursions, absolute and relative lean, alignment pairs of original IDs,
 costs, coverage and gap metadata, priority, fired rules and statements with
-source references. The candidate includes full world landmarks for authorised
-server-side interchange. For browser delivery, P1/P3 must agree a minimal
-display projection and DTO before exposing it. Never send raw video. The
+source references. The contract includes full world landmarks for authorised
+server-side interchange. For browser delivery, P1/P3 provide the minimal versioned display projection
+and validate the DTO before exposing it. Never send raw video. The
 private `ReplayViewState` is not this wire type. P4 converts an approved
 projection into `DisplayFrame` and `DisplayEdge` for `SkeletonRenderer`,
 `OriginalReplayPlayer`, `ComparisonPlayer` and `ReplayWorkspace`.
@@ -68,14 +71,14 @@ projection into `DisplayFrame` and `DisplayEdge` for `SkeletonRenderer`,
 P1's optional renderer consumes the same frames and clock. No 3D work is
 included here.
 
-## Proposed HTTP interface
+## HTTP interface
 
-All paths below are proposals. Current router does not register these services.
+These paths define the integration interface. The current router does not register these services.
 P1 owns authentication, sessions, reference storage and router registration.
 P4 owns review API and replay integration with P1's services. Use the existing
 success envelope `{data, request_id}` and error envelope
 `{error: {code, message}, request_id}`. Examples are in
-`contracts/candidate/v1/examples/` and are synthetic schema examples.
+`contracts/shared/v1/examples/` and are synthetic schema examples.
 
 | Method and path | Request | Success data | Owner |
 |---|---|---|---|
@@ -90,13 +93,14 @@ success envelope `{data, request_id}` and error envelope
 | GET /api/v1/sessions/{session_id}/reviews | Resource ID | ReviewHistory | P4 with P1 authorization |
 | POST /api/v1/sessions/{session_id}/reviews | ReviewRequest | ReviewReceipt | P4 with P1 transaction |
 
-These paths, status codes and models require owner approval. The request
+These paths, status codes and models define the shared interface. The request
 contains no actor, role or server audit time. The server verifies identity,
 ownership or supervisor assignment for every resource and derives audit data.
-Only assigned supervisors may write. Agree 403 versus concealed 404 under
-D-08. Return 401 for missing identity. 409 means revision or idempotency
+Only assigned supervisors may write. Return 401 for missing identity.
+Conceal inaccessible resources with 404. Use 403 for role-gated actions
+where no resource existence is disclosed. 409 means revision or idempotency
 conflict, 422 invalid data, 503 unavailable service. Avoid revealing whether
-a concealed resource exists. The proposed error subset omits optional details
+a concealed resource exists. The shared error subset omits optional details
 supported by the current envelope. Do not return raw exception text.
 
 Example review request
@@ -134,32 +138,32 @@ successful sessions. See `session-create.json` and `session-created.json`.
 
 ## Navigation
 
-Propose `/sessions` for list, `/sessions/:id` for detail,
+Use `/sessions` for list, `/sessions/:id` for detail,
 `/motion-mirror?sessionId=:id` for saved replay and
-`/supervisor?tab=reviews` for the queue. Propose
+`/supervisor?tab=reviews` for the queue. Use
 `/supervisor?tab=reviews&sessionId=:id` for selection. P1 owns route
 registration. Resolve IDs through authorized services, restore the exact
 analysis and reference revision, and clear stale content on selection,
 logout, denial or deletion. A missing resource is not proof of deletion.
 Existing navigation only supplies the base paths and tab query.
 
-## Compatibility and approval
+## Compatibility and rollout
 
-The candidate adds explicit binding, bilateral rows, complete pause intervals,
+The shared contract adds explicit binding, bilateral rows, complete pause intervals,
 coverage and review revision/idempotency fields. Current shared AlignmentStep
 indices do not establish original IDs, and current ReviewEvent lacks the
-transaction receipt fields. Map explicitly after approval. Never reinterpret
+transaction receipt fields. Map explicitly during integration. Never reinterpret
 existing stored indices or overwrite original feedback. Migrations require
 P1 review and new numbered files. Existing persisted data, if any, needs an
 explicit versioned migration or an unavailable result. JSON Schema cannot
-enforce all relationships, and the candidate TypeScript is a compile-time view.
+enforce all relationships, and the shared TypeScript is a compile-time view.
 See [the decision checklist](../replay/P4_SHARED_INTERFACE_APPROVAL_CHECKLIST.md)
 and [the phase plan](../replay/P4_C0_INTERFACE_FIRST_ROADMAP.md).
 
 ## Verification
 
-Run `python scripts/export_c0_candidate.py --check` and
-`python -m pytest tests/contracts/test_c0_candidate.py -q` with the backend
+Run `python scripts/export_shared_contract.py --check` and
+`python -m pytest tests/contracts/test_shared_contract_v1.py -q` with the backend
 environment from the repository root. Tests use actual P3/P4 synthetic outputs
 for both exercise bindings. They validate examples and reject incompatible
 versions, frame mappings, paths, bindings and review commands. They do not
@@ -167,7 +171,7 @@ establish production authorization, persistence or camera calibration.
 
 ## AI-use disclosure
 
-ChatGPT/Codex assisted the source audit, candidate models and exports, examples,
+ChatGPT/Codex assisted the source audit, shared models and exports, examples,
 tests and documentation. Targeted verification is recorded in
 [C0 compatibility and verification](C0_COMPATIBILITY_AND_VERIFICATION.md).
 Responsible member Loh Su Ting must personally verify and explain the work

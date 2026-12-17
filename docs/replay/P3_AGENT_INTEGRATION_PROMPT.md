@@ -4,7 +4,7 @@ Work within P3's assigned modules. Read the lecturer's instruction, submitted
 proposal, requirements v0.2, contribution rules and the
 [P3 guide](P4_INTEGRATION_GUIDE_FOR_P3.md). Inspect P3's actual PreparedPair
 and P4's bound adapter. Review the
-[shared checklist](P4_SHARED_INTERFACE_APPROVAL_CHECKLIST.md) with affected
+[shared checklist](P4_SHARED_INTERFACE_APPROVAL_CHECKLIST.md) as the confirmed baseline. Raise changes with affected
 owners before changing shared interfaces.
 
 Supply quality, landmark mapping, original times and IDs, masks, features and

@@ -302,3 +302,7 @@ Initial mapping and TypeScript invocation failures were corrected. See
 [verification](contracts/C0_COMPATIBILITY_AND_VERIFICATION.md). Responsible
 member Loh Su Ting must personally verify and explain this work under the
 lecturer's AI-use policy. Permission and sign-off are unconfirmed.
+
+## Shared contract confirmation and handoff package
+
+Codex assisted the user-confirmed contract update, guide organization and ZIP preparation. Shared export checks, Ruff, 29 contract tests and TypeScript compilation passed. Loh Su Ting must verify and explain the material under the lecturer's AI-use policy. Individual sign-offs were not supplied.

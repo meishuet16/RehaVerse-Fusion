@@ -1,4 +1,4 @@
-"""Isolated C0 proposals tested against actual P3/P4 synthetic outputs."""
+"""Shared contract v1 tested against actual P3/P4 synthetic outputs."""
 
 import json
 from copy import deepcopy
@@ -13,7 +13,7 @@ from fastapi.testclient import TestClient
 from pydantic import ValidationError
 from tests.replay.test_perception_integration import sequences
 
-from contracts.candidate.v1.models import (
+from contracts.shared.v1.models import (
     AnalysisSubmission,
     AnalysisView,
     DeletionResponse,
@@ -31,7 +31,7 @@ from contracts.candidate.v1.models import (
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def candidate_view(exercise):
+def shared_view(exercise):
     reference, attempt = sequences()
     config = FeatureConfig(up_vector=(0, -1, 0))
     binding_fact = ReferenceBinding("synthetic-ref", 1, True, exercise)
@@ -47,7 +47,7 @@ def candidate_view(exercise):
 
     def sequence(source):
         return dict(
-            schema_version="1.0-candidate",
+            schema_version="1.0",
             source="SYNTHETIC",
             coordinate_space="WORLD_M",
             pipeline_version="synthetic-v1",
@@ -157,8 +157,8 @@ def candidate_view(exercise):
 
 
 @pytest.mark.parametrize("exercise", list(ExerciseId))
-def test_real_producer_pause_fuzzy_and_original_ids_fit_candidate(exercise):
-    view = AnalysisView.model_validate(candidate_view(exercise))
+def test_real_producer_pause_fuzzy_and_original_ids_fit_contract(exercise):
+    view = AnalysisView.model_validate(shared_view(exercise))
     assert view.pause.longest_ms == pytest.approx(1500)
     assert view.priority == "MEDIUM" and view.fired_rules
     assert view.alignment.raw_cost_deg == pytest.approx(0, abs=1e-10)
@@ -167,7 +167,7 @@ def test_real_producer_pause_fuzzy_and_original_ids_fit_candidate(exercise):
 
 @pytest.mark.parametrize("change", ["mask", "time", "path", "binding", "unavailable", "version"])
 def test_reject_incompatible_payload(change):
-    data = deepcopy(candidate_view(ExerciseId.FORWARD_ARM_RAISE))
+    data = deepcopy(shared_view(ExerciseId.FORWARD_ARM_RAISE))
     if change == "mask":
         data["attempt_quality"]["valid_mask"].pop()
     elif change == "time":
@@ -185,7 +185,7 @@ def test_reject_incompatible_payload(change):
 
 
 def test_review_and_error_examples():
-    examples = ROOT / "contracts/candidate/v1/examples"
+    examples = ROOT / "contracts/shared/v1/examples"
     request = json.loads((examples / "review-request.json").read_text(encoding="utf-8"))
     assert ReviewRequest.model_validate(request).action == "CORRECT"
     with pytest.raises(ValidationError):
@@ -196,7 +196,7 @@ def test_review_and_error_examples():
     assert ErrorEnvelope.model_validate(error).error.code == "CONFLICT"
 
 
-def test_candidate_review_maps_to_existing_planner():
+def test_shared_review_maps_to_existing_planner():
     from tests.test_review_domain import CONTEXT
 
     payload = dict(
@@ -238,6 +238,6 @@ def test_existing_not_found_error_envelope_is_compatible():
         ("session-created", SessionCreatedResponse),
     ],
 )
-def test_published_examples_match_candidate(name, model):
-    path = ROOT / "contracts/candidate/v1/examples" / (name + ".json")
+def test_published_examples_match_contract(name, model):
+    path = ROOT / "contracts/shared/v1/examples" / (name + ".json")
     model.model_validate_json(path.read_text(encoding="utf-8"))

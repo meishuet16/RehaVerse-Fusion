@@ -475,3 +475,15 @@ contract tests are isolated from active production contracts. See
 and [roadmap](P4_C0_INTERFACE_FIRST_ROADMAP.md) for remaining dependencies.
 P4 remains INTEGRATION_PENDING. No owner approval, production integration,
 merge or push is claimed.
+
+## Shared contract confirmation and handoff package
+
+The requester confirmed shared v1 as the team integration baseline. The contract,
+P1/P3 guides, decision record and phase plan now use that status. Individual
+signatures were not supplied. The shared model, schema and TypeScript live in
+`contracts/shared/v1/`. Runtime service adoption and owner migrations remain open.
+The access policy uses 401 without identity, 404 for concealed resources and 403
+for role-gated actions without resource disclosure.
+
+Export freshness, Ruff and 29 contract tests passed. Shared TypeScript compiled.
+The handoff ZIP contains the two guides and their supporting contract materials.

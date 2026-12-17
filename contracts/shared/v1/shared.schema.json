@@ -1397,7 +1397,7 @@
           "type": "string"
         },
         "schema_version": {
-          "const": "1.0-candidate",
+          "const": "1.0",
           "title": "Schema Version",
           "type": "string"
         },
@@ -1770,7 +1770,7 @@
     "session_create",
     "session_created"
   ],
-  "title": "CandidateSchemas",
+  "title": "SharedContractSchemas",
   "type": "object",
-  "x-status": "PROPOSED"
+  "x-status": "CONFIRMED"
 }

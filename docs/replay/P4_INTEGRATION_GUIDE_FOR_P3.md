@@ -2,7 +2,7 @@
 
 Baseline `4fd6c55`. P3 owns quality, landmark geometry, features and fuzzy
 reasoning. P4 owns DTW, original-time pause and replay. Reuse both implementations.
-The adapter is private and provisional pending the
+The adapter remains internal. Integrate using the confirmed
 [shared decisions](P4_SHARED_INTERFACE_APPROVAL_CHECKLIST.md).
 
 ## Producer and consumer
@@ -16,7 +16,7 @@ carry frame_index, t_ms, valid, angles_deg and extractor_version. Masks index
 received positions. Keep invalid rows, original IDs and times. Do not infer
 missing slots from sparse IDs. A rejected pair has reasons and empty angle rows.
 The P4 adapter requires strict increasing times and LEFT then RIGHT channels.
-Agree duplicate time, gaps and denominator policy under D-03.
+Apply the strictly increasing timestamps, received-position masks and explicit gap policy in D-03.
 
 For the bound path import `app.replay.perception_adapter`. Actual signatures
 are `prepare_bound_pair(reference, attempt, exercise, config, binding)` and
@@ -38,7 +38,7 @@ functions in `app.replay.angle_pause` and `app.replay.angle_dtw` are
 `app.replay.track_pause` and `app.replay.track_alignment` are
 `measure_track_holds(attempt, reference, received_mask, *, quality_status,
 config=...)` and `align_tracks(reference, attempt, config=...)`.
-Use the bound orchestration for production integration after approval so
+Use the bound orchestration for production integration so
 quality and provenance checks are retained. Never rerun DTW to measure pause.
 
 `IntegratedReplay.pause` is the shared scalar PauseResult. The wrapper calls
@@ -82,24 +82,24 @@ shoulder/elbow/hip to 11/13/23 and RIGHT to 12/14/24. Camera overlay also
 uses wrists 15/16. `CameraStage` emits WORLD_M points and timestamps.
 Image landmarks drive the camera overlay, while world coordinates drive
 geometry. Neither provides an approved saved replay projection. The default
-up vector is null. P3 and P1 must agree calibration, coordinate axes, mirroring,
-edges, visibility and versioning for P4's private 0–100 display frames.
+up vector is null. P3 and P1 supply versioned calibration, coordinate axes,
+mirroring, edges and visibility for P4's private 0–100 display frames.
 Do not project by per-frame min/max scaling. Supply original time and explicit
 continuity. Test left/right, both exercises, missing joints and occlusions
 with common fixtures under D-05. P1 owns capture/session orchestration.
 
-## Candidate mapping and verification
+## Shared mapping and verification
 
 The P1 orchestration supplies reference and attempt sequences and a trusted
-reference binding. The [C0 submission example](../../contracts/candidate/v1/examples/analysis-submission.json)
-shows the proposed request. The [unavailable response](../../contracts/candidate/v1/examples/replay-unavailable.json)
+reference binding. The [C0 submission example](../../contracts/shared/v1/examples/analysis-submission.json)
+shows the shared request. The [unavailable response](../../contracts/shared/v1/examples/replay-unavailable.json)
 shows how to preserve a rejected result. Neither endpoint exists yet.
 P3 returns `PreparedPair` to the bound adapter, which returns
-`IntegratedReplay`. Map that result only after agreement on the
-[candidate schema](../contracts/SHARED_INTERFACE_CONTRACT_V1_CANDIDATE.md).
+`IntegratedReplay`. Map that result using the confirmed
+[shared schema](../contracts/SHARED_INTERFACE_CONTRACT_V1.md).
 Use `ReplayInputError.code` for invalid binding and retain quality reasons
 for unavailable measurements. Do not expose private digests as credentials.
 
-From the repository root run `python -m pytest tests/contracts/test_c0_candidate.py -q`
+From the repository root run `python -m pytest tests/contracts/test_shared_contract_v1.py -q`
 with the backend environment. Run the P3 and P4 tests in their own modules
 when producer or adapter behavior changes.

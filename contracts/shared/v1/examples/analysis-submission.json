@@ -3,7 +3,7 @@
   "reference_revision": 1,
   "exercise_id": "FORWARD_ARM_RAISE",
   "attempt": {
-    "schema_version": "1.0-candidate",
+    "schema_version": "1.0",
     "source": "SYNTHETIC",
     "coordinate_space": "WORLD_M",
     "pipeline_version": "synthetic-v1",
