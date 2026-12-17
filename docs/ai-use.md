@@ -419,3 +419,9 @@ The production algorithm is unchanged. See
 [P4 research](replay/P4_PHASE11B2_RESEARCH.md). No human recordings were used.
 Loh Su Ting must personally verify and explain the work under the lecturer's
 AI-use policy.
+
+## P4 M6 research
+
+ChatGPT/Codex assisted Loh Su Ting with experimental code, synthetic data,
+tests and reporting. See [M6](replay/P4_M6.md). No participant data or
+production promotion. The responsible student must verify and explain the work.
