@@ -8,7 +8,12 @@ import { useAuth } from './useAuth';
 export function RequireAuth({ loginPath }: { loginPath: string }) {
   const { user, loading } = useAuth();
   const location = useLocation();
-  if (loading) return <p role="status" className="rv-auth-checking">Checking your session…</p>;
+  if (loading)
+    return (
+      <p role="status" className="rv-auth-checking">
+        Checking your session…
+      </p>
+    );
   if (!user) return <Navigate to={loginPath} replace state={{ from: location.pathname }} />;
   return <Outlet />;
 }

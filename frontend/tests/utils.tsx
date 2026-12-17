@@ -4,7 +4,11 @@ import { vi } from 'vitest';
 import { AppRoutes } from '../src/app/routes/AppRoutes';
 import { AuthProvider, type AuthUser } from '../src/features/auth';
 
-export const demoUser: AuthUser = { displayName: 'Demo User', role: 'Trainee', email: 'demo@rehaverse.local' };
+export const demoUser: AuthUser = {
+  displayName: 'Demo User',
+  role: 'Trainee',
+  email: 'demo@rehaverse.local',
+};
 export const supervisorUser: AuthUser = { displayName: 'Demo Supervisor', role: 'Supervisor' };
 export const evaluatorUser: AuthUser = { displayName: 'Demo Evaluator', role: 'Evaluator' };
 

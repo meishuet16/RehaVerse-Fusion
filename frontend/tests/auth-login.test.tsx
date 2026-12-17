@@ -9,7 +9,10 @@ const PASSWORD = 'demo1234';
 const ok = (body: unknown) => ({ body: { data: body, request_id: 'test-request' } });
 const unauthenticated = {
   status: 401,
-  body: { error: { code: 'UNAUTHENTICATED', message: 'Incorrect login or password.' }, request_id: 'test-request' },
+  body: {
+    error: { code: 'UNAUTHENTICATED', message: 'Incorrect login or password.' },
+    request_id: 'test-request',
+  },
 };
 
 afterEach(() => {
