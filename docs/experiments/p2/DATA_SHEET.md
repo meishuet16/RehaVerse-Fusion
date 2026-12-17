@@ -1,13 +1,13 @@
 # Data sheet · P2
 
 Use data_inventory.csv and DATA_ACCESS_AND_PROVENANCE.md for the source ledger.
-No official archives were obtained. No counts are inferred from recruitment numbers.
+See the B2 sections below for observed file counts. Earlier expectations are historical.
 Keep KIMORE as primary until permission, cTS or grouping failure is established.
 The fallback decision does not remove the raw m07 rule comparison.
 
 | Local field | Meaning and verification |
 |---|---|
-| dataset, dataset_version, exercise_id | Confirm release and exercise with the author archive. Es1 remains a hypothesis. |
+| dataset, dataset_version, exercise_id | Confirm release and exercise with the author archive. Es1 was confirmed in the Drive snapshot. |
 | recording_key, subject_key | Unique recording, stable dataset-scoped pseudonym. Source IDs and paths remain local. Hashing low-entropy IDs does not anonymise them. |
 | data, layout | Original time × channel array, joint-major component order, quantity, units and source. No webcam conversion. |
 | timestamps_s, sample_rate_hz, n_frames | Prefer original monotonic seconds. Otherwise require documented uniform sampling. Elapsed span is (N−1)/Hz. |
@@ -101,3 +101,30 @@ specific recording or the exercise overall, supply repeat selection or trial key
 resolve the identity discrepancy. If only exercise-level scores exist, obtain lecturer
 approval for any revised unit before implementation. Keep ACCESS_PENDING and the
 existing ambiguity rejection. No score rows were assigned to recordings.
+
+## B2 · Zenodo 23104965 v1.0 raw schema
+
+Both archives contained the expected condition directory (archive stem), Kinect/Positions
+and the complete m07 grid. The pattern is m07_sNN_eNN_positions followed by _inc only
+in Incorrect Segmented Movements, then .txt. The same ten subject tokens occur under
+both conditions with ten episodes each. Group by subject across conditions, distinguish
+recordings by subject, episode and condition. Binary codes are 0 correct, 1 suboptimal.
+No error subtype is observed.
+
+All 200 files were ASCII comma-delimited numeric rows with 66 values, 45–165 frames
+per file and 14,553 frames total. The extracted files occupy 9,211,074 bytes. No missing
+grid entries, duplicate arrays, label conflicts, short recordings or non-finite values
+were detected. All 200 passed structural inclusion-v2, none are cleared for modelling.
+There is no timestamp column to check actual frame drops. Use the documented nominal
+30 Hz and millimetres only within the source assumptions.
+
+[Table 2 and §3](https://www.mdpi.com/2306-5729/3/1/2) define the order encoded in
+KINECT_JOINTS. Waist is absolute in the sensor frame. Other positions are parent-relative.
+Do not subtract them as if they were global landmarks. Keep c0/c1/c2 pending confirmation
+of axis order, handedness, vertical and parent-frame reconstruction. Only then validate
+arm-to-torso angles and trunk lean, including active side (paper Table 4). The 128-step
+pipeline remains unchanged. No anatomical features were derived from arbitrary columns.
+
+Raw inclusion fingerprint from the isolated audit
+`c1f2430e9ad45aec14633dbdea6ff06cbeea3efa3ab52c95ebd8023564b0d87a`.
+Recompute after any change to the eligible input or channel interpretation.

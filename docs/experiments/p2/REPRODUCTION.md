@@ -71,3 +71,26 @@ splitting and evaluation default to 3103. Generated data stays local. Never publ
    only after authorisation, inspect the bundle locally, validate it, and review the folder
    allowlist in published_runs.json separately. Never add local inputs or dry runs.
    See HANDOFF.md for integration and docs/experiments/p2/VERIFICATION.md for verification.
+
+## B2 · raw audit without training
+
+From ml with the ML virtual environment, use an empty protected data root (default
+data, or REHAVERSE_ML_DATA_ROOT). Keep development fixtures separate.
+
+1. Download only README.md and both segmented ZIPs listed in the [source ledger](DATA_ACCESS_AND_PROVENANCE.md)
+   from [Zenodo 23104965](https://zenodo.org/records/23104965) into raw/uiprmd.
+   Match publisher MD5 values before proceeding. Preserve the supplied names.
+2. Run `python scripts/audit_m07.py`. This verifies pinned archive SHA-256, paths,
+   episode grid and CRC, stages only Kinect m07 positions, then runs the adapter
+   and inclusion-v2 checks. The resulting raw/uiprmd/zenodo-23104965-v1.0 directory
+   contains a private inventory.json with relative paths and the raw fingerprint.
+   A second extraction refuses to overwrite it. Use a fresh root for reproduction.
+3. For KIMORE preserve the Drive hierarchy below raw/kimore from CG and GPP to
+   Es1/Raw (JointPosition and TimeStamp CSV) and Es1/Label (ClinicalAssessment XLSX).
+   Compare sizes and Drive checksums, retaining duplicate metadata separately.
+   Run `python scripts/data_inventory.py --dataset kimore` for local file hashes.
+   The workbook review used local read-only inspection with openpyxl. No verified
+   recording-level join is available. Do not manufacture a join or a permission file.
+4. For both datasets, the ordinary p2_dataset.py validate and inventory commands
+   should exit 2 pending the conditions in [DATA_SHEET.md](DATA_SHEET.md).
+   The isolated audit has no route to the model runners. Do not create folds yet.

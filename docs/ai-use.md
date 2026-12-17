@@ -317,3 +317,10 @@ OpenAI Codex assisted Lee Mei Shuet with the post-merge audit, benchmark reader 
 tests, design and traceability draft. Source comparison and local checks are recorded
 in [P2 verification](experiments/p2/VERIFICATION.md). Lee Mei Shuet remains responsible
 for course-policy confirmation, verification and explanation before submission.
+
+## P2 Phase B2 · 17 December 2026
+
+OpenAI Codex assisted Lee Mei Shuet with selective data acquisition, local schema
+inspection, the m07 archive audit, tests and P2 evidence updates. Checksums, real
+structural checks and 170 software tests are recorded in [verification](experiments/p2/VERIFICATION.md).
+Student verification and policy confirmation remain pending.

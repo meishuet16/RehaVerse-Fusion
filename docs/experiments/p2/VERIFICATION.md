@@ -47,3 +47,21 @@ permission error. A literal wildcard collected nothing and was replaced by -k be
 
 The monolithic script remains environment-dependent. Separate checks above use the
 existing research environment. GitHub CI uses a lightweight ML job without PyTorch.
+
+## B2 · 17 December 2026
+
+Base 5727687 includes PRs #13 and #14 and the da3d6ff readiness clarification.
+The backend, UI, shared interfaces and model design were untouched.
+
+| Command | Observed outcome |
+|---|---|
+| From ml using ml/.venv, python -m pytest -q tests/test_m07_archive.py tests/test_dataset_adapters.py tests/test_dataset_cli.py tests/test_validation.py | 51 passed. Initial synthetic backslash test failed because Windows normalised the fixture path. Preserved its spelling and rejected normalised names. |
+| python -m pytest -q -rs | 170 passed, zero failures or skips. Software fixtures only. |
+| From root, backend/.venv Ruff check ml and format --check ml | Lint passed. One mixed-line-ending test file was formatted. All 65 files passed recheck. |
+| From ml, python scripts/data_inventory.py --dataset kimore | 240 files hashed privately. Independent local Drive MD5, CSV and openpyxl checks in [data sheet](DATA_SHEET.md). |
+| python scripts/audit_m07.py | Both pinned ZIPs verified. 200 passed the structural audit, zero exclusions. Fingerprint in data sheet. |
+| python scripts/p2_dataset.py validate --dataset kimore and inventory with same flag | Both exit 2 ACCESS_PENDING for unresolved recording linkage and timing. |
+| python scripts/p2_dataset.py validate --dataset uiprmd and inventory with same flag | Both exit 2 ACCESS_PENDING for unresolved geometry. |
+
+The raw-source checks used actual files. No model experiment, clinical outcome,
+final eligibility, split, training permission or publication was produced.

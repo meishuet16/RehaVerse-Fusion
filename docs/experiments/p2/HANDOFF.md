@@ -42,11 +42,19 @@ No dates inferred from folder names and no curves inferred from final metrics.
 ## P3 · A3 dependency BLOCKED
 
 Use UIPRMD_M07_RULE_COMPARISON, distinct from UIPRMD_M07_BINARY. See DATA_SHEET.md.
-There is no verified loader, usable count, joint profile, real fold file or split hash yet.
+B2 verified the [Zenodo v1.0 source and hashes](DATA_ACCESS_AND_PROVENANCE.md).
+Follow [B2 setup](REPRODUCTION.md) from ml and run `python scripts/audit_m07.py`.
+The protected raw/uiprmd/zenodo-23104965-v1.0 tree contains 200 segmented episodes,
+100 per condition. Verify the [fingerprint and inclusion rules](DATA_SHEET.md).
+The 22 triplets follow KINECT_JOINTS in ml/datasets/uiprmd.py. Group by subject
+across both conditions. Timing is nominal 30 Hz. Units are mm. Waist is absolute,
+the other 21 joints parent-relative. Christ must confirm component orientation,
+vertical, reconstruction and active side before geometry or threshold work.
+No rule comparison, real fold file or split hash exists.
 Do not use parser fixtures as a release. After verification, inventory and freeze raw m07
 via REPRODUCTION.md. Share the permitted local uiprmd_m07_subject5fold_v2 manifest,
 SHA-256 split_hash and dataset fingerprint through controlled storage, never via Git.
-Expected labels 0 correct and 1 suboptimal require file confirmation. No specific error type.
+Folder and suffix agree on 0 correct and 1 suboptimal. No specific error type.
 Use inclusion-v2 eligibility. The prep-v2 interpolation and feat-v2 summary schema serve ML.
 Use original raw positions for P3 geometry, not scaled CNN sequences.
 
