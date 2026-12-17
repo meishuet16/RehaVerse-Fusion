@@ -29,18 +29,25 @@ def test_require_complete_condition_and_extract_only_positions(tmp_path):
         archive.writestr(f"{folder}/Vicon/Positions/ignored.txt", "")
         for s in range(1, 11):
             for e in range(1, 11):
-                if (s, e) != (10, 10):
-                    archive.writestr(f"{prefix}m07_s{s:02}_e{e:02}_positions_inc.txt", "SYNTHETIC")
+                name = f"{prefix}m07_s{s:02}_e{e:02}_positions_inc.txt"
+                if (s, e) == (10, 10):
+                    missing = name
+                else:
+                    archive.writestr(name, "SYNTHETIC")
     with ZipFile(path) as archive, pytest.raises(ValueError, match="missing"):
         extract_m07(archive, folder, tmp_path)
     assert not (tmp_path / folder).exists()
     with ZipFile(path, "a") as archive:
-        archive.writestr(f"{prefix}m07_s10_e10_positions_inc.txt", "SYNTHETIC")
+        archive.writestr(missing, "SYNTHETIC")
     with ZipFile(path) as archive:
         extract_m07(archive, folder, tmp_path)
         assert len(list(tmp_path.rglob("*.txt"))) == 100
         with pytest.raises(FileExistsError):
             extract_m07(archive, folder, tmp_path)
+    with ZipFile(path, "a") as archive:
+        archive.writestr(missing.replace("_inc", ""), "SYNTHETIC")
+    with ZipFile(path) as archive, pytest.raises(ValueError, match="condition"):
+        extract_m07(archive, folder, tmp_path)
 
 
 def test_audit_tree_cannot_be_relabelled_by_synthetic_marker(tmp_path):
