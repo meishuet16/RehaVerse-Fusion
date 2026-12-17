@@ -1,0 +1,538 @@
+{
+  "version": "p4-research-freeze-v1",
+  "selection": "development screening, full development, validation",
+  "configs": {
+    "M4": {
+      "gap_fraction": 0.05,
+      "gap_ms": 100,
+      "window_ms": 300,
+      "slope_deg_s": 0.8,
+      "range_deg": 1.5,
+      "min_hold_ms": 300,
+      "max_estimated_fraction": 0.1,
+      "version": "p4-window-gap-research-v1"
+    },
+    "M5": {
+      "gap_fraction": 0.05,
+      "gap_ms": 150,
+      "window_ms": 400,
+      "slope_deg_s": 0.8,
+      "range_deg": 1.5,
+      "min_hold_ms": 300,
+      "max_estimated_fraction": 0.1,
+      "version": "p4-window-gap-research-v1"
+    }
+  },
+  "selection_evidence": {
+    "M4": {
+      "screen": [
+        {
+          "score": 1.9628120373492166,
+          "config": {
+            "gap_fraction": 0.05,
+            "gap_ms": 100,
+            "window_ms": 300,
+            "slope_deg_s": 0.8,
+            "range_deg": 1.5,
+            "min_hold_ms": 300,
+            "max_estimated_fraction": 0.1,
+            "version": "p4-window-gap-research-v1"
+          }
+        },
+        {
+          "score": 1.972312128323601,
+          "config": {
+            "gap_fraction": 0.05,
+            "gap_ms": 150,
+            "window_ms": 400,
+            "slope_deg_s": 0.8,
+            "range_deg": 1.5,
+            "min_hold_ms": 300,
+            "max_estimated_fraction": 0.1,
+            "version": "p4-window-gap-research-v1"
+          }
+        },
+        {
+          "score": 1.9745838841982999,
+          "config": {
+            "gap_fraction": 0.05,
+            "gap_ms": 150,
+            "window_ms": 300,
+            "slope_deg_s": 1.5,
+            "range_deg": 1.5,
+            "min_hold_ms": 300,
+            "max_estimated_fraction": 0.1,
+            "version": "p4-window-gap-research-v1"
+          }
+        },
+        {
+          "score": 2.016735646661523,
+          "config": {
+            "gap_fraction": 0.05,
+            "gap_ms": 150,
+            "window_ms": 300,
+            "slope_deg_s": 0.8,
+            "range_deg": 1.5,
+            "min_hold_ms": 300,
+            "max_estimated_fraction": 0.1,
+            "version": "p4-window-gap-research-v1"
+          }
+        },
+        {
+          "score": 2.016735646661523,
+          "config": {
+            "gap_fraction": 0.07,
+            "gap_ms": 150,
+            "window_ms": 300,
+            "slope_deg_s": 0.8,
+            "range_deg": 1.5,
+            "min_hold_ms": 300,
+            "max_estimated_fraction": 0.1,
+            "version": "p4-window-gap-research-v1"
+          }
+        },
+        {
+          "score": 2.016735646661523,
+          "config": {
+            "gap_fraction": 0.1,
+            "gap_ms": 150,
+            "window_ms": 300,
+            "slope_deg_s": 0.8,
+            "range_deg": 1.5,
+            "min_hold_ms": 300,
+            "max_estimated_fraction": 0.1,
+            "version": "p4-window-gap-research-v1"
+          }
+        },
+        {
+          "score": 2.0220831053154544,
+          "config": {
+            "gap_fraction": 0.05,
+            "gap_ms": 250,
+            "window_ms": 300,
+            "slope_deg_s": 0.8,
+            "range_deg": 1.5,
+            "min_hold_ms": 300,
+            "max_estimated_fraction": 0.1,
+            "version": "p4-window-gap-research-v1"
+          }
+        },
+        {
+          "score": 2.0481954109243894,
+          "config": {
+            "gap_fraction": 0.03,
+            "gap_ms": 150,
+            "window_ms": 300,
+            "slope_deg_s": 0.8,
+            "range_deg": 1.5,
+            "min_hold_ms": 300,
+            "max_estimated_fraction": 0.1,
+            "version": "p4-window-gap-research-v1"
+          }
+        },
+        {
+          "score": 2.052496197826733,
+          "config": {
+            "gap_fraction": 0.05,
+            "gap_ms": 150,
+            "window_ms": 300,
+            "slope_deg_s": 0.4,
+            "range_deg": 1.5,
+            "min_hold_ms": 300,
+            "max_estimated_fraction": 0.1,
+            "version": "p4-window-gap-research-v1"
+          }
+        },
+        {
+          "score": 2.0859015420409572,
+          "config": {
+            "gap_fraction": 0.05,
+            "gap_ms": 200,
+            "window_ms": 300,
+            "slope_deg_s": 0.8,
+            "range_deg": 1.5,
+            "min_hold_ms": 300,
+            "max_estimated_fraction": 0.1,
+            "version": "p4-window-gap-research-v1"
+          }
+        },
+        {
+          "score": 2.0927707529334234,
+          "config": {
+            "gap_fraction": 0.05,
+            "gap_ms": 150,
+            "window_ms": 200,
+            "slope_deg_s": 0.8,
+            "range_deg": 1.5,
+            "min_hold_ms": 300,
+            "max_estimated_fraction": 0.1,
+            "version": "p4-window-gap-research-v1"
+          }
+        },
+        {
+          "score": 2.1307419807489967,
+          "config": {
+            "gap_fraction": 0.05,
+            "gap_ms": 150,
+            "window_ms": 300,
+            "slope_deg_s": 0.8,
+            "range_deg": 0.8,
+            "min_hold_ms": 300,
+            "max_estimated_fraction": 0.1,
+            "version": "p4-window-gap-research-v1"
+          }
+        },
+        {
+          "score": 2.187528750180287,
+          "config": {
+            "gap_fraction": 0.05,
+            "gap_ms": 150,
+            "window_ms": 100,
+            "slope_deg_s": 0.8,
+            "range_deg": 1.5,
+            "min_hold_ms": 300,
+            "max_estimated_fraction": 0.1,
+            "version": "p4-window-gap-research-v1"
+          }
+        },
+        {
+          "score": 2.283538689100222,
+          "config": {
+            "gap_fraction": 0.05,
+            "gap_ms": 150,
+            "window_ms": 300,
+            "slope_deg_s": 0.8,
+            "range_deg": 2.5,
+            "min_hold_ms": 300,
+            "max_estimated_fraction": 0.1,
+            "version": "p4-window-gap-research-v1"
+          }
+        }
+      ],
+      "development": [
+        {
+          "score": 1.9476615754602453,
+          "config": {
+            "gap_fraction": 0.05,
+            "gap_ms": 100,
+            "window_ms": 300,
+            "slope_deg_s": 0.8,
+            "range_deg": 1.5,
+            "min_hold_ms": 300,
+            "max_estimated_fraction": 0.1,
+            "version": "p4-window-gap-research-v1"
+          }
+        },
+        {
+          "score": 1.9878643063733101,
+          "config": {
+            "gap_fraction": 0.05,
+            "gap_ms": 150,
+            "window_ms": 400,
+            "slope_deg_s": 0.8,
+            "range_deg": 1.5,
+            "min_hold_ms": 300,
+            "max_estimated_fraction": 0.1,
+            "version": "p4-window-gap-research-v1"
+          }
+        },
+        {
+          "score": 2.0940157316244776,
+          "config": {
+            "gap_fraction": 0.05,
+            "gap_ms": 150,
+            "window_ms": 300,
+            "slope_deg_s": 1.5,
+            "range_deg": 1.5,
+            "min_hold_ms": 300,
+            "max_estimated_fraction": 0.1,
+            "version": "p4-window-gap-research-v1"
+          }
+        }
+      ],
+      "validation": [
+        {
+          "score": 2.0321471878385706,
+          "config": {
+            "gap_fraction": 0.05,
+            "gap_ms": 100,
+            "window_ms": 300,
+            "slope_deg_s": 0.8,
+            "range_deg": 1.5,
+            "min_hold_ms": 300,
+            "max_estimated_fraction": 0.1,
+            "version": "p4-window-gap-research-v1"
+          }
+        },
+        {
+          "score": 2.0582844222178767,
+          "config": {
+            "gap_fraction": 0.05,
+            "gap_ms": 150,
+            "window_ms": 400,
+            "slope_deg_s": 0.8,
+            "range_deg": 1.5,
+            "min_hold_ms": 300,
+            "max_estimated_fraction": 0.1,
+            "version": "p4-window-gap-research-v1"
+          }
+        }
+      ]
+    },
+    "M5": {
+      "screen": [
+        {
+          "score": 1.8420325956921666,
+          "config": {
+            "gap_fraction": 0.05,
+            "gap_ms": 150,
+            "window_ms": 200,
+            "slope_deg_s": 0.8,
+            "range_deg": 1.5,
+            "min_hold_ms": 300,
+            "max_estimated_fraction": 0.1,
+            "version": "p4-window-gap-research-v1"
+          }
+        },
+        {
+          "score": 1.8983226143207872,
+          "config": {
+            "gap_fraction": 0.05,
+            "gap_ms": 150,
+            "window_ms": 400,
+            "slope_deg_s": 0.8,
+            "range_deg": 1.5,
+            "min_hold_ms": 300,
+            "max_estimated_fraction": 0.1,
+            "version": "p4-window-gap-research-v1"
+          }
+        },
+        {
+          "score": 1.940283487320913,
+          "config": {
+            "gap_fraction": 0.05,
+            "gap_ms": 150,
+            "window_ms": 300,
+            "slope_deg_s": 0.4,
+            "range_deg": 1.5,
+            "min_hold_ms": 300,
+            "max_estimated_fraction": 0.1,
+            "version": "p4-window-gap-research-v1"
+          }
+        },
+        {
+          "score": 1.9916133855901246,
+          "config": {
+            "gap_fraction": 0.05,
+            "gap_ms": 150,
+            "window_ms": 100,
+            "slope_deg_s": 0.8,
+            "range_deg": 1.5,
+            "min_hold_ms": 300,
+            "max_estimated_fraction": 0.1,
+            "version": "p4-window-gap-research-v1"
+          }
+        },
+        {
+          "score": 2.004524436583409,
+          "config": {
+            "gap_fraction": 0.05,
+            "gap_ms": 150,
+            "window_ms": 300,
+            "slope_deg_s": 1.5,
+            "range_deg": 1.5,
+            "min_hold_ms": 300,
+            "max_estimated_fraction": 0.1,
+            "version": "p4-window-gap-research-v1"
+          }
+        },
+        {
+          "score": 2.0166393242445575,
+          "config": {
+            "gap_fraction": 0.05,
+            "gap_ms": 150,
+            "window_ms": 300,
+            "slope_deg_s": 0.8,
+            "range_deg": 0.8,
+            "min_hold_ms": 300,
+            "max_estimated_fraction": 0.1,
+            "version": "p4-window-gap-research-v1"
+          }
+        },
+        {
+          "score": 2.0248299205617872,
+          "config": {
+            "gap_fraction": 0.05,
+            "gap_ms": 150,
+            "window_ms": 300,
+            "slope_deg_s": 0.8,
+            "range_deg": 1.5,
+            "min_hold_ms": 300,
+            "max_estimated_fraction": 0.1,
+            "version": "p4-window-gap-research-v1"
+          }
+        },
+        {
+          "score": 2.0248299205617872,
+          "config": {
+            "gap_fraction": 0.03,
+            "gap_ms": 150,
+            "window_ms": 300,
+            "slope_deg_s": 0.8,
+            "range_deg": 1.5,
+            "min_hold_ms": 300,
+            "max_estimated_fraction": 0.1,
+            "version": "p4-window-gap-research-v1"
+          }
+        },
+        {
+          "score": 2.0248299205617872,
+          "config": {
+            "gap_fraction": 0.07,
+            "gap_ms": 150,
+            "window_ms": 300,
+            "slope_deg_s": 0.8,
+            "range_deg": 1.5,
+            "min_hold_ms": 300,
+            "max_estimated_fraction": 0.1,
+            "version": "p4-window-gap-research-v1"
+          }
+        },
+        {
+          "score": 2.0248299205617872,
+          "config": {
+            "gap_fraction": 0.1,
+            "gap_ms": 150,
+            "window_ms": 300,
+            "slope_deg_s": 0.8,
+            "range_deg": 1.5,
+            "min_hold_ms": 300,
+            "max_estimated_fraction": 0.1,
+            "version": "p4-window-gap-research-v1"
+          }
+        },
+        {
+          "score": 2.0248299205617872,
+          "config": {
+            "gap_fraction": 0.05,
+            "gap_ms": 200,
+            "window_ms": 300,
+            "slope_deg_s": 0.8,
+            "range_deg": 1.5,
+            "min_hold_ms": 300,
+            "max_estimated_fraction": 0.1,
+            "version": "p4-window-gap-research-v1"
+          }
+        },
+        {
+          "score": 2.0248299205617872,
+          "config": {
+            "gap_fraction": 0.05,
+            "gap_ms": 250,
+            "window_ms": 300,
+            "slope_deg_s": 0.8,
+            "range_deg": 1.5,
+            "min_hold_ms": 300,
+            "max_estimated_fraction": 0.1,
+            "version": "p4-window-gap-research-v1"
+          }
+        },
+        {
+          "score": 2.0392600051038365,
+          "config": {
+            "gap_fraction": 0.05,
+            "gap_ms": 150,
+            "window_ms": 300,
+            "slope_deg_s": 0.8,
+            "range_deg": 2.5,
+            "min_hold_ms": 300,
+            "max_estimated_fraction": 0.1,
+            "version": "p4-window-gap-research-v1"
+          }
+        },
+        {
+          "score": 2.170073723033249,
+          "config": {
+            "gap_fraction": 0.05,
+            "gap_ms": 100,
+            "window_ms": 300,
+            "slope_deg_s": 0.8,
+            "range_deg": 1.5,
+            "min_hold_ms": 300,
+            "max_estimated_fraction": 0.1,
+            "version": "p4-window-gap-research-v1"
+          }
+        }
+      ],
+      "development": [
+        {
+          "score": 1.8120310741633712,
+          "config": {
+            "gap_fraction": 0.05,
+            "gap_ms": 150,
+            "window_ms": 200,
+            "slope_deg_s": 0.8,
+            "range_deg": 1.5,
+            "min_hold_ms": 300,
+            "max_estimated_fraction": 0.1,
+            "version": "p4-window-gap-research-v1"
+          }
+        },
+        {
+          "score": 1.8843164709743647,
+          "config": {
+            "gap_fraction": 0.05,
+            "gap_ms": 150,
+            "window_ms": 400,
+            "slope_deg_s": 0.8,
+            "range_deg": 1.5,
+            "min_hold_ms": 300,
+            "max_estimated_fraction": 0.1,
+            "version": "p4-window-gap-research-v1"
+          }
+        },
+        {
+          "score": 1.91067594978567,
+          "config": {
+            "gap_fraction": 0.05,
+            "gap_ms": 150,
+            "window_ms": 300,
+            "slope_deg_s": 0.4,
+            "range_deg": 1.5,
+            "min_hold_ms": 300,
+            "max_estimated_fraction": 0.1,
+            "version": "p4-window-gap-research-v1"
+          }
+        }
+      ],
+      "validation": [
+        {
+          "score": 1.8634092390060812,
+          "config": {
+            "gap_fraction": 0.05,
+            "gap_ms": 150,
+            "window_ms": 400,
+            "slope_deg_s": 0.8,
+            "range_deg": 1.5,
+            "min_hold_ms": 300,
+            "max_estimated_fraction": 0.1,
+            "version": "p4-window-gap-research-v1"
+          }
+        },
+        {
+          "score": 1.9009455954373382,
+          "config": {
+            "gap_fraction": 0.05,
+            "gap_ms": 150,
+            "window_ms": 200,
+            "slope_deg_s": 0.8,
+            "range_deg": 1.5,
+            "min_hold_ms": 300,
+            "max_estimated_fraction": 0.1,
+            "version": "p4-window-gap-research-v1"
+          }
+        }
+      ]
+    }
+  }
+}
