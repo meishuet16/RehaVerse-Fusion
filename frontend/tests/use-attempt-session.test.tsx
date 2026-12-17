@@ -25,7 +25,7 @@ const view = (status: string) => ({
 type Call = { method: string; path: string; body: unknown };
 
 /** Fake API. `failures` lists "METHOD path" calls that fail once with a network error before succeeding. */
-function fakeApi(failures: string[] = []) {
+function fakeApi(failures: string[] = [], analyseStatus = 'ANALYSED') {
   const calls: Call[] = [];
   const pending = new Set(failures);
   vi.stubGlobal(
@@ -38,7 +38,7 @@ function fakeApi(failures: string[] = []) {
       if (pending.delete(key)) throw new TypeError('Failed to fetch');
       let data: unknown;
       if (key === 'POST /sessions') data = { session_id: 's-1', status: 'CREATED' };
-      else if (path.endsWith('/analyse')) data = view('ANALYSED');
+      else if (path.endsWith('/analyse')) data = view(analyseStatus);
       else if (path.endsWith('/save')) data = view('SAVED');
       else data = { session_id: 's-1', deleted: true };
       return new Response(JSON.stringify({ data, request_id: 'r' }), {
@@ -66,6 +66,24 @@ describe('useAttemptSession', () => {
       'POST /sessions/s-1/save',
     ]);
   });
+
+  it.each(['UNASSESSABLE', 'ANALYSIS_INCOMPLETE'])(
+    'does not offer or send a save when the server status is %s',
+    async (status) => {
+      const calls = fakeApi([], status);
+      const { result } = renderHook(() => useAttemptSession());
+      await act(() => result.current.submit(input));
+      expect(result.current.state).toMatchObject({ phase: 'not_saveable', session: { status } });
+
+      await act(() => result.current.save());
+      expect(result.current.state).toMatchObject({
+        phase: 'failed',
+        failedDuring: 'save',
+        error: { code: 'NOT_SAVEABLE' },
+      });
+      expect(calls.some((c) => c.path.endsWith('/save'))).toBe(false);
+    },
+  );
 
   it('retries a failed analyse with the same session and the same idempotency keys', async () => {
     const calls = fakeApi(['POST /sessions/s-1/analyse']);

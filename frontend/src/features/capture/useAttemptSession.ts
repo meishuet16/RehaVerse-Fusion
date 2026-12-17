@@ -6,7 +6,16 @@ import type { ExerciseId, PoseFrame } from '../../shared/types/contracts';
 import { AttemptTooLongError, buildAttemptSequence, type SequenceVersions } from './lib/attemptSequence';
 
 export type AttemptPhase =
-  'idle' | 'submitting' | 'analysed' | 'saving' | 'saved' | 'deleting' | 'deleted' | 'failed';
+  | 'idle'
+  | 'submitting'
+  | 'analysed'
+  /** The server answered, but the status is not ANALYSED (UNASSESSABLE or ANALYSIS_INCOMPLETE): nothing to save. */
+  | 'not_saveable'
+  | 'saving'
+  | 'saved'
+  | 'deleting'
+  | 'deleted'
+  | 'failed';
 
 export interface AttemptState {
   phase: AttemptPhase;
@@ -45,6 +54,7 @@ export function useAttemptSession() {
   const busy = useRef(false);
   const keys = useRef({ create: crypto.randomUUID(), analyse: crypto.randomUUID() });
   const sessionId = useRef<string | null>(null);
+  const saveable = useRef(false);
 
   /** Runs `work` once at a time; a second call while one is running is ignored. */
   const guarded = useCallback(
@@ -88,7 +98,8 @@ export function useAttemptSession() {
           attempt,
           idempotency_key: keys.current.analyse,
         });
-        return { phase: 'analysed', session };
+        saveable.current = session.status === 'ANALYSED';
+        return { phase: saveable.current ? 'analysed' : 'not_saveable', session };
       }),
     [guarded],
   );
@@ -96,7 +107,9 @@ export function useAttemptSession() {
   const save = useCallback(
     () =>
       guarded('saving', 'save', async () => {
-        if (!sessionId.current) throw new ApiError(0, 'NO_SESSION', 'There is nothing to save yet.', null);
+        if (!sessionId.current || !saveable.current) {
+          throw new ApiError(0, 'NOT_SAVEABLE', 'Only a fully analysed attempt can be saved.', null);
+        }
         return { phase: 'saved', session: await saveSession(sessionId.current) };
       }),
     [guarded],
@@ -107,6 +120,7 @@ export function useAttemptSession() {
       guarded('deleting', 'delete', async () => {
         if (sessionId.current) await deleteSession(sessionId.current);
         sessionId.current = null;
+        saveable.current = false;
         keys.current = { create: crypto.randomUUID(), analyse: crypto.randomUUID() };
         return { phase: 'deleted', session: null };
       }),
@@ -117,6 +131,7 @@ export function useAttemptSession() {
   const reset = useCallback(() => {
     if (busy.current) return;
     sessionId.current = null;
+    saveable.current = false;
     keys.current = { create: crypto.randomUUID(), analyse: crypto.randomUUID() };
     setState(IDLE);
   }, []);

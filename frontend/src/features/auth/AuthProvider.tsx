@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { AuthContext, type AuthContextValue } from './AuthContext';
 import { fetchCurrentUser, login, logout } from './authApi';
+import { ApiError } from '../../shared/services/apiClient';
 import type { AuthUser } from './types';
 
 interface AuthProviderProps {
@@ -17,6 +18,7 @@ export function AuthProvider({ children, initialUser }: AuthProviderProps) {
   const known = initialUser !== undefined;
   const [user, setUser] = useState<AuthUser | null>(known ? initialUser : null);
   const [loading, setLoading] = useState(!known);
+  const [logoutError, setLogoutError] = useState<ApiError | null>(null);
 
   useEffect(() => {
     if (known) return;
@@ -42,15 +44,27 @@ export function AuthProvider({ children, initialUser }: AuthProviderProps) {
     return account;
   }, []);
 
-  const signOut = useCallback<AuthContextValue['signOut']>(async () => {
-    setUser(null);
+  const endServerSession = useCallback(async () => {
     try {
       await logout();
-    } catch {
-      /* the cookie expires on its own; the person is already signed out on screen */
+      setLogoutError(null);
+    } catch (error) {
+      setLogoutError(
+        error instanceof ApiError
+          ? error
+          : new ApiError(0, 'UNKNOWN', 'The server could not end your session.', null),
+      );
     }
   }, []);
 
-  const value = useMemo(() => ({ user, loading, signIn, signOut }), [user, loading, signIn, signOut]);
+  const signOut = useCallback<AuthContextValue['signOut']>(async () => {
+    setUser(null);
+    await endServerSession();
+  }, [endServerSession]);
+
+  const value = useMemo(
+    () => ({ user, loading, signIn, signOut, logoutError, retryLogout: endServerSession }),
+    [user, loading, signIn, signOut, logoutError, endServerSession],
+  );
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }

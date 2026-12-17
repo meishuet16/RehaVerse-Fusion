@@ -1,6 +1,7 @@
 import { Eye, EyeOff } from 'lucide-react';
 import { useState, type CSSProperties, type FormEvent } from 'react';
 import { Navigate, useLocation, useNavigate } from 'react-router-dom';
+import { ApiError } from '../../shared/services/apiClient';
 import { BrandMark } from '../../shared/components';
 import { cx } from '../../shared/utils/cx';
 import { homePathFor } from '../../app/routes/navigation';
@@ -141,7 +142,7 @@ function SignInForm({
   notice: string | null;
   initialEmail: string;
 }) {
-  const { signIn } = useAuth();
+  const { signIn, logoutError, retryLogout } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const [email, setEmail] = useState(initialEmail);
@@ -149,6 +150,7 @@ function SignInForm({
   const [errors, setErrors] = useState<{ email?: string; password?: string }>({});
   const [failed, setFailed] = useState(false);
   const [unreachable, setUnreachable] = useState(false);
+  const [serverError, setServerError] = useState<ApiError | null>(null);
   const [busy, setBusy] = useState(false);
   const [showReset, setShowReset] = useState(false);
 
@@ -164,6 +166,7 @@ function SignInForm({
     setErrors(next);
     setFailed(false);
     setUnreachable(false);
+    setServerError(null);
     if (next.email || next.password) return;
 
     setBusy(true);
@@ -171,8 +174,9 @@ function SignInForm({
       const account = await signIn(email, password);
       if (account) navigate(from ?? homePathFor(account.role), { replace: true });
       else setFailed(true);
-    } catch {
-      setUnreachable(true);
+    } catch (error) {
+      if (error instanceof ApiError && !error.isNetworkError) setServerError(error);
+      else setUnreachable(true);
     } finally {
       setBusy(false);
     }
@@ -184,7 +188,7 @@ function SignInForm({
       <h1 className="rv-login__title">Sign in</h1>
       <p className="rv-login__sub">Welcome back. Enter your details to continue.</p>
       <form className="rv-login__form" onSubmit={submit} noValidate aria-label="Sign in">
-        {notice && !failed && !unreachable && (
+        {notice && !failed && !unreachable && !serverError && (
           <p className="rv-login__banner rv-login__banner--info" role="status">
             {notice}
           </p>
@@ -192,6 +196,24 @@ function SignInForm({
         {failed && (
           <p className="rv-login__banner rv-login__banner--bad" role="alert">
             Email or password is incorrect.
+          </p>
+        )}
+        {logoutError && (
+          <div className="rv-login__banner rv-login__banner--bad" role="alert">
+            <p>
+              You are signed out on this device, but the server could not end your session, so it may still be
+              active. Try signing out again.
+              {logoutError.requestId && <> (reference {logoutError.requestId})</>}
+            </p>
+            <button type="button" className="rv-login__link" onClick={() => void retryLogout()}>
+              Retry sign-out
+            </button>
+          </div>
+        )}
+        {serverError && (
+          <p className="rv-login__banner rv-login__banner--bad" role="alert">
+            The RehaVerse service returned an error (HTTP {serverError.status}). {serverError.message} Try
+            again, and quote reference {serverError.requestId ?? 'none'} if it keeps happening.
           </p>
         )}
         {unreachable && (

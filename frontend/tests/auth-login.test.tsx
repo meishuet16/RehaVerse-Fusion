@@ -1,4 +1,4 @@
-import { screen, within } from '@testing-library/react';
+import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { exercisesPayload, mockFetchRoutes, renderAt } from './utils';
@@ -62,6 +62,28 @@ describe('login', () => {
     await userEvent.type(screen.getByLabelText('Password'), PASSWORD);
     await userEvent.click(screen.getByRole('button', { name: 'Sign in' }));
     expect(await screen.findByText(/service could not be reached/i)).toBeInTheDocument();
+    expect(screen.queryByText('Email or password is incorrect.')).not.toBeInTheDocument();
+  });
+
+  it('shows a server error, not a network outage, for an HTTP 503 response', async () => {
+    mockFetchRoutes({
+      '/auth/login': {
+        status: 503,
+        body: {
+          error: { code: 'SERVICE_UNAVAILABLE', message: 'Try again shortly.' },
+          request_id: 'req-503',
+        },
+      },
+    });
+    renderAt('/login', { user: null });
+    await userEvent.type(screen.getByLabelText('Email'), EMAIL);
+    await userEvent.type(screen.getByLabelText('Password'), PASSWORD);
+    await userEvent.click(screen.getByRole('button', { name: 'Sign in' }));
+    const alert = await screen.findByRole('alert');
+    expect(alert).toHaveTextContent(/HTTP 503/);
+    expect(alert).toHaveTextContent('Try again shortly.');
+    expect(alert).toHaveTextContent('req-503');
+    expect(screen.queryByText(/service could not be reached/i)).not.toBeInTheDocument();
     expect(screen.queryByText('Email or password is incorrect.')).not.toBeInTheDocument();
   });
 
@@ -130,5 +152,38 @@ describe('account menu', () => {
     await userEvent.click(within(menu).getByRole('menuitem', { name: 'Sign out' }));
     expect(await screen.findByRole('heading', { level: 1, name: 'Sign in' })).toBeInTheDocument();
     expect(fetchMock.mock.calls.some(([url]) => String(url).endsWith('/auth/logout'))).toBe(true);
+  });
+
+  it('warns when the server could not end the session, and retries sign-out', async () => {
+    let logoutCalls = 0;
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (input: RequestInfo | URL) => {
+        if (!String(input).endsWith('/auth/logout')) throw new Error(`Unexpected fetch ${String(input)}`);
+        logoutCalls += 1;
+        const failing = logoutCalls === 1;
+        return new Response(
+          JSON.stringify(
+            failing
+              ? { error: { code: 'INTERNAL', message: 'Server error.' }, request_id: 'req-out' }
+              : { data: { logged_out: true }, request_id: 'ok' },
+          ),
+          { status: failing ? 500 : 200, headers: { 'Content-Type': 'application/json' } },
+        );
+      }),
+    );
+    renderAt('/');
+    await userEvent.click(screen.getByRole('button', { name: /account menu for demo user/i }));
+    const menu = await screen.findByRole('menu', { name: 'Account' });
+    await userEvent.click(within(menu).getByRole('menuitem', { name: 'Sign out' }));
+
+    expect(await screen.findByRole('heading', { level: 1, name: 'Sign in' })).toBeInTheDocument();
+    const alert = await screen.findByRole('alert');
+    expect(alert).toHaveTextContent(/could not end your session/i);
+    expect(alert).toHaveTextContent('req-out');
+
+    await userEvent.click(screen.getByRole('button', { name: 'Retry sign-out' }));
+    await waitFor(() => expect(screen.queryByRole('alert')).not.toBeInTheDocument());
+    expect(logoutCalls).toBe(2);
   });
 });
