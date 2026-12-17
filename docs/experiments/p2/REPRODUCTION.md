@@ -45,10 +45,16 @@ splitting and evaluation default to 3103. Generated data stays local. Never publ
 & $py scripts/p2_dataset.py check-folds --dataset kimore --manifest data/splits/kimore_ex1_subject5fold_v2.json
 ```
 
-4. After documented use clearance create a local data/training_permissions.json records array.
-   Each unique permission_id needs dataset (KIMORE or UIPRMD), status GRANTED, evidence
-   pointer, schema_verified true, matching dataset_version and dataset_fingerprint.
-   Never put personal details or credentials in these files. A CLI ID alone cannot grant use.
+4. After documenting the source-level licence/terms and any additional institutional or
+   lecturer clearance that actually applies, create a local data/training_permissions.json
+   records array only after the archive, dataset version, fingerprint and schema have been
+   verified. This is an internal project training-readiness gate, not an extra licence
+   condition imposed by PDDL 1.0. For UI-PRMD, the authors' PDDL 1.0 statement is the
+   source-level basis for reuse of the copyright/database rights it covers; do not describe
+   the local record as a separate author grant. Each unique permission_id needs dataset
+   (KIMORE or UIPRMD), status GRANTED, evidence pointer, schema_verified true, matching
+   dataset_version and dataset_fingerprint. Never put personal details or credentials in
+   these files. A CLI ID alone cannot grant use.
 5. Run both training scripts with the selected task, separate unique run IDs and
    `--permission-id` referencing the reviewed local record. Use one frozen split.
    Resume interrupted CNN folds with `--resume` and the same inputs, source and seed.

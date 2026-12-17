@@ -9,7 +9,8 @@ No acceptance status changes. Reconcile this entry when integrating the logs.
 
 | Requirement | Evidence and decision |
 |---|---|
-| D01, D02 · BLOCKED | [Source checks](DATA_ACCESS_AND_PROVENANCE.md) confirm unresolved KIMORE access and a documented UI-PRMD licence with both segmented downloads inaccessible. |
+| D01 · BLOCKED | KIMORE terms, archive, recording-level cTS linkage and subject grouping remain unverified. See [source checks](DATA_ACCESS_AND_PROVENANCE.md). |
+| D02 · PARTIAL | UI-PRMD PDDL 1.0 is verified from the authors' page; segmented archive acquisition, actual schema, labels and participant grouping remain blocked. |
 | D03 · BLOCKED | [Data sheet](DATA_SHEET.md) separates processed angles. No authorised local recheck. |
 | D04 · IN_PROGRESS | [Aggregate inventory](data_inventory.csv) updated. Version, hash, counts and exclusions unknown. |
 | D05, D06 · existing controls retained | Keep primary pending evidence. No collection, fallback switch or grant. |
@@ -27,7 +28,10 @@ ruff check .
 ruff format --check .
 ```
 
-Ruff passed, 63 files already formatted. OpenAI Codex performed the source and code
-checks, ran tests and drafted the provenance, data sheet, inventory and this entry.
-Lee Mei Shuet is responsible for reviewing the evidence, course policy and disclosure
-before submission. Student verification and any lecturer or author response remain pending.
+Ruff passed, 63 files already formatted. OpenAI Codex performed the initial source and code checks, ran tests and drafted the
+original Phase B provenance, data sheet, inventory and contribution entry. ChatGPT
+reviewed the official UI-PRMD author statement and PDDL 1.0 terms, clarified the distinction
+between source-level reuse rights, the internal training-readiness gate and aggregate-
+publication review, and assisted with these documentation corrections. Lee Mei Shuet
+remains responsible for checking the evidence, course policy and disclosure before
+submission. Student verification and any lecturer or author response remain pending.

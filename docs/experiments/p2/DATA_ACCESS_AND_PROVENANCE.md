@@ -2,7 +2,7 @@
 
 12 December 2026 · Lee Mei Shuet · `feat/p2-v02-research-completion` · [Issue #1](https://github.com/meishuet16/RehaVerse-Fusion/issues/1)
 
-**A5 BLOCKED.** No official files were acquired, no real subjects were counted and no training or publication grant was recorded. This record replaces the previous access notes. See [data inventory](data_inventory.csv) and [data sheet](DATA_SHEET.md).
+**A5 BLOCKED.** No official archives were acquired, no real subjects were counted and no real-data training was run. The local training-readiness record has not been created because archive, version, fingerprint and schema checks remain incomplete. No aggregate results have been approved for publication under the separate project release gate. This record replaces the previous access notes. See [data inventory](data_inventory.csv) and [data sheet](DATA_SHEET.md).
 
 ## Primary · KIMORE_CTS_REGRESSION
 
@@ -28,7 +28,9 @@ Proposal §6.1 reports two processed m07 Vicon arrays of 63 × 229 × 117 finite
 
 Follow [REPRODUCTION.md](REPRODUCTION.md) after access. Record the source, actual download date, version and SHA-256 in the local inventory. Those fields, missing files, exclusions, eligible counts and real split hashes remain unknown. Git ignores both `ml/data/raw/kimore/` and `ml/data/raw/uiprmd/`. Keep identity maps separate and restricted. Never publish individual cTS, identifiers, checkpoints or predictions.
 
-Local training approval requires matching version, fingerprint and verified schema in the private training registry. Separately, [permissions.json](permissions.json) contains no aggregate release grants and [published_runs.json](published_runs.json) lists no runs. A published licence alone does not populate either registry. See [GATES.md](GATES.md) for human data controls.
+**Internal training-readiness gate (separate from the dataset licence).** [REPRODUCTION.md](REPRODUCTION.md) requires a local `ml/data/training_permissions.json` record before a real-data training command can run. That record binds a run to a documented source/use basis and a verified archive, dataset version, fingerprint and schema. It is an internal project control, not an additional licence condition imposed by UI-PRMD's PDDL 1.0. For UI-PRMD, the authors' PDDL statement is the source-level basis for reuse of the rights it covers. The local record remains absent because no archive, version, fingerprint or actual schema has been verified; this is a data-readiness blocker, not evidence that the authors withheld a separate training grant.
+
+Separately, [permissions.json](permissions.json) is the project's aggregate-publication review registry, while [published_runs.json](published_runs.json) is the publication allowlist. Both remain empty. This means no real aggregate benchmark result is approved for publication or serving under the project workflow; it does not negate the source-level PDDL 1.0 dedication. See [GATES.md](GATES.md) for human data controls.
 
 ## Phase B recheck · 17 December 2026 (Malaysia)
 
@@ -40,7 +42,7 @@ The 12 December entries above remain historical.
 |---|---|---|
 | [KIMORE project](https://vrai.dii.univpm.it/node/204704) | HTTP and HTTPS both timed out after 20 seconds without a response. The [alternate university path](https://vrai.dii.univpm.it/content/kimore-dataset) also timed out after 15 seconds. | No distribution terms, skeleton-only link or score package verified. |
 | [University record](https://iris.univpm.it/handle/11566/267561) and [paper](https://doi.org/10.1109/TNSRE.2019.2923060) | University abstract readable via web retrieval. Local GET returned 403 for the record and 202 at IEEE after DOI redirect. | The abstract describes free availability and skeleton capture. It does not establish permission for this release or a recording-level cTS join. |
-| [UI-PRMD authors](https://www.idahofallshighered.org/vakanski/ui-prmd.html) and [PDDL 1.0](https://opendatacommons.org/licenses/pddl/1-0/) | Both returned 200. Authors expressly apply PDDL 1.0 to the dataset. The [paper](https://doi.org/10.3390/data3010002) is a separate source. Local DOI redirect returned 403 at MDPI. | The dataset dedication permits academic reuse. Privacy obligations and project release review still apply. |
+| [UI-PRMD authors](https://www.idahofallshighered.org/vakanski/ui-prmd.html) and [PDDL 1.0](https://opendatacommons.org/licenses/pddl/1-0/) | Both returned 200. Authors expressly apply PDDL 1.0 to the dataset. The [paper](https://doi.org/10.3390/data3010002) is a separate source. Local DOI redirect returned 403 at MDPI. | PDDL 1.0 is a public-domain dedication for the copyright and database rights it covers; it is not limited to academic use. It does not cover unrelated rights such as patents or trademarks, or replace applicable privacy, institutional or course requirements. |
 | [Segmented Movements](https://1drv.ms/u/c/2600ce6ff81ee427/IQC9eKnEtNuXSa7xBkqyQ4F8Af7UWPXERZQuiBzuXYKbkLs?e=5L0syk) · listed 197 MB | Author link redirected with 301 to OneDrive, then 403 Forbidden on both GET attempts. | No archive received. |
 | [Incorrect Segmented Movements](https://1drv.ms/u/c/2600ce6ff81ee427/IQDrDiTy9kFQSpNint0GXr8AAe0ehfx9slOVh4kG6PPuWHE?e=gN0pP4) · listed 203 MB | Same 301 then 403 on both GET attempts. Both links also produced curl exit 56 after the 403 during TLS shutdown. | No archive received. |
 
@@ -66,5 +68,4 @@ On receipt, preserve originals under the ignored local data root, log source, re
 date and SHA-256, compare any publisher checksum and test integrity before extraction.
 Reject absolute paths, traversal, links and conflicting destinations. Extract into an
 isolated directory. Reconcile expected files and keep detailed inventories restricted.
-Verify the schema and permissions before enabling real input. Follow the separate training
-and aggregate publication checks above.
+Verify the archive, schema, source-level terms and any applicable institutional or course requirements before enabling real input. Then complete the internal training-readiness record. Aggregate publication remains a separate project review.
