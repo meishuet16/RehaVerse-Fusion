@@ -62,3 +62,40 @@ The registry blocks unmarked real input pending verification. Synthetic parser s
 cannot clear that gate. The authors' reduced release contains filtered Vicon angles.
 Proposal §6.1 reports two aligned and scaled 63 × 229 × 117 arrays. Their dimensions
 were not independently rechecked. Neither array is eligible for A3 or A5.
+
+## B2 · observed KIMORE layout · 17 December 2026
+
+The [snapshot](DATA_ACCESS_AND_PROVENANCE.md) contains 78 distinct participant folder
+keys, 81 joint CSVs, 81 matching clocks and 78 unique workbook paths. The file is
+the recording candidate. Trial identity and any relationship to repetitions remain
+unconfirmed. Do not interpret filename dates as a score key.
+
+* Joint and timestamp text is headerless and comma separated. After separately counting
+  blank lines, 78 pairs have 100 numeric fields and one time value per row plus a trailing
+  empty field. Those pairs are finite, equal in length, have increasing clocks and no
+  duplicate parsed joint arrays. Three pairs contain concatenated rows with 200 or 300
+  joint values and multiple times. Across all pairs, 77 contain blank lines (8,936 total
+  on the joint side) at matching clock positions. No rows were repaired for training.
+* One source preproc_Ex1 script indexes XYZ at offsets 1, 5, …, 97 (one-based).
+  Order is spine base, spine mid, neck, head, left shoulder/elbow/wrist/hand, right
+  shoulder/elbow/wrist/hand, left hip/knee/ankle/foot, right hip/knee/ankle/foot,
+  spine shoulder, left hand tip/thumb, right hand tip/thumb. Fourth fields take values
+  in {0,1,2}. Confirm tracking-state semantics, valid frames, units, vertical, timestamp
+  ticks and gap policy before conversion. Observed median step near 330,000 raw units
+  alone cannot establish seconds. This is independent of MediaPipe geometry.
+* All 78 XLSX files have one Foglio1 sheet, a header and one subject row, 16 columns.
+  Subject ID precedes clinical TS, PO and CF blocks for exercises 1–5. The direct
+  clinical TS Ex#1 field is numeric in 77 and empty in one. One workbook disagrees
+  with its folder ID and workbook subject keys are not unique. There is no trial key.
+  No PO/CF substitution, computed total, range check or score duplication was used.
+* Screening by first issue leaves six files from three repeated-recording subjects
+  ambiguous, one identity mismatch, one missing score and two further malformed pairs
+  (the third malformed pair already falls under repeats). The remaining 71 are only
+  structural candidates before cross-workbook identity resolution, timing and tracking
+  review. All 81 remain withheld. No validated cohort or training eligibility is claimed.
+
+Ask the authors to confirm the score scale and whether clinical TS Ex#1 describes a
+specific recording or the exercise overall, supply repeat selection or trial keys and
+resolve the identity discrepancy. If only exercise-level scores exist, obtain lecturer
+approval for any revised unit before implementation. Keep ACCESS_PENDING and the
+existing ambiguity rejection. No score rows were assigned to recordings.

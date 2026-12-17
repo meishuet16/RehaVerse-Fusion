@@ -69,3 +69,27 @@ date and SHA-256, compare any publisher checksum and test integrity before extra
 Reject absolute paths, traversal, links and conflicting destinations. Extract into an
 isolated directory. Reconcile expected files and keep detailed inventories restricted.
 Verify the archive, schema, source-level terms and any applicable institutional or course requirements before enabling real input. Then complete the internal training-readiness record. Aggregate publication remains a separate project review.
+
+## B2 · KIMORE snapshot · 17 December 2026
+
+This supersedes the access outcome above. The [IEEE publication](https://ieeexplore.ieee.org/abstract/document/8736767/authors)
+links the [KiMoRe Drive](https://drive.google.com/drive/folders/1b1anGzSytePiCUyoz8AlGMV2G54e_ZeC?usp=share_link)
+for depth and skeletons and describes a freely available movement benchmark.
+This supports the provenance of the research copy. No explicit licence covering clinical
+spreadsheets or derived publication was verified. Confirm the permitted use with the authors
+and lecturer before training. Do not redistribute individual data.
+
+Enumerated CG and GPP across all five group directories. Selected Es1 only, including
+JointPosition and matching TimeStamp CSVs under Raw and ClinicalAssessment XLSX under Label.
+Drive listed 241 downloadable objects. One same-path workbook collision caused an exclusive
+write refusal. Both Drive objects have the same MD5 and size. All 241 metadata entries
+match the 240 preserved local files (46,658,011 bytes). No video or depth files were fetched.
+Two MATLAB source files from one Es1 Script directory were read separately as layout
+documentation only, without execution. No archive or release number was supplied.
+
+Local file SHA-256 values and relative paths remain private. SHA-256 of the UTF-8 JSON
+mapping of POSIX paths relative to raw/kimore to lowercase SHA-256 strings, Python
+json.dumps with sort_keys=True and default separators, excluding the scripts, was
+`10b015ba867b2655c223ada1dbf61ceb920cad951186b88c1572e9c4f047dcf5`.
+This identifies a source snapshot only. No accepted dataset fingerprint or training record.
+See [data sheet](DATA_SHEET.md) for the blocking linkage and timing findings.
