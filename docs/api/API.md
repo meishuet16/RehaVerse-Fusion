@@ -1,4 +1,4 @@
-# API reference (Phase 0)
+# API reference
 
 Base path: `/api/v1`. Interactive docs in development: http://localhost:8000/api/v1/docs
 (disabled when `REHAVERSE_ENVIRONMENT=production`).
@@ -7,28 +7,62 @@ Base path: `/api/v1`. Interactive docs in development: http://localhost:8000/api
 
 - Success: `{"data": <payload>, "request_id": "<id>"}`
 - Error: `{"error": {"code", "message", "details?"}, "request_id": "<id>"}` — no
-  tracebacks, no echoed input values.
+  tracebacks, no echoed input values. Domain rejections put stable codes in
+  `details.reason_codes`.
 - Every response carries `X-Request-ID`. A client may send its own (8–64 chars of
   `[A-Za-z0-9-]`); otherwise the server generates a UUID.
-- Status codes follow the contract §4: 400, 401, 403, 404, 409, 413, 422, 500, 503.
+- Status codes: 400, 401 no identity, 403 role-gated or untrusted origin, 404 missing
+  **or not yours** (decision D-08), 409 revision, state or idempotency conflict,
+  413 body over 2 MiB, 422 invalid data, 500, 503.
+- Authentication is an `HttpOnly` cookie set by `POST /auth/login`. Request bodies never
+  carry an actor ID or role; unknown fields are rejected with 422.
 - Unimplemented business endpoints are **not registered** and return a structured
   `404 NOT_FOUND` — never fake success.
 
 ## Implemented endpoints
 
-| Method | Path | Purpose | Owner |
+Wire models marked *v1* come from `contracts/shared/v1/models.py`.
+
+| Method | Path | Who | Request → `data` |
 |---|---|---|---|
-| GET | `/health` | Process liveness → `{status: "ok", service, version}` | P1 |
-| GET | `/health/ready` | SQLite reachable, foreign keys on, no pending migrations → `{status: "ready", checks}`; otherwise `503 SERVICE_NOT_READY` with `details` | P1 |
-| GET | `/exercises` | The two supported exercise categories `{exercise_id, label, summary}` | P1 |
+| GET | `/health` | anyone | → `{status, service, version}` |
+| GET | `/health/ready` | anyone | → `{status, checks}`, or `503 SERVICE_NOT_READY` |
+| GET | `/exercises` | anyone | → the two supported exercise categories |
+| POST | `/auth/login` | anyone | `{login, password}` → `{pseudonym, role}` + session cookie |
+| POST | `/auth/logout` | anyone | → `{logged_out: true}`, revokes the server-side session |
+| GET | `/auth/me` | signed in | → `{pseudonym, role}` |
+| GET | `/references?exercise_id=` | trainee, supervisor | → latest approved revision summaries (a supervisor also sees their own drafts) |
+| POST | `/references` | supervisor | `{exercise_id, name, provenance, sequence, capture_fps?, up_vector?, reference_id?}` → `201` draft summary |
+| GET | `/references/{id}/revisions/{revision}` | trainee (approved only), supervisor | → *v1* `ReferenceView` |
+| POST | `/references/{id}/revisions/{revision}/approve` | supervisor who created it | → approved summary |
+| POST | `/references/{id}/revisions/{revision}/withdraw` | supervisor who created it | → withdrawn summary |
+| GET | `/sessions` | trainee: own; supervisor: saved sessions of assigned trainees | → *v1* `SessionView[]` (analysed sessions only) |
+| POST | `/sessions` | trainee | *v1* `SessionCreate` → `201` *v1* `SessionCreated` |
+| GET | `/sessions/{id}` | owner, or assigned supervisor once saved | → *v1* `SessionView`; `409` before analysis |
+| POST | `/sessions/{id}/analyse` | owner | *v1* `AnalysisSubmission` → *v1* `SessionView` |
+| GET | `/sessions/{id}/analysis` | owner, or assigned supervisor once saved | → status, reason codes, quality counts, priority, source-labelled statements (no landmarks) |
+| POST | `/sessions/{id}/save` | owner | no body → *v1* `SessionView`; `409` unless the analysis is `ANALYSED` |
+| DELETE | `/sessions/{id}` | owner | → *v1* `DeletionReceipt`, only after the transaction committed |
+| GET | `/sessions/{id}/replay` | owner, or assigned supervisor once saved | → *v1* `AnalysisView`. **Registered only with `REHAVERSE_FEATURE_SAVED_REPLAY=true`** (off until P4 confirms the browser DTO) |
 
-Health endpoints are developer infrastructure; they are never displayed in the UI.
-Optional hardware, model weights, datasets and GPUs are not readiness requirements.
+## Client notes
 
-## Planned endpoints (contract §4 — not implemented)
+- **Flow:** `GET /references` → `POST /sessions` → `POST /sessions/{id}/analyse` →
+  `GET /sessions/{id}/analysis` → `POST /sessions/{id}/save`. A retake is a new session.
+- **Retries:** reuse the same `idempotency_key` with the same body to get the committed
+  result back. The same key with a different body is `409`. `save` needs no key.
+- **Session status:** `ANALYSED` complete and saveable; `UNASSESSABLE` failed the quality
+  gate or input compatibility; `ANALYSIS_INCOMPLETE` passed the gate but a component
+  (pause, alignment, priority) is unavailable. Only `ANALYSED` can become `SAVED`.
+- **Limits:** 2 MiB body, 1,200 frames, 20 s, 33 landmarks per frame. Send only the required
+  landmarks (11, 12, 13, 14, 15, 16, 23, 24): 20 s at 30 fps is about 0.7 MiB with those
+  eight and about 2.7 MiB with all 33, which exceeds the body limit.
+- **Capture profile:** an attempt must carry the same `pipeline_version`,
+  `framing_revision` and `coordinate_version` as its reference. A camera reference needs
+  `capture_fps` (30 under the current quality policy), and priority needs `up_vector`.
 
-`GET /references`, `POST /references`, `POST /references/{id}/approve`,
-`POST /sessions`, `POST /sessions/{id}/capture`, `POST /sessions/{id}/analyse`,
-`POST /sessions/{id}/save`, `GET /sessions`, `GET /sessions/{id}`,
-`GET /sessions/{id}/replay`, `GET|POST /sessions/{id}/reviews`, `DELETE /sessions/{id}`,
-`GET /benchmark/runs[/{id}]`, gated `POST /sessions/{id}/watch-import`.
+## Not implemented
+
+`GET|POST /sessions/{id}/reviews` (P4; P1 supplies `app.sessions.access.review_context`),
+`GET /benchmark/runs[/{id}]` (router exists in P2's module, not registered yet), gated
+`POST /sessions/{id}/watch-import`.

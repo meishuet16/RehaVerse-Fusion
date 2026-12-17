@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import re
+import sqlite3
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
@@ -85,8 +86,18 @@ def apply_pending(db: Database, directory: Path = MIGRATIONS_DIR) -> list[Migrat
 
 
 def _split_statements(sql: str) -> list[str]:
+    """Split a script into statements, keeping ``CREATE TRIGGER ... BEGIN ...; END;`` whole."""
     lines = [line for line in sql.splitlines() if not line.strip().startswith("--")]
-    return [stmt.strip() for stmt in "\n".join(lines).split(";") if stmt.strip()]
+    statements: list[str] = []
+    buffer = ""
+    for line in lines:
+        buffer += line + "\n"
+        if sqlite3.complete_statement(buffer):
+            statements.append(buffer.strip())
+            buffer = ""
+    if buffer.strip():
+        raise ValueError("Migration ends with an incomplete SQL statement")
+    return statements
 
 
 def main() -> None:
