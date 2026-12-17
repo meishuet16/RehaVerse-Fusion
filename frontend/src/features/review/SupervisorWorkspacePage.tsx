@@ -1,5 +1,5 @@
 import { ClipboardCheck, MessageSquareText } from 'lucide-react';
-import { useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { WorkspaceGate } from '../../app/routes/WorkspaceGate';
 import { Card, PageHeader, StatusLabel, Tabs } from '../../shared/components';
 import { ReferenceApprovalPanel } from '../capture';
@@ -7,7 +7,10 @@ import { ReviewQueuePanel } from './ReviewQueuePanel';
 import type { ReviewQueuePanelProps } from './ReviewQueuePanel';
 
 export function SupervisorWorkspace({ review }: { review?: ReviewQueuePanelProps }) {
-  const [tab, setTab] = useState('references');
+  // The sidebar links to ?tab=reviews and ?tab=references, so the tab lives in the URL.
+  const [params, setParams] = useSearchParams();
+  const tab = params.get('tab') === 'reviews' ? 'reviews' : 'references';
+  const setTab = (id: string) => setParams({ tab: id }, { replace: true });
   return (
     <Card>
       <Tabs

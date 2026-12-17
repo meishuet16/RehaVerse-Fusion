@@ -17,7 +17,9 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
-  background: var(--color-bg);
+  background:
+    radial-gradient(circle at 12% 10%, rgb(227 148 57 / 0.14), transparent 26%),
+    linear-gradient(135deg, #f8f8f5 0%, #f1f3f1 52%, #eef1f2 100%) fixed;
   color: var(--color-text);
   font-family: var(--font-sans);
   font-size: var(--text-base);

@@ -2,7 +2,9 @@ import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { MemoryRouter } from 'react-router-dom';
+import { AuthProvider } from '../src/features/auth';
 import SupervisorWorkspacePage from '../src/features/review';
+import { SupervisorWorkspace } from '../src/features/review/SupervisorWorkspacePage';
 import { ReviewPanel } from '../src/features/review/ReviewPanel';
 import type { ReviewDraft, ReviewOutcome, ReviewView } from '../src/features/review/ReviewPanel';
 import { ReviewQueuePanel } from '../src/features/review/ReviewQueuePanel';
@@ -250,11 +252,26 @@ describe('Phase 10 receipt, retry and access lifecycle (test-only identities)', 
 });
 
 describe('Phase 10 controlled queue and public MotionMirror reuse', () => {
+  it('keeps URL-selected review tabs and injected P4 queue data after integrating main', async () => {
+    render(
+      <MemoryRouter initialEntries={['/supervisor?tab=reviews']}>
+        <SupervisorWorkspace review={{ queue }} />
+      </MemoryRouter>,
+    );
+    expect(screen.getByRole('tab', { name: 'Session review' })).toHaveAttribute('aria-selected', 'true');
+    expect(screen.getByText('Synthetic saved attempt')).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('tab', { name: 'Reference approval' }));
+    expect(screen.getByRole('tab', { name: 'Reference approval' })).toHaveAttribute('aria-selected', 'true');
+    await userEvent.click(screen.getByRole('tab', { name: 'Session review' }));
+    expect(screen.getByText('Synthetic saved attempt')).toBeInTheDocument();
+  });
   it('keeps actual supervisor gate unavailable and does not put drafts in browser storage', () => {
     const writes = vi.spyOn(Storage.prototype, 'setItem');
     const display = render(
       <MemoryRouter>
-        <SupervisorWorkspacePage />
+        <AuthProvider initialUser={null}>
+          <SupervisorWorkspacePage />
+        </AuthProvider>
       </MemoryRouter>,
     );
     expect(screen.getByText('Supervisor sign-in required')).toBeInTheDocument();

@@ -444,3 +444,13 @@ mandatory before main merge. No new test-suite pass claimed: documentation links
 owner scope and preservation checks only. No further independent coding unless a
 significant verified defect is discovered. AI-assisted documentation must be personally
 verified/explained by Loh Su Ting under the lecturer's permitted-use policy.
+
+
+## Main conflict resolution — 17 December 2026
+
+Merged incoming main 5acc22c into the P4 branch for review; retained URL tabs and
+P4 review injection, adapting regressions to P1's AuthProvider. Verification and
+remaining formatting/review blockers: [P4_MAIN_CONFLICT_RESOLUTION.md](P4_MAIN_CONFLICT_RESOLUTION.md).
+P4 remains INTEGRATION_PENDING; no new phase, algorithm or production service.
+Codex assisted resolution/tests/docs; responsible member Loh Su Ting must verify
+and explain this contribution. No teammate approval or main merge claimed.

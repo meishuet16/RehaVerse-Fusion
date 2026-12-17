@@ -271,3 +271,14 @@ mandatory before main merge. No new test-suite pass claimed: documentation links
 owner scope and preservation checks only. No further independent coding unless a
 significant verified defect is discovered. AI-assisted documentation must be personally
 verified/explained by Loh Su Ting under the lecturer's permitted-use policy.
+
+## Main conflict resolution — 17 December 2026
+
+Codex assisted merging main 5acc22c into the P4 review branch, preserving URL tabs
+and review injection, adapting P4 tests to P1 AuthProvider and documenting actual
+verification. Frontend 198, backend 352, cross-module 9 and ML 140 passed; three
+conditional skips. Full frontend formatting fails on 59 other-owner files.
+See docs/replay/P4_MAIN_CONFLICT_RESOLUTION.md for commands, the corrected initial
+ML collection invocation and review blockers. Loh Su Ting must personally verify
+and explain the material under the lecturer's AI-use policy. No new phase or
+production readiness, teammate approval or main merge is claimed.

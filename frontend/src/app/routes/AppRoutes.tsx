@@ -1,8 +1,9 @@
 import { lazy, Suspense } from 'react';
-import { Outlet, Route, Routes } from 'react-router-dom';
+import { Navigate, Outlet, Route, Routes } from 'react-router-dom';
+import { LoginPage, RequireAuth, useAuth } from '../../features/auth';
 import { LoadingState } from '../../shared/components';
 import { AppShell } from '../layouts/AppShell';
-import { paths } from './navigation';
+import { homePathFor, paths } from './navigation';
 import { NotFoundPage } from './NotFoundPage';
 
 /*
@@ -20,25 +21,35 @@ const SettingsPage = lazy(() => import('../../features/settings'));
 
 const pageFallback = <LoadingState label="Loading page…" />;
 
+/** Trainees land on the welcome page; reviewers and evaluators go straight to their own workspace. */
+function HomeRoute() {
+  const { user } = useAuth();
+  if (user && user.role !== 'Trainee') return <Navigate to={homePathFor(user.role)} replace />;
+  return <OverviewPage />;
+}
+
 export function AppRoutes() {
   return (
     <Routes>
-      <Route element={<AppShell />}>
-        <Route
-          element={
-            <Suspense fallback={pageFallback}>
-              <Outlet />
-            </Suspense>
-          }
-        >
-          <Route index element={<OverviewPage />} />
-          <Route path={paths.exercises} element={<ExercisesPage />} />
-          <Route path={paths.motionMirror} element={<MotionMirrorPage />} />
-          <Route path={paths.sessions} element={<SessionsPage />} />
-          <Route path={paths.supervisor} element={<SupervisorWorkspacePage />} />
-          <Route path={paths.research} element={<ResearchLabPage />} />
-          <Route path={paths.settings} element={<SettingsPage />} />
-          <Route path="*" element={<NotFoundPage />} />
+      <Route path={paths.login} element={<LoginPage />} />
+      <Route element={<RequireAuth loginPath={paths.login} />}>
+        <Route element={<AppShell />}>
+          <Route
+            element={
+              <Suspense fallback={pageFallback}>
+                <Outlet />
+              </Suspense>
+            }
+          >
+            <Route index element={<HomeRoute />} />
+            <Route path={paths.exercises} element={<ExercisesPage />} />
+            <Route path={paths.motionMirror} element={<MotionMirrorPage />} />
+            <Route path={paths.sessions} element={<SessionsPage />} />
+            <Route path={paths.supervisor} element={<SupervisorWorkspacePage />} />
+            <Route path={paths.research} element={<ResearchLabPage />} />
+            <Route path={paths.settings} element={<SettingsPage />} />
+            <Route path="*" element={<NotFoundPage />} />
+          </Route>
         </Route>
       </Route>
     </Routes>
