@@ -7,10 +7,21 @@
  */
 export type Role = 'Trainee' | 'Supervisor' | 'Evaluator';
 
+/** A supervisor-approved reference movement (demo data until the reference API exists). */
+export interface ApprovedReference {
+  id: string;
+  exerciseId: 'FORWARD_ARM_RAISE' | 'SHOULDER_ABDUCTION';
+  name: string;
+  version: string;
+  source: string;
+}
+
 export interface AuthUser {
   email: string;
   displayName: string;
   role: Role;
+  /** Demo only: references already approved for this trainee. */
+  approvedReferences?: readonly ApprovedReference[];
 }
 
 export const DEMO_PASSWORD = 'demo1234';
@@ -19,6 +30,29 @@ export const demoUser: AuthUser = {
   email: 'demo@rehaverse.local',
   displayName: 'Demo User',
   role: 'Trainee',
+  approvedReferences: [
+    {
+      id: 'ref-far-v3',
+      exerciseId: 'FORWARD_ARM_RAISE',
+      name: 'Forward raise, slow',
+      version: 'v3',
+      source: 'Recorded by supervisor',
+    },
+    {
+      id: 'ref-far-v1',
+      exerciseId: 'FORWARD_ARM_RAISE',
+      name: 'Forward raise, standard',
+      version: 'v1',
+      source: 'Synthetic sample',
+    },
+    {
+      id: 'ref-sab-v2',
+      exerciseId: 'SHOULDER_ABDUCTION',
+      name: 'Side raise, standard',
+      version: 'v2',
+      source: 'Recorded by supervisor',
+    },
+  ],
 };
 export const supervisorUser: AuthUser = {
   email: 'supervisor@rehaverse.local',

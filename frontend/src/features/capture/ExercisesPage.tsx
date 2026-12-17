@@ -1,111 +1,147 @@
-import { Check, ClipboardCheck, Video } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ClipboardCheck } from 'lucide-react';
 import { useState } from 'react';
-import {
-  Button,
-  Card,
-  CardHeader,
-  EmptyState,
-  ExerciseCatalog,
-  Field,
-  PageHeader,
-  Select,
-} from '../../shared/components';
+import { Button, Card, EmptyState, PageHeader } from '../../shared/components';
+import { useAuth } from '../auth';
 import { CameraStage } from '../perception';
-import { SessionStepper, type StepState } from './components/SessionStepper';
 import { CompletedAnalysisReplayAction } from './components/CompletedAnalysisReplayAction';
+import { ExerciseOptions } from './components/ExerciseOptions';
+import { InfoTip } from './components/InfoTip';
+import { RecordControl } from './components/RecordControl';
+import { ReferenceOptions } from './components/ReferenceOptions';
+import { StepRail, type RailStep } from './components/StepRail';
 import './ExercisesPage.css';
 
-export default function ExercisesPage() {
-  const [exerciseId, setExerciseId] = useState<string | null>(null);
+const LAST_STEP = 3;
 
-  const steps: { label: string; state: StepState }[] = [
-    { label: 'Exercise', state: exerciseId ? 'complete' : 'current' },
-    { label: 'Approved reference', state: exerciseId ? 'current' : 'upcoming' },
-    { label: 'Camera setup', state: 'upcoming' },
-    { label: 'Record', state: 'upcoming' },
+export default function ExercisesPage() {
+  const [step, setStep] = useState(0);
+  const [exerciseId, setExerciseId] = useState<string | null>(null);
+  const [referenceId, setReferenceId] = useState<string | null>(null);
+  const { user } = useAuth();
+  const references = (user?.approvedReferences ?? []).filter((ref) => ref.exerciseId === exerciseId);
+  const [privacyAck, setPrivacyAck] = useState(false);
+
+  const hasReference = referenceId !== null;
+  const canRecord = exerciseId !== null && hasReference && privacyAck;
+
+  const steps: RailStep[] = [
+    { label: 'Exercise', done: exerciseId !== null },
+    { label: 'Reference', done: hasReference },
+    { label: 'Camera', done: privacyAck },
+    { label: 'Record', done: false },
   ];
+  const canContinue = [exerciseId !== null, hasReference, privacyAck][step] ?? false;
+
+  const missing = [
+    exerciseId === null && 'an exercise',
+    !hasReference && 'an approved reference',
+    !privacyAck && 'the privacy notice',
+  ].filter(Boolean);
 
   return (
     <>
-      <PageHeader
-        eyebrow="New session"
-        title="Exercises"
-        description="Choose an exercise and an approved reference movement, then set up your camera to record."
-      />
-
-      <SessionStepper steps={steps} />
+      <PageHeader title="Capture" />
 
       <div className="rv-capture">
-        <div className="rv-capture__column">
-          <Card aria-labelledby="capture-exercise">
-            <CardHeader
-              titleId="capture-exercise"
-              title="1. Choose an exercise"
-              description="Only these two exercises are supported."
-            />
-            <ExerciseCatalog
-              selectedId={exerciseId}
-              renderAction={(exercise) => {
-                const selected = exercise.exercise_id === exerciseId;
-                return (
-                  <Button
-                    size="sm"
-                    variant={selected ? 'subtle' : 'secondary'}
-                    aria-pressed={selected}
-                    leadingIcon={selected ? <Check /> : undefined}
-                    onClick={() => setExerciseId(selected ? null : exercise.exercise_id)}
-                  >
-                    {selected ? 'Selected' : 'Select'}
-                  </Button>
-                );
-              }}
-            />
-          </Card>
+        <StepRail steps={steps} current={step} onSelect={setStep} />
 
-          <Card aria-labelledby="capture-reference">
-            <CardHeader
-              titleId="capture-reference"
-              title="2. Choose an approved reference"
-              description="Your movement is compared with a reference approved by your supervisor."
-            />
-            <Field
-              label="Reference movement"
-              hint={
-                exerciseId
-                  ? 'No references have been approved for this exercise yet.'
-                  : 'Choose an exercise first.'
-              }
-            >
-              <Select options={[]} placeholder="No approved references available" defaultValue="" disabled />
-            </Field>
-            <div className="rv-capture__reference-empty">
-              <EmptyState
-                compact
-                icon={<ClipboardCheck />}
-                title="No approved reference yet"
-                description="A supervisor needs to record and approve a reference movement before you can start a session."
+        <Card className="rv-capture__pane">
+          {step === 0 && (
+            <section aria-labelledby="capture-title">
+              <h2 id="capture-title" className="rv-capture__title">
+                Choose an exercise
+                <InfoTip label="exercises">Only these two exercises are supported.</InfoTip>
+              </h2>
+              <ExerciseOptions
+                selectedId={exerciseId}
+                onSelect={(id) => {
+                  setExerciseId(id);
+                  setReferenceId(null);
+                }}
               />
-            </div>
-          </Card>
-        </div>
+            </section>
+          )}
 
-        <Card className="rv-capture__camera" aria-labelledby="capture-camera">
-          <CardHeader
-            titleId="capture-camera"
-            title="3. Camera setup and recording"
-            description="Stand so your whole upper body is visible, as shown by the guide."
-          />
-          <CameraStage />
-          <div className="rv-capture__record">
-            <Button variant="primary" leadingIcon={<Video />} disabled aria-describedby="record-hint">
-              Start recording
-            </Button>
-            <p id="record-hint" className="rv-capture__hint">
-              Recording becomes available after you select an approved reference.
-            </p>
-            <CompletedAnalysisReplayAction />
-            <p className="rv-capture__hint">MotionMirror becomes available after an analysis is saved.</p>
-          </div>
+          {step === 1 && (
+            <section aria-labelledby="capture-title">
+              <h2 id="capture-title" className="rv-capture__title">
+                Choose a reference
+                <InfoTip label="references">
+                  Your movement is compared with a reference approved by your supervisor.
+                </InfoTip>
+              </h2>
+              {exerciseId === null ? (
+                <EmptyState compact icon={<ClipboardCheck />} title="Choose an exercise first" />
+              ) : references.length === 0 ? (
+                <EmptyState
+                  compact
+                  icon={<ClipboardCheck />}
+                  title="No approved reference yet"
+                  description="Ask a supervisor to approve one."
+                />
+              ) : (
+                <ReferenceOptions
+                  references={references}
+                  selectedId={referenceId}
+                  onSelect={setReferenceId}
+                />
+              )}
+            </section>
+          )}
+
+          {step >= 2 && (
+            // One section for both steps so CameraStage stays mounted from the camera step through
+            // the record step. Leaving it would stop the stream and lose the camera lifecycle.
+            <section aria-labelledby="capture-title">
+              <h2 id="capture-title" className="rv-capture__title">
+                {step === 2 ? 'Set up your camera' : 'Record'}
+                <InfoTip label={step === 2 ? 'camera setup' : 'recording'}>
+                  {step === 2
+                    ? 'Stand so your upper body is visible. The camera view is temporary and no video is saved.'
+                    : 'Do the movement slowly, then press stop.'}
+                </InfoTip>
+              </h2>
+              <CameraStage idleTitle="Camera is off" idleDescription="Turn it on to check your position." />
+              {step === 2 ? (
+                <label className="rv-capture__consent">
+                  <input
+                    type="checkbox"
+                    checked={privacyAck}
+                    onChange={(event) => setPrivacyAck(event.target.checked)}
+                  />
+                  <span>I understand no video is saved.</span>
+                </label>
+              ) : (
+                <>
+                  <RecordControl ready={canRecord} missing={missing as string[]} />
+                  <CompletedAnalysisReplayAction />
+                  <p className="rv-capture__hint">
+                    MotionMirror becomes available after an analysis is saved.
+                  </p>
+                </>
+              )}
+            </section>
+          )}
+
+          <footer className="rv-capture__footer">
+            {step > 0 ? (
+              <Button variant="secondary" leadingIcon={<ArrowLeft />} onClick={() => setStep(step - 1)}>
+                Back
+              </Button>
+            ) : (
+              <span />
+            )}
+            {step < LAST_STEP && (
+              <Button
+                variant="primary"
+                trailingIcon={<ArrowRight />}
+                disabled={!canContinue}
+                onClick={() => setStep(step + 1)}
+              >
+                Continue
+              </Button>
+            )}
+          </footer>
         </Card>
       </div>
     </>
