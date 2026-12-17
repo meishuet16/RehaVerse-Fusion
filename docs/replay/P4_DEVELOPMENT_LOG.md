@@ -549,3 +549,15 @@ contract checks passed 20. Ruff and shared export checks passed.
 P4 remains INTEGRATION_PENDING. P1 must provide the real authorized transaction,
 storage and linked deletion, and register the routes. The concurrency and
 rollback checks use isolated doubles. See [verification](P4_PHASE10_12B_VERIFICATION.md).
+
+## Phase 10.12C — supervisor review frontend
+
+`bd2990b` added shared review validation and submission lifecycle handling.
+`16f7921` connected the session workspace and added isolated workflow and
+browser checks. Frontend 254 tests and backend review 82 tests passed.
+Typecheck, lint, build, validator freshness and synthetic browser checks passed.
+The browser check exposed and verified a fix for generated validator interop.
+
+P1 authorized session and review routes, supervisor assignment and atomic
+persistence, plus the P1/P3 display projection, remain pending. No live
+persistence acceptance is claimed. See [verification](P4_PHASE10_12C_VERIFICATION.md).

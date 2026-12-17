@@ -100,3 +100,12 @@ See [Phase 10.12A verification](P4_PHASE10_12A_VERIFICATION.md).
 The P4 service and typed router factory are ready for P1 integration. Production
 authorization, persistence, linked deletion and route registration remain
 **INTEGRATION_PENDING**. See [verification](P4_PHASE10_12B_VERIFICATION.md).
+
+## Phase 10.12C supervisor frontend
+
+The shared-v1 review consumer, selected-session workspace, review actions and
+safe conflict handling are implemented in `bd2990b` and `16f7921`.
+P4 remains **INTEGRATION_PENDING**. P1 must register authorized session and
+review services with real identity, assignment checks and atomic persistence.
+P1/P3 projection delivery and live acceptance remain outstanding.
+See [verification](P4_PHASE10_12C_VERIFICATION.md).

@@ -354,3 +354,11 @@ The backend suite passed 386 tests and shared contract checks passed 20.
 Real P1 authorization, storage and deletion acceptance remain pending.
 See [verification](../replay/P4_PHASE10_12B_VERIFICATION.md). Loh Su Ting must
 verify and explain the AI-assisted contribution before submission.
+
+## Phase 10.12C — supervisor review frontend
+
+Added the shared-v1 review consumer and connected the supervisor session
+workspace in `bd2990b` and `16f7921`. Frontend 254 tests and backend review
+82 tests passed. The browser checks used isolated synthetic responses.
+P1 authorization and persistence and P1/P3 display projection remain pending.
+See [verification](../replay/P4_PHASE10_12C_VERIFICATION.md).
