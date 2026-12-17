@@ -63,3 +63,19 @@ gates remain owner responsibilities. Individual requirements/tests:
 
 This status update changes documentation only. It adds no experimental evidence,
 test result, owner approval or completed acceptance run.
+
+## Shared v1 integration gates
+
+The requester confirmed [shared v1](../contracts/SHARED_INTERFACE_CONTRACT_V1.md)
+as the integration baseline. See [decisions](../decisions/OPEN_INTERFACE_DECISIONS.md)
+and the [technical boundaries](P4_P1_P3_INTEGRATION_HANDOFF.md). Runtime services
+and migrations remain unimplemented. P4 stays INTEGRATION_PENDING.
+
+10.11 connects the versioned projection and existing player when P1 navigation
+and P3 profiles are available. 10.12A connects authorized saved retrieval and
+checks identity, cancellation and refresh. 10.12B connects review planning to
+P1's atomic transaction and tests retries, conflicts, rollback and deletion.
+10.12C connects the queue, submission and refresh with real authorized services.
+Phase 11 records integrated access, replay, privacy and acceptance evidence.
+Commit each P4 step after focused tests. Preserve the default pause and the
+experimental algorithm. Optional 3D remains P1's responsibility.

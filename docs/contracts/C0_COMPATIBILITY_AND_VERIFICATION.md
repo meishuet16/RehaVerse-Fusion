@@ -51,8 +51,8 @@ No full application suite was rerun for this isolated contract update.
 
 The requester confirmed the shared contract as the team baseline. Individual
 owner signatures were not supplied. P1 coordinates implementation and records
-any change requests. See the [checklist](../replay/P4_SHARED_INTERFACE_APPROVAL_CHECKLIST.md)
-and [roadmap](../replay/P4_C0_INTERFACE_FIRST_ROADMAP.md). No production
+any change requests. See the [decision record](../decisions/OPEN_INTERFACE_DECISIONS.md)
+and [P4 status](../replay/P4_STATUS.md). No production
 routes, shared active models, algorithms or 3D implementation changed.
 Loh Su Ting must personally verify and explain the material under the course
 AI-use policy.

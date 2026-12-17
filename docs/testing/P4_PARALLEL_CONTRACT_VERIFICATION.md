@@ -1,4 +1,4 @@
-# Parallel integration handoff verification
+# P4 parallel integration verification
 
 Source baseline `4fd6c55` on main. P4 remains INTEGRATION_PENDING.
 The guides describe existing code and proposals for future integration.

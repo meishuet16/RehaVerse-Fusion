@@ -1,3 +1,5 @@
+> Current shared baseline: [shared contract v1](../contracts/SHARED_INTERFACE_CONTRACT_V1.md) and [decision record](../decisions/OPEN_INTERFACE_DECISIONS.md). Production services remain pending. Earlier notes below are historical.
+
 > **P4 status: INTEGRATION_PENDING — 13 December 2026.** Independent development through Phase 10.10 is complete. See [current status and resume gates](P4_STATUS.md) and [teammate review packet](P4_TEAMMATE_REVIEW.md). Preserve the default pause algorithm and all existing evidence. No further independent development is scheduled. Earlier sections below are historical; P3 implementations now exist, while production services and shared approvals remain pending.
 
 # P4 integration handoff for P1/P3
@@ -90,3 +92,39 @@ and percentile81/74.25/6.75 results are actual, not clinical. Noise misses and s
 motion false pauses retained. Projection/C0/P1auth/domain transactions still blocked.
 Actual evidence adapter69b311f, renderer handoff and31 BLOCKED acceptance records
 prepared. P1 optional3D ownership subject to team confirmation; P4 adds no3D code.
+
+## Shared v1 integration boundaries
+
+P1 owns session orchestration, server identity, assignment, storage, migrations
+and route registration. P3 owns quality, geometry, calibration and fuzzy
+reasoning. P4 owns DTW, original-time pause, replay and review.
+
+P1 calls `app.replay.perception_adapter.analyse_perception_pair(reference,
+attempt, exercise, config, binding) -> IntegratedReplay` after resolving the
+approved reference revision. For prepared results use `prepare_bound_pair` and
+`adapt_prepared` with the same inputs. Binding digests detect changes and do not
+authorize access. Persist immutable analysis, original IDs and times, masks,
+versions and full pause intervals. Save only complete assessable analyses.
+Map the shared response to the private `SavedReplayConsumer` provider and
+`ReplayWorkspace` view. The contract defines the session and review URLs.
+Clear stale content on access loss.
+
+P3's `app.perception.prepare_pair` returns quality, bilateral angle rows and
+features. `PreparedPair.priorities(pause)` consumes the actual P4 scalar
+PauseResult. Preserve unavailable values and reason codes. Use the bound adapter
+for original ID and mask association. Shoulder/elbow/hip IDs are 11/13/23 on the
+left and 12/14/24 on the right. P1/P3 supply calibrated vertical and versioned
+display projection. The default vertical is null.
+
+The review domain in `app.review.domain` provides `parse_review_command`,
+`create_review_plan` and `read_review_audit`. Recheck server-derived actor,
+assignment, resource binding and revision inside the P1 transaction. Append the
+event and idempotency receipt atomically. Return success only after commit.
+Preserve originals and remove linked attempt and review records on authorized
+deletion while retaining shared references. The planner does not persist.
+
+Run `python -m pytest tests/contracts/test_shared_contract_v1.py -q` from the
+root and `python -m pytest tests/replay/test_perception_integration.py
+ tests/replay/test_phase10_10_binding.py -q` from backend. Frontend saved replay
+and review tests are `p4-saved-phase08.test.tsx` and `p4-review-phase10.test.tsx`.
+These checks use synthetic inputs.

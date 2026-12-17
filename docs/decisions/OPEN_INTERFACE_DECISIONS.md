@@ -17,9 +17,25 @@ Confirmation does not imply that production endpoints or migrations exist.
 | D-07 | Pydantic source with generated JSON Schema and TypeScript. | All | CONFIRMED |
 | D-08 | Server actor and resource authorization, 401 without identity and 404 for concealed resources. | P1, P4 | CONFIRMED |
 
-The [integration checklist](../replay/P4_SHARED_INTERFACE_APPROVAL_CHECKLIST.md)
-records implementation checks and ownership. Changes to the shared contract
-require coordination with affected owners.
+The shared contract defines the fields and API behaviour. P1 coordinates
+implementation checks with the owners listed above. Changes to the shared
+contract require coordination with affected owners.
+
+## Verification by decision
+
+| ID | Checks |
+|---|---|
+| D-01 | `backend/tests/replay/test_perception_integration.py`, `test_phase03_pause.py` |
+| D-02 | `backend/tests/replay/test_phase10_10_binding.py`, `frontend/tests/p4-original-phase06.test.tsx` |
+| D-03 | `backend/tests/replay/test_phase10_1_hardening.py`, `frontend/tests/p4-hardening-phase10-1.test.tsx` |
+| D-04 | `backend/tests/test_perception.py` and calibration rejection tests |
+| D-05 | `fixtures/README.md` and shared producer-consumer tests |
+| D-06 | `frontend/tests/p4-saved-phase08.test.tsx`, `p4-request.test.ts` |
+| D-07 | `scripts/export_shared_contract.py --check` and `tests/contracts/test_shared_contract_v1.py` |
+| D-08 | `backend/tests/test_review_domain.py` and `backend/tests/replay/test_phase08_saved_policy.py` |
+
+Production access, projection, persistence and navigation still require
+integrated tests. The listed synthetic checks do not establish those services.
 
 ## Other technical defaults awaiting review introduced in Phase 0
 

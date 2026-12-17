@@ -461,7 +461,7 @@ Prepared P1/P3 guides, agent prompts, C0 approval checklist and source inventory
 in `8d5d456`. P4 remains INTEGRATION_PENDING. P1 and P3 can reuse the existing
 bound adapter within their own modules after the relevant decisions are agreed.
 No shared decision was marked approved. No production service or algorithm was
-changed. See [verification](P4_PARALLEL_HANDOFF_VERIFICATION.md) for the 141
+changed. See [verification](../testing/P4_PARALLEL_CONTRACT_VERIFICATION.md) for the 141
 backend and 51 frontend targeted passes and synthetic example checks. Full suite
 was not rerun. Remaining P4 work is listed in the verification record.
 
@@ -472,7 +472,7 @@ parallel handoff commits preserved. The only existing issue found was P2's
 #1, so the suggested P4 branch name was used. Candidate schemas, examples and
 contract tests are isolated from active production contracts. See
 [verification](../contracts/C0_COMPATIBILITY_AND_VERIFICATION.md) for results
-and [roadmap](P4_C0_INTERFACE_FIRST_ROADMAP.md) for remaining dependencies.
+and [status](P4_STATUS.md) for remaining dependencies.
 P4 remains INTEGRATION_PENDING. No owner approval, production integration,
 merge or push is claimed.
 
@@ -487,3 +487,13 @@ for role-gated actions without resource disclosure.
 
 Export freshness, Ruff and 29 contract tests passed. Shared TypeScript compiled.
 The handoff ZIP contains the two guides and their supporting contract materials.
+
+## Temporary handoff cleanup
+
+Archived the seven temporary guides, prompts, checklist, README and phase plan
+locally before removing them from tracking. Preserved the verification record in
+`docs/testing/P4_PARALLEL_CONTRACT_VERIFICATION.md`. The shared contract,
+executable schemas, tests, decision record and technical boundaries remain.
+Frontend build passed, backend 352 passed, cross-module/contract 29 passed
+and 2 conditional live tests skipped. Both schema exports and synthetic fixture
+freshness checks passed. No application code changed.

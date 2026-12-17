@@ -157,8 +157,8 @@ existing stored indices or overwrite original feedback. Migrations require
 P1 review and new numbered files. Existing persisted data, if any, needs an
 explicit versioned migration or an unavailable result. JSON Schema cannot
 enforce all relationships, and the shared TypeScript is a compile-time view.
-See [the decision checklist](../replay/P4_SHARED_INTERFACE_APPROVAL_CHECKLIST.md)
-and [the phase plan](../replay/P4_C0_INTERFACE_FIRST_ROADMAP.md).
+See [the decision record](../decisions/OPEN_INTERFACE_DECISIONS.md)
+and [P4 status](../replay/P4_STATUS.md).
 
 ## Verification
 

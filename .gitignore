@@ -84,3 +84,9 @@ Thumbs.db
 
 # Local agent/editor settings
 .claude/
+
+# Local integration discussions and exported handoffs
+/_requirements/integration_handoff/
+/local_integration_handoff/
+/integration_handoff_archives/
+/RehaVerse_P4_Integration_Handoff*.zip

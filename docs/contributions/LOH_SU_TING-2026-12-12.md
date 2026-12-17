@@ -318,3 +318,13 @@ for role-gated actions without resource disclosure.
 
 Export freshness, Ruff and 29 contract tests passed. Shared TypeScript compiled.
 The handoff ZIP contains the two guides and their supporting contract materials.
+
+## Temporary handoff cleanup
+
+Archived the seven temporary guides, prompts, checklist, README and phase plan
+locally before removing them from tracking. Preserved the verification record in
+`docs/testing/P4_PARALLEL_CONTRACT_VERIFICATION.md`. The shared contract,
+executable schemas, tests, decision record and technical boundaries remain.
+Frontend build passed, backend 352 passed, cross-module/contract 29 passed
+and 2 conditional live tests skipped. Both schema exports and synthetic fixture
+freshness checks passed. No application code changed.
