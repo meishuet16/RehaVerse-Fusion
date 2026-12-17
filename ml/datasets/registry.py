@@ -85,10 +85,15 @@ def load_and_validate(task: DatasetTask, root: Path) -> ValidationResult:
     if (
         task.name == "uiprmd"
         and task.adapter.access_status(root) == AccessStatus.AVAILABLE
-        and not (task.adapter.raw_root(root) / "SYNTHETIC").is_file()
+        and (
+            not (task.adapter.raw_root(root) / "SYNTHETIC").is_file()
+            or (task.adapter.raw_root(root) / uiprmd.AUDIT_VERSION).exists()
+        )
     ):
         raise DatasetUnavailableError(
-            task.spec.dataset, AccessStatus.ACCESS_PENDING, "official schema unverified"
+            task.spec.dataset,
+            AccessStatus.ACCESS_PENDING,
+            "raw positions require verified geometry before modelling",
         )
     loaded = task.adapter.load(root)
     return validate_dataset(loaded.recordings, task.spec, loaded.failures, ignored_files=loaded.ignored_files)
