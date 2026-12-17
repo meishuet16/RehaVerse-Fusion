@@ -44,6 +44,8 @@ class Settings(BaseSettings):
     raw_video_storage_enabled: Literal[False] = False
     retention_days: int = Field(default=30, ge=1, le=30)
 
+    max_body_bytes: int = Field(default=2 * 1024 * 1024, ge=1024, le=16 * 1024 * 1024)
+
     auth_session_minutes: int = Field(default=120, ge=5, le=720)
 
     # Gated extensions stay off until their go/no-go decision (21 Dec 2026).
