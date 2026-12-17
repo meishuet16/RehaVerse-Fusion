@@ -22,6 +22,8 @@ from app.core.logging import configure_logging
 from app.core.middleware import BodyLimitMiddleware, RequestContextMiddleware
 from app.db import migrate
 from app.db.connection import Database
+from app.review.router import create_review_router
+from app.review.sqlite_backend import get_review_backend
 from app.sessions.router import replay_router
 
 logger = logging.getLogger("rehaverse")
@@ -70,6 +72,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(api_router)
     if settings.feature_saved_replay:
         app.include_router(replay_router, prefix=API_PREFIX)
+        app.include_router(create_review_router(get_review_backend), prefix=API_PREFIX)
     return app
 
 

@@ -23,13 +23,13 @@ def create_review_router(
     backend_dependency: Callable[..., ReviewBackend] = unavailable_review_backend,
 ) -> APIRouter:
     # Import at composition time. A missing canonical package prevents registration.
-    from contracts.shared.v1.models import (
-        HistoryResponse,
-        ReviewHistory,
-        ReviewReceipt,
-        ReviewRequest,
-        ReviewResponse,
-    )
+    from app.core.shared_contract import shared
+
+    HistoryResponse = shared.HistoryResponse
+    ReviewHistory = shared.ReviewHistory
+    ReviewReceipt = shared.ReviewReceipt
+    ReviewRequest = shared.ReviewRequest
+    ReviewResponse = shared.ReviewResponse
 
     router = APIRouter(tags=["reviews"])
 
@@ -38,7 +38,7 @@ def create_review_router(
         command = plan.command
         return ReviewReceipt(
             event_id=plan.event_id,
-            binding=binding,
+            binding=binding.model_dump(),
             revision=plan.sequence,
             created_at=plan.created_at,
             action=command.action,
@@ -52,7 +52,7 @@ def create_review_router(
     def audit_receipt(binding, entry: ReviewAuditEntry):
         return ReviewReceipt(
             event_id=entry.event_id,
-            binding=binding,
+            binding=binding.model_dump(),
             revision=entry.sequence,
             created_at=entry.created_at,
             action=entry.action,
@@ -69,9 +69,9 @@ def create_review_router(
     ):
         result = ReviewService(backend).history(request, session_id)
         history = ReviewHistory(
-            binding=result.binding,
+            binding=result.binding.model_dump(),
             revision=result.revision,
-            original_statements=list(result.original_statements),
+            original_statements=[s.model_dump() for s in result.original_statements],
             events=[audit_receipt(result.binding, entry) for entry in result.audit],
         )
         return envelope(history)
