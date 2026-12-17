@@ -384,3 +384,10 @@ checks skipped. The full formatting check still reports 59 existing files.
 No production authorization, persistence or camera acceptance was verified.
 Loh Su Ting must verify and explain the contribution under the lecturer's
 AI-use policy.
+
+## P2 Phase A · 17 December 2026
+
+OpenAI Codex assisted Lee Mei Shuet with the post-merge audit, benchmark reader fix,
+tests, design and traceability draft. Source comparison and local checks are recorded
+in [P2 verification](experiments/p2/VERIFICATION.md). Lee Mei Shuet remains responsible
+for course-policy confirmation, verification and explanation before submission.
