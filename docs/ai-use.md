@@ -365,3 +365,13 @@ Frontend 257, backend 386 and root 34 tests passed. Twelve live checks were
 skipped. Full frontend formatting failed on 59 existing files. The responsible
 student Loh Su Ting must verify and explain the work and confirm compliance
 with the lecturer's AI-use policy.
+
+## P4 integration handoff and route correction
+
+ChatGPT/Codex assisted the repository and contract audit, corrected the
+MotionMirror link helper, updated isolated route tests and consolidated the
+handoff. Frontend 257, backend 386 and root 34 tests passed, with 12 live
+checks skipped. The full formatting check still reports 59 existing files.
+No production authorization, persistence or camera acceptance was verified.
+Loh Su Ting must verify and explain the contribution under the lecturer's
+AI-use policy.

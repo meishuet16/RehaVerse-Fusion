@@ -1,3 +1,6 @@
+> Current status and cumulative handoff are in [Phase 11A integration status](P4_INTEGRATION_STATUS.md).
+> Earlier checkpoints below are historical.
+
 # P4 status: INTEGRATION_PENDING
 
 Recorded 13 December 2026, Asia/Kuala_Lumpur. Owner: Loh Su Ting.
@@ -34,11 +37,11 @@ Only a significant verified defect may justify further independent corrective wo
 
 Actual P3 extraction/quality/fuzzy and P2 research infrastructure are present.
 Their availability does not establish the missing production services or approvals.
-Detailed handoff: [P1/P3 requirements](P4_P1_P3_INTEGRATION_HANDOFF.md).
+Current [P1/P3 requirements](P4_INTEGRATION_STATUS.md) are recorded in the integration handoff.
 
 ## Teammate review and resume gates
 
-Review packet: [P4_TEAMMATE_REVIEW.md](P4_TEAMMATE_REVIEW.md). No review, approval,
+Review the [current integration handoff](P4_INTEGRATION_STATUS.md). No review, approval,
 PR submission, merge or external communication is implied by preparing these files.
 At least one teammate approval is required before merging into main; affected
 owners must approve shared interface changes under CONTRIBUTING.md.
@@ -68,7 +71,7 @@ test result, owner approval or completed acceptance run.
 
 The requester confirmed [shared v1](../contracts/SHARED_INTERFACE_CONTRACT_V1.md)
 as the integration baseline. See [decisions](../decisions/OPEN_INTERFACE_DECISIONS.md)
-and the [technical boundaries](P4_P1_P3_INTEGRATION_HANDOFF.md). Runtime services
+and the [technical boundaries](P4_INTEGRATION_STATUS.md). Runtime services
 and migrations remain unimplemented. P4 stays INTEGRATION_PENDING.
 
 10.11 connects the versioned projection and existing player when P1 navigation

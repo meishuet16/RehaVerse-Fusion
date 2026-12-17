@@ -577,3 +577,20 @@ retained cost 0 and pause 1500 ms. See [verification](P4_PHASE11A_VERIFICATION.m
 A1–A8 final acceptance remains open. P1 authorization, session and review
 routes, persistence and linked deletion remain blocked. P1/P3 approved
 projection, independent A4 annotation and target-device checks are pending.
+
+## Integration handoff after Phase 11A
+
+Fetched origin/main at `4981e06`; it is an ancestor of the current branch.
+`4dcb606` corrects the MotionMirror link helper to use the confirmed
+`/motion-mirror?sessionId=:id` route. No shared routing or P1 pages changed.
+
+The final frontend run passed 257 tests across 30 files, typecheck, lint,
+build and validator freshness. The focused route tests passed 36. Backend
+386 passed; root 34 passed with 12 live checks skipped. Shared export and
+producer fixture checks passed. The full Prettier check remains blocked by
+59 existing files outside these changes.
+
+Temporary discussion and planning documents were archived locally under
+`_requirements/p4-archive/through-11a/` with SHA-256 verification. Their
+previous tracked versions remain in Git history at `c27e7ef`. See the
+[current integration handoff](P4_INTEGRATION_STATUS.md).

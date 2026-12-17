@@ -370,3 +370,10 @@ the A4 evaluator and A1/A2/A7/device records in `1996b89` and `2f91c6a`.
 Frontend 257, backend 386 and root 34 tests passed. Twelve live checks were
 skipped. Production acceptance and target-device checks remain pending.
 See [verification](../replay/P4_PHASE11A_VERIFICATION.md).
+
+## P4 integration handoff after Phase 11A
+
+Corrected the session-specific MotionMirror link helper in `4dcb606`.
+The full frontend passed 257 tests, backend 386 and root 34 with 12 live
+checks skipped. See [cumulative handoff](../replay/P4_INTEGRATION_STATUS.md)
+for production dependencies and requirement coverage.
