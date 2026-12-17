@@ -616,3 +616,14 @@ backend read and review boundaries enforce the same policy. P1 must supply
 server-verified provenance and the real services. P1/P3 projection remains
 pending. See [verification](P4_PHASE11B1_VERIFICATION.md) for test results
 and the original review finding. No production acceptance is claimed.
+
+## Phase 11B-2 — Real backend integration
+
+Integrated P1 PR #16 revision 5e04264 on a separate branch and added the
+transactional SQLite review adapter, gated router and real HTTP/browser tests.
+Backend 558, frontend 295 and root 34 passed, with 12 root live checks skipped.
+Schema checks, lint, typecheck and build passed. See
+[P4_PHASE11B2_REAL_INTEGRATION.md](P4_PHASE11B2_REAL_INTEGRATION.md) and
+[the interface proposal](P4_PHASE11B2_INTERFACE_PROPOSAL.md).
+Status remains INTEGRATION_PENDING. Trusted provenance, approved projection,
+independent attempt cadence and PR #17 remain pending. No human data was used.

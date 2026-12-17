@@ -409,3 +409,12 @@ fixture checks, and a local HTTP run on synthetic inputs; scope and open finding
 [the P1 contribution note](contributions/P1_BACKEND.md). No camera, participant or clinical
 evidence is claimed. Wong Jia Hui must personally review and be able to explain the work
 under the lecturer's AI-use policy.
+
+## P4 Phase 11B-2 — Backend integration
+
+ChatGPT/Codex assisted Loh Su Ting with the SQLite review adapter, gated
+registration, real HTTP and browser tests, and documentation. Verification
+used isolated synthetic fixtures and test-only attestation. The production
+provenance verifier and approved projection remain unavailable. See the
+Phase 11B-2 integration evidence for commands and limits. Loh Su Ting must
+personally verify and explain the work under the lecturer's AI-use policy.

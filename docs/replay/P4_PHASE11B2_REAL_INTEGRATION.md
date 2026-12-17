@@ -1,0 +1,76 @@
+# P4 Phase 11B-2 — Real backend integration
+
+Status **INTEGRATION_PENDING**. The integration branch includes P1 PR #16 at
+5e042644d7edfd34e61808a580042d8993321558. PR #16 remains unmerged. This is
+integration evidence against that revision, with feature gates preserved.
+
+## Implementation
+
+The saved replay route uses the P1 authenticated session reader and immutable
+analysis and reference revision. The P4 consumer validates the shared v1
+response. The P4 SQLite review adapter uses P1's database transaction, session
+visibility, actor resolution, existing review rows and audit table. Review rows
+also hold idempotency receipts. Writes check the expected revision and append
+the review and audit record in the same transaction. The existing optional
+saved-replay setting gates router registration and remains off by default.
+
+The minimal shared router registration change in backend/app/main.py needs P1
+owner review. No shared schema, P1 save lifecycle or P3 quality rules changed.
+
+## Verification and limitations
+
+The HTTP test starts a real TCP server with an isolated SQLite database, logs
+in through the actual authentication endpoint, creates and approves a test
+reference, analyses and saves a session, retrieves replay, submits a review,
+restarts the server, reads the committed review and deletes the session.
+Additional SQLite tests cover authorization, concealed resources, immutable
+bindings, note/correction/dismissal, idempotent retries, concurrent conflicts
+and rollback. The test-only server supplies an attestation bound to synthetic
+fixtures. Production has no trusted provenance verifier and fails closed for
+review; a client-provided APPROVED_RECORDING label cannot establish consent.
+
+The Edge browser test starts the application and real local HTTP/SQLite
+services with synthetic test-only data. It checks My Sessions, replay links,
+reload, supervisor navigation and reuse of the replay workspace. The current
+P1 profile has no approved display projection or joint edges. Playback, seeking
+and synchronized skeleton rendering remain blocked. No production fixture or
+synthetic session provider is registered. The browser test uses the existing
+demo login UI alongside an actual server login; production auth UI integration
+remains subject to PR #17 review.
+
+P1/P3 need to provide a versioned, approved landmark projection and joint
+mapping, coordinate and mirroring semantics, and server-verifiable recording
+provenance. P1 must also supply independent attempt capture cadence and
+expected slot metadata. P1 currently passes reference capture FPS to both
+sequence conversions. P4 measures elapsed time from original timestamps.
+
+PR #17 remains unmergeable with requested changes on logout failure, HTTP
+errors, save gating and Capture integration. Its fixes and owner approval are
+outside this branch. Production acceptance and full playback are unverified.
+
+## Reproduce
+
+From backend with the project virtual environment active:
+
+    python -m pytest tests/review/test_sqlite_integration.py tests/review/test_live_http_workflow.py -q
+    python -m pytest -q
+
+From frontend with Node and Edge installed:
+
+    node tests/browser/verify-live-integration.mjs
+    npm test
+    npm run lint
+    npm run typecheck
+    npm run check:replay-validator
+    npm run build
+
+The browser script accepts P4_PYTHON and P4_BROWSER paths. It uses isolated
+temporary storage and checks that its ports are free. The live-server fixture
+and test attestation are test-only. No human recordings were collected.
+
+Full local verification passed 558 backend tests and 295 frontend tests across
+33 files. Root contract tests passed 34 with 12 live checks skipped. Ruff,
+schema and fixture generation checks, P4 producer checks, ESLint, TypeScript,
+validator freshness and production build passed. Vite reported the existing
+large ModelViewer chunk warning. The full Prettier check still reports
+pre-existing formatting issues in unrelated files.
