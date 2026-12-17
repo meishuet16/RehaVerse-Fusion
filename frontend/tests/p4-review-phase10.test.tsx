@@ -100,7 +100,7 @@ describe('Phase 10 receipt, retry and access lifecycle (test-only identities)', 
     send();
     expect(submit).toHaveBeenCalledTimes(1);
     await userEvent.click(screen.getByRole('button', { name: 'Refresh session' }));
-    expect(refresh).toHaveBeenCalledTimes(1);
+    expect(refresh).toHaveBeenCalledTimes(2);
     display.rerender(
       <ReviewPanel
         state={{ kind: 'ready', view: { ...view, revision: 1 } }}
@@ -109,6 +109,8 @@ describe('Phase 10 receipt, retry and access lifecycle (test-only identities)', 
       />,
     );
     expect(screen.getByLabelText('Review text')).toHaveValue('Retained plain-text draft');
+    expect(screen.getByRole('button', { name: 'Save review' })).toBeDisabled();
+    await userEvent.click(screen.getByRole('button', { name: 'I have reviewed the updated history' }));
     expect(screen.getByRole('button', { name: 'Save review' })).toBeEnabled();
     send();
     await waitFor(() => expect(submit).toHaveBeenCalledTimes(2));
@@ -324,7 +326,7 @@ describe('Phase 10 controlled queue and public MotionMirror reuse', () => {
   });
   it('shows empty/default queue and explicit stale/invalid selection states', async () => {
     const display = render(<ReviewQueuePanel />);
-    expect(screen.getByText('No sessions awaiting review')).toBeInTheDocument();
+    expect(screen.getByText('No saved sessions available')).toBeInTheDocument();
     const select = vi.fn();
     display.rerender(
       <ReviewQueuePanel

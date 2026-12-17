@@ -1,0 +1,65 @@
+
+> rehaverse-fusion-frontend@0.1.0 format:check
+> prettier --check .
+
+Checking formatting...
+[warn] public/models/README.md
+[warn] src/app/layouts/AccountMenu.tsx
+[warn] src/app/layouts/AppShell.css
+[warn] src/app/layouts/AppShell.tsx
+[warn] src/app/layouts/SidebarNav.tsx
+[warn] src/app/providers/AppProviders.tsx
+[warn] src/app/routes/AppRoutes.tsx
+[warn] src/app/routes/navigation.ts
+[warn] src/app/routes/WorkspaceGate.tsx
+[warn] src/features/auth/AuthContext.ts
+[warn] src/features/auth/AuthProvider.tsx
+[warn] src/features/auth/demoAccount.ts
+[warn] src/features/auth/index.ts
+[warn] src/features/auth/LoginPage.css
+[warn] src/features/auth/LoginPage.tsx
+[warn] src/features/auth/RequireAuth.tsx
+[warn] src/features/auth/useAuth.ts
+[warn] src/features/auth/useTypewriter.ts
+[warn] src/features/benchmark/api/benchmarkApi.ts
+[warn] src/features/benchmark/api/useBenchmarkData.ts
+[warn] src/features/benchmark/components/DataStatePanel.tsx
+[warn] src/features/benchmark/components/ExperimentExplorer.tsx
+[warn] src/features/benchmark/components/FindingsPanel.tsx
+[warn] src/features/benchmark/components/MetricChart.tsx
+[warn] src/features/benchmark/components/RunDetails.tsx
+[warn] src/features/benchmark/components/StudyContext.tsx
+[warn] src/features/benchmark/components/StudyDetails.tsx
+[warn] src/features/benchmark/components/StudyPanel.tsx
+[warn] src/features/benchmark/model/comparison.ts
+[warn] src/features/benchmark/model/groups.ts
+[warn] src/features/benchmark/model/metricNames.ts
+[warn] src/features/benchmark/model/studies.ts
+[warn] src/features/benchmark/model/studyNotes.ts
+[warn] src/features/benchmark/model/validation.ts
+[warn] src/features/benchmark/ResearchLabPage.css
+[warn] src/features/benchmark/ResearchLabPage.tsx
+[warn] src/features/overview/OverviewPage.css
+[warn] src/features/perception/CameraStage.css
+[warn] src/features/perception/CameraStage.tsx
+[warn] src/features/perception/index.ts
+[warn] src/features/perception/MediaPipePoseAdapter.ts
+[warn] src/features/perception/PerceptionResult.tsx
+[warn] src/features/perception/README.md
+[warn] src/features/perception/types.ts
+[warn] src/shared/components/BrandMark.tsx
+[warn] src/shared/styles/base.css
+[warn] src/shared/styles/components.css
+[warn] src/shared/styles/tokens.css
+[warn] tests/app-shell.test.tsx
+[warn] tests/auth-login.test.tsx
+[warn] tests/benchmarkFixtures.ts
+[warn] tests/perception-camera.test.tsx
+[warn] tests/research-lab-a11y.test.tsx
+[warn] tests/research-lab-analysis.test.tsx
+[warn] tests/research-lab-comparison.test.tsx
+[warn] tests/research-lab-data.test.tsx
+[warn] tests/research-lab-explorer.test.tsx
+[warn] tests/research-lab-layout.test.tsx
+[warn] tests/utils.tsx
+[warn] Code style issues found in 59 files. Run Prettier with --write to fix.

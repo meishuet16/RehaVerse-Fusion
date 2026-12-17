@@ -87,6 +87,10 @@ describe('record control', () => {
 
     // The Record step is a UI preview: it must say so and must not claim to capture anything.
     expect(screen.getByRole('note')).toHaveTextContent(/ui preview only/i);
+    expect(screen.getByRole('button', { name: 'View MotionMirror' })).toBeDisabled();
+    expect(
+      screen.getByText(/MotionMirror becomes available after an analysis is saved/i),
+    ).toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: 'Start recording preview' }));
     expect(screen.getByText(/nothing is captured yet/i)).toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: 'Stop recording preview' }));

@@ -5,8 +5,16 @@ import { Card, PageHeader, StatusLabel, Tabs } from '../../shared/components';
 import { ReferenceApprovalPanel } from '../capture';
 import { ReviewQueuePanel } from './ReviewQueuePanel';
 import type { ReviewQueuePanelProps } from './ReviewQueuePanel';
+import { ConnectedReviewWorkspace } from './ConnectedReviewWorkspace';
+import type { DisplayProjection } from '../replay';
 
-export function SupervisorWorkspace({ review }: { review?: ReviewQueuePanelProps }) {
+export function SupervisorWorkspace({
+  review,
+  projection,
+}: {
+  review?: ReviewQueuePanelProps;
+  projection?: DisplayProjection;
+}) {
   // The sidebar links to ?tab=reviews and ?tab=references, so the tab lives in the URL.
   const [params, setParams] = useSearchParams();
   const tab = params.get('tab') === 'reviews' ? 'reviews' : 'references';
@@ -28,7 +36,11 @@ export function SupervisorWorkspace({ review }: { review?: ReviewQueuePanelProps
             id: 'reviews',
             label: 'Session review',
             icon: <MessageSquareText aria-hidden="true" />,
-            content: <ReviewQueuePanel {...review} />,
+            content: review ? (
+              <ReviewQueuePanel {...review} />
+            ) : (
+              <ConnectedReviewWorkspace projection={projection} />
+            ),
           },
         ]}
       />

@@ -5,6 +5,7 @@ import { DEFAULT_MAX_OBSERVATION_GAP_MS, requireObservationGap } from './observa
 export interface PhasePath {
   readonly algorithmVersion: string;
   readonly pairs: readonly (readonly [number, number])[];
+  readonly coverage?: 'PARTIAL';
 }
 
 export function resolvePhasePath(
@@ -57,11 +58,13 @@ export function resolvePhasePath(
     attemptGaps = gaps(attempt);
   const first = path.pairs[0],
     last = path.pairs[path.pairs.length - 1];
+  if (path.coverage !== undefined && path.coverage !== 'PARTIAL') throw new Error('Invalid coverage');
   if (
-    first[0] !== reference[0]?.frameId ||
-    first[1] !== attempt[0]?.frameId ||
-    last[0] !== reference.at(-1)?.frameId ||
-    last[1] !== attempt.at(-1)?.frameId
+    path.coverage !== 'PARTIAL' &&
+    (first[0] !== reference[0]?.frameId ||
+      first[1] !== attempt[0]?.frameId ||
+      last[0] !== reference.at(-1)?.frameId ||
+      last[1] !== attempt.at(-1)?.frameId)
   ) {
     throw new Error('Alignment endpoints do not match inputs; partial endpoint coverage is not approved');
   }
