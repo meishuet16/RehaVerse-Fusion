@@ -5,6 +5,7 @@ import { resolvePhasePath } from './phaseTimeline';
 import { bindDifferences } from './suppliedDifferences';
 import { suppliedPauseView } from './suppliedPause';
 import { replayLimitations } from './replayReadiness';
+import { validAnalysisProvenance } from './analysisProvenance';
 
 /** Private decoded-view test contract. Not the unapproved server response schema. */
 export interface SavedReplaySelection {
@@ -71,10 +72,45 @@ export function validSavedSnapshot(
   )
     return false;
   if (!record(value.view) || value.view.sourceKey !== savedReplayKey(selected)) return false;
-  if (value.view.status === 'rejected')
+  const binding = value.view.binding;
+  if (value.view.analysisProvenance !== undefined && !validAnalysisProvenance(value.view.analysisProvenance))
+    return false;
+  if (
+    binding !== undefined &&
+    (!record(binding) ||
+      binding.session_id !== selected.sessionId ||
+      binding.analysis_id !== selected.analysisId ||
+      binding.reference_id !== selected.referenceId ||
+      binding.reference_revision !== selected.referenceRevision ||
+      !['FORWARD_ARM_RAISE', 'SHOULDER_ABDUCTION'].includes(String(binding.exercise_id)))
+  )
+    return false;
+  const summary = value.view.summary;
+  if (
+    summary !== undefined &&
+    (!record(summary) ||
+      !['AVAILABLE', 'PARTIAL', 'UNAVAILABLE'].includes(String(summary.alignmentStatus)) ||
+      ![summary.rawCostDeg, summary.meanCostDeg].every(
+        (cost) => cost === null || (typeof cost === 'number' && Number.isFinite(cost) && cost >= 0),
+      ) ||
+      ![
+        summary.referenceObserved,
+        summary.referenceReceived,
+        summary.attemptObserved,
+        summary.attemptReceived,
+      ].every((count) => Number.isSafeInteger(count) && Number(count) >= 0) ||
+      ![summary.referenceSource, summary.attemptSource, summary.featureVersion].every(
+        (part) => typeof part === 'string' && part.length > 0,
+      ) ||
+      !(summary.projectionVersion === null || typeof summary.projectionVersion === 'string'))
+  )
+    return false;
+  if (value.view.status === 'rejected' || value.view.status === 'unavailable')
     return (
       typeof value.view.reason === 'string' &&
-      Object.keys(value.view).every((key) => ['sourceKey', 'status', 'reason'].includes(key))
+      Object.keys(value.view).every((key) =>
+        ['sourceKey', 'status', 'reason', 'binding', 'summary', 'analysisProvenance'].includes(key),
+      )
     );
   const referenceVersions = value.referenceVersions,
     attemptVersions = value.attemptVersions;
@@ -98,6 +134,16 @@ export function validSavedSnapshot(
     return false;
   if (!record(value.view) || value.view.sourceKey !== savedReplayKey(selected)) return false;
   const view = value.view;
+  if (
+    record(summary) &&
+    record(view.input) &&
+    ((view.input.provenance === 'APPROVED_INPUT' &&
+      (summary.referenceSource !== 'APPROVED_RECORDING' || summary.attemptSource !== 'APPROVED_RECORDING')) ||
+      (view.input.provenance === 'SYNTHETIC' &&
+        summary.referenceSource !== 'SYNTHETIC' &&
+        summary.attemptSource !== 'SYNTHETIC'))
+  )
+    return false;
   if (
     (view.reason !== undefined && typeof view.reason !== 'string') ||
     (view.liveModelEnabled !== undefined && typeof view.liveModelEnabled !== 'boolean') ||
@@ -167,6 +213,19 @@ export function validSavedSnapshot(
   try {
     validateSeries(input.reference as DisplayFrame[]);
     validateSeries(input.attempt as DisplayFrame[]);
+    if (view.analysisProvenance !== undefined) {
+      const provenance = view.analysisProvenance;
+      if (
+        !validAnalysisProvenance(provenance) ||
+        !provenance.reference.frameIds.every(
+          (id, i) => (input.reference as DisplayFrame[])[i]?.frameId === id,
+        ) ||
+        !provenance.attempt.frameIds.every((id, i) => (input.attempt as DisplayFrame[])[i]?.frameId === id) ||
+        provenance.reference.frameIds.length !== input.reference.length ||
+        provenance.attempt.frameIds.length !== input.attempt.length
+      )
+        return false;
+    }
     const typed = value as unknown as SavedReplaySnapshot;
     if (typed.view.status !== 'ready' && typed.view.status !== 'incomplete') return false;
     const pause = suppliedPauseView(typed.view.input.pause, typed.view.input.attempt.at(-1)?.tMs ?? 0);

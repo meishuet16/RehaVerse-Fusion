@@ -8,8 +8,8 @@ Proposal §§2–3, 6–8, Appendix A/B; lecturer §§4–8; requirements v0.2 P
 Actual commits/results are in `P4_DEVELOPMENT_LOG.md`.
 
 Phase 10.1 update: `c96cbb2` source-gap/endpoint hardening, `bb00b4f` DTW-paired
-difference semantics, `805a397` query/fixture regressions. Use consolidated
-`P4_P1_P3_INTEGRATION_HANDOFF.md` and current QA totals; older transcripts remain
+difference semantics, `805a397` query/fixture regressions. Use the
+[current integration handoff](P4_INTEGRATION_STATUS.md) and QA totals. Older transcripts remain
 historical. P4 material is available for group review, not a group submission/C0 approval.
 
 ## MotionMirror layout and data flow

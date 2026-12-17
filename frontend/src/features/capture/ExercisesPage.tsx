@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { Button, Card, EmptyState, PageHeader } from '../../shared/components';
 import { useAuth } from '../auth';
 import { CameraStage } from '../perception';
+import { CompletedAnalysisReplayAction } from './components/CompletedAnalysisReplayAction';
 import { ExerciseOptions } from './components/ExerciseOptions';
 import { InfoTip } from './components/InfoTip';
 import { RecordControl } from './components/RecordControl';
@@ -111,7 +112,13 @@ export default function ExercisesPage() {
                   <span>I understand no video is saved.</span>
                 </label>
               ) : (
-                <RecordControl ready={canRecord} missing={missing as string[]} />
+                <>
+                  <RecordControl ready={canRecord} missing={missing as string[]} />
+                  <CompletedAnalysisReplayAction />
+                  <p className="rv-capture__hint">
+                    MotionMirror becomes available after an analysis is saved.
+                  </p>
+                </>
               )}
             </section>
           )}

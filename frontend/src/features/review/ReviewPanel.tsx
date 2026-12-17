@@ -3,7 +3,7 @@ import { Button, Card } from '../../shared/components';
 import { reviewIdentity, validReviewView } from './lib/reviewView';
 import './Review.css';
 
-/** Internal presentation props only. Server/approved shared adapters are still pending. */
+/** Presentation model derived from the validated shared review contract. */
 export interface ReviewView {
   sessionId: string;
   analysisId: string;
@@ -40,6 +40,7 @@ export interface ReviewDraft {
   referenceRevision: number;
   expectedRevision: number;
   idempotencyKey: string;
+  supersedesId?: string | null;
 }
 export interface ReviewReceipt {
   eventId: string;
@@ -103,8 +104,10 @@ function Editor({
   const retry = useRef<{ signature: string; key: string } | null>(null);
   const [confirmed, setConfirmed] = useState(false);
   const [blockedRevision, setBlockedRevision] = useState<number | null>(null);
+  const [reconsider, setReconsider] = useState(false);
+  const [conflictRefreshed, setConflictRefreshed] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
-  const mustRefresh = blockedRevision !== null && view.revision <= blockedRevision;
+  const mustRefresh = reconsider || (blockedRevision !== null && view.revision <= blockedRevision);
   const active = useRef<AbortController | null>(null);
   const revision = useRef(view.revision);
   useEffect(() => {
@@ -152,6 +155,12 @@ function Editor({
       analysisId: view.analysisId,
       referenceRevision: view.referenceRevision,
       expectedRevision: view.revision,
+      supersedesId:
+        action === 'NOTE'
+          ? null
+          : ([...view.history]
+              .reverse()
+              .find((entry) => entry.statementId === statementId && !entry.superseded)?.id ?? null),
     };
     const signature = JSON.stringify(payload);
     if (retry.current?.signature !== signature) retry.current = { signature, key: crypto.randomUUID() };
@@ -194,14 +203,31 @@ function Editor({
       } else if (result.kind === 'denied' || result.kind === 'deleted') {
         onAccessLost(result.kind);
       } else {
-        if (result.kind === 'conflict') setBlockedRevision(view.revision);
-        setMessage(
-          `Review not saved: ${result.kind}.${result.kind === 'conflict' ? ' Refresh the session revision before retrying.' : ''}`,
-        );
+        if (result.kind === 'conflict') {
+          setBlockedRevision(view.revision);
+          setReconsider(true);
+          setConflictRefreshed(false);
+          if (refresh) {
+            try {
+              await refresh();
+              if (alive.current) setConflictRefreshed(true);
+            } catch {
+              // Keep the draft blocked until an authorized refresh succeeds.
+            }
+          }
+        }
+        if (alive.current)
+          setMessage(
+            result.kind === 'network'
+              ? 'Review confirmation unavailable (network or invalid response). Your draft is retained. Retry the same request.'
+              : `Review not saved: ${result.kind}.${result.kind === 'conflict' ? ' The record changed. Review the current history before resubmitting.' : ''}`,
+          );
       }
     } catch {
       if (alive.current && !request.signal.aborted)
-        setMessage('Review not saved: network. Your draft is retained.');
+        setMessage(
+          'Review confirmation unavailable (network). Your draft is retained. Retry the same request.',
+        );
     } finally {
       if (active.current === request) {
         busy.current = false;
@@ -290,6 +316,21 @@ function Editor({
           Refresh the session revision before another submission. Your remaining draft is retained.
         </p>
       )}
+      {reconsider && conflictRefreshed && (
+        <Button
+          type="button"
+          variant="secondary"
+          onClick={() => {
+            setReconsider(false);
+            setBlockedRevision(null);
+            setConfirmed(false);
+            retry.current = null;
+            setMessage('History refreshed. Check your retained draft before submitting.');
+          }}
+        >
+          I have reviewed the updated history
+        </Button>
+      )}
       <Button type="submit" disabled={pending || mustRefresh || refreshing}>
         {pending ? 'Saving…' : 'Save review'}
       </Button>
@@ -302,6 +343,7 @@ function Editor({
             setRefreshing(true);
             try {
               await refresh();
+              if (alive.current && reconsider) setConflictRefreshed(true);
             } catch {
               if (alive.current) setMessage('Session refresh failed. Your draft is retained.');
             } finally {
@@ -357,7 +399,8 @@ export function ReviewPanel({
             <ul>
               {s.refs?.map((ref, i) => (
                 <li key={i}>
-                  {ref.kind}: {ref.id}; {ref.field}; {ref.version}
+                  {ref.kind}: {ref.id}
+                  {ref.field && ` · ${ref.field}`} · {ref.version}
                   {!ref.resolved && ' — Source unavailable'}
                 </li>
               ))}
@@ -429,12 +472,12 @@ export function SessionReviewQueue({
   select,
   selectedId,
 }: {
-  sessions: readonly { id: string; label: string }[];
+  sessions: readonly { id: string; label: string; summary?: string }[];
   select: (id: string) => void;
   selectedId?: string | null;
 }) {
   return (
-    <section className="rv-assigned-review-queue" aria-label="Assigned saved sessions">
+    <section className="rv-assigned-review-queue" aria-label="Available saved sessions">
       {sessions.length ? (
         <ul>
           {sessions.map((s) => (
@@ -446,11 +489,12 @@ export function SessionReviewQueue({
               >
                 {s.label}
               </Button>
+              {s.summary && <p className="rv-review-queue__summary">{s.summary}</p>}
             </li>
           ))}
         </ul>
       ) : (
-        <p>No assigned sessions awaiting review.</p>
+        <p>No saved sessions available.</p>
       )}
     </section>
   );

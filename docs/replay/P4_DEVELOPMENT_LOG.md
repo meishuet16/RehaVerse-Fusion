@@ -497,3 +497,122 @@ executable schemas, tests, decision record and technical boundaries remain.
 Frontend build passed, backend 352 passed, cross-module/contract 29 passed
 and 2 conditional live tests skipped. Both schema exports and synthetic fixture
 freshness checks passed. No application code changed.
+
+## Session-specific MotionMirror
+
+Replaced the placeholder page with a session-specific replay consumer and
+preserved the existing query route. Added the proposed path helper and route
+contract tests for P1 coordination. The supervisor continues to use the same
+replay workspace. Replay styles now load with the workspace for both entry
+points. No shared routing, Sidebar, session page, backend or algorithms changed.
+
+Frontend lint, typecheck and production build passed. Vitest with two workers
+passed 212 tests across 26 files. Tests use isolated synthetic fixtures.
+Production retrieval, display projection and P1 route/link registration remain
+pending. No P1 approval or live access verification is claimed.
+
+## Phase 10.11
+
+Implemented shared-v1 validation and conversion into the existing replay
+workspace, preserving original identities, masks, gaps and provenance.
+Added bilateral difference display, optional authorised review evidence,
+projection version checks and isolated contract tests. The canonical query
+route and Sidebar remain unchanged.
+
+Frontend 221 passed, lint, typecheck and build passed. Backend replay 153 passed
+and shared contract 20 passed. The synthetic headless layout and keyboard
+checks passed. See [verification](P4_PHASE10_11_VERIFICATION.md) for commands,
+the corrected regression and outstanding live integration dependencies.
+No default pause or experimental algorithm changed.
+
+## Phase 10.12A — 17 December
+
+Added the P4 saved-analysis binding helper in `0946d2c` and the shared API
+consumer, page wiring and regression tests in `1af9497`. The frontend suite
+passed 243 tests across 28 files, with typecheck, lint, build and validator
+freshness passing. Backend replay passed 160 tests, the full backend passed
+359 and shared contract tests passed 20. Ruff passed for changed backend files.
+
+P4 remains INTEGRATION_PENDING. P1 authorized retrieval, identity, persistence
+and route registration and P1/P3 approved projection remain outstanding.
+Test doubles do not establish production acceptance. See
+[verification](P4_PHASE10_12A_VERIFICATION.md).
+
+## Phase 10.12B — 17 December
+
+Added the P4 review service boundary and shared-v1 route factory in `21ee349`.
+The service reuses the domain planner and audit projection, checks access before
+receipt replay, and returns success after the transaction exits. The full
+backend suite passed 386 tests, targeted review checks passed 43, and shared
+contract checks passed 20. Ruff and shared export checks passed.
+
+P4 remains INTEGRATION_PENDING. P1 must provide the real authorized transaction,
+storage and linked deletion, and register the routes. The concurrency and
+rollback checks use isolated doubles. See [verification](P4_PHASE10_12B_VERIFICATION.md).
+
+## Phase 10.12C — supervisor review frontend
+
+`bd2990b` added shared review validation and submission lifecycle handling.
+`16f7921` connected the session workspace and added isolated workflow and
+browser checks. Frontend 254 tests and backend review 82 tests passed.
+Typecheck, lint, build, validator freshness and synthetic browser checks passed.
+The browser check exposed and verified a fix for generated validator interop.
+
+P1 authorized session and review routes, supervisor assignment and atomic
+persistence, plus the P1/P3 display projection, remain pending. No live
+persistence acceptance is claimed. See [verification](P4_PHASE10_12C_VERIFICATION.md).
+
+## Phase 11A — contract regression and acceptance preparation
+
+`1996b89` added actual synthetic P3/P4 producer-to-consumer regression cases
+for both exercise IDs. `2f91c6a` added opt-in real-service review, access,
+deletion and restart checkpoints, plus the independently annotated pause
+record evaluator. No production services or algorithms changed.
+
+Frontend 257 tests and backend 386 tests passed. Root checks passed 34 with
+12 live tests skipped. Typecheck, lint, build and schema checks passed. The full
+Prettier check failed on 59 existing files outside P4 changes. Appendix B
+retained cost 0 and pause 1500 ms. See [verification](P4_PHASE11A_VERIFICATION.md).
+
+A1–A8 final acceptance remains open. P1 authorization, session and review
+routes, persistence and linked deletion remain blocked. P1/P3 approved
+projection, independent A4 annotation and target-device checks are pending.
+
+## Integration handoff after Phase 11A
+
+Fetched origin/main at `4981e06`; it is an ancestor of the current branch.
+`4dcb606` corrects the MotionMirror link helper to use the confirmed
+`/motion-mirror?sessionId=:id` route. No shared routing or P1 pages changed.
+
+The final frontend run passed 257 tests across 30 files, typecheck, lint,
+build and validator freshness. The focused route tests passed 36. Backend
+386 passed; root 34 passed with 12 live checks skipped. Shared export and
+producer fixture checks passed. The full Prettier check remains blocked by
+59 existing files outside these changes.
+
+Temporary discussion and planning documents were archived locally under
+`_requirements/p4-archive/through-11a/` with SHA-256 verification. Their
+previous tracked versions remain in Git history at `c27e7ef`. See the
+[current integration handoff](P4_INTEGRATION_STATUS.md).
+
+## P4 Phase 11B-1 — Frontend navigation
+
+Added saved-session replay links, supervisor standalone navigation and return
+links. Capture has no completed save workflow, so its reusable action remains
+disabled until a real saved ID is supplied. The existing Sidebar and routes
+remain unchanged. See [verification](P4_PHASE11B1_VERIFICATION.md) for
+commands, test results and production dependencies.
+
+The final frontend suite passed 266 tests. Typecheck, lint, build and the
+isolated Edge navigation run passed. The initial suite had two router-context
+failures, resolved by moving the supervisor link into the connected workspace.
+P1 session services and P1/P3 approved projection remain pending.
+
+## PR #12 provenance review fix
+
+Required approved recording sources on both sides of saved replay and review.
+CAMERA remains unverified and SYNTHETIC remains labelled synthetic. The
+backend read and review boundaries enforce the same policy. P1 must supply
+server-verified provenance and the real services. P1/P3 projection remains
+pending. See [verification](P4_PHASE11B1_VERIFICATION.md) for test results
+and the original review finding. No production acceptance is claimed.

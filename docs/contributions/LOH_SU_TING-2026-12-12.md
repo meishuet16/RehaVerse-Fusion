@@ -328,3 +328,52 @@ executable schemas, tests, decision record and technical boundaries remain.
 Frontend build passed, backend 352 passed, cross-module/contract 29 passed
 and 2 conditional live tests skipped. Both schema exports and synthetic fixture
 freshness checks passed. No application code changed.
+
+## Phase 10.11 — 17 December
+
+Prepared the shared-v1 replay adapter, versioned projection boundary,
+presentation and synthetic contract tests. Preserved the existing Sidebar and
+playback engine. Frontend 221, backend replay 153 and shared contract 20 tests
+passed. The isolated browser layout and keyboard checks passed.
+Live authorization, projection delivery and P1 navigation remain pending.
+See [verification](../replay/P4_PHASE10_11_VERIFICATION.md). Loh Su Ting must
+verify and explain the AI-assisted contribution before submission.
+
+## Phase 10.12A — 17 December
+
+Added the shared saved-session API consumer and P4 binding validation in
+`0946d2c` and `1af9497`. Frontend 243, backend 359 and shared-contract 20 tests
+passed. Real authorization, persistence and projection remain pending.
+See [verification](../replay/P4_PHASE10_12A_VERIFICATION.md). Loh Su Ting must
+verify and explain the AI-assisted contribution before submission.
+
+## Phase 10.12B — 17 December
+
+Added the P4 review transaction boundary and typed route factory in `21ee349`.
+The backend suite passed 386 tests and shared contract checks passed 20.
+Real P1 authorization, storage and deletion acceptance remain pending.
+See [verification](../replay/P4_PHASE10_12B_VERIFICATION.md). Loh Su Ting must
+verify and explain the AI-assisted contribution before submission.
+
+## Phase 10.12C — supervisor review frontend
+
+Added the shared-v1 review consumer and connected the supervisor session
+workspace in `bd2990b` and `16f7921`. Frontend 254 tests and backend review
+82 tests passed. The browser checks used isolated synthetic responses.
+P1 authorization and persistence and P1/P3 display projection remain pending.
+See [verification](../replay/P4_PHASE10_12C_VERIFICATION.md).
+
+## Phase 11A — contract regression and acceptance preparation
+
+Prepared shared producer-consumer tests, opt-in real-service acceptance tests,
+the A4 evaluator and A1/A2/A7/device records in `1996b89` and `2f91c6a`.
+Frontend 257, backend 386 and root 34 tests passed. Twelve live checks were
+skipped. Production acceptance and target-device checks remain pending.
+See [verification](../replay/P4_PHASE11A_VERIFICATION.md).
+
+## P4 integration handoff after Phase 11A
+
+Corrected the session-specific MotionMirror link helper in `4dcb606`.
+The full frontend passed 257 tests, backend 386 and root 34 with 12 live
+checks skipped. See [cumulative handoff](../replay/P4_INTEGRATION_STATUS.md)
+for production dependencies and requirement coverage.

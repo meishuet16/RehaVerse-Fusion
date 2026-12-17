@@ -47,3 +47,12 @@ P1 integration checklist (proposed, not an approved repository interface):
 
 Auth, review/session tables, approved repository/migration, live GET/POST and deletion
 are still blocked. See `docs/replay/P4_PHASE09_VERIFICATION.md` for actual evidence.
+
+## Phase 10.12B
+
+`service.py` defines the P1 transaction boundary and reuses the domain planner.
+`router.py` prepares the shared-v1 GET and POST routes. P1 must supply the real
+backend adapter and register the router after authorization and persistence are
+ready. The default dependency returns 503 and no production router is registered.
+See `docs/replay/P4_PHASE10_12B_VERIFICATION.md` for the integration requirements
+and isolated test results. Database acceptance remains pending.

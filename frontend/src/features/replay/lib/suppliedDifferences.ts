@@ -11,6 +11,7 @@ export interface SuppliedDifference {
   readonly referenceMs: number;
   readonly attemptMs: number;
   readonly signedDegrees: number | null;
+  readonly rightSignedDegrees?: number | null;
   readonly gapBefore?: boolean;
 }
 
@@ -24,7 +25,10 @@ export function validDifference(row: SuppliedDifference): boolean {
     row.referenceMs >= 0 &&
     Number.isFinite(row.attemptMs) &&
     row.attemptMs >= 0 &&
-    (row.signedDegrees === null || Number.isFinite(row.signedDegrees))
+    (row.signedDegrees === null || Number.isFinite(row.signedDegrees)) &&
+    (row.rightSignedDegrees === undefined ||
+      row.rightSignedDegrees === null ||
+      Number.isFinite(row.rightSignedDegrees))
   );
 }
 
