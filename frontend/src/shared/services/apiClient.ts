@@ -86,7 +86,24 @@ export interface ApiEnvelope<T> {
 }
 
 export async function apiGetEnvelope<T>(path: string, init?: RequestInit): Promise<ApiEnvelope<T>> {
-  const { body, requestId } = await requestBody(path, { ...init, method: 'GET' });
+  return apiEnvelope<T>(path, { ...init, method: 'GET' });
+}
+
+export async function apiPostEnvelope<T>(
+  path: string,
+  data: unknown,
+  init?: RequestInit,
+): Promise<ApiEnvelope<T>> {
+  return apiEnvelope<T>(path, {
+    ...init,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...init?.headers },
+    body: JSON.stringify(data),
+  });
+}
+
+async function apiEnvelope<T>(path: string, init: RequestInit): Promise<ApiEnvelope<T>> {
+  const { body, requestId } = await requestBody(path, init);
   if (
     typeof body !== 'object' ||
     body === null ||

@@ -3,5 +3,7 @@
 export {
   validateAnalysisV1 as isSharedAnalysisV1,
   validateReviewHistoryV1 as isSharedReviewHistoryV1,
+  validateReviewReceiptV1 as isSharedReviewReceiptV1,
+  validateSessionListResponseV1 as isSharedSessionListResponseV1,
   validateSessionResponseV1 as isSharedSessionResponseV1,
 } from './sharedAnalysisValidator.js';

@@ -12,3 +12,11 @@ export type { ReplayViewState } from './components/ReplayWorkspace';
 export { SavedReplayConsumer } from './components/SavedReplayConsumer';
 export type { SavedReplayProvider } from './components/SavedReplayConsumer';
 export type { SavedReplaySelection, SavedReplaySnapshot } from './lib/savedReplaySnapshot';
+export {
+  isSharedAnalysisV1,
+  isSharedReviewHistoryV1,
+  isSharedReviewReceiptV1,
+  isSharedSessionListResponseV1,
+  isSharedSessionResponseV1,
+} from './lib/sharedAnalysisSchema';
+export { validSavedSnapshot } from './lib/savedReplaySnapshot';
