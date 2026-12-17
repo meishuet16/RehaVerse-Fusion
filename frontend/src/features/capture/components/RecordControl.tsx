@@ -15,8 +15,9 @@ function clock(totalSeconds: number) {
 }
 
 /**
- * Round record button with a timer. It only drives this screen's state for now: saving frames
- * and analysis are connected through the capture controller (P1-03).
+ * Round record button with a timer. UI PREVIEW ONLY: it does not capture frames or start an
+ * analysis yet. The capture controller (P1-03) will replace the local state below, and must keep
+ * the camera stream owned by CameraStage so it is released on cancel, error and navigation.
  */
 export function RecordControl({ ready, missing }: RecordControlProps) {
   const [recording, setRecording] = useState(false);
@@ -36,20 +37,23 @@ export function RecordControl({ ready, missing }: RecordControlProps) {
   };
 
   const status = recording
-    ? 'Recording. Do the movement slowly.'
+    ? 'Preview timer running. Nothing is captured yet.'
     : !ready
       ? `Still needed: ${missing.join(', ')}.`
       : stopped
-        ? 'Recording stopped.'
-        : 'Ready. Press to start.';
+        ? 'Preview stopped. No movement was captured.'
+        : 'Ready. Press to start the preview timer.';
 
   return (
     <div className="rv-record">
+      <p className="rv-record__preview" role="note">
+        UI preview only. Recording is not connected yet, so no frames are captured and no analysis runs.
+      </p>
       <button
         type="button"
         className={cx('rv-record__button', recording && 'rv-record__button--on')}
         disabled={!ready}
-        aria-label={recording ? 'Stop recording' : 'Start recording'}
+        aria-label={recording ? 'Stop recording preview' : 'Start recording preview'}
         aria-describedby="record-status"
         onClick={toggle}
       >

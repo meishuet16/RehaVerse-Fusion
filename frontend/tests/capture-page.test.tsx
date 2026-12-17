@@ -86,9 +86,25 @@ describe('record control', () => {
     await userEvent.click(screen.getByRole('checkbox', { name: /no video is saved/i }));
     await userEvent.click(screen.getByRole('button', { name: /continue/i }));
 
-    await userEvent.click(screen.getByRole('button', { name: 'Start recording' }));
-    expect(screen.getByText(/recording\. do the movement/i)).toBeInTheDocument();
-    await userEvent.click(screen.getByRole('button', { name: 'Stop recording' }));
-    expect(screen.getByText('Recording stopped.')).toBeInTheDocument();
+    // The Record step is a UI preview: it must say so and must not claim to capture anything.
+    expect(screen.getByRole('note')).toHaveTextContent(/ui preview only/i);
+    await userEvent.click(screen.getByRole('button', { name: 'Start recording preview' }));
+    expect(screen.getByText(/nothing is captured yet/i)).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Stop recording preview' }));
+    expect(screen.getByText(/no movement was captured/i)).toBeInTheDocument();
+  });
+
+  it('keeps the same camera stage mounted from the camera step to the record step', async () => {
+    mockFetchJson(exercisesPayload);
+    renderAt('/exercises');
+    await userEvent.click(await screen.findByRole('button', { name: /forward arm raise/i }));
+    await userEvent.click(screen.getByRole('button', { name: /continue/i }));
+    await userEvent.click(screen.getByRole('button', { name: /forward raise, slow/i }));
+    await userEvent.click(screen.getByRole('button', { name: /continue/i }));
+    const stage = screen.getByLabelText('Local camera pose tracking');
+    await userEvent.click(screen.getByRole('checkbox', { name: /no video is saved/i }));
+    await userEvent.click(screen.getByRole('button', { name: /continue/i }));
+    expect(screen.getByLabelText('Local camera pose tracking')).toBe(stage);
+    expect(stage).toBeInTheDocument();
   });
 });

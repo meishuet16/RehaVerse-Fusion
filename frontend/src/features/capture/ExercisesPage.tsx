@@ -88,33 +88,31 @@ export default function ExercisesPage() {
             </section>
           )}
 
-          {step === 2 && (
+          {step >= 2 && (
+            // One section for both steps so CameraStage stays mounted from the camera step through
+            // the record step. Leaving it would stop the stream and lose the camera lifecycle.
             <section aria-labelledby="capture-title">
               <h2 id="capture-title" className="rv-capture__title">
-                Set up your camera
-                <InfoTip label="camera setup">
-                  Stand so your upper body is visible. The camera view is temporary and no video is saved.
+                {step === 2 ? 'Set up your camera' : 'Record'}
+                <InfoTip label={step === 2 ? 'camera setup' : 'recording'}>
+                  {step === 2
+                    ? 'Stand so your upper body is visible. The camera view is temporary and no video is saved.'
+                    : 'Do the movement slowly, then press stop.'}
                 </InfoTip>
               </h2>
               <CameraStage idleTitle="Camera is off" idleDescription="Turn it on to check your position." />
-              <label className="rv-capture__consent">
-                <input
-                  type="checkbox"
-                  checked={privacyAck}
-                  onChange={(event) => setPrivacyAck(event.target.checked)}
-                />
-                <span>I understand no video is saved.</span>
-              </label>
-            </section>
-          )}
-
-          {step === 3 && (
-            <section aria-labelledby="capture-title">
-              <h2 id="capture-title" className="rv-capture__title">
-                Record
-                <InfoTip label="recording">Do the movement slowly, then press stop.</InfoTip>
-              </h2>
-              <RecordControl ready={canRecord} missing={missing as string[]} />
+              {step === 2 ? (
+                <label className="rv-capture__consent">
+                  <input
+                    type="checkbox"
+                    checked={privacyAck}
+                    onChange={(event) => setPrivacyAck(event.target.checked)}
+                  />
+                  <span>I understand no video is saved.</span>
+                </label>
+              ) : (
+                <RecordControl ready={canRecord} missing={missing as string[]} />
+              )}
             </section>
           )}
 
