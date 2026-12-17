@@ -338,3 +338,11 @@ passed. The isolated browser layout and keyboard checks passed.
 Live authorization, projection delivery and P1 navigation remain pending.
 See [verification](../replay/P4_PHASE10_11_VERIFICATION.md). Loh Su Ting must
 verify and explain the AI-assisted contribution before submission.
+
+## Phase 10.12A — 17 December
+
+Added the shared saved-session API consumer and P4 binding validation in
+`0946d2c` and `1af9497`. Frontend 243, backend 359 and shared-contract 20 tests
+passed. Real authorization, persistence and projection remain pending.
+See [verification](../replay/P4_PHASE10_12A_VERIFICATION.md). Loh Su Ting must
+verify and explain the AI-assisted contribution before submission.

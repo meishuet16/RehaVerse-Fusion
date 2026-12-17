@@ -43,8 +43,8 @@ PR submission, merge or external communication is implied by preparing these fil
 At least one teammate approval is required before merging into main; affected
 owners must approve shared interface changes under CONTRIBUTING.md.
 
-Phase 10.11 and Phase 10.12 remain **not started**. Resume either only when the
-integration prerequisites corresponding to its agreed scope are actually delivered
+At the earlier readiness audit, Phase 10.11 and Phase 10.12 had not started.
+Resume when the integration prerequisites for the agreed scope are actually delivered
 and the relevant shared interfaces/owner approvals are available. Re-audit those
 deliverables first; do not assume a dependency is ready merely because a phase was
 queued. Do not advance into production integration, optional 3D or final release now.
@@ -85,4 +85,12 @@ experimental algorithm. Optional 3D remains P1's responsibility.
 The shared-v1 adapter, replay presentation and isolated contract tests are
 implemented. Live service integration remains **INTEGRATION_PENDING**.
 See [Phase 10.11 verification](P4_PHASE10_11_VERIFICATION.md) for the projection,
-authorization, navigation and delivery blockers. Phase 10.12 has not started.
+authorization, navigation and delivery blockers. Phase 10.12 had not started
+at that checkpoint.
+
+## Phase 10.12A independent consumer
+
+The saved-session API consumer and P4 binding checks are implemented. P4 remains
+**INTEGRATION_PENDING** until P1 supplies authorized retrieval and persistence,
+and P1/P3 supply the approved projection. Live acceptance is outstanding.
+See [Phase 10.12A verification](P4_PHASE10_12A_VERIFICATION.md).

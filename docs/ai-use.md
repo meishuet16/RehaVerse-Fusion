@@ -330,3 +330,12 @@ checks passed. The first full frontend run exposed a missing unavailable-value
 message, which was corrected before the successful rerun. No live service or
 camera validation is claimed. Responsible member Loh Su Ting must verify and
 explain the contribution under the lecturer's AI-use policy.
+
+## P4 Phase 10.12A — saved-session consumer
+
+ChatGPT/Codex assisted inspection of the shared API and contracts, the P4
+consumer and binding checks, isolated HTTP and policy tests, and documentation.
+Frontend 243, backend 359 and shared-contract 20 tests passed. No live service
+or persistence acceptance was verified. See
+[verification](replay/P4_PHASE10_12A_VERIFICATION.md). Loh Su Ting must verify
+and explain the contribution under the lecturer's AI-use policy.

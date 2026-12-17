@@ -524,3 +524,16 @@ and shared contract 20 passed. The synthetic headless layout and keyboard
 checks passed. See [verification](P4_PHASE10_11_VERIFICATION.md) for commands,
 the corrected regression and outstanding live integration dependencies.
 No default pause or experimental algorithm changed.
+
+## Phase 10.12A — 17 December
+
+Added the P4 saved-analysis binding helper in `0946d2c` and the shared API
+consumer, page wiring and regression tests in `1af9497`. The frontend suite
+passed 243 tests across 28 files, with typecheck, lint, build and validator
+freshness passing. Backend replay passed 160 tests, the full backend passed
+359 and shared contract tests passed 20. Ruff passed for changed backend files.
+
+P4 remains INTEGRATION_PENDING. P1 authorized retrieval, identity, persistence
+and route registration and P1/P3 approved projection remain outstanding.
+Test doubles do not establish production acceptance. See
+[verification](P4_PHASE10_12A_VERIFICATION.md).
