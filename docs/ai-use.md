@@ -418,3 +418,9 @@ used isolated synthetic fixtures and test-only attestation. The production
 provenance verifier and approved projection remain unavailable. See the
 Phase 11B-2 integration evidence for commands and limits. Loh Su Ting must
 personally verify and explain the work under the lecturer's AI-use policy.
+
+## P4 M6 handoff and integration review
+
+ChatGPT/Codex assisted Loh Su Ting with access regression tests and the
+interface proposal. Backend 560 and frontend 295 passed. P1 consent checks
+remain outstanding. Student verification and explanation are required.

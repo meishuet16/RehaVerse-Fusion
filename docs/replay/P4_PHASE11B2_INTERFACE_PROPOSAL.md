@@ -28,8 +28,8 @@ Bind each result to session, analysis, exercise, reference ID and revision,
 algorithm version and timebase version. Preserve observed and estimated
 intervals with original frame IDs, timestamps and an explicit estimated mask.
 Include unresolved gap intervals, reason codes, quality decision and schedule
-provenance. Report the longest observed interval separately. Numeric duration
-is nullable for PARTIAL and UNAVAILABLE. ESTIMATED includes an estimate and
+provenance. Report the longest observed interval separately. Full-sequence numeric duration
+must be null for PARTIAL and UNAVAILABLE. ESTIMATED includes an estimate and
 its supporting mask. MEASURED requires contiguous eligible observed evidence.
 The values describe evidence provenance, not calibrated probabilities.
 
@@ -79,14 +79,42 @@ hidden motion, failed quality gates, partial save and reload, replay binding,
 review authorization and backward-compatible readers. P1 and P3 own approval
 of their respective contracts. P4 owns the mapping and regression suite.
 
+## Final recommendation pending affected-owner approval
+
+[Evidence at 05c7605](https://github.com/meishuet16/RehaVerse-Fusion/blob/05c7605/docs/replay/P4_M6.md)
+supports M6-C for review only. Freeze 59cb8a8 uses k=4, 100–250 ms bounds,
+under 5% consecutive missing slots, 300 ms windows and holds, 0.8 deg/s
+slope and 1.5 deg range. Estimated holds require 300 ms independent support
+and at most 20% exposed duration. On 416 fresh cases M6-C produced 245/378
+eligible numeric results versus 223 for M4. False positives fell from two
+to one, positive abstentions from 191 to 168. MAE increased from 137 to
+156 ms. Useful partial cases fell from 114 to 97. Hidden motion remains
+ambiguous. Stop tuning and retain strict production until reviewed.
+
+P1 should bind requested FPS separately from actual monotonic timestamps,
+slot IDs, schedule origin/version and clock units. Validate consent and
+recording provenance server-side for both sequences. Enforce save eligibility
+independently of completeness, with explicit user consent, original gate pass,
+authorization, retention expiry and cascading deletion. Show Incomplete in
+history and on reload. Keep failed quality or revoked access ineligible.
+
+P3 should supply expected/absent/invalid/valid slot states with reasons,
+required bilateral joints, landmark indices, projection version, edges and
+coordinate transform. Withhold complete fuzzy priority when evidence is
+missing. Exclude estimates from reasoning until separately validated and
+approved. P4 will render observed, estimated and unresolved spans separately,
+preserve original IDs, label partial lower bounds and regression-test status,
+identity, timing, replay, access and deletion across versions. UNAVAILABLE
+means insufficient trustworthy evidence even for a local interval. PARTIAL
+requires local evidence but cannot establish the global maximum. ESTIMATED
+identifies a full result relying on reconstruction. MEASURED uses observations
+only. A complete measured zero requires assessable evidence.
+
 ## Draft group message
 
-P4 has completed the synthetic comparison and the isolated SQLite/HTTP
-integration. M4 is the preferred research candidate, but coverage and false
-pauses still miss our targets, so the production default stays unchanged.
-P1, could you confirm server-verified recording provenance, independent
-attempt cadence and an authorized partial-save path? P1/P3, could you confirm
-the versioned display projection and original per-slot quality evidence?
-P3, any reduced-feature priority path needs its own version and evaluation.
-The attached proposal outlines the fields and compatibility rules. Please
-review the affected boundaries before we change shared contracts.
+M6-C improved eligible coverage from 59.0% to 64.8% but missed 85%, so we
+will keep the production default. Can P1 confirm verified provenance, attempt
+timing and authorized incomplete saves with retention and deletion? Can P3
+confirm slot quality, projection and joint mapping, and withhold complete
+priority when required evidence is missing? P4 will distinguish observed,
+estimated and partial evidence after version approval.

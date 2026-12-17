@@ -75,3 +75,25 @@ schema and fixture generation checks, P4 producer checks, ESLint, TypeScript,
 validator freshness and production build passed. Vite reported the existing
 large ModelViewer chunk warning. The full Prettier check still reports
 67 pre-existing files. The new browser script passes Prettier.
+
+## Review refresh at 93fa980
+
+The six SQLite tests include assignment revocation before retry, unchanged
+replay after review, hidden trainee event text and a default application that
+ignores a test attestation file. The trainee still sees the revision count.
+P1 must decide whether to disclose that count and which notes or corrections
+can be released. No event text is released by default.
+
+Important release blocker for P1. The optional P1 replay handler checks
+ownership, assignment and saved binding but can return a stored AnalysisView
+without independent server consent verification. The test observes HTTP 200
+before test attestation. The projection error prevents playback today and is
+not a privacy control. Keep the feature disabled until P1 verifies both
+recordings before returning data. The review adapter separately refuses
+unverified access. No changes to the P1 lifecycle or replay handler.
+
+Latest run passed 560 backend, 295 frontend, 34 root (12 opt-in skips).
+The live browser test passed with the previously described limitations.
+Ruff formatting and targeted Prettier initially flagged line endings and
+passed after normalization. Full frontend formatting still flags 66 files.
+Build succeeded with the ModelViewer size warning. No PR #17 code included.

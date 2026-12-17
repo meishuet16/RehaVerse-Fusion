@@ -634,3 +634,11 @@ PR #12 and #16 merged into main at 0579c10 during verification. The integration
 branch now includes that main revision. PR #17 at 89faee4 is open with changes
 requested; its latest hook and auth changes require owner re-review and
 Capture integration verification. The P4 integration remains pending.
+
+## Phase 11B-2.2H
+
+Tests at 93fa980 cover revoked assignment, trainee visibility and production
+attestation isolation. Backend 560, frontend 295 and root 34 passed with 12
+skips. See the updated integration evidence and proposal. Separate research
+freeze 59cb8a8 and report 05c7605 retain the production default. Pending
+P1/P3 decisions on consent, visibility, projection, timing and incomplete saves.
