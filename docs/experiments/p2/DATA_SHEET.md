@@ -86,7 +86,9 @@ unconfirmed. Do not interpret filename dates as a score key.
 * All 78 XLSX files have one Foglio1 sheet, a header and one subject row, 16 columns.
   Subject ID precedes clinical TS, PO and CF blocks for exercises 1–5. The direct
   clinical TS Ex#1 field is numeric in 77 and empty in one. One workbook disagrees
-  with its folder ID and workbook subject keys are not unique. There is no trial key.
+  with its folder ID. One folder key lacks a score row and one workbook subject key
+  appears twice with conflicting Exercise 1 values. No score ID lies outside the folder
+  population. There is no trial key.
   No PO/CF substitution, computed total, range check or score duplication was used.
 * Screening by first issue leaves six files from three repeated-recording subjects
   ambiguous, one identity mismatch, one missing score and two further malformed pairs
