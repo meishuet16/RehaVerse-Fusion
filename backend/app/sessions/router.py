@@ -12,7 +12,7 @@ from fastapi import APIRouter
 from app.api.deps import CurrentActorDep, DatabaseDep
 from app.core.responses import Envelope, envelope
 from app.core.shared_contract import shared
-from app.sessions import service
+from app.sessions import analysis, service
 
 router = APIRouter(prefix="/sessions", tags=["sessions"])
 
@@ -30,3 +30,25 @@ def create_session(body: shared.SessionCreate, actor: CurrentActorDep, db: Datab
 @router.get("/{session_id}", response_model=Envelope[shared.SessionView])
 def get_session(session_id: str, actor: CurrentActorDep, db: DatabaseDep) -> Any:
     return envelope(service.detail(db, actor, session_id))
+
+
+@router.post("/{session_id}/analyse", response_model=Envelope[shared.SessionView])
+def analyse_session(
+    session_id: str, body: shared.AnalysisSubmission, actor: CurrentActorDep, db: DatabaseDep
+) -> Any:
+    return envelope(analysis.analyse(db, actor, session_id, body))
+
+
+@router.get("/{session_id}/analysis", response_model=Envelope[analysis.AnalysisSummary])
+def get_analysis_summary(session_id: str, actor: CurrentActorDep, db: DatabaseDep) -> Any:
+    return envelope(analysis.summary(db, actor, session_id))
+
+
+# Registered by create_app only when REHAVERSE_FEATURE_SAVED_REPLAY is on. It stays off until P4
+# confirms the browser replay DTO and lifts their guard test (tests/replay/test_phase08_saved_policy.py).
+replay_router = APIRouter(prefix="/sessions", tags=["sessions"])
+
+
+@replay_router.get("/{session_id}/replay", response_model=Envelope[shared.AnalysisView])
+def get_replay(session_id: str, actor: CurrentActorDep, db: DatabaseDep) -> Any:
+    return envelope(analysis.replay(db, actor, session_id))

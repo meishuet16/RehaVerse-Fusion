@@ -50,6 +50,8 @@ class Settings(BaseSettings):
     feature_watch_import: Literal[False] = False
     feature_live_classifier: Literal[False] = False
     feature_3d_replay: Literal[False] = False
+    # GET /sessions/{id}/replay. Off until P4 confirms the replay DTO for browser delivery.
+    feature_saved_replay: bool = False
 
 
 @lru_cache

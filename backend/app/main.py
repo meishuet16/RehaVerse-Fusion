@@ -22,6 +22,7 @@ from app.core.logging import configure_logging
 from app.core.middleware import RequestContextMiddleware
 from app.db import migrate
 from app.db.connection import Database
+from app.sessions.router import replay_router
 
 logger = logging.getLogger("rehaverse")
 
@@ -65,6 +66,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     # Added last so it wraps everything, including CORS and error responses.
     app.add_middleware(RequestContextMiddleware)
     app.include_router(api_router)
+    if settings.feature_saved_replay:
+        app.include_router(replay_router, prefix=API_PREFIX)
     return app
 
 
