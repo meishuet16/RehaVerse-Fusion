@@ -161,6 +161,22 @@ def _positive_int(obj: dict, key: str) -> int:
     return value
 
 
+def _check_pooled_scores(metrics: dict[str, float]) -> None:
+    """Check published points against true rows, using clsmetrics-v1 zero support rules."""
+    errors = metrics["confusion_01"] + metrics["confusion_10"]
+    macro_f1 = 0.0
+    for i, label in enumerate(("correct", "suboptimal")):
+        hits = metrics[f"confusion_{i}{i}"]
+        support = hits + metrics[f"confusion_{i}{1 - i}"]
+        recall = metrics.get(f"recall_{label}")
+        if recall is not None and (not support or not math.isclose(recall, hits / support)):
+            raise RecordRejected("inconsistent_recall")
+        if hits:
+            macro_f1 += hits / (2 * hits + errors)  # half of this class's F1
+    if not math.isclose(metrics["macro_f1"], macro_f1):
+        raise RecordRejected("inconsistent_macro_f1")
+
+
 def _metrics(task_id: str, raw: Any) -> dict[str, float]:
     if not isinstance(raw, dict) or not raw:
         raise RecordRejected("missing_metrics")
@@ -303,6 +319,7 @@ class BenchmarkRepository:
                 or sum(metrics[k] for k in MATRIX) != coverage.n_recordings
             ):
                 raise RecordRejected("invalid_confusion")
+            _check_pooled_scores(metrics)
         expected = "regmetrics-v1" if dataset == "KIMORE" else "clsmetrics-v1"
         digest = hashlib.sha256(json.dumps(manifest, sort_keys=True).encode()).hexdigest()
         if (
