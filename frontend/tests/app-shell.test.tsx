@@ -6,7 +6,7 @@ import { exercisesPayload, mockFetchJson, renderAt } from './utils';
 
 const routes: Array<[string, RegExp]> = [
   ['/', /understand your movement/i],
-  ['/exercises', /^exercises$/i],
+  ['/exercises', /^capture$/i],
   ['/motion-mirror', /^motionmirror$/i],
   ['/sessions', /^my sessions$/i],
   ['/supervisor', /^supervisor workspace$/i],
@@ -55,11 +55,11 @@ describe('application shell', () => {
     expect(await screen.findByRole('heading', { level: 1, name: /^research lab$/i })).toBeInTheDocument();
   });
 
-  it('navigates to Exercises from the primary action', async () => {
+  it('navigates to Capture from the primary action', async () => {
     mockFetchJson(exercisesPayload);
     renderAt('/');
     await userEvent.click(await screen.findByRole('link', { name: /start a session/i }));
-    expect(await screen.findByRole('heading', { level: 1, name: /^exercises$/i })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { level: 1, name: /^capture$/i })).toBeInTheDocument();
   });
 
   it('shows a helpful page for unknown routes', async () => {
