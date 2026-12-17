@@ -1,14 +1,19 @@
 import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { beforeEach, describe, expect, it } from 'vitest';
-import { exercisesPayload, mockFetchJson, renderAt } from './utils';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { exercisesPayload, mockFetchRoutes, renderAt } from './utils';
 
 const EMAIL = 'demo@rehaverse.local';
 const PASSWORD = 'demo1234';
 
-beforeEach(() => {
-  window.localStorage.clear();
-  window.sessionStorage.clear();
+const ok = (body: unknown) => ({ body: { data: body, request_id: 'test-request' } });
+const unauthenticated = {
+  status: 401,
+  body: { error: { code: 'UNAUTHENTICATED', message: 'Incorrect login or password.' }, request_id: 'test-request' },
+};
+
+afterEach(() => {
+  vi.unstubAllGlobals();
 });
 
 describe('login', () => {
@@ -19,6 +24,7 @@ describe('login', () => {
   });
 
   it('rejects empty and wrong credentials without revealing which field was wrong', async () => {
+    mockFetchRoutes({ '/auth/login': unauthenticated });
     renderAt('/login', { user: null });
     await userEvent.click(screen.getByRole('button', { name: 'Sign in' }));
     expect(await screen.findByText('Enter your email.')).toBeInTheDocument();
@@ -30,13 +36,45 @@ describe('login', () => {
     expect(await screen.findByText('Email or password is incorrect.')).toBeInTheDocument();
   });
 
-  it('signs the demo account in and opens the app', async () => {
-    mockFetchJson(exercisesPayload);
+  it('signs in through the API and opens the app', async () => {
+    const fetchMock = mockFetchRoutes({
+      '/auth/login': ok({ pseudonym: 'trainee-demo', role: 'TRAINEE' }),
+      '/exercises': { body: exercisesPayload },
+    });
     renderAt('/login', { user: null });
     await userEvent.type(screen.getByLabelText('Email'), EMAIL);
     await userEvent.type(screen.getByLabelText('Password'), PASSWORD);
     await userEvent.click(screen.getByRole('button', { name: 'Sign in' }));
     expect(await screen.findByRole('heading', { level: 1, name: /^exercises$/i })).toBeInTheDocument();
+
+    const [, init] = fetchMock.mock.calls.find(([url]) => String(url).endsWith('/auth/login'))!;
+    expect(init?.method).toBe('POST');
+    expect(JSON.parse(String(init?.body))).toEqual({ login: EMAIL, password: PASSWORD });
+  });
+
+  it('says so when the service cannot be reached, instead of claiming the password is wrong', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new TypeError('Failed to fetch')));
+    renderAt('/login', { user: null });
+    await userEvent.type(screen.getByLabelText('Email'), EMAIL);
+    await userEvent.type(screen.getByLabelText('Password'), PASSWORD);
+    await userEvent.click(screen.getByRole('button', { name: 'Sign in' }));
+    expect(await screen.findByText(/service could not be reached/i)).toBeInTheDocument();
+    expect(screen.queryByText('Email or password is incorrect.')).not.toBeInTheDocument();
+  });
+
+  it('restores an existing server session on load', async () => {
+    mockFetchRoutes({
+      '/auth/me': ok({ pseudonym: 'trainee-demo', role: 'TRAINEE' }),
+      '/exercises': { body: exercisesPayload },
+    });
+    renderAt('/exercises', { restore: true });
+    expect(await screen.findByRole('heading', { level: 1, name: /^exercises$/i })).toBeInTheDocument();
+  });
+
+  it('sends a visitor with no server session to the login page', async () => {
+    mockFetchRoutes({ '/auth/me': unauthenticated });
+    renderAt('/exercises', { restore: true });
+    expect(await screen.findByRole('heading', { level: 1, name: 'Sign in' })).toBeInTheDocument();
   });
 
   it('shows and hides the password with the eye button', async () => {
@@ -77,7 +115,10 @@ describe('create account', () => {
 
 describe('account menu', () => {
   it('opens from the avatar, offers Settings and Sign out, and signs out', async () => {
-    mockFetchJson(exercisesPayload);
+    const fetchMock = mockFetchRoutes({
+      '/exercises': { body: exercisesPayload },
+      '/auth/logout': ok({ logged_out: true }),
+    });
     renderAt('/');
     const trigger = screen.getByRole('button', { name: /account menu for demo user/i });
     await userEvent.click(trigger);
@@ -85,5 +126,6 @@ describe('account menu', () => {
     expect(within(menu).getByRole('menuitem', { name: 'Settings' })).toBeInTheDocument();
     await userEvent.click(within(menu).getByRole('menuitem', { name: 'Sign out' }));
     expect(await screen.findByRole('heading', { level: 1, name: 'Sign in' })).toBeInTheDocument();
+    expect(fetchMock.mock.calls.some(([url]) => String(url).endsWith('/auth/logout'))).toBe(true);
   });
 });

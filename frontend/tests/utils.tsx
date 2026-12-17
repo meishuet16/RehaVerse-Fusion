@@ -2,13 +2,20 @@ import { render } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { vi } from 'vitest';
 import { AppRoutes } from '../src/app/routes/AppRoutes';
-import { AuthProvider, demoUser, type AuthUser } from '../src/features/auth';
+import { AuthProvider, type AuthUser } from '../src/features/auth';
 
-/** Renders the app at `path`. Signed in as the demo trainee unless `user` is given (`null` = signed out). */
-export function renderAt(path: string, { user = demoUser }: { user?: AuthUser | null } = {}) {
+export const demoUser: AuthUser = { displayName: 'Demo User', role: 'Trainee', email: 'demo@rehaverse.local' };
+export const supervisorUser: AuthUser = { displayName: 'Demo Supervisor', role: 'Supervisor' };
+export const evaluatorUser: AuthUser = { displayName: 'Demo Evaluator', role: 'Evaluator' };
+
+/** Renders the app at `path`. Signed in as the demo trainee unless `user` is given (`null` = signed out). `restore` makes the provider ask the server who is signed in, as a fresh page load does. */
+export function renderAt(
+  path: string,
+  { user = demoUser, restore = false }: { user?: AuthUser | null; restore?: boolean } = {},
+) {
   return render(
     <MemoryRouter initialEntries={[path]}>
-      <AuthProvider initialUser={user}>
+      <AuthProvider initialUser={restore ? undefined : user}>
         <AppRoutes />
       </AuthProvider>
     </MemoryRouter>,
@@ -38,6 +45,22 @@ export function mockFetchJson(body: unknown, status = 200) {
       headers: { 'Content-Type': 'application/json', 'X-Request-ID': 'test-request' },
     }),
   );
+  vi.stubGlobal('fetch', fetchMock);
+  return fetchMock;
+}
+
+/** Answers each fetch by URL suffix. Unlisted paths fail loudly so a test cannot pass on a silent call. */
+export function mockFetchRoutes(routes: Record<string, { status?: number; body: unknown }>) {
+  const fetchMock = vi.fn(async (input: RequestInfo | URL, _init?: RequestInit) => {
+    const url = String(input);
+    const key = Object.keys(routes).find((suffix) => url.endsWith(suffix));
+    if (!key) throw new Error(`Unexpected fetch ${url}`);
+    const { status = 200, body } = routes[key];
+    return new Response(JSON.stringify(body), {
+      status,
+      headers: { 'Content-Type': 'application/json', 'X-Request-ID': 'test-request' },
+    });
+  });
   vi.stubGlobal('fetch', fetchMock);
   return fetchMock;
 }

@@ -146,26 +146,36 @@ function SignInForm({
   const location = useLocation();
   const [email, setEmail] = useState(initialEmail);
   const [password, setPassword] = useState('');
-  const [remember, setRemember] = useState(false);
   const [errors, setErrors] = useState<{ email?: string; password?: string }>({});
   const [failed, setFailed] = useState(false);
+  const [unreachable, setUnreachable] = useState(false);
+  const [busy, setBusy] = useState(false);
   const [showReset, setShowReset] = useState(false);
 
   const from = (location.state as { from?: string } | null)?.from;
 
-  function submit(event: FormEvent) {
+  async function submit(event: FormEvent) {
     event.preventDefault();
+    if (busy) return;
     const next: typeof errors = {};
     if (!email.trim()) next.email = 'Enter your email.';
     else if (!EMAIL_PATTERN.test(email.trim())) next.email = 'Enter a valid email address.';
     if (!password) next.password = 'Enter your password.';
     setErrors(next);
     setFailed(false);
+    setUnreachable(false);
     if (next.email || next.password) return;
 
-    const account = signIn(email, password, remember);
-    if (account) navigate(from ?? homePathFor(account.role), { replace: true });
-    else setFailed(true);
+    setBusy(true);
+    try {
+      const account = await signIn(email, password);
+      if (account) navigate(from ?? homePathFor(account.role), { replace: true });
+      else setFailed(true);
+    } catch {
+      setUnreachable(true);
+    } finally {
+      setBusy(false);
+    }
   }
 
   return (
@@ -174,7 +184,7 @@ function SignInForm({
       <h1 className="rv-login__title">Sign in</h1>
       <p className="rv-login__sub">Welcome back. Enter your details to continue.</p>
       <form className="rv-login__form" onSubmit={submit} noValidate aria-label="Sign in">
-        {notice && !failed && (
+        {notice && !failed && !unreachable && (
           <p className="rv-login__banner rv-login__banner--info" role="status">
             {notice}
           </p>
@@ -182,6 +192,11 @@ function SignInForm({
         {failed && (
           <p className="rv-login__banner rv-login__banner--bad" role="alert">
             Email or password is incorrect.
+          </p>
+        )}
+        {unreachable && (
+          <p className="rv-login__banner rv-login__banner--bad" role="alert">
+            The RehaVerse service could not be reached. Check that it is running and try again.
           </p>
         )}
         <TextField
@@ -204,14 +219,6 @@ function SignInForm({
           error={errors.password}
         />
         <div className="rv-login__row">
-          <label className="rv-login__check">
-            <input
-              type="checkbox"
-              checked={remember}
-              onChange={(event) => setRemember(event.target.checked)}
-            />
-            Keep me signed in
-          </label>
           <button
             type="button"
             className="rv-login__link"
@@ -226,8 +233,8 @@ function SignInForm({
             Password reset is handled by your team admin. Ask them to send you a reset.
           </p>
         )}
-        <button type="submit" className="rv-login__primary">
-          Sign in
+        <button type="submit" className="rv-login__primary" disabled={busy}>
+          {busy ? 'Signing in…' : 'Sign in'}
         </button>
       </form>
       <div className="rv-login__or">
