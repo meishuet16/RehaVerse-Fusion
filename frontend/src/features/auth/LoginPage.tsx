@@ -297,7 +297,7 @@ function CreateAccountForm({
     if (!agreed) next.agreed = 'Please confirm to continue.';
     setErrors(next);
     if (Object.keys(next).length > 0) return;
-    // Demo build: sign-up is not connected to a backend yet, so nothing is stored.
+    // Sign-up is not connected to the backend: accounts are provisioned by the team, nothing is stored.
     onCreated(email.trim());
   }
 
@@ -447,7 +447,9 @@ export function LoginPage() {
               onSwitch={() => setMode('sign-in')}
               onCreated={(email) => {
                 setPrefillEmail(email);
-                setNotice('Sign-up is not connected yet. Use the demo account to sign in.');
+                setNotice(
+                  'Self sign-up is not available yet. Accounts are provisioned by your supervisor, so sign in with the login you were given.',
+                );
                 setMode('sign-in');
               }}
             />

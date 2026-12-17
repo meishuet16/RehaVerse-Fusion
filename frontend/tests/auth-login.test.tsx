@@ -134,7 +134,8 @@ describe('create account', () => {
 
     expect(await screen.findByRole('heading', { level: 1, name: 'Sign in' })).toBeInTheDocument();
     expect(screen.getByLabelText('Email')).toHaveValue('alex@example.com');
-    expect(screen.getByRole('status')).toHaveTextContent(/not connected yet/i);
+    expect(screen.getByRole('status')).toHaveTextContent(/provisioned by your supervisor/i);
+    expect(screen.getByRole('status')).not.toHaveTextContent(/demo/i);
   });
 });
 
@@ -185,5 +186,55 @@ describe('account menu', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Retry sign-out' }));
     await waitFor(() => expect(screen.queryByRole('alert')).not.toBeInTheDocument());
     expect(logoutCalls).toBe(2);
+  });
+});
+
+describe('auth transitions', () => {
+  it('waits for a pending sign-out before a new sign-in reaches the server, then clears the warning', async () => {
+    const order: string[] = [];
+    let releaseLogout: () => void = () => undefined;
+    const logoutGate = new Promise<void>((resolve) => {
+      releaseLogout = resolve;
+    });
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (input: RequestInfo | URL) => {
+        const url = String(input);
+        const json = (body: unknown, status = 200) =>
+          new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
+        if (url.endsWith('/auth/logout')) {
+          order.push('logout:start');
+          await logoutGate;
+          order.push('logout:end');
+          return json({ error: { code: 'INTERNAL', message: 'Server error.' }, request_id: 'req-x' }, 500);
+        }
+        if (url.endsWith('/auth/login')) {
+          order.push('login');
+          return json({ data: { pseudonym: 'trainee-demo', role: 'TRAINEE' }, request_id: 'ok' });
+        }
+        if (url.endsWith('/exercises')) return json(exercisesPayload);
+        throw new Error(`Unexpected fetch ${url}`);
+      }),
+    );
+    renderAt('/');
+    await userEvent.click(screen.getByRole('button', { name: /account menu for demo user/i }));
+    await userEvent.click(
+      within(await screen.findByRole('menu', { name: 'Account' })).getByRole('menuitem', {
+        name: 'Sign out',
+      }),
+    );
+    expect(await screen.findByRole('heading', { level: 1, name: 'Sign in' })).toBeInTheDocument();
+
+    await userEvent.type(screen.getByLabelText('Email'), EMAIL);
+    await userEvent.type(screen.getByLabelText('Password'), PASSWORD);
+    await userEvent.click(screen.getByRole('button', { name: 'Sign in' }));
+    // The login must not be sent while the logout is still in flight.
+    expect(order).toEqual(['logout:start']);
+
+    releaseLogout();
+    expect(await screen.findByRole('heading', { level: 1, name: /^capture$/i })).toBeInTheDocument();
+    expect(order).toEqual(['logout:start', 'logout:end', 'login']);
+    // The failed logout belonged to the old session: no stale warning once signed in again.
+    expect(screen.queryByText(/could not end your session/i)).not.toBeInTheDocument();
   });
 });

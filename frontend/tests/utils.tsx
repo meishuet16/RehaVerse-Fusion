@@ -8,29 +8,6 @@ export const demoUser: AuthUser = {
   displayName: 'Demo User',
   role: 'Trainee',
   email: 'demo@rehaverse.local',
-  approvedReferences: [
-    {
-      id: 'ref-far-v3',
-      exerciseId: 'FORWARD_ARM_RAISE',
-      name: 'Forward raise, slow',
-      version: 'v3',
-      source: 'Recorded by supervisor',
-    },
-    {
-      id: 'ref-far-v1',
-      exerciseId: 'FORWARD_ARM_RAISE',
-      name: 'Forward raise, standard',
-      version: 'v1',
-      source: 'Synthetic sample',
-    },
-    {
-      id: 'ref-sab-v2',
-      exerciseId: 'SHOULDER_ABDUCTION',
-      name: 'Side raise, standard',
-      version: 'v2',
-      source: 'Recorded by supervisor',
-    },
-  ],
 };
 export const supervisorUser: AuthUser = { displayName: 'Demo Supervisor', role: 'Supervisor' };
 export const evaluatorUser: AuthUser = { displayName: 'Demo Evaluator', role: 'Evaluator' };
@@ -93,3 +70,21 @@ export function mockFetchRoutes(routes: Record<string, { status?: number; body: 
   vi.stubGlobal('fetch', fetchMock);
   return fetchMock;
 }
+
+/** One `GET /references` row as the API returns it (trainees only get approved revisions). */
+export function referenceRow(overrides: Partial<Record<string, unknown>> = {}) {
+  return {
+    reference_id: 'ref-far',
+    revision: 3,
+    exercise_id: 'FORWARD_ARM_RAISE',
+    approval_status: 'APPROVED',
+    name: 'Forward raise, slow',
+    provenance: 'SUPERVISOR_RECORDED',
+    source: 'Recorded by supervisor',
+    quality_config_version: 'q1',
+    approved_at: '2026-12-01T00:00:00Z',
+    ...overrides,
+  };
+}
+
+export const referenceEnvelope = (rows: unknown[]) => ({ body: { data: rows, request_id: 'test-request' } });

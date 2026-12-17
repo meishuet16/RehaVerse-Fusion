@@ -1,13 +1,14 @@
 import { ArrowLeft, ArrowRight, ClipboardCheck } from 'lucide-react';
 import { useState } from 'react';
 import { Button, Card, EmptyState, PageHeader } from '../../shared/components';
-import { useAuth } from '../auth';
+import type { ExerciseId } from '../../shared/types/contracts';
+import type { ApprovedReference } from '../auth';
 import { CameraStage } from '../perception';
 import { CompletedAnalysisReplayAction } from './components/CompletedAnalysisReplayAction';
 import { ExerciseOptions } from './components/ExerciseOptions';
 import { InfoTip } from './components/InfoTip';
 import { RecordControl } from './components/RecordControl';
-import { ReferenceOptions } from './components/ReferenceOptions';
+import { ReferenceStep } from './components/ReferenceStep';
 import { StepRail, type RailStep } from './components/StepRail';
 import './ExercisesPage.css';
 
@@ -16,12 +17,11 @@ const LAST_STEP = 3;
 export default function ExercisesPage() {
   const [step, setStep] = useState(0);
   const [exerciseId, setExerciseId] = useState<string | null>(null);
-  const [referenceId, setReferenceId] = useState<string | null>(null);
-  const { user } = useAuth();
-  const references = (user?.approvedReferences ?? []).filter((ref) => ref.exerciseId === exerciseId);
+  // Reference id AND revision: an attempt must be compared with the exact revision chosen.
+  const [reference, setReference] = useState<ApprovedReference | null>(null);
   const [privacyAck, setPrivacyAck] = useState(false);
 
-  const hasReference = referenceId !== null;
+  const hasReference = reference !== null;
   const canRecord = exerciseId !== null && hasReference && privacyAck;
 
   const steps: RailStep[] = [
@@ -56,7 +56,7 @@ export default function ExercisesPage() {
                 selectedId={exerciseId}
                 onSelect={(id) => {
                   setExerciseId(id);
-                  setReferenceId(null);
+                  setReference(null);
                 }}
               />
             </section>
@@ -72,18 +72,12 @@ export default function ExercisesPage() {
               </h2>
               {exerciseId === null ? (
                 <EmptyState compact icon={<ClipboardCheck />} title="Choose an exercise first" />
-              ) : references.length === 0 ? (
-                <EmptyState
-                  compact
-                  icon={<ClipboardCheck />}
-                  title="No approved reference yet"
-                  description="Ask a supervisor to approve one."
-                />
               ) : (
-                <ReferenceOptions
-                  references={references}
-                  selectedId={referenceId}
-                  onSelect={setReferenceId}
+                <ReferenceStep
+                  key={exerciseId}
+                  exerciseId={exerciseId as ExerciseId}
+                  selected={reference}
+                  onSelect={setReference}
                 />
               )}
             </section>

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { AuthContext, type AuthContextValue } from './AuthContext';
 import { fetchCurrentUser, login, logout } from './authApi';
 import { ApiError } from '../../shared/services/apiClient';
@@ -38,11 +38,28 @@ export function AuthProvider({ children, initialUser }: AuthProviderProps) {
     };
   }, [known]);
 
-  const signIn = useCallback<AuthContextValue['signIn']>(async (email, password) => {
-    const account = await login(email, password);
-    if (account) setUser(account);
-    return account;
+  // Login, logout and retry run one at a time, in the order requested. Otherwise a slow logout
+  // could reach the server after a new login and end the session that login just created.
+  const queue = useRef<Promise<unknown>>(Promise.resolve());
+  const serialize = useCallback(<T,>(task: () => Promise<T>): Promise<T> => {
+    const run = queue.current.then(task, task);
+    queue.current = run.catch(() => undefined);
+    return run;
   }, []);
+
+  const signIn = useCallback<AuthContextValue['signIn']>(
+    (email, password) =>
+      serialize(async () => {
+        const account = await login(email, password);
+        if (account) {
+          setUser(account);
+          // A new session replaces the cookie, so an old failed sign-out no longer matters.
+          setLogoutError(null);
+        }
+        return account;
+      }),
+    [serialize],
+  );
 
   const endServerSession = useCallback(async () => {
     try {
@@ -59,12 +76,14 @@ export function AuthProvider({ children, initialUser }: AuthProviderProps) {
 
   const signOut = useCallback<AuthContextValue['signOut']>(async () => {
     setUser(null);
-    await endServerSession();
-  }, [endServerSession]);
+    await serialize(endServerSession);
+  }, [endServerSession, serialize]);
+
+  const retryLogout = useCallback(() => serialize(endServerSession), [endServerSession, serialize]);
 
   const value = useMemo(
-    () => ({ user, loading, signIn, signOut, logoutError, retryLogout: endServerSession }),
-    [user, loading, signIn, signOut, logoutError, endServerSession],
+    () => ({ user, loading, signIn, signOut, logoutError, retryLogout }),
+    [user, loading, signIn, signOut, logoutError, retryLogout],
   );
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
