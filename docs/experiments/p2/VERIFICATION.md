@@ -1,5 +1,25 @@
 # P2 v0.2 verification · 12 December 2026
 
+## B3 · 18 December 2026
+
+From ml, with fresh ignored temporary paths (default temporary setup failed locally) run
+
+```sh
+python -m pytest -q tests/test_b3.py tests/test_dataset_adapters.py tests/test_m07_archive.py tests/test_validation.py --basetemp=data/b3-focused
+python -m pytest -q --basetemp=data/b3-suite
+```
+
+54 focused and 180 consolidated tests passed. Use empty disposable paths because pytest
+clears basetemp. Synthetic fixtures cover invalid coordinates, missing joints, clocks,
+rotation order, chest restart, wrong side, conflicting IDs and repeats alongside existing
+label, duplicate and traversal checks. [Local audits](HANDOFF.md) reproduced the KIMORE
+manifest and confirmed 200 paired m07 episodes. Maximum absolute bone length change
+under rotation was 4.98e-14 source units or less. Local front-view start, middle and
+end frames showed an arm raise and return. These checks cannot settle Euler convention,
+physical scale or camera calibration. No training or real performance estimate.
+
+## Earlier verification
+
 Local integration checkpoint on feat/p2-v02-research-completion. Code through 32aab8b,
 documentation through 1838a68 and subsequent evidence corrections. The base was 7fdc8ad.
 Origin/main subsequently advanced to 4f85d37 via P3 PR #4. No merge or rebase performed.

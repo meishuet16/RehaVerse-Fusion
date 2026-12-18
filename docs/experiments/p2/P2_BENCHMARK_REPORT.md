@@ -1,5 +1,8 @@
 # P2 offline benchmark report · v0.2
 
+The access statements below describe 12 December only. Both sources were subsequently
+acquired. See [B3 status](DATA_SHEET.md). Real A5 evaluation remains blocked.
+
 Lee Mei Shuet · [feat/p2-v02-research-completion](https://github.com/meishuet16/RehaVerse-Fusion/tree/feat/p2-v02-research-completion) · [Issue #1](https://github.com/meishuet16/RehaVerse-Fusion/issues/1) · 12 December 2026
 
 **A5 real-data evaluation is BLOCKED.** No authorised recordings, verified real label joins, usable counts, real folds or published model results are available. The runs below exercise software on generated inputs only. They cannot answer whether learning improves movement assessment.
