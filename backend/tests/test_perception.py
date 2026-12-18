@@ -15,6 +15,7 @@ from app.perception import (
     infer_m07_crisp,
     infer_m07_fuzzy,
     infer_priority,
+    prepare_pair,
     validate_sequence,
 )
 
@@ -103,6 +104,24 @@ def test_geometry_marks_unconfigured_vertical_unavailable() -> None:
     assert result.range_deficit_deg == 0.0
     assert result.trunk_lean_deg is None
     assert "VERTICAL_CALIBRATION_UNAVAILABLE" in result.reason_codes
+
+
+def test_handoff_keeps_unavailable_pause_null_and_withholds_rejected_results() -> None:
+    reference = _pose_sequence(_repetition(90))
+    attempt = _pose_sequence(_repetition(60))
+    pair = prepare_pair(
+        reference,
+        attempt,
+        ExerciseId.FORWARD_ARM_RAISE,
+        feature_config=FeatureConfig(up_vector=(0, -1, 0)),
+    )
+    features = pair.feature_result(None)
+    assert features is not None
+    assert features.range_deficit_deg.value is not None
+    assert features.pause_duration_ms.value is None
+    assert pair.priorities(None)[0].priority is None
+    rejected = prepare_pair(reference, _pose_sequence([]), ExerciseId.FORWARD_ARM_RAISE)
+    assert rejected.feature_result(None) is None
 
 
 def test_fuzzy_and_crisp_outputs_are_explainable_and_missing_data_stays_null() -> None:
