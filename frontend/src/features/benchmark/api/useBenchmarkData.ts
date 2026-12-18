@@ -10,7 +10,6 @@ export type LabDataState =
   | { kind: 'unavailable' }
   /** A response arrived but did not pass validation. */
   | { kind: 'invalid' }
-  /** The service could not be reached. */
   | { kind: 'unauthorized' }
   | { kind: 'forbidden' }
   | { kind: 'network' }
