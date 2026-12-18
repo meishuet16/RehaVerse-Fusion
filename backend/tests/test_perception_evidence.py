@@ -27,6 +27,26 @@ def test_received_mask_reasons_and_absent_slots_are_distinct():
         slot_evidence(evidence, slots[:-1])
 
 
+@pytest.mark.parametrize(
+    "times",
+    [(-0.5,), (float("nan"),), (float("inf"),), (float("-inf"),), (0, 0), (1, 0)],
+)
+def test_slot_schedule_rejects_invalid_times(times):
+    evidence = validate_with_evidence(_pose_sequence([0.0] * 40), ExerciseId.FORWARD_ARM_RAISE)
+    empty = replace(evidence, frames=())
+    with pytest.raises(ValueError, match="finite nonnegative increasing times"):
+        slot_evidence(empty, list(enumerate(times)))
+
+
+def test_slot_schedule_accepts_zero_and_preserves_received_time():
+    evidence = validate_with_evidence(_pose_sequence([0.0] * 40), ExerciseId.FORWARD_ARM_RAISE)
+    frame = replace(evidence.frames[0], t_ms=0.25)
+    rows = slot_evidence(replace(evidence, frames=(frame,)), [(frame.frame_id, 0), (1, 33)])
+    assert rows[0]["t_ms"] == 0
+    assert rows[0]["received_t_ms"] == 0.25
+    assert rows[1]["state"] == "ABSENT"
+
+
 def test_partial_pause_keeps_spatial_evidence_and_withholds_priority():
     reference = _pose_sequence(_repetition(90))
     pair = prepare_pair(
