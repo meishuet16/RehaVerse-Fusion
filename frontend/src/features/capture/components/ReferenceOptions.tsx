@@ -4,8 +4,8 @@ import type { ApprovedReference } from '../../auth';
 
 interface ReferenceOptionsProps {
   references: readonly ApprovedReference[];
-  selectedId: string | null;
-  onSelect: (referenceId: string | null) => void;
+  selected: ApprovedReference | null;
+  onSelect: (reference: ApprovedReference | null) => void;
 }
 
 /** Decorative arm-path sketches, one per card. They are not measurements. */
@@ -16,18 +16,18 @@ const sketches = [
 ];
 
 /** Approved references for the chosen exercise, as cards with name, version and source. */
-export function ReferenceOptions({ references, selectedId, onSelect }: ReferenceOptionsProps) {
+export function ReferenceOptions({ references, selected: current, onSelect }: ReferenceOptionsProps) {
   return (
     <ul className="rv-rcards" aria-label="Approved references">
       {references.map((reference, index) => {
-        const selected = reference.id === selectedId;
+        const selected = current?.id === reference.id && current.revision === reference.revision;
         return (
-          <li key={reference.id}>
+          <li key={`${reference.id}@${reference.revision}`}>
             <button
               type="button"
               className={cx('rv-rcard', selected && 'rv-rcard--selected')}
               aria-pressed={selected}
-              onClick={() => onSelect(selected ? null : reference.id)}
+              onClick={() => onSelect(selected ? null : reference)}
             >
               <svg className="rv-rcard__sketch" viewBox="0 0 120 46" aria-hidden="true">
                 <path d={sketches[index % sketches.length]} />

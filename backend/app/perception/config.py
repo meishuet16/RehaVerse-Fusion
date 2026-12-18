@@ -34,15 +34,19 @@ class QualityConfig:
     required_landmark_ids: tuple[int, ...] = (11, 12, 13, 14, 15, 16, 23, 24)
 
     def __post_init__(self) -> None:
-        if self.nominal_fps <= 0:
+        if not math.isfinite(self.nominal_fps) or self.nominal_fps <= 0:
             raise ValueError("nominal_fps must be positive")
         if not 0 <= self.usable_ratio_threshold <= 1:
             raise ValueError("usable_ratio_threshold must be in [0, 1]")
         if not 0 <= self.minimum_visibility <= 1 or not 0 <= self.minimum_presence <= 1:
             raise ValueError("landmark thresholds must be in [0, 1]")
-        if self.minimum_usable_frames < 1 or self.minimum_valid_span_ms < 0:
+        if (
+            self.minimum_usable_frames < 1
+            or not math.isfinite(self.minimum_valid_span_ms)
+            or self.minimum_valid_span_ms < 0
+        ):
             raise ValueError("minimum sample constraints are invalid")
-        if self.maximum_unobserved_gap_ms <= 0:
+        if not math.isfinite(self.maximum_unobserved_gap_ms) or self.maximum_unobserved_gap_ms <= 0:
             raise ValueError("maximum_unobserved_gap_ms must be positive")
 
 
@@ -74,13 +78,20 @@ class FeatureConfig:
     up_vector: tuple[float, float, float] | None = None
 
     def __post_init__(self) -> None:
-        if not self.active_sides or any(side not in ("LEFT", "RIGHT") for side in self.active_sides):
+        if (
+            not self.active_sides
+            or len(set(self.active_sides)) != len(self.active_sides)
+            or any(side not in ("LEFT", "RIGHT") for side in self.active_sides)
+        ):
             raise ValueError("active_sides must contain LEFT and/or RIGHT")
+        sides = [entry[0] for entry in self.joint_map]
+        if len(sides) != len(set(sides)) or not set(self.active_sides).issubset(sides):
+            raise ValueError("joint_map must map each active side exactly once")
         if self.up_vector is not None:
             if len(self.up_vector) != 3 or not all(math.isfinite(component) for component in self.up_vector):
                 raise ValueError("up_vector must contain three finite components")
             norm = sum(component * component for component in self.up_vector) ** 0.5
-            if norm == 0:
+            if not math.isfinite(norm) or norm == 0:
                 raise ValueError("up_vector must be non-degenerate")
 
 
@@ -111,10 +122,14 @@ class FuzzyConfig:
 
     def __post_init__(self) -> None:
         for breakpoints in (self.range_breakpoints, self.lean_breakpoints, self.pause_breakpoints):
-            if not breakpoints[0] < breakpoints[1] < breakpoints[2]:
+            if not all(math.isfinite(value) for value in breakpoints) or not (
+                0 <= breakpoints[0] < breakpoints[1] < breakpoints[2]
+            ):
                 raise ValueError("fuzzy breakpoints must be strictly increasing")
         if self.output_points < 2:
             raise ValueError("output_points must be at least 2")
+        if not (0 <= self.output_low_boundary < self.output_high_boundary <= 100):
+            raise ValueError("output boundaries must be ordered in [0, 100]")
 
 
 @lru_cache(maxsize=1)
@@ -144,6 +159,11 @@ class CrispConfig:
     range_threshold_deg: float = 15.0
     lean_threshold_deg: float = 8.0
     pause_threshold_ms: float = 800.0
+
+    def __post_init__(self) -> None:
+        thresholds = (self.range_threshold_deg, self.lean_threshold_deg, self.pause_threshold_ms)
+        if any(not math.isfinite(value) or value < 0 for value in thresholds):
+            raise ValueError("crisp thresholds must be finite and nonnegative")
 
 
 @lru_cache(maxsize=1)

@@ -1,7 +1,8 @@
-import { CameraOff, Camera, Square } from 'lucide-react';
+import { CameraOff, Camera, Maximize, Minimize, Square } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { PoseFrame } from '../../shared/types/contracts';
 import { MediaPipePoseAdapter, PERCEPTION_PIPELINE_VERSION } from './MediaPipePoseAdapter';
+import { previewArmAngles } from './previewAngles';
 import type { CameraStageProps, CaptureFault } from './types';
 import './CameraStage.css';
 
@@ -101,8 +102,8 @@ function paintOverlay(
   context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
   context.clearRect(0, 0, displayWidth, displayHeight);
   if (!landmarks?.length || !width || !height) return;
-  // Match the video's centered object-fit: cover crop before CSS mirrors both layers.
-  const scale = Math.max(displayWidth / width, displayHeight / height);
+  // Match the video's centered object-fit: contain before CSS mirrors both layers.
+  const scale = Math.min(displayWidth / width, displayHeight / height);
   const x = (id: number) => displayWidth / 2 + (landmarks[id].x - 0.5) * width * scale;
   const y = (id: number) => displayHeight / 2 + (landmarks[id].y - 0.5) * height * scale;
   const visible = (index: number) => landmarks[index] && (landmarks[index].visibility ?? 1) >= 0.3;
@@ -141,11 +142,13 @@ export function CameraStage({
   onCameraMetadata,
   onTrackingStateChange,
 }: CameraStageProps) {
+  const stageRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const adapterRef = useRef<MediaPipePoseAdapter | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
   const ownsStreamRef = useRef(false);
+  const cameraLeaseRef = useRef<AbortController | null>(null);
   const animationRef = useRef<number | null>(null);
   const generation = useRef(0);
   const onPoseFrameRef = useRef(onPoseFrame);
@@ -155,6 +158,9 @@ export function CameraStage({
   const requestCameraStreamRef = useRef(requestCameraStream);
   const [tracking, setTracking] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [fullscreen, setFullscreen] = useState(false);
+  const [fullscreenError, setFullscreenError] = useState(false);
+  const [angles, setAngles] = useState<ReturnType<typeof previewArmAngles>>([null, null]);
   const [fault, setFault] = useState<CaptureFault | null>(null);
   const [previewState, setPreviewState] = useState<PreviewState>(
     'No pose detected. Move into the camera view.',
@@ -170,6 +176,8 @@ export function CameraStage({
 
   const release = useCallback((updateUi: boolean) => {
     generation.current++;
+    cameraLeaseRef.current?.abort();
+    cameraLeaseRef.current = null;
     if (animationRef.current !== null) cancelAnimationFrame(animationRef.current);
     animationRef.current = null;
     adapterRef.current?.close();
@@ -192,6 +200,7 @@ export function CameraStage({
   const stop = useCallback(() => {
     release(true);
     setFault(null);
+    setAngles([null, null]);
     setPreviewState('No pose detected. Move into the camera view.');
   }, [release]);
 
@@ -208,7 +217,9 @@ export function CameraStage({
         stream = existingStream;
         ownsStreamRef.current = false;
       } else if (requestCameraStreamRef.current) {
-        stream = await requestCameraStreamRef.current();
+        const lease = new AbortController();
+        cameraLeaseRef.current = lease;
+        stream = await requestCameraStreamRef.current(lease.signal);
         if (run !== generation.current) return;
         ownsStreamRef.current = false;
       } else {
@@ -265,6 +276,7 @@ export function CameraStage({
       const origin = performance.now();
       let lastVideoTime = -1;
       let lastFrameIndex = -1;
+      let lastAngleUpdate = -Infinity;
       const loop = (now: number) => {
         const currentVideo = videoRef.current;
         const canvas = canvasRef.current;
@@ -285,8 +297,27 @@ export function CameraStage({
             const imageLandmarks = result.landmarks[0];
             const worldLandmarks = result.worldLandmarks[0];
             poseFrame = makePoseFrame(frameIndex, tMs, imageLandmarks, worldLandmarks);
+            if (tMs - lastAngleUpdate >= 100 || !poseFrame.detected) {
+              lastAngleUpdate = tMs;
+              const visible = poseFrame.landmarks.filter(({ id }) => {
+                if (!REQUIRED_LANDMARKS.includes(id)) return false;
+                const p = imageLandmarks?.[id];
+                return (
+                  p &&
+                  (p.visibility ?? 0) >= 0.5 &&
+                  (p.presence ?? 1) >= 0.5 &&
+                  p.x >= 0 &&
+                  p.x <= 1 &&
+                  p.y >= 0 &&
+                  p.y <= 1
+                );
+              });
+              setAngles(previewArmAngles(visible));
+            }
             paintOverlay(canvas, currentVideo.videoWidth, currentVideo.videoHeight, imageLandmarks);
           } catch {
+            paintOverlay(canvas, currentVideo.videoWidth, currentVideo.videoHeight, undefined);
+            setAngles([null, null]);
             poseFrame = {
               frame_index: frameIndex,
               t_ms: tMs,
@@ -303,6 +334,8 @@ export function CameraStage({
       animationRef.current = requestAnimationFrame(loop);
     } catch (error) {
       if (run !== generation.current) return;
+      cameraLeaseRef.current?.abort();
+      cameraLeaseRef.current = null;
       if (ownsStreamRef.current) stream?.getTracks().forEach((track) => track.stop());
       streamRef.current = null;
       adapterRef.current?.close();
@@ -322,53 +355,111 @@ export function CameraStage({
 
   useEffect(() => () => release(false), [release]);
 
+  useEffect(() => {
+    function syncFullscreen() {
+      setFullscreen(document.fullscreenElement === stageRef.current);
+      setFullscreenError(false);
+    }
+    document.addEventListener('fullscreenchange', syncFullscreen);
+    return () => document.removeEventListener('fullscreenchange', syncFullscreen);
+  }, []);
+
+  async function toggleFullscreen() {
+    const stage = stageRef.current;
+    if (!stage) return;
+    setFullscreenError(false);
+    try {
+      if (document.fullscreenElement === stage) {
+        await document.exitFullscreen();
+      } else {
+        await stage.requestFullscreen();
+      }
+    } catch {
+      setFullscreenError(true);
+    }
+  }
+
   return (
-    <div className="rv-camera-stage" aria-label="Local camera pose tracking">
-      <video
-        ref={videoRef}
-        className={`rv-camera-stage__video${tracking ? ' is-active' : ''}`}
-        muted
-        playsInline
-        aria-label="Live camera preview"
-      />
-      <canvas ref={canvasRef} className="rv-camera-stage__overlay" aria-hidden="true" />
-      {tracking ? (
-        <div className="rv-camera-stage__tracking" role="status" aria-live="polite">
-          <strong>Tracking quality</strong>
-          <span>{previewState}</span>
+    <div ref={stageRef} className="rv-camera-stage" aria-label="Local camera pose tracking">
+      <div className="rv-camera-stage__toolbar">
+        <div className="rv-camera-stage__status" role="status">
+          <span className={tracking ? 'is-live' : ''} aria-hidden="true" />
+          {tracking ? 'Camera live' : loading ? 'Connecting…' : 'Camera off'}
         </div>
-      ) : (
-        <div className="rv-camera-stage__idle">
-          <span className="rv-camera-stage__icon">
-            <CameraOff aria-hidden="true" />
-          </span>
-          <p className="rv-camera-stage__title">{fault ? 'Camera setup needs attention' : idleTitle}</p>
-          <p className="rv-camera-stage__text">{fault ? faultText(fault) : idleDescription}</p>
-        </div>
-      )}
-      <svg className="rv-camera-stage__guide" viewBox="0 0 160 200" aria-hidden="true" fill="none">
-        <circle cx="80" cy="38" r="20" />
-        <path d="M44 196V120c0-30 14-50 36-50s36 20 36 50v76" />
-      </svg>
-      <div className="rv-camera-stage__corners" aria-hidden="true" />
-      <div className="rv-camera-stage__controls">
-        {tracking ? (
-          <button className="rv-camera-stage__button" type="button" onClick={stop}>
-            <Square aria-hidden="true" /> Stop tracking
-          </button>
-        ) : (
-          <button
-            className="rv-camera-stage__button"
-            type="button"
-            onClick={() => void start()}
-            disabled={loading}
-          >
-            <Camera aria-hidden="true" />{' '}
-            {loading ? 'Starting camera…' : fault ? 'Try again' : 'Start camera'}
-          </button>
+        <button
+          className="rv-camera-stage__button rv-camera-stage__button--icon"
+          type="button"
+          aria-label={fullscreen ? 'Exit fullscreen' : 'Fullscreen'}
+          title={fullscreen ? 'Exit fullscreen' : 'Fullscreen'}
+          onClick={() => void toggleFullscreen()}
+        >
+          {fullscreen ? <Minimize aria-hidden="true" /> : <Maximize aria-hidden="true" />}
+        </button>
+      </div>
+      <div className="rv-camera-stage__viewport">
+        <video
+          ref={videoRef}
+          className={`rv-camera-stage__video${tracking ? ' is-active' : ''}`}
+          muted
+          playsInline
+          aria-label="Live camera preview"
+        />
+        <canvas ref={canvasRef} className="rv-camera-stage__overlay" aria-hidden="true" />
+        {!tracking && (
+          <div className="rv-camera-stage__idle">
+            <span className="rv-camera-stage__icon">
+              <CameraOff aria-hidden="true" />
+            </span>
+            <p className="rv-camera-stage__title">{fault ? 'Camera setup needs attention' : idleTitle}</p>
+            <p className="rv-camera-stage__text">{fault ? faultText(fault) : idleDescription}</p>
+          </div>
         )}
       </div>
-      <p className="rv-camera-stage__privacy">Video is processed on this device and is not stored.</p>
+      <div className="rv-camera-stage__footer">
+        {tracking && (
+          <div className="rv-camera-stage__angles" role="group" aria-label="Live upper-arm angle estimates">
+            <p className="rv-camera-stage__caption">Upper-arm angle</p>
+            <dl>
+              <div>
+                <dt>Left arm</dt>
+                <dd className={angles[0] === null ? 'is-unavailable' : undefined}>
+                  {angles[0] === null ? 'No reading' : `${angles[0]}°`}
+                </dd>
+              </div>
+              <div>
+                <dt>Right arm</dt>
+                <dd className={angles[1] === null ? 'is-unavailable' : undefined}>
+                  {angles[1] === null ? 'No reading' : `${angles[1]}°`}
+                </dd>
+              </div>
+            </dl>
+          </div>
+        )}
+        <div className="rv-camera-stage__controls">
+          <p role="status">
+            {fullscreenError
+              ? 'Fullscreen is unavailable in this window.'
+              : tracking
+                ? previewState
+                : loading
+                  ? 'Allow camera access if prompted.'
+                  : 'Video stays on this device.'}
+          </p>
+          {tracking || loading ? (
+            <button className="rv-camera-stage__button" type="button" onClick={stop}>
+              <Square aria-hidden="true" /> {loading ? 'Cancel camera setup' : 'Stop tracking'}
+            </button>
+          ) : (
+            <button
+              className="rv-camera-stage__button rv-camera-stage__button--primary"
+              type="button"
+              onClick={() => void start()}
+            >
+              <Camera aria-hidden="true" /> {fault ? 'Try again' : 'Start camera'}
+            </button>
+          )}
+        </div>
+      </div>
     </div>
   );
 }

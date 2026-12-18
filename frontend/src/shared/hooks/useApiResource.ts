@@ -15,7 +15,10 @@ export function useApiResource<T>(loader: (signal: AbortSignal) => Promise<T>) {
   useEffect(() => {
     const controller = new AbortController();
     loader(controller.signal)
-      .then((data) => setState({ status: 'success', data }))
+      .then((data) => {
+        // A response that arrives after unmount or a newer request must not overwrite it.
+        if (!controller.signal.aborted) setState({ status: 'success', data });
+      })
       .catch((error: unknown) => {
         if (controller.signal.aborted) return;
         setState({

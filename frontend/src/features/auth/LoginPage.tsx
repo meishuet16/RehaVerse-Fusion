@@ -1,6 +1,7 @@
 import { Eye, EyeOff } from 'lucide-react';
 import { useState, type CSSProperties, type FormEvent } from 'react';
 import { Navigate, useLocation, useNavigate } from 'react-router-dom';
+import { ApiError } from '../../shared/services/apiClient';
 import { BrandMark } from '../../shared/components';
 import { cx } from '../../shared/utils/cx';
 import { homePathFor } from '../../app/routes/navigation';
@@ -141,31 +142,44 @@ function SignInForm({
   notice: string | null;
   initialEmail: string;
 }) {
-  const { signIn } = useAuth();
+  const { signIn, logoutError, retryLogout } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const [email, setEmail] = useState(initialEmail);
   const [password, setPassword] = useState('');
-  const [remember, setRemember] = useState(false);
   const [errors, setErrors] = useState<{ email?: string; password?: string }>({});
   const [failed, setFailed] = useState(false);
+  const [unreachable, setUnreachable] = useState(false);
+  const [serverError, setServerError] = useState<ApiError | null>(null);
+  const [busy, setBusy] = useState(false);
   const [showReset, setShowReset] = useState(false);
 
   const from = (location.state as { from?: string } | null)?.from;
 
-  function submit(event: FormEvent) {
+  async function submit(event: FormEvent) {
     event.preventDefault();
+    if (busy) return;
     const next: typeof errors = {};
     if (!email.trim()) next.email = 'Enter your email.';
     else if (!EMAIL_PATTERN.test(email.trim())) next.email = 'Enter a valid email address.';
     if (!password) next.password = 'Enter your password.';
     setErrors(next);
     setFailed(false);
+    setUnreachable(false);
+    setServerError(null);
     if (next.email || next.password) return;
 
-    const account = signIn(email, password, remember);
-    if (account) navigate(from ?? homePathFor(account.role), { replace: true });
-    else setFailed(true);
+    setBusy(true);
+    try {
+      const account = await signIn(email, password);
+      if (account) navigate(from ?? homePathFor(account.role), { replace: true });
+      else setFailed(true);
+    } catch (error) {
+      if (error instanceof ApiError && !error.isNetworkError) setServerError(error);
+      else setUnreachable(true);
+    } finally {
+      setBusy(false);
+    }
   }
 
   return (
@@ -174,7 +188,7 @@ function SignInForm({
       <h1 className="rv-login__title">Sign in</h1>
       <p className="rv-login__sub">Welcome back. Enter your details to continue.</p>
       <form className="rv-login__form" onSubmit={submit} noValidate aria-label="Sign in">
-        {notice && !failed && (
+        {notice && !failed && !unreachable && !serverError && (
           <p className="rv-login__banner rv-login__banner--info" role="status">
             {notice}
           </p>
@@ -182,6 +196,34 @@ function SignInForm({
         {failed && (
           <p className="rv-login__banner rv-login__banner--bad" role="alert">
             Email or password is incorrect.
+          </p>
+        )}
+        {logoutError && (
+          <div className="rv-login__banner rv-login__banner--bad" role="alert">
+            <p>
+              You are signed out on this device, but the server could not end your session, so it may still be
+              active. Try signing out again.
+              {logoutError.requestId && <> (reference {logoutError.requestId})</>}
+            </p>
+            <button
+              type="button"
+              className="rv-login__link"
+              disabled={busy}
+              onClick={() => void retryLogout()}
+            >
+              Retry sign-out
+            </button>
+          </div>
+        )}
+        {serverError && (
+          <p className="rv-login__banner rv-login__banner--bad" role="alert">
+            The RehaVerse service returned an error (HTTP {serverError.status}). {serverError.message} Try
+            again, and quote reference {serverError.requestId ?? 'none'} if it keeps happening.
+          </p>
+        )}
+        {unreachable && (
+          <p className="rv-login__banner rv-login__banner--bad" role="alert">
+            The RehaVerse service could not be reached. Check that it is running and try again.
           </p>
         )}
         <TextField
@@ -204,14 +246,6 @@ function SignInForm({
           error={errors.password}
         />
         <div className="rv-login__row">
-          <label className="rv-login__check">
-            <input
-              type="checkbox"
-              checked={remember}
-              onChange={(event) => setRemember(event.target.checked)}
-            />
-            Keep me signed in
-          </label>
           <button
             type="button"
             className="rv-login__link"
@@ -226,8 +260,8 @@ function SignInForm({
             Password reset is handled by your team admin. Ask them to send you a reset.
           </p>
         )}
-        <button type="submit" className="rv-login__primary">
-          Sign in
+        <button type="submit" className="rv-login__primary" disabled={busy}>
+          {busy ? 'Signing in…' : 'Sign in'}
         </button>
       </form>
       <div className="rv-login__or">
@@ -268,7 +302,7 @@ function CreateAccountForm({
     if (!agreed) next.agreed = 'Please confirm to continue.';
     setErrors(next);
     if (Object.keys(next).length > 0) return;
-    // Demo build: sign-up is not connected to a backend yet, so nothing is stored.
+    // Sign-up is not connected to the backend: accounts are provisioned by the team, nothing is stored.
     onCreated(email.trim());
   }
 
@@ -418,7 +452,9 @@ export function LoginPage() {
               onSwitch={() => setMode('sign-in')}
               onCreated={(email) => {
                 setPrefillEmail(email);
-                setNotice('Sign-up is not connected yet. Use the demo account to sign in.');
+                setNotice(
+                  'Self sign-up is not available yet. Accounts are provisioned by your supervisor, so sign in with the login you were given.',
+                );
                 setMode('sign-in');
               }}
             />

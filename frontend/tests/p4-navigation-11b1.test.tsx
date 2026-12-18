@@ -1,7 +1,8 @@
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { AuthProvider, demoUser } from '../src/features/auth';
+import { AuthProvider } from '../src/features/auth';
+import { demoUser } from './utils';
 import { CompletedAnalysisReplayAction } from '../src/features/capture';
 import MotionMirrorPage from '../src/features/replay/MotionMirrorPage';
 import { motionMirrorReturnPath } from '../src/features/replay/lib/motionMirrorRoute';

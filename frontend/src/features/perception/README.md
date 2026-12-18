@@ -8,6 +8,10 @@ explicit button press, runs the bundled local Lite pose model in the browser, dr
 temporary tracking overlay, and emits timestamped `PoseFrame`s through `onPoseFrame`.
 The component accepts a P1-owned `cameraStream` or `requestCameraStream` so it can
 reuse the capture controller's stream instead of opening a second camera stream.
+For `requestCameraStream`, P1 receives an `AbortSignal` for the stage's lease.
+P1 must release that lease on abort, including when acquisition resolves late,
+and stop tracks only when no other consumer needs them. A directly supplied
+`cameraStream` remains owned by P1 and is never stopped by the stage.
 
 Planned responsibilities (see `_requirements/P3_*` and the shared contract):
 

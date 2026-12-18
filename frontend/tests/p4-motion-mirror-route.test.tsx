@@ -13,7 +13,8 @@ import type { SavedReplaySnapshot } from '../src/features/replay/lib/savedReplay
 import type { SavedReplayProvider } from '../src/features/replay/components/SavedReplayConsumer';
 import { ApiError } from '../src/shared/services/apiClient';
 import { computedAlignment, syntheticComparison } from './poc/syntheticSketch';
-import { AuthProvider, demoUser } from '../src/features/auth';
+import { AuthProvider } from '../src/features/auth';
+import { demoUser } from './utils';
 
 function render(ui: ReactElement) {
   function Wrapper({ children }: { children: ReactNode }) {

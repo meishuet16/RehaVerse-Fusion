@@ -1,7 +1,8 @@
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter, useLocation } from 'react-router-dom';
 import { describe, expect, it, vi } from 'vitest';
-import { AuthProvider, supervisorUser, useAuth } from '../src/features/auth';
+import { AuthProvider, useAuth } from '../src/features/auth';
+import { supervisorUser } from './utils';
 import { SupervisorWorkspace } from '../src/features/review/SupervisorWorkspacePage';
 import { fixture, projection } from './poc/sharedAnalysisFixture';
 
