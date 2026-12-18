@@ -92,4 +92,21 @@ describe('CameraStage', () => {
     expect(await screen.findByText(/camera permission was denied/i)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Try again' })).toBeInTheDocument();
   });
+
+  it('cancels pending camera setup and stops the late stream', async () => {
+    const { stream, stop } = mockStream();
+    let finish!: (stream: MediaStream) => void;
+    const pending = new Promise<MediaStream>((resolve) => {
+      finish = resolve;
+    });
+    const getUserMedia = vi.fn().mockReturnValue(pending);
+    vi.stubGlobal('navigator', Object.assign(Object.create(navigator), { mediaDevices: { getUserMedia } }));
+    render(<CameraStage />);
+    fireEvent.click(screen.getByRole('button', { name: 'Start camera' }));
+    fireEvent.click(screen.getByRole('button', { name: /Cancel camera setup/ }));
+    finish(stream);
+    await waitFor(() => expect(stop).toHaveBeenCalledTimes(1));
+    expect(adapterCreate).not.toHaveBeenCalled();
+    expect(screen.getByRole('button', { name: 'Start camera' })).toBeInTheDocument();
+  });
 });
