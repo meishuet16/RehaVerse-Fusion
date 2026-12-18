@@ -14,6 +14,25 @@ export function benchmarkRunPath(runId: string): string {
   return `/benchmark/runs/${runId.split('/').map(encodeURIComponent).join('/')}`;
 }
 
+async function requestRun(path: string, signal?: AbortSignal): Promise<unknown> {
+  const controller = new AbortController();
+  const cancel = () => controller.abort();
+  if (signal?.aborted) cancel();
+  else signal?.addEventListener('abort', cancel, { once: true });
+  const timer = setTimeout(cancel, 15000);
+  try {
+    return await apiGet<unknown>(path, { signal: controller.signal });
+  } catch (error) {
+    if (controller.signal.aborted && !signal?.aborted) {
+      throw new ApiError(504, 'BENCHMARK_TIMEOUT', 'The benchmark request timed out.', null);
+    }
+    throw error;
+  } finally {
+    clearTimeout(timer);
+    signal?.removeEventListener('abort', cancel);
+  }
+}
+
 async function guarded<T>(request: () => Promise<unknown>, parse: (payload: unknown) => T): Promise<T> {
   let payload: unknown;
   try {
@@ -35,7 +54,7 @@ async function guarded<T>(request: () => Promise<unknown>, parse: (payload: unkn
 /** All verified, published benchmark runs, validated at the boundary. */
 export function fetchBenchmarkRuns(signal?: AbortSignal): Promise<ParsedRuns> {
   return guarded(
-    () => apiGet<unknown>('/benchmark/runs', { signal }),
+    () => requestRun('/benchmark/runs', signal),
     (payload) => parseRuns(payload),
   );
 }
@@ -43,7 +62,7 @@ export function fetchBenchmarkRuns(signal?: AbortSignal): Promise<ParsedRuns> {
 /** One published run, re-read from its detail route. */
 export function fetchBenchmarkRun(runId: string, signal?: AbortSignal): Promise<BenchmarkRun> {
   return guarded(
-    () => apiGet<unknown>(benchmarkRunPath(runId), { signal }),
+    () => requestRun(benchmarkRunPath(runId), signal),
     (payload) => {
       const run = parseRun(payload);
       if (!run || run.run_id !== runId) throw new InvalidBenchmarkResponse();
