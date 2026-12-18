@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { CameraStage } from '../src/features/perception';
 
@@ -104,9 +104,61 @@ describe('CameraStage', () => {
     render(<CameraStage />);
     fireEvent.click(screen.getByRole('button', { name: 'Start camera' }));
     fireEvent.click(screen.getByRole('button', { name: /Cancel camera setup/ }));
-    finish(stream);
+    await act(async () => {
+      finish(stream);
+      await pending;
+    });
     await waitFor(() => expect(stop).toHaveBeenCalledTimes(1));
     expect(adapterCreate).not.toHaveBeenCalled();
     expect(screen.getByRole('button', { name: 'Start camera' })).toBeInTheDocument();
+  });
+
+  it('cancels a pending P1 camera lease without stopping an externally shared stream', async () => {
+    const { stream, stop } = mockStream();
+    let finish!: (stream: MediaStream) => void;
+    const pending = new Promise<MediaStream>((resolve) => {
+      finish = resolve;
+    });
+    let signal!: AbortSignal;
+    const requestCameraStream = vi.fn((leaseSignal: AbortSignal) => {
+      signal = leaseSignal;
+      return pending;
+    });
+    const onTrackingStateChange = vi.fn();
+    render(
+      <CameraStage requestCameraStream={requestCameraStream} onTrackingStateChange={onTrackingStateChange} />,
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Start camera' }));
+    expect(signal.aborted).toBe(false);
+    fireEvent.click(screen.getByRole('button', { name: 'Cancel camera setup' }));
+    expect(signal.aborted).toBe(true);
+    await act(async () => {
+      finish(stream);
+      await pending;
+    });
+    await waitFor(() => expect(onTrackingStateChange).toHaveBeenLastCalledWith('idle'));
+    expect(adapterCreate).not.toHaveBeenCalled();
+    expect(stop).not.toHaveBeenCalled();
+    expect(screen.getByRole('button', { name: 'Start camera' })).toBeInTheDocument();
+  });
+
+  it('releases the P1 lease on stop and unmount while leaving stream ownership with P1', async () => {
+    const { stream, stop } = mockStream();
+    let signal!: AbortSignal;
+    const requestCameraStream = vi.fn(async (leaseSignal: AbortSignal) => {
+      signal = leaseSignal;
+      return stream;
+    });
+    const stage = render(<CameraStage requestCameraStream={requestCameraStream} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Start camera' }));
+    await screen.findByRole('button', { name: 'Stop tracking' });
+    fireEvent.click(screen.getByRole('button', { name: 'Stop tracking' }));
+    expect(signal.aborted).toBe(true);
+    expect(stop).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole('button', { name: 'Start camera' }));
+    await screen.findByRole('button', { name: 'Stop tracking' });
+    stage.unmount();
+    expect(signal.aborted).toBe(true);
+    expect(stop).not.toHaveBeenCalled();
   });
 });
