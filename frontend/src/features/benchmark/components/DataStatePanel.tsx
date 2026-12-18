@@ -1,4 +1,13 @@
-import { CloudOff, FileWarning, PlugZap, RefreshCw, SearchX, TriangleAlert } from 'lucide-react';
+import {
+  LockKeyhole,
+  UserRound,
+  CloudOff,
+  FileWarning,
+  PlugZap,
+  RefreshCw,
+  SearchX,
+  TriangleAlert,
+} from 'lucide-react';
 import type { ReactNode } from 'react';
 import { Button, EmptyState, Skeleton } from '../../../shared/components';
 import type { LabDataState } from '../api/useBenchmarkData';
@@ -11,11 +20,22 @@ interface StateCopy {
 }
 
 const COPY: Record<Exclude<LabDataState['kind'], 'loading' | 'ready'>, StateCopy> = {
+  unauthorized: {
+    icon: <UserRound />,
+    title: 'Sign in again',
+    description: 'Your session has expired. Sign in with an evaluator account to view published runs.',
+    retry: true,
+  },
+  forbidden: {
+    icon: <LockKeyhole />,
+    title: 'Evaluator access required',
+    description: 'This account cannot read benchmark evidence. Switch to an evaluator account to continue.',
+    retry: false,
+  },
   unavailable: {
     icon: <PlugZap />,
     title: 'Published results are not available here yet',
-    description:
-      'This workspace is not yet connected to published benchmark results, or they could not be read. Nothing is shown in their place.',
+    description: 'The benchmark service or its evidence registry is unavailable. Try again shortly.',
     retry: true,
   },
   invalid: {

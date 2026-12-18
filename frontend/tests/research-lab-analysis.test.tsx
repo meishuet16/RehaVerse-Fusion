@@ -67,7 +67,7 @@ it('renders SYNTHETIC counts by actual row with support and rejects partial matr
   Object.assign(run.metrics, { confusion_00: 14, confusion_01: 6, confusion_10: 12, confusion_11: 8 });
   mockBenchmarkApi(() => envelope([run, uiprmdRun('cnn1d', 0.5, { metrics: { confusion_00: 5 } })]));
   renderAt('/research');
-  expect(await screen.findByText(/Permission and recording-level/i)).toBeInTheDocument();
+  expect(await screen.findByText(/regression blocked/i)).toBeInTheDocument();
   await openStudy(/ui-prmd/i);
   const table = await screen.findByRole('table', { name: /confusion matrix/i });
   expect(within(table).getAllByText('20')).toHaveLength(2);

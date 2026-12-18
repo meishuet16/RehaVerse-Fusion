@@ -92,6 +92,10 @@ export function parseRun(value: unknown): BenchmarkRun | null {
 }
 
 /** Validate a run list. A non-list payload is invalid; ineligible records are excluded. */
+export function isFixture(run: BenchmarkRun): boolean {
+  return /synthetic|test[-_ ]fixture|test-only/i.test(run.dataset_version);
+}
+
 export function parseRuns(payload: unknown): ParsedRuns {
   if (!Array.isArray(payload)) throw new InvalidBenchmarkResponse();
   const parsed = payload.map(parseRun);
@@ -100,5 +104,6 @@ export function parseRuns(payload: unknown): ParsedRuns {
   for (const run of valid) counts.set(run.run_id, (counts.get(run.run_id) ?? 0) + 1);
   // A repeated run id is ambiguous: show neither copy.
   const runs = valid.filter((run) => counts.get(run.run_id) === 1);
+  if (runs.some(isFixture) && runs.some((run) => !isFixture(run))) throw new InvalidBenchmarkResponse();
   return { runs, excluded: payload.length - runs.length };
 }

@@ -754,3 +754,16 @@
     overflow-wrap: anywhere;
   }
 }
+
+.rv-evidence-note {
+  border-inline-start: 3px solid var(--color-primary);
+  background: var(--color-primary-soft);
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+}
+.rv-evidence-note strong {
+  display: block;
+  color: var(--color-primary-text);
+  margin-bottom: var(--space-1);
+}

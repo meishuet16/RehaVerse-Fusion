@@ -8,6 +8,7 @@ import { ExperimentExplorer } from './ExperimentExplorer';
 import { FindingsPanel } from './FindingsPanel';
 import { MetricChart } from './MetricChart';
 import { StudyContext } from './StudyContext';
+import { isFixture } from '../model/validation';
 import { StudyDetails } from './StudyDetails';
 
 interface StudyPanelProps {
@@ -33,20 +34,36 @@ export function StudyPanel({ study, data, onRetry, selectedGroupKey, onSelectGro
         <div className="rv-lab-study__labels">
           <StatusLabel tone={study.role === 'Primary study' ? 'brand' : 'neutral'}>{study.role}</StatusLabel>
           <StatusLabel tone={data.kind === 'ready' && group ? 'success' : 'neutral'}>
-            {studyStatus(study, data)}
+            {group?.runs.some(isFixture) ? 'Synthetic example' : studyStatus(study, data)}
           </StatusLabel>
         </div>
         <p className="rv-lab-study__question">{study.question}</p>
       </div>
 
-      {!group && data.kind !== 'loading' && (
-        <p className="rv-study-details__note">
-          <strong>Access pending · 12 Dec 2026</strong>{' '}
-          {study.id === 'KIMORE_CTS_REGRESSION'
-            ? 'KIMORE is unavailable. Permission and recording-level score links are unverified.'
-            : 'The UI-PRMD authors specify PDDL 1.0. Raw Kinect archives are unavailable and episode labels remain unverified.'}{' '}
-          No real benchmark results were available at this check.
-        </p>
+      {data.kind === 'ready' && (
+        <div className="rv-evidence-note">
+          {group && group.runs.some(isFixture) ? (
+            <>
+              <strong>Synthetic test fixture</strong> Demonstration values only. These are not research
+              findings.
+            </>
+          ) : !group && study.id === 'KIMORE_CTS_REGRESSION' ? (
+            <>
+              <strong>Regression blocked</strong> Clinical scores cover the whole exercise. The source
+              provides no reliable link to individual recordings.
+            </>
+          ) : !group ? (
+            <>
+              <strong>Publication disabled</strong> The m07 study has been evaluated offline. Aggregate
+              results remain private pending owner confirmation.
+            </>
+          ) : (
+            <>
+              <strong>Published evidence</strong> Only verified aggregate measures from this comparison group
+              are shown.
+            </>
+          )}
+        </div>
       )}
       <StudyContext study={study} group={group} entries={entries} known={data.kind === 'ready'} />
 
