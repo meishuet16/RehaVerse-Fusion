@@ -13,6 +13,8 @@ from benchmark_fixtures import standard_evidence, uiprmd_manifest, write_index, 
 from fastapi.testclient import TestClient
 from test_benchmark_api import isolated_app
 
+from app.api.deps import get_current_actor
+from app.auth.service import Actor
 from app.benchmark.repository import MAX_FILE_BYTES, MAX_RUNS, BenchmarkRepository, EvidenceUnavailableError
 from app.core.config import Settings
 from app.main import create_app
@@ -118,13 +120,20 @@ def test_benchmark_package_imports_no_ml_or_session_code() -> None:
     assert result.stdout.strip() == ""
 
 
-def test_central_app_does_not_register_benchmark_yet(settings: Settings) -> None:
-    """Integration is P1's step; until then the real app gives the structured 404."""
-    with TestClient(create_app(settings)) as client:
-        response = client.get("/api/v1/benchmark/runs")
-        ready = client.get("/api/v1/health/ready")
-    assert response.status_code == 404 and response.json()["error"]["code"] == "NOT_FOUND"
-    assert ready.status_code == 200
+def test_central_app_serves_benchmark_to_evaluators_only(settings: Settings) -> None:
+    """The central router registers benchmark evidence for evaluators; everyone else is refused."""
+    url = "/api/v1/benchmark/runs"
+    app = create_app(settings)
+    with TestClient(app) as client:
+        assert client.get(url).status_code == 401
+        for role in ("TRAINEE", "SUPERVISOR"):
+            app.dependency_overrides[get_current_actor] = lambda role=role: Actor("a", role, "p")
+            response = client.get(url)
+            assert response.status_code == 403
+            assert response.json()["error"]["code"] == "FORBIDDEN"
+        app.dependency_overrides[get_current_actor] = lambda: Actor("a", "EVALUATOR", "p")
+        assert client.get(url).status_code in (200, 503)
+        assert client.get("/api/v1/health/ready").status_code == 200
 
 
 def test_duplicate_permissions_are_unavailable(tmp_path):

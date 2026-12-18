@@ -18,7 +18,7 @@ No mutation, training, file download or ML import. The module is optional
 research tooling: it registers no startup hook and is not part of
 ``/health/ready``.
 
-Access policy remains with P1. The feature itself only reads permitted aggregates.
+Access: evaluators only (enforced by P1 at registration). The feature itself only reads permitted aggregates.
 Successful responses disable caching so revocations take effect on subsequent requests.
 """
 

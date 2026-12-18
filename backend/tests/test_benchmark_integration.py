@@ -1,14 +1,13 @@
-"""Synthetic HTTP checks using the application factory and an isolated test mount.
-
-This does not establish registration by the central application router.
-"""
+"""Synthetic HTTP checks through the central application router (evaluator actor)."""
 
 from pathlib import Path
 
 from benchmark_fixtures import standard_evidence, write_index
 from fastapi.testclient import TestClient
 
+from app.api.deps import get_current_actor
 from app.api.router import API_PREFIX
+from app.auth.service import Actor
 from app.benchmark import router as benchmark
 from app.benchmark.repository import BenchmarkRepository
 from app.contracts.models import BenchmarkRun
@@ -22,7 +21,7 @@ def test_persistent_allowlist_and_recovery(settings: Settings, tmp_path: Path) -
 
     def mounted_client() -> TestClient:
         app = create_app(settings)
-        app.include_router(benchmark.router, prefix=API_PREFIX)
+        app.dependency_overrides[get_current_actor] = lambda: Actor("a", "EVALUATOR", "p")
         app.dependency_overrides[benchmark.get_benchmark_repository] = lambda: BenchmarkRepository(root)
         return TestClient(app)
 
