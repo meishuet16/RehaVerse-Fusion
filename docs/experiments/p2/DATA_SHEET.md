@@ -1,5 +1,26 @@
 # Data sheet · P2
 
+## B3 · 18 December 2026 · current audit
+
+KIMORE Es1 has 78 subject folders, 78 Foglio1 workbooks and 81 matched CSV pairs.
+Read B2 (cell B, row 2) directly as clinical TS Ex#1, keyed by A2 and exercise.
+The other four TS and five each PO and CF fields are separate. No trial key, score
+calculation or inferred range. The 77 numeric cells include conflicting identities.
+One folder lacks a matching subject row, zero rows refer outside the cohort.
+After cross-workbook checks, first exclusions across 81 streams are 6 ambiguous
+(three repeats), 1 path mismatch, 1 conflicting label, 1 empty target and 2 further
+malformed pairs. That leaves **70 structural candidates**, zero validated trial labels.
+All 78 parseable streams have distinct XYZ content. Three pairs have concatenated rows,
+including one repeat. See B2 below for all channel offsets and overlapping counts.
+Keep XYZ in source units and the fourth fields opaque. Preserve integer ticks and skip only
+paired blank lines. No conversion to seconds, tracking mask or gap repair is justified yet.
+
+UI-PRMD has 200 matched positions/angles pairs, 14,553 original frames, no structural
+exclusions. Paper units conflict with observed scale. The B2 mm field records the paper
+claim only. Use [B3 geometry and fingerprints](HANDOFF.md) for the current interpretation.
+
+## Earlier records
+
 Use data_inventory.csv and DATA_ACCESS_AND_PROVENANCE.md for the source ledger.
 See the B2 sections below for observed file counts. Earlier expectations are historical.
 Keep KIMORE as primary until permission, cTS or grouping failure is established.

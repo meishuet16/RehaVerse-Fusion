@@ -1,5 +1,24 @@
 # Data access and provenance · P2 v0.2
 
+## Phase B3 · 18 December 2026 · supersedes earlier access decisions
+
+Rechecked the public [Drive root](https://drive.google.com/drive/folders/1b1anGzSytePiCUyoz8AlGMV2G54e_ZeC).
+It lists CG and GPP, with no root licence file visible. Reused the B2 Exercise 1 snapshot.
+All 241 Drive metadata entries matched local sizes and MD5s, including the identical workbook collision.
+The 240-file manifest SHA-256 below reproduced. [Capecci et al.](https://pubmed.ncbi.nlm.nih.gov/31217121/)
+describe a free research dataset with clinical scores per exercise. This and the submitted
+academic project support local research analysis. No explicit blanket redistribution licence
+was found. No author or lecturer sign-off condition was identified in the source.
+Keep individual data private. Linkage and measurement interpretation still block A5.
+
+Rechecked both B2 movement ZIP SHA-256, MD5 and CRC checks and README MD5 against the
+[Zenodo release](https://zenodo.org/records/23104965). Also inspected UI-PRMD Visualize.zip
+(255330 bytes, MD5 384ce6d58afabfc39524f76ab9419eef, CRC passed, SHA-256
+`df21d5260c155f88bb889068e6bccd45b61f42ed21daefc3fba5836a9d1656d9`).
+Read Animation.m without executing it. Bundled examples were excluded. See [B3 handoff](HANDOFF.md).
+
+## Historical acquisition notes
+
 **Current status** · Both sources acquired in B2. See the final two entries for checksums and remaining restrictions. Earlier access results below are historical.
 
 12 December 2026 · Lee Mei Shuet · `feat/p2-v02-research-completion` · [Issue #1](https://github.com/meishuet16/RehaVerse-Fusion/issues/1)
