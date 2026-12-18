@@ -36,10 +36,10 @@ A run is served only if **all** of these hold:
    (dataset `KIMORE`) or `UIPRMD_M07_BINARY` (dataset `UIPRMD`).
 3. Its `permission_id` is `GRANTED` for that dataset in `docs/experiments/p2/permissions.json`.
 4. It passes the field checks:
-   - hex commit, integer seed, non-empty limitations;
+   - hex commit, integer seed, one to three limitations using the publisher’s approved wording;
    - split and task identical in `evidence.json`;
    - positive, consistent coverage;
-   - finite metrics valid for the task, with ordered intervals.
+   - finite metrics valid for the task. Each interval requires both bounds and a point within them.
 5. Its `run_id` is unique, and its folder name is the `run_id` with `/` replaced by `__`.
 
 Path safety: folder names are pattern-checked, paths must resolve inside the evidence root,
