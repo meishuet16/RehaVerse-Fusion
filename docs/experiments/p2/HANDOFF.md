@@ -90,3 +90,23 @@ P1 still owns registration, identity, session access and persistence. P3 supplie
 and calibration. P4's router factory alone cannot establish production availability.
 See the [current handoff](../../replay/P4_P1_P3_INTEGRATION_HANDOFF.md) and
 [P2 design draft](PROJECT_DESIGN_CONTRIBUTION.md). No shared changes are needed here.
+
+
+## Phase B2 current checkpoint · 18 December 2026
+
+The latest `main` is `14425ae9a1c3090d2f837676d5a7d2fd9ec9b1e9` (PR #15 merged; latest CI run #45 passed). P2's official UI-PRMD v1.0 acquisition and structural audit are merged. The KIMORE snapshot is also inventoried. Do not repeat acquisition or rebuild the ML pipeline.
+
+**P2 status now**
+- UI-PRMD raw m07: source acquisition, checksum/CRC and 200-file structural audit complete. P3 geometry confirmation and a real subject-fold manifest are still pending.
+- KIMORE: local source snapshot inventoried; cTS recording/trial linkage, repeated-recording resolution, timing semantics and applicable clinical-data use terms remain unresolved. Keep KIMORE as primary until evidence establishes it is unusable.
+- A5: no real folds, training, held-out predictions or real metrics. Keep BLOCKED; synthetic runs remain software checks only.
+- Research Lab: frontend and P2 benchmark router exist, but `backend/app/api/router.py` on main still does not include `app.benchmark.router`. P1 owns this change. P1 PR #17 currently adds backend-backed sign-in/session client; its changed-file list does not include the central API router registration.
+- P4: PR #41 is open and Draft, awaiting P1/P3 review and production acceptance. Do not assume the final replay/review flow is released.
+- The P2 Project Design contribution has been refreshed in the shared Design Report on 18 December. The Design submission remains due 21 December; final Prototype/Report/Presentation remain due 21 January.
+
+**Next actions by owner**
+1. P2 + P3: confirm m07 coordinate interpretation, then agree eligibility and freeze/share the subject-grouped split manifest and split hash through controlled storage (never Git).
+2. P2 + lecturer/team: resolve KIMORE clinical-sheet/derived-use terms and whether Exercise 1 cTS is recording-level; document any approved scope decision.
+3. P1: mount the P2 benchmark router and confirm the central empty/unavailable/unknown-run API responses.
+4. P2: after geometry/data gates, run only the approved real A5 task; otherwise preserve the blocker and explain it honestly in the final report.
+5. P2 + P4: supply only reviewed, permitted aggregate results and limitations for Research Lab/demo/report.
