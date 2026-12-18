@@ -2,7 +2,16 @@ import { ApiError } from '../../../shared/services/apiClient';
 
 /** Injected-provider request lifecycle only; no unapproved URL, auth or payload schema. */
 export type LoadFailure =
-  'unauthenticated' | 'denied' | 'not_found' | 'deleted' | 'conflict' | 'network' | 'malformed';
+  | 'unauthenticated'
+  | 'denied'
+  | 'not_found'
+  | 'deleted'
+  | 'conflict'
+  | 'network'
+  | 'malformed'
+  | 'invalid_input'
+  | 'service_unavailable'
+  | 'analysis_unavailable';
 export class ReplayLoadFailure extends Error {
   readonly kind: LoadFailure;
   constructor(kind: LoadFailure) {
@@ -78,9 +87,18 @@ export class LatestReplayRequest<T> {
         error instanceof ReplayLoadFailure
           ? error.kind
           : error instanceof ApiError
-            ? (({ 401: 'unauthenticated', 403: 'denied', 404: 'not_found', 409: 'conflict' } as const)[
-                error.status as 401 | 403 | 404 | 409
-              ] ?? 'network')
+            ? error.code === 'INVALID_RESPONSE'
+              ? 'malformed'
+              : ((
+                  {
+                    401: 'unauthenticated',
+                    403: 'denied',
+                    404: 'not_found',
+                    409: 'conflict',
+                    422: 'invalid_input',
+                    503: 'service_unavailable',
+                  } as const
+                )[error.status as 401 | 403 | 404 | 409 | 422 | 503] ?? 'network')
             : 'network';
       this.update({
         status: 'error',

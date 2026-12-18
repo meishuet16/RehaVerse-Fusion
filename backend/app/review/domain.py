@@ -137,7 +137,7 @@ def _check_context(context: ReviewContext) -> None:
         raise ReviewProblem("ANALYSIS_BINDING_MISMATCH")
 
 
-def _fingerprint(command: ReviewCommand) -> str:
+def command_fingerprint(command: ReviewCommand) -> str:
     return hashlib.sha256(json.dumps(asdict(command), sort_keys=True).encode()).hexdigest()
 
 
@@ -156,7 +156,7 @@ def _ordered_history(history: tuple[PlannedReview, ...]) -> tuple[PlannedReview,
             or not r.event_id.strip()
             or not r.actor_id.strip()
             or r.version != REVIEW_VERSION
-            or r.fingerprint != _fingerprint(r.command)
+            or r.fingerprint != command_fingerprint(r.command)
             or r.command.analysis_id != r.analysis_id
             or r.command.reference_revision != r.reference_revision
             or r.created_at.tzinfo is None
@@ -212,7 +212,7 @@ def plan_review(
     ordered = _ordered_history(history)
     if len(ordered) != context.revision:
         raise ReviewProblem("INVALID_HISTORY_REVISION")
-    fingerprint = _fingerprint(command)
+    fingerprint = command_fingerprint(command)
     for record in ordered:
         if record.actor_id == context.actor_id and record.command.idempotency_key == command.idempotency_key:
             if record.fingerprint != fingerprint:

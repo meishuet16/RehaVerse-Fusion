@@ -46,3 +46,16 @@
   white-space: normal;
   text-align: left;
 }
+
+.rv-assigned-review-queue ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: var(--space-3);
+  padding: 0;
+  list-style: none;
+}
+
+.rv-review-queue__summary {
+  margin-top: var(--space-2);
+  color: var(--color-text-muted);
+}

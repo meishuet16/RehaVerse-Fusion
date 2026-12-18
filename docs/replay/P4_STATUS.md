@@ -1,3 +1,6 @@
+> Current status and cumulative handoff are in [Phase 11A integration status](P4_INTEGRATION_STATUS.md).
+> Earlier checkpoints below are historical.
+
 # P4 status: INTEGRATION_PENDING
 
 Recorded 13 December 2026, Asia/Kuala_Lumpur. Owner: Loh Su Ting.
@@ -34,17 +37,17 @@ Only a significant verified defect may justify further independent corrective wo
 
 Actual P3 extraction/quality/fuzzy and P2 research infrastructure are present.
 Their availability does not establish the missing production services or approvals.
-Detailed handoff: [P1/P3 requirements](P4_P1_P3_INTEGRATION_HANDOFF.md).
+Current [P1/P3 requirements](P4_INTEGRATION_STATUS.md) are recorded in the integration handoff.
 
 ## Teammate review and resume gates
 
-Review packet: [P4_TEAMMATE_REVIEW.md](P4_TEAMMATE_REVIEW.md). No review, approval,
+Review the [current integration handoff](P4_INTEGRATION_STATUS.md). No review, approval,
 PR submission, merge or external communication is implied by preparing these files.
 At least one teammate approval is required before merging into main; affected
 owners must approve shared interface changes under CONTRIBUTING.md.
 
-Phase 10.11 and Phase 10.12 remain **not started**. Resume either only when the
-integration prerequisites corresponding to its agreed scope are actually delivered
+At the earlier readiness audit, Phase 10.11 and Phase 10.12 had not started.
+Resume when the integration prerequisites for the agreed scope are actually delivered
 and the relevant shared interfaces/owner approvals are available. Re-audit those
 deliverables first; do not assume a dependency is ready merely because a phase was
 queued. Do not advance into production integration, optional 3D or final release now.
@@ -68,7 +71,7 @@ test result, owner approval or completed acceptance run.
 
 The requester confirmed [shared v1](../contracts/SHARED_INTERFACE_CONTRACT_V1.md)
 as the integration baseline. See [decisions](../decisions/OPEN_INTERFACE_DECISIONS.md)
-and the [technical boundaries](P4_P1_P3_INTEGRATION_HANDOFF.md). Runtime services
+and the [technical boundaries](P4_INTEGRATION_STATUS.md). Runtime services
 and migrations remain unimplemented. P4 stays INTEGRATION_PENDING.
 
 10.11 connects the versioned projection and existing player when P1 navigation
@@ -79,3 +82,41 @@ P1's atomic transaction and tests retries, conflicts, rollback and deletion.
 Phase 11 records integrated access, replay, privacy and acceptance evidence.
 Commit each P4 step after focused tests. Preserve the default pause and the
 experimental algorithm. Optional 3D remains P1's responsibility.
+
+## Phase 10.11 independent implementation
+
+The shared-v1 adapter, replay presentation and isolated contract tests are
+implemented. Live service integration remains **INTEGRATION_PENDING**.
+See [Phase 10.11 verification](P4_PHASE10_11_VERIFICATION.md) for the projection,
+authorization, navigation and delivery blockers. Phase 10.12 had not started
+at that checkpoint.
+
+## Phase 10.12A independent consumer
+
+The saved-session API consumer and P4 binding checks are implemented. P4 remains
+**INTEGRATION_PENDING** until P1 supplies authorized retrieval and persistence,
+and P1/P3 supply the approved projection. Live acceptance is outstanding.
+See [Phase 10.12A verification](P4_PHASE10_12A_VERIFICATION.md).
+
+## Phase 10.12B review boundary
+
+The P4 service and typed router factory are ready for P1 integration. Production
+authorization, persistence, linked deletion and route registration remain
+**INTEGRATION_PENDING**. See [verification](P4_PHASE10_12B_VERIFICATION.md).
+
+## Phase 10.12C supervisor frontend
+
+The shared-v1 review consumer, selected-session workspace, review actions and
+safe conflict handling are implemented in `bd2990b` and `16f7921`.
+P4 remains **INTEGRATION_PENDING**. P1 must register authorized session and
+review services with real identity, assignment checks and atomic persistence.
+P1/P3 projection delivery and live acceptance remain outstanding.
+See [verification](P4_PHASE10_12C_VERIFICATION.md).
+
+## Phase 11A — acceptance preparation
+
+Contract regression and acceptance preparation are complete in `1996b89` and
+`2f91c6a`. P4 remains **INTEGRATION_PENDING**. Real service, camera,
+independent annotation and target-device evidence remain blocked.
+See [verification](P4_PHASE11A_VERIFICATION.md) and
+[acceptance plan](P4_PHASE11A_ACCEPTANCE_PLAN.md).

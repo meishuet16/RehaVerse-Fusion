@@ -87,5 +87,5 @@ received observations before filtering/selection; default reject remains. Explic
 exclude returns PARTIAL coverage/gap/excluded IDs even at zero cost. Candidate pause
 and alignment gap bounds must agree. Incomplete original endpoints remain diagnostic
 only, not render-ready; frontend rejects that phase path. No approved C0/public
-contract change. See docs/replay/P4_PHASE10_1_VERIFICATION.md and consolidated
-P4_P1_P3_INTEGRATION_HANDOFF.md for tests, default-run blocker and owner decisions.
+contract change. See docs/replay/P4_PHASE10_1_VERIFICATION.md and
+docs/replay/P4_INTEGRATION_STATUS.md for current owner dependencies.

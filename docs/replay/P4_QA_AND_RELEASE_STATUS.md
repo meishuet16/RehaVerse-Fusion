@@ -1,4 +1,4 @@
-> **P4 status: INTEGRATION_PENDING — 13 December 2026.** Independent development through Phase 10.10 is complete. See [current status and resume gates](P4_STATUS.md) and [teammate review packet](P4_TEAMMATE_REVIEW.md). Preserve the default pause algorithm and all existing evidence. No further independent development is scheduled. Earlier sections below are historical; P3 implementations now exist, while production services and shared approvals remain pending.
+> **P4 status: INTEGRATION_PENDING.** See the [current integration handoff](P4_INTEGRATION_STATUS.md) and [Phase 11A verification](P4_PHASE11A_VERIFICATION.md). Earlier sections below are historical. Preserve the default pause algorithm and existing evidence.
 
 > Current update: Phase10.10 (13 December2026), see [verification](P4_PHASE10_10_VERIFICATION.md) and [individual coverage](P4_PHASE10_10_COVERAGE.csv). Earlier counts, adapter v1 behavior and reports below are historical; bound adapter v2 rejects raw PreparedPair. Default pause remains unchanged. No real acceptance or production readiness implied.
 

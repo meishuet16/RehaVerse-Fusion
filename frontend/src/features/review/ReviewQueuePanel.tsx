@@ -10,6 +10,7 @@ import { reviewIdentity, validReviewView } from './lib/reviewView';
 export interface SavedReviewSession {
   id: string;
   label: string;
+  summary?: string;
   analysisId: string;
   referenceRevision: number;
   saved: true;
@@ -55,7 +56,19 @@ function SelectedReview({
           onAccessLost={setLost}
         />
       </div>
-      {tab === 'replay' && <ReplayWorkspace selectedSourceKey={key} state={replay} />}
+      {tab === 'replay' && (
+        <ReplayWorkspace
+          selectedSourceKey={
+            replay?.binding &&
+            replay.binding.session_id === view.sessionId &&
+            replay.binding.analysis_id === view.analysisId &&
+            replay.binding.reference_revision === view.referenceRevision
+              ? replay.sourceKey
+              : key
+          }
+          state={replay}
+        />
+      )}
     </>
   );
   return (
@@ -94,8 +107,8 @@ export function ReviewQueuePanel({
     return (
       <EmptyState
         icon={<MessageSquareText />}
-        title="No sessions awaiting review"
-        description="Saved sessions assigned to you will appear here, with the source of each feedback statement."
+        title="No saved sessions available"
+        description="Saved sessions available for review will appear here."
       />
     );
   if (queue.kind !== 'ready')

@@ -14,7 +14,7 @@ export interface EvidenceEntry {
   readonly refs: readonly {
     label: string;
     resolved: boolean;
-    target?: { kind: string; id: string; field: string; version: string };
+    target?: { kind: string; id: string; field: string | null; version: string };
   }[];
   readonly measurement?: {
     kind: 'range_deficit' | 'trunk_lean_absolute' | 'trunk_lean_reference_difference' | 'pause_duration';
@@ -51,9 +51,11 @@ function validEvidence(entry: EvidenceEntry): boolean {
         typeof ref.label !== 'string' ||
         typeof ref.resolved !== 'boolean' ||
         (ref.target &&
-          ![ref.target.kind, ref.target.id, ref.target.field, ref.target.version].every(
-            (value) => typeof value === 'string' && value.trim(),
-          )),
+          ((ref.target.field !== null &&
+            (typeof ref.target.field !== 'string' || !ref.target.field.trim())) ||
+            ![ref.target.kind, ref.target.id, ref.target.version].every(
+              (value) => typeof value === 'string' && value.trim(),
+            ))),
     )
   )
     return false;
@@ -115,7 +117,11 @@ export function EvidencePanel({
           <p>
             Source: {entry.source} — {entry.version || 'Version unavailable'}
           </p>
-          <p>{entry.text ?? `Unavailable (${entry.unavailableReason ?? 'not supplied'})`}</p>
+          {(entry.text !== null ||
+            (!entry.measurement && !entry.fuzzy) ||
+            entry.measurement?.value === null) && (
+            <p>{entry.text ?? `Unavailable (${entry.unavailableReason ?? 'not supplied'})`}</p>
+          )}
           {entry.measurement && (
             <p>
               {measurementLabels[entry.measurement.kind]}:{' '}

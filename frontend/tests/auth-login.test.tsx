@@ -36,7 +36,7 @@ describe('login', () => {
     await userEvent.type(screen.getByLabelText('Email'), EMAIL);
     await userEvent.type(screen.getByLabelText('Password'), PASSWORD);
     await userEvent.click(screen.getByRole('button', { name: 'Sign in' }));
-    expect(await screen.findByRole('heading', { level: 1, name: /^exercises$/i })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { level: 1, name: /^capture$/i })).toBeInTheDocument();
   });
 
   it('shows and hides the password with the eye button', async () => {

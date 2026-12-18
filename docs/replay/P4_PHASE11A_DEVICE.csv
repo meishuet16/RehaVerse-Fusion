@@ -1,0 +1,11 @@
+run_id,commit,device_confirmed,device_model,cpu,ram,os,browser,power_mode,viewport,input_provenance,mode,cold_or_warm,api_ms,usable_replay_ms,seek_ms,frame_time_p95_ms,dropped_frames,total_frames,budget,keyboard_result,reviewer,evidence,status,issues
+DEVICE-01,,NO,,,,,,,,,,,,,,,,,,,,,NOT_RUN,
+DEVICE-02,,NO,,,,,,,,,,,,,,,,,,,,,NOT_RUN,
+DEVICE-03,,NO,,,,,,,,,,,,,,,,,,,,,NOT_RUN,
+DEVICE-04,,NO,,,,,,,,,,,,,,,,,,,,,NOT_RUN,
+DEVICE-05,,NO,,,,,,,,,,,,,,,,,,,,,NOT_RUN,
+DEVICE-06,,NO,,,,,,,,,,,,,,,,,,,,,NOT_RUN,
+DEVICE-07,,NO,,,,,,,,,,,,,,,,,,,,,NOT_RUN,
+DEVICE-08,,NO,,,,,,,,,,,,,,,,,,,,,NOT_RUN,
+DEVICE-09,,NO,,,,,,,,,,,,,,,,,,,,,NOT_RUN,
+DEVICE-10,,NO,,,,,,,,,,,,,,,,,,,,,NOT_RUN,

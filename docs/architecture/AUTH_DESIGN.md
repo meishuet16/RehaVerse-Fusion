@@ -1,41 +1,55 @@
-# Authentication and authorisation design (proposal)
+# Authentication and authorisation design
 
-Status: **design only — no authentication exists yet.** Owner: P1; review with P4
-(review access) and P2 (evaluator access).
+Status: **implemented in the backend for the local prototype.** The frontend still uses its
+browser-only demo sign-in and has not been wired to these endpoints. Owner: P1; review with
+P4 (review access) and P2 (evaluator access).
 
 ## Principles
 
 1. **The server is the boundary.** Every request touching a session, reference, review,
    export or deletion is authorised in the backend. Hiding a route or menu item in the
    frontend is presentation only and never counts as protection.
-2. **Identity is server-derived.** `trainee_id` and `reviewer_id` come from the
-   authenticated session, never from request bodies; forged actor IDs are rejected.
-3. **Least privilege.** Trainees see their own sessions; supervisors see only assigned
-   trainees; evaluators see only permitted aggregate benchmark results. No broad
+2. **Identity is server-derived.** Trainee and reviewer IDs come from the authenticated
+   session, never from request bodies; forged actor fields are rejected with 422.
+3. **Least privilege.** Trainees see their own sessions; supervisors see only the saved
+   sessions of assigned trainees; evaluators see no session or reference data. No broad
    supervisor bypass.
 4. **No role dropdown as authorisation.**
 
-## Proposed mechanism (local prototype)
+## Mechanism
 
-- Local accounts (`actors` table) provisioned by a team script; passwords hashed with a
-  modern KDF (e.g. Argon2id or scrypt via stdlib `hashlib.scrypt`).
-- Session cookie: `HttpOnly`, `SameSite=Strict`, short expiry; server-side session
-  record. Local HTTP only during development.
-- FastAPI dependency `CurrentActorDep` (placeholder noted in `backend/app/api/deps.py`)
-  resolves the actor; per-resource checks in each feature service.
-- `401` without identity, `403` (or consistent `404` concealment — P1 to choose) when
-  denied. Denials are audit events without personal payloads.
+- Local accounts in `actors`, passwords hashed with stdlib `hashlib.scrypt` and a random salt.
+- `POST /api/v1/auth/login` sets `rehaverse_session`: `HttpOnly`, `SameSite=Strict`,
+  `Path=/api`, `Secure` in production. The server stores only a SHA-256 digest of the token
+  with an expiry (`REHAVERSE_AUTH_SESSION_MINUTES`, default 120). Logout deletes the row.
+- Unsafe methods carrying an `Origin` header are accepted only from the API's own origin or
+  `REHAVERSE_CORS_ORIGINS`, in addition to `SameSite=Strict`.
+- `CurrentActorDep` in `backend/app/api/deps.py` resolves the actor;
+  `backend/app/sessions/access.py` holds the per-resource checks.
+- `401` without identity. `404` for a resource that is missing or belongs to someone else,
+  with the same body in both cases (D-08). `403` for role-gated actions that disclose nothing.
 
-## Frontend behaviour now (Phase 0)
+## Demo accounts
 
-- `WorkspaceGate` renders a "Supervisor sign-in required" state for `/supervisor` and
-  never mounts protected panels, so no protected records are requested.
-- Research Lab shows only public descriptions of planned experiments; no results exist.
-- Trainee pages show empty or unavailable states; no session API is called.
+Development only, with a password you choose; none is stored in the repository:
 
-## Tests required before any protected endpoint ships
+```bash
+cd backend
+.venv/bin/python -m app.auth.seed
+```
 
-- Unauthenticated → 401; trainee reading another trainee's session → denied.
-- Unassigned supervisor reviewing → denied; trainee posting a review → denied.
-- Forged `reviewer_id` / `trainee_id` in body ignored or rejected.
-- Deletion by non-owner denied; deletion clears linked records.
+This creates `demo@rehaverse.local` (trainee), `supervisor@rehaverse.local` and
+`evaluator@rehaverse.local`, and assigns the demo trainee to the demo supervisor. It refuses
+to run when `REHAVERSE_ENVIRONMENT=production`.
+
+## Tests
+
+`backend/tests/test_auth_api.py`, `test_references_api.py`, `test_sessions_api.py`,
+`test_sessions_analyse.py`, `test_sessions_save_delete.py`.
+
+## Known limits
+
+- No login rate limiting or account lockout. The service is meant to bind to 127.0.0.1.
+- No self-service registration or password change; accounts come from the seed command.
+- Review write endpoints are P4's and do not exist yet. The trainee write denial is tested
+  through `review_context` + P4's planner, not through HTTP.

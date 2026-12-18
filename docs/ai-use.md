@@ -311,12 +311,105 @@ Codex assisted the user-confirmed contract update, guide organization and ZIP pr
 
 Codex assisted document inventory, local preservation, reference updates and cleanup verification. Frontend build, 352 backend and 29 cross-module tests passed, with 2 conditional live skips. Schema and fixture checks passed. Responsible member Loh Su Ting must verify and explain this work under the lecturer's AI-use policy.
 
+## Session-specific MotionMirror
+
+ChatGPT/Codex assisted the P4 page, injected replay consumer, route helpers,
+contract tests and integration documentation. Frontend lint, typecheck,
+production build and 212 Vitest cases passed with two workers. Test fixtures
+are synthetic. P1 routing and live authorization were not verified.
+Loh Su Ting must verify and explain the contribution under the lecturer's
+AI-use policy.
+
+## P4 Phase 11B-1 — Navigation
+
+ChatGPT/Codex assisted the navigation changes, isolated browser and component
+tests, and verification documentation. The frontend suite passed 266 tests,
+and typecheck, lint, build and isolated Edge navigation passed. Production
+session services and the approved projection remain unavailable. Loh Su Ting
+must verify and explain the contribution and confirm the lecturer's AI-use
+policy. Personal sign-off has not been recorded.
+
+## Phase 10.11 shared-contract integration
+
+ChatGPT/Codex assisted source inspection, shared-v1 adapter and generated
+validation, replay presentation, synthetic contract tests, headless browser
+checks and documentation. Frontend 221 tests, backend replay 153 tests and
+shared contract 20 tests passed. Lint, typecheck, build and validator freshness
+checks passed. The first full frontend run exposed a missing unavailable-value
+message, which was corrected before the successful rerun. No live service or
+camera validation is claimed. Responsible member Loh Su Ting must verify and
+explain the contribution under the lecturer's AI-use policy.
+
+## P4 Phase 10.12A — saved-session consumer
+
+ChatGPT/Codex assisted inspection of the shared API and contracts, the P4
+consumer and binding checks, isolated HTTP and policy tests, and documentation.
+Frontend 243, backend 359 and shared-contract 20 tests passed. No live service
+or persistence acceptance was verified. See
+[verification](replay/P4_PHASE10_12A_VERIFICATION.md). Loh Su Ting must verify
+and explain the contribution under the lecturer's AI-use policy.
+
+## P4 Phase 10.12B — review service
+
+ChatGPT/Codex assisted the review boundary, typed routes, isolated transaction
+tests and documentation. The backend suite passed 386 tests and shared-contract
+checks passed 20. Real authorization and persistence acceptance remain pending.
+See [verification](replay/P4_PHASE10_12B_VERIFICATION.md). Loh Su Ting must
+verify and explain the contribution under the lecturer's AI-use policy.
+
+## P4 Phase 10.12C — supervisor review frontend
+
+ChatGPT/Codex assisted the shared review consumer, workspace integration,
+request lifecycle handling, isolated tests, browser checks and documentation.
+Frontend 254 and backend review 82 tests passed. Screenshots use synthetic
+responses. Real authorization and persistence remain unverified.
+Loh Su Ting must verify and explain the contribution under the lecturer's
+AI-use policy.
+
+## P4 Phase 11A — contract and acceptance preparation
+
+ChatGPT/Codex assisted the coverage audit, synthetic producer-consumer tests,
+opt-in live test preparation, annotation evaluator, records and documentation.
+Frontend 257, backend 386 and root 34 tests passed. Twelve live checks were
+skipped. Full frontend formatting failed on 59 existing files. The responsible
+student Loh Su Ting must verify and explain the work and confirm compliance
+with the lecturer's AI-use policy.
+
+## P4 integration handoff and route correction
+
+ChatGPT/Codex assisted the repository and contract audit, corrected the
+MotionMirror link helper, updated isolated route tests and consolidated the
+handoff. Frontend 257, backend 386 and root 34 tests passed, with 12 live
+checks skipped. The full formatting check still reports 59 existing files.
+No production authorization, persistence or camera acceptance was verified.
+Loh Su Ting must verify and explain the contribution under the lecturer's
+AI-use policy.
+
 ## P2 Phase A · 17 December 2026
 
 OpenAI Codex assisted Lee Mei Shuet with the post-merge audit, benchmark reader fix,
 tests, design and traceability draft. Source comparison and local checks are recorded
 in [P2 verification](experiments/p2/VERIFICATION.md). Lee Mei Shuet remains responsible
 for course-policy confirmation, verification and explanation before submission.
+
+## P4 PR #12 provenance review fix
+
+ChatGPT/Codex assisted Loh Su Ting with the provenance policy, replay and
+review guards, regression tests and documentation. The final local run
+passed 282 frontend, 423 backend and 34 root tests with 12 root skips.
+Typecheck, lint, build, schema checks and isolated Edge navigation passed.
+Loh Su Ting must verify and explain the changes and confirm compliance with
+the lecturer's AI-use policy. Personal sign-off has not been recorded.
+
+## P1 backend core — 17 December 2026
+
+Claude Code (Anthropic) assisted Wong Jia Hui with the P1 backend: migrations, local
+authentication, reference and session APIs, the analysis orchestrator, save/delete, tests and
+documentation. Verification: Ruff, the full backend and cross-module pytest suites, schema and
+fixture checks, and a local HTTP run on synthetic inputs; scope and open findings are in
+[the P1 contribution note](contributions/P1_BACKEND.md). No camera, participant or clinical
+evidence is claimed. Wong Jia Hui must personally review and be able to explain the work
+under the lecturer's AI-use policy.
 
 ## P2 Phase B2 · 17 December 2026
 
