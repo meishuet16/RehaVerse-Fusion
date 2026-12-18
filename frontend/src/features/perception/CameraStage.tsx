@@ -148,6 +148,7 @@ export function CameraStage({
   const adapterRef = useRef<MediaPipePoseAdapter | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
   const ownsStreamRef = useRef(false);
+  const cameraLeaseRef = useRef<AbortController | null>(null);
   const animationRef = useRef<number | null>(null);
   const generation = useRef(0);
   const onPoseFrameRef = useRef(onPoseFrame);
@@ -175,6 +176,8 @@ export function CameraStage({
 
   const release = useCallback((updateUi: boolean) => {
     generation.current++;
+    cameraLeaseRef.current?.abort();
+    cameraLeaseRef.current = null;
     if (animationRef.current !== null) cancelAnimationFrame(animationRef.current);
     animationRef.current = null;
     adapterRef.current?.close();
@@ -214,7 +217,9 @@ export function CameraStage({
         stream = existingStream;
         ownsStreamRef.current = false;
       } else if (requestCameraStreamRef.current) {
-        stream = await requestCameraStreamRef.current();
+        const lease = new AbortController();
+        cameraLeaseRef.current = lease;
+        stream = await requestCameraStreamRef.current(lease.signal);
         if (run !== generation.current) return;
         ownsStreamRef.current = false;
       } else {
@@ -329,6 +334,8 @@ export function CameraStage({
       animationRef.current = requestAnimationFrame(loop);
     } catch (error) {
       if (run !== generation.current) return;
+      cameraLeaseRef.current?.abort();
+      cameraLeaseRef.current = null;
       if (ownsStreamRef.current) stream?.getTracks().forEach((track) => track.stop());
       streamRef.current = null;
       adapterRef.current?.close();
