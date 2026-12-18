@@ -11,14 +11,20 @@ results as trainee feedback (`Analysis.learned_result` stays null).
 | `mapping.py` | Maps to the shared `BenchmarkRun` (contract unchanged) with stable metric names |
 | `router.py` | `GET /benchmark/runs`, `GET /benchmark/runs/{run_id}` |
 
-## Status (12 Dec 2026)
+## Phase E integration status
 
-- **Endpoints implemented and tested in an isolated app only.** They are **not registered**
-  in the application: `app/api/router.py` is P1-owned and unchanged, so the real app still
-  returns the structured `404` for `/api/v1/benchmark/runs`
-  (`tests/test_benchmark_security.py::test_central_app_does_not_register_benchmark_yet`).
-- **No real results.** `docs/experiments/p2/published_runs.json` is `{"runs": []}` and
-  `permissions.json` has no records. Once registered, the list endpoint returns `"data": []`.
+The feature is tested with the app factory under a test-only mount. Production
+registration and access policy remain with P1 under [issue 36](https://github.com/meishuet16/RehaVerse-Fusion/issues/36).
+The unmodified central application returns 404. The local Phase D evaluation
+remains private. Both release registries are empty by decision.
+
+The file-backed registry persists across application restarts. No database migration
+is needed. The publisher and API check optional permission constraints
+`dataset_fingerprint`, `split_hash`, `commit` and `run_ids` when present.
+Changing or revoking a grant applies on the next read. Duplicate JSON keys are
+rejected. Responses for successful reads use Cache-Control no-store.
+The P2 API client bounds requests at 15 seconds and preserves caller cancellation.
+An empty list means no eligible publication. A missing registry returns 503.
 
 ## Evidence served
 
@@ -95,9 +101,8 @@ Requirements and decisions for P1:
   endpoints return `503`; the app still starts and `/health/ready` is unaffected.
 - **Configuration (optional):** to make the root configurable, P1 may add a `Settings`
   field and override `get_benchmark_repository` with it. P2 has not edited `config.py`.
-- **Authorization:** no authentication exists yet. The routes serve only aggregate evidence
-  already public in the repository. When `CurrentActorDep` lands, P1 and P2 should agree
-  whether these routes stay public or are restricted to evaluators (`AUTH_DESIGN.md`).
+- **Authorization:** authentication exists. Confirm evaluator versus public access
+  with P1 before central registration. Preserve shared authentication and orchestration.
 - **API docs:** after registering, move `GET /benchmark/runs[/{id}]` from "Planned" to
   "Implemented" in `docs/api/API.md` (P1-owned).
 - **Review:** P1 reviews the patch. After applying it, run the backend tests and confirm:
@@ -108,7 +113,7 @@ Requirements and decisions for P1:
 Verification commands (from `backend/`):
 
 ```
-python -m pytest tests/test_benchmark_repository.py tests/test_benchmark_mapping.py tests/test_benchmark_api.py tests/test_benchmark_security.py
+python -m pytest tests/test_benchmark_repository.py tests/test_benchmark_mapping.py tests/test_benchmark_api.py tests/test_benchmark_security.py tests/test_benchmark_integration.py
 python -m ruff check app tests
 ```
 
