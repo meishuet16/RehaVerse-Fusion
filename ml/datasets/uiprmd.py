@@ -1,18 +1,16 @@
 """UI-PRMD raw m07 adapter (fallback task ``UIPRMD_M07_BINARY``).
 
 Format source: Vakanski et al., *Data* 3(1):2, 2018 (doi:10.3390/data3010002),
-Sections 2–3, read via PMC5773117 on 12 Dec 2026. **Not yet confirmed against
-the official files** because the distribution page was unavailable (see
-``docs/experiments/p2/DATA_ACCESS_AND_PROVENANCE.md``). The first real run must
-confirm the column count, delimiter and naming below; mismatches surface as
-``MALFORMED_FILE`` / ``CHANNEL_MISMATCH`` exclusions rather than silent fixes.
+Sections 2–3 and Zenodo 23104965 v1.0. The raw schema audit is separate
+from training. The paper gives waist positions in the sensor frame and the
+remaining positions relative to parents. Do not treat them as global points.
 
 Documented facts used here:
 
 * top-level ``Kinect`` and ``Vicon`` folders, each with positions / angles;
 * ASCII text, comma-delimited, one row per frame;
 * segmented episodes named ``mXX_sYY_eZZ_positions`` (full-length files omit
-  ``_eZZ``); incorrect episodes live under "Incorrect Movements" with an
+  ``_eZZ``); incorrect episodes live under "Incorrect Segmented Movements" with an
   ``_inc`` suffix;
 * Kinect: 22 joints (Table 2 order), positions in mm, 30 Hz.
 
@@ -45,6 +43,7 @@ from datasets.reasons import ExclusionReason
 NAME = "UIPRMD"
 TASK_ID = "UIPRMD_M07_BINARY"
 EXERCISE_ID = "m07"
+AUDIT_VERSION = "zenodo-23104965-v1.0"
 SAMPLE_RATE_HZ = 30.0
 LABELS = {0: "correct", 1: "suboptimal"}
 
@@ -78,7 +77,7 @@ KINECT_POSITION_LAYOUT = ChannelLayout(
     components=("c0", "c1", "c2"),
     quantity="position",
     units="mm",
-    source="Vakanski et al. 2018, Sec. 3 and Table 2 (paper only; unconfirmed against official files)",
+    source="Vakanski et al. 2018, Sec. 3 and Table 2 (component axes unresolved)",
 )
 
 FILE_RE = re.compile(

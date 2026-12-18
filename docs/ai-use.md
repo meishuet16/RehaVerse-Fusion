@@ -410,3 +410,10 @@ fixture checks, and a local HTTP run on synthetic inputs; scope and open finding
 [the P1 contribution note](contributions/P1_BACKEND.md). No camera, participant or clinical
 evidence is claimed. Wong Jia Hui must personally review and be able to explain the work
 under the lecturer's AI-use policy.
+
+## P2 Phase B2 · 17 December 2026
+
+OpenAI Codex assisted Lee Mei Shuet with selective data acquisition, local schema
+inspection, the m07 archive audit, tests and P2 evidence updates. Checksums, real
+structural checks and 170 software tests are recorded in [verification](experiments/p2/VERIFICATION.md).
+Student verification and policy confirmation remain pending.

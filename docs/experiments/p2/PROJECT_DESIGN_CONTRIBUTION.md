@@ -31,7 +31,7 @@ flowchart TD
 
 P1 supplies the shell, identity and central routing. The web process reads files without
 importing training libraries. P3 owns perception, validity decisions and Mamdani reasoning.
-P2 shares verified raw m07 eligibility and folds for P3's separate A3 comparison. P4 owns
+P2 will share verified raw m07 eligibility and folds for P3's separate A3 comparison. P4 owns
 DTW replay, original-time pauses and supervisor review. P4 can cite released aggregates
 in the demo. Neither replay alignment nor a session score feeds training. No benchmark
 output changes feedback, prescriptions or a supervisor's decision.
@@ -41,13 +41,16 @@ output changes feedback, prescriptions or a supervisor's decision.
 | Task | One target per recording | Decision before use |
 |---|---|---|
 | KIMORE_CTS_REGRESSION · A5 primary | Clinical total score (cTS) linked to Exercise 1 Kinect skeletons, two-handed bar lift | Verify terms, exercise token, units, subject ID and unique score join. A timeout alone cannot justify switching. |
-| UIPRMD_M07_BINARY · A5 fallback | Raw Kinect shoulder abduction episode, proposed 0 correct or 1 suboptimal. The label gives no specific error cause. | Document unusable KIMORE terms, linkage or grouping first. Verify official raw files, class mapping and participant keys. |
+| UIPRMD_M07_BINARY · A5 fallback | Raw Kinect shoulder abduction episode, 0 correct or 1 suboptimal. The label gives no specific error cause. | Document unusable KIMORE terms, linkage or grouping first. Verify official raw files, class mapping and participant keys. |
 | UIPRMD_M07_RULE_COMPARISON · A3 | Same raw episode labels, correct false flags and suboptimal misses as separate rates | P3 compares crisp and fuzzy methods on identical eligible IDs using training-only references and thresholds. Exclude pause. |
 
 The proposal §6.1 processed Vicon angles were aligned and scaled before ingestion.
 They cannot establish raw Kinect geometry or timing. See the [access ledger](DATA_ACCESS_AND_PROVENANCE.md)
 for the historical KIMORE timeout and UI-PRMD PDDL 1.0 source and archive 403s.
-Eligible counts remain unknown. No acquisition was attempted in this phase.
+B2 acquired both sources. KIMORE has 81 candidate streams across 78 people,
+including repeat recordings without separate score keys. UI-PRMD has 200 structurally
+valid m07 episodes across 10 people. Parent-relative geometry needs reconstruction.
+Neither dataset is cleared for training. See the [observed schema](DATA_SHEET.md).
 
 Record release version, source, date, archive hash, licence and permitted uses in the
 [inventory](data_inventory.csv). Keep original files, paths and identity linkage restricted,
@@ -133,8 +136,8 @@ dependency and status. PASS on a software row covers only the stated check.
 
 | Proposal | Expected behaviour and verification | Current evidence | Dependency and status |
 |---|---|---|---|
-| A3 | Compare false flags and misses by fold on the same m07 recordings | [Handoff](HANDOFF.md) specifies denominators | Raw m07, frozen folds and P3 evaluation · BLOCKED |
-| A5 | Compare three models on unseen people, check prediction coverage and inspect failures | SYNTHETIC pipeline and reader tests | Authorised source, verified labels, geometry and real runs · BLOCKED |
+| A3 | Compare false flags and misses by fold on the same m07 recordings | [Handoff](HANDOFF.md) specifies denominators | Geometry, frozen folds and P3 evaluation · BLOCKED |
+| A5 | Compare three models on unseen people, check prediction coverage and inspect failures | SYNTHETIC pipeline and reader tests | Use confirmation, recording linkage, geometry and real runs · BLOCKED |
 | A6 | Check sync p95 ≤100 ms and acceptance ≥75%, compare three modalities on matched sessions by camera quality | [Interim decision](gate_record.csv) | Approval, device feasibility and paired recordings · BLOCKED |
 | A8 | Leave one participant out, compare majority, Random Forest and CNN, target Macro-F1 ≥0.80 with class recall and coverage | [Gate checklist](GATES.md) | Approved viable pilot and sufficient labelled trials · BLOCKED |
 | O6 | Verify refusal, access controls, traceable human review and linked deletion | P2 reader privacy and failure tests | P1 authorisation, P4 review, end-to-end deletion tests · PARTIAL |

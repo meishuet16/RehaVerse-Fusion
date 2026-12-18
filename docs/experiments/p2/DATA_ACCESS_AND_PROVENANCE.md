@@ -1,5 +1,7 @@
 # Data access and provenance · P2 v0.2
 
+**Current status** · Both sources acquired in B2. See the final two entries for checksums and remaining restrictions. Earlier access results below are historical.
+
 12 December 2026 · Lee Mei Shuet · `feat/p2-v02-research-completion` · [Issue #1](https://github.com/meishuet16/RehaVerse-Fusion/issues/1)
 
 **A5 BLOCKED.** No official archives were acquired, no real subjects were counted and no real-data training was run. The local training-readiness record has not been created because archive, version, fingerprint and schema checks remain incomplete. No aggregate results have been approved for publication under the separate project release gate. This record replaces the previous access notes. See [data inventory](data_inventory.csv) and [data sheet](DATA_SHEET.md).
@@ -69,3 +71,52 @@ date and SHA-256, compare any publisher checksum and test integrity before extra
 Reject absolute paths, traversal, links and conflicting destinations. Extract into an
 isolated directory. Reconcile expected files and keep detailed inventories restricted.
 Verify the archive, schema, source-level terms and any applicable institutional or course requirements before enabling real input. Then complete the internal training-readiness record. Aggregate publication remains a separate project review.
+
+## B2 · KIMORE snapshot · 17 December 2026
+
+This supersedes the access outcome above. The [IEEE publication](https://ieeexplore.ieee.org/abstract/document/8736767/authors)
+links the [KiMoRe Drive](https://drive.google.com/drive/folders/1b1anGzSytePiCUyoz8AlGMV2G54e_ZeC?usp=share_link)
+for depth and skeletons and describes a freely available movement benchmark.
+This supports the provenance of the research copy. No explicit licence covering clinical
+spreadsheets or derived publication was verified. Confirm the permitted use with the authors
+and lecturer before training. Do not redistribute individual data.
+
+Enumerated CG and GPP across all five group directories. Selected Es1 only, including
+JointPosition and matching TimeStamp CSVs under Raw and ClinicalAssessment XLSX under Label.
+Drive listed 241 downloadable objects. One same-path workbook collision caused an exclusive
+write refusal. Both Drive objects have the same MD5 and size. All 241 metadata entries
+match the 240 preserved local files (46,658,011 bytes). No video or depth files were fetched.
+Two MATLAB source files from one Es1 Script directory were read separately as layout
+documentation only, without execution. No archive or release number was supplied.
+
+Local file SHA-256 values and relative paths remain private. SHA-256 of the UTF-8 JSON
+mapping of POSIX paths relative to raw/kimore to lowercase SHA-256 strings, Python
+json.dumps with sort_keys=True and default separators, excluding the scripts, was
+`10b015ba867b2655c223ada1dbf61ceb920cad951186b88c1572e9c4f047dcf5`.
+This identifies a source snapshot only. No accepted dataset fingerprint or training record.
+See [data sheet](DATA_SHEET.md) for the blocking linkage and timing findings.
+
+## B2 · UI-PRMD · acquired 17 December 2026
+
+[Zenodo record 23104965](https://zenodo.org/records/23104965) version 1.0 lists
+11 January 2018 as publication date. The deposit was created 2 October 2026.
+The record owner's profile lists Aleksandar Vakanski, University of Idaho. The creators
+are Vakanski, Jun, Paul and Baker. The metadata and README link the [original paper](https://doi.org/10.3390/data3010002)
+and [author distribution](https://www.idahofallshighered.org/vakanski/ui-prmd.html).
+The record export, README and author site agree on [PDDL 1.0](https://opendatacommons.org/licenses/pddl/1-0/).
+This supports redistribution and reuse for the covered rights. Privacy, internal readiness
+and aggregate release controls remain separate. No byte comparison with OneDrive was possible.
+
+Downloaded via Zenodo HTTPS, resuming an interrupted transfer using byte ranges.
+Verified all published MD5s and both ZIP CRCs before accepting the subset.
+
+| File | Bytes | Zenodo MD5 | Local SHA-256 |
+|---|---:|---|---|
+| README.md | 8014 | e0e598d5f0a9e1276705ca63e944c349 | d411dddc51dec53071934d2b164e5fcebff8b54eacd6c0eb55ef31441ee27868 |
+| Segmented Movements.zip | 206962745 | 7626dfdd0ceb3a7cebf9e1e0d0cb173f | 37478419e5bd6cdb814a94d1ec0fa0b2dfa6497cae03d25e1c2fbc51c676d721 |
+| Incorrect Segmented Movements.zip | 213516724 | edce6554a6a295729a23f8209f50dea4 | d886f76e5096e934f7200a9307a2ad29327ab396a3728439f8e9bcd4717ac154 |
+
+Only the segmented Kinect m07 positions were extracted. No Reduced Data download.
+The [raw audit](REPRODUCTION.md) establishes coverage and file structure. See the
+[P3 handoff](HANDOFF.md) for remaining geometry work. Neither task has a training
+record, approved aggregate publication, frozen split or real model result.
