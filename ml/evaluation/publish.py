@@ -33,6 +33,7 @@ import math
 import re
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import Any
 
 from common.manifest import ManifestError, RunManifest
 from evaluation.predictions import MatchedPredictions
@@ -54,7 +55,7 @@ class PublicationError(ValueError):
     pass
 
 
-def _unique_fields(pairs):
+def _unique_fields(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
     obj = dict(pairs)
     if len(obj) != len(pairs):
         raise PublicationError("duplicate permission field")
