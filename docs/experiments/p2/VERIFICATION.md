@@ -1,5 +1,18 @@
 # P2 v0.2 verification · 12 December 2026
 
+## Phase D · private evaluation
+
+[Error analysis and handoff](ERROR_ANALYSIS.md). Two matching evaluation hashes.
+39 Phase C file hashes passed. From ml with two CPU threads and fresh disposable paths
+
+```powershell
+& $py -m pytest -q tests/test_phase_d.py tests/test_eval_classification.py tests/test_eval_predictions.py --basetemp=data/d-focus-1 --tb=short
+& $py -m pytest -q --basetemp=data/d-all-1 --tb=short
+```
+
+18 focused and 189 consolidated tests passed. The renderer was checked separately
+against the pinned local JSON. No public aggregate approval or A3 execution implied.
+
 ## Phase C · 18 December 2026
 
 [Actual experiment and replay](PHASE_C.md) · 200 held-out rows per model. No statistical interpretation yet.
