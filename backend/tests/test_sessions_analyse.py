@@ -242,6 +242,9 @@ def test_replay_is_not_registered_by_default(world: World) -> None:
 
 def test_replay_returns_the_stored_view_for_a_saved_session_only(settings: Settings) -> None:
     world = World(settings.model_copy(update={"feature_saved_replay": True}))
+    from tests.p4_replay_access import enable_test_replay
+
+    enable_test_replay(world.app)
     session_id = world.session()
     world.analyse(session_id)
     path = f"{API}/sessions/{session_id}/replay"

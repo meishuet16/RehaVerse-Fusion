@@ -11,7 +11,7 @@ import logging
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI
+from fastapi import Depends, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app import __version__
@@ -22,6 +22,7 @@ from app.core.logging import configure_logging
 from app.core.middleware import BodyLimitMiddleware, RequestContextMiddleware
 from app.db import migrate
 from app.db.connection import Database
+from app.replay.consent_gate import require_saved_replay_consent
 from app.review.router import create_review_router
 from app.review.sqlite_backend import get_review_backend
 from app.sessions.router import replay_router
@@ -71,7 +72,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.add_middleware(RequestContextMiddleware)
     app.include_router(api_router)
     if settings.feature_saved_replay:
-        app.include_router(replay_router, prefix=API_PREFIX)
+        app.include_router(
+            replay_router, prefix=API_PREFIX, dependencies=[Depends(require_saved_replay_consent)]
+        )
         app.include_router(create_review_router(get_review_backend), prefix=API_PREFIX)
     return app
 

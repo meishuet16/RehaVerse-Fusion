@@ -123,3 +123,20 @@ passed. Full Prettier flags 66 existing files. Build warns about the
 ModelViewer chunk. Browser tests use synthetic data and the demo auth
 shell alongside server login. Projection, production consent, Capture
 integration and full playback remain pending. The feature stays off.
+
+## PR #41 consent remediation
+
+Replay now denies access before returning any stored landmarks until P1
+supplies trusted verification. Review denies missing or rejected provenance
+and returns 503 if the verifier fails. The test-only overrides allow isolated
+synthetic HTTP and browser exercises. Production remains INTEGRATION_PENDING.
+
+## Verification after consent gate
+
+Backend 564 passed. Focused replay and review suite 226 passed, including
+10 SQLite review tests. Frontend 295 passed. Root contracts 34 passed,
+12 skipped. ML 165 passed, 5 skipped for the full research environment
+and PyTorch. Ruff lint and format, schema and fixture checks, replay
+validator, ESLint, typecheck and build passed. Edge synthetic HTTP/SQLite
+navigation passed with projection unavailable. Full Prettier reports
+66 existing files. Build warns about the ModelViewer chunk size.

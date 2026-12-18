@@ -437,3 +437,8 @@ Student verification and policy confirmation remain pending.
 ChatGPT/Codex assisted the merge, authorization trace, targeted
 regression and verification documentation. Loh Su Ting must verify
 and explain the changes under the course AI-use policy.
+
+## P4 PR #41 consent remediation
+
+ChatGPT/Codex assisted the consent gate, regression tests and documentation.
+Loh Su Ting must verify and explain the changes under the course AI-use policy.

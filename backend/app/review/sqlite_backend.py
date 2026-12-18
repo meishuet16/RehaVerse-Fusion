@@ -108,11 +108,14 @@ class SqliteReviewTransaction:
             )
         except (ValueError, TypeError) as exc:
             raise ReviewStoreUnavailable("Invalid stored analysis") from exc
-        verified = (
-            ref.approval_status == "APPROVED"
-            and self.provenance is not None
-            and self.provenance(session_id, ref.reference_id, ref.revision, analysis) is True
-        )
+        try:
+            verified = (
+                ref.approval_status == "APPROVED"
+                and self.provenance is not None
+                and self.provenance(session_id, ref.reference_id, ref.revision, analysis) is True
+            )
+        except Exception as exc:
+            raise ReviewStoreUnavailable("Provenance verification failed") from exc
         revision = self.conn.execute(
             "SELECT COUNT(*) FROM reviews WHERE session_id = ?", (session_id,)
         ).fetchone()[0]

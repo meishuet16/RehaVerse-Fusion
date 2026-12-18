@@ -73,3 +73,37 @@ review packet are preserved in the Git history at `c27e7ef`. Verified local
 copies were placed in the ignored `_requirements/p4-archive/through-11a/`.
 Technical contracts, tests, verification reports and academic evidence remain
 tracked. Historical reports may refer to the archived filenames.
+
+## PR #41 — consent boundary and P3 review
+
+Status INTEGRATION_PENDING. Main 817a4cd is synchronized. PR #17 remains
+open at 2e1a6c7 and PR #45 remains draft at 54c8a24. Neither branch is
+merged here.
+
+The existing REHAVERSE_FEATURE_SAVED_REPLAY flag defaults to false.
+When enabled, the replay route now authenticates and returns 503 until
+P1 provides a trusted, resource-bound consent and provenance decision
+for both stored recordings. Client source labels cannot unlock it.
+The gate is registered at application composition, leaving P1's session
+lifecycle unchanged. Review uses the existing transactional adapter.
+Missing or rejecting verification denies access, and verifier errors
+return service unavailable. Test-only overrides and synthetic attestations
+exist exclusively under backend/tests. Supervisor-only writes and current
+assignment checks remain enforced.
+
+PR #45 provides frame IDs, timestamps, validity reasons, explicit slot
+joining and fixed orthographic projection of WORLD_M joints 11–16 and
+23–24. Missing points are omitted and continuity is supplied separately.
+The slot schedule must come from P1. P4 requires a matching persisted
+projection version, edges, coordinate conventions, binding and original
+timestamps for both sequences. P3's profile needs calibration and owner
+approval. Missing or incompatible profiles leave playback unavailable.
+Review and replay must use the same immutable analysis binding. No
+real-camera calibration or production playback has been verified.
+
+P1 must agree and supply consent storage, revocation and verification of
+both recordings before replay or review can be enabled. P1 and P3 must
+agree the expected-slot schedule, projection profile and saved binding.
+PR #17 Capture/auth remains unmerged. P3 and P4 must validate saved
+playback and seeking after the approved profile is available. Integration
+readiness covers isolated tests only. Production acceptance remains pending.

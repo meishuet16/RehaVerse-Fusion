@@ -9,11 +9,13 @@ from app.core.config import Settings
 from app.main import create_app
 from app.review.sqlite_backend import SqliteReviewBackend, get_review_backend
 from tests.p1_support import API, REFERENCE_ANGLES, World, sequence_json
+from tests.p4_replay_access import enable_test_replay
 
 
 @pytest.fixture
 def integrated(settings: Settings):
     world = World(settings.model_copy(update={"feature_saved_replay": True}))
+    enable_test_replay(world.app)
     attested = set()
 
     def verifier(session_id, reference_id, revision, analysis):
@@ -167,6 +169,8 @@ def test_retry_rollback_and_binding(integrated):
     supervisor = world.client("supervisor")
     body = request_body(view)
     assert supervisor.post(url, json={**body, "reference_revision": ref[1] + 1}).status_code == 409
+    assert supervisor.post(url, json={**body, "analysis_id": "other-analysis"}).status_code == 409
+    assert world.count("reviews") == 0
     with world.db.transaction() as conn:
         conn.execute(
             "CREATE TRIGGER fail_audit BEFORE INSERT ON audit_events "
@@ -205,6 +209,7 @@ def test_receipt_requires_current_assignment_and_trainee_text_stays_private(inte
 
 def test_default_backend_ignores_test_environment(settings, monkeypatch, tmp_path):
     world = World(settings.model_copy(update={"feature_saved_replay": True}))
+    enable_test_replay(world.app)
     sid, ref = saved(world)
     view = attest(world, set(), sid, ref)
     import json
@@ -217,3 +222,39 @@ def test_default_backend_ignores_test_environment(settings, monkeypatch, tmp_pat
     assert supervisor.get(url).status_code == 409
     assert supervisor.post(url, json=request_body(view)).status_code == 409
     assert world.count("reviews") == 0
+
+
+@pytest.mark.parametrize("outcome", ["missing", "rejected", "failed"])
+def test_verifier_failure_never_releases_review(integrated, outcome):
+    world, attested = integrated
+    sid, ref = saved(world)
+    view = attest(world, attested, sid, ref)
+
+    def failed(*args):
+        raise RuntimeError("test verifier failure")
+
+    verifier = None if outcome == "missing" else (lambda *args: False) if outcome == "rejected" else failed
+    world.app.dependency_overrides[get_review_backend] = lambda: SqliteReviewBackend(world.db, verifier)
+    url = f"{API}/sessions/{sid}/reviews"
+    client = world.client("supervisor")
+    expected = 503 if outcome == "failed" else 409
+    for response in (client.get(url), client.post(url, json=request_body(view))):
+        assert response.status_code == expected, response.text
+        assert "landmarks" not in response.text
+        assert "original_statements" not in response.text
+    assert world.count("reviews") == 0
+
+
+def test_replay_gate_denies_even_client_labelled_approved(settings):
+    from app.replay.consent_gate import require_saved_replay_consent
+
+    world = World(settings.model_copy(update={"feature_saved_replay": True}))
+    sid, _ = saved(world)
+    url = f"{API}/sessions/{sid}/replay"
+    for name in ("trainee", "supervisor"):
+        response = world.client(name).get(url)
+        assert response.status_code == 503
+        assert "landmarks" not in response.text
+        assert '"data"' not in response.text
+    assert world.client().get(url).status_code == 401
+    assert require_saved_replay_consent not in world.app.dependency_overrides

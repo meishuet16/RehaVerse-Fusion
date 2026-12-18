@@ -642,3 +642,11 @@ attestation isolation. Backend 560, frontend 295 and root 34 passed with 12
 skips. See the updated integration evidence and proposal. Separate research
 freeze 59cb8a8 and report 05c7605 retain the production default. Pending
 P1/P3 decisions on consent, visibility, projection, timing and incomplete saves.
+
+## PR #41 — consent gate and projection review
+
+Merged main 817a4cd. PR #17 and #45 remain unmerged. Added a default-deny
+replay consent gate and fail-closed handling for verifier errors. Expanded
+tests for missing, rejected and failed verification and binding mismatch.
+See [integration evidence](P4_PHASE11B2_REAL_INTEGRATION.md) and
+[integration status](P4_INTEGRATION_STATUS.md). Production acceptance remains pending.

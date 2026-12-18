@@ -7,6 +7,7 @@ from pathlib import Path
 from app.core.config import Settings
 from app.main import create_app
 from app.review.sqlite_backend import SqliteReviewBackend, get_review_backend
+from tests.p4_replay_access import enable_test_replay
 
 settings = Settings(
     environment="test",
@@ -14,6 +15,8 @@ settings = Settings(
     feature_saved_replay=True,
 )
 app = create_app(settings)
+
+enable_test_replay(app)
 
 
 def test_attestation(session_id, reference_id, revision, analysis):

@@ -13,6 +13,9 @@ def main():
         environment="test", database_path=Path(os.environ["P4_TEST_DB"]), feature_saved_replay=True
     )
     world = World(settings)
+    from tests.p4_replay_access import enable_test_replay
+
+    enable_test_replay(world.app)
     reference = sequence_json(REFERENCE_ANGLES)
     reference["source"] = "APPROVED_RECORDING"
     ref = world.reference(sequence=reference, capture_fps=30)
