@@ -54,9 +54,16 @@ class PublicationError(ValueError):
     pass
 
 
+def _unique_fields(pairs):
+    obj = dict(pairs)
+    if len(obj) != len(pairs):
+        raise PublicationError("duplicate permission field")
+    return obj
+
+
 def load_registry(path: Path) -> dict[str, dict]:
     try:
-        raw = json.loads(Path(path).read_text(encoding="utf-8"))
+        raw = json.loads(Path(path).read_text(encoding="utf-8"), object_pairs_hook=_unique_fields)
         records = raw["records"]
     except (OSError, json.JSONDecodeError, KeyError, TypeError) as exc:
         raise PublicationError("permission registry missing or malformed") from exc
@@ -86,6 +93,19 @@ def eligibility(matched: MatchedPredictions, registry: dict[str, dict]) -> list[
             reasons.append(
                 f"{model}: permission_id {pid!r} is not GRANTED for {matched.dataset} in the registry"
             )
+        elif any(
+            key in record and record[key] != expected
+            for key, expected in {
+                "dataset_fingerprint": matched.dataset_fingerprint,
+                "split_hash": matched.split_hash,
+                "commit": s.manifest.get("commit"),
+            }.items()
+        ):
+            reasons.append(f"{model}: permission scope mismatch")
+        elif "run_ids" in record:
+            ids = record["run_ids"]
+            if not isinstance(ids, list) or not all(isinstance(i, str) for i in ids) or s.run_id not in ids:
+                reasons.append(f"{model}: run not granted")
         code = s.run_config.get("code") or {}
         if not code.get("commit") or "dirty" not in code or not code.get("ml_source_sha256"):
             reasons.append(f"{model}: run has no recorded code identity")

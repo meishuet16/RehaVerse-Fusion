@@ -28,7 +28,7 @@ from __future__ import annotations
 import logging
 from typing import Annotated
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Response
 
 from app.benchmark.mapping import to_benchmark_run
 from app.benchmark.repository import (
@@ -71,7 +71,8 @@ _RESPONSES = {
 
 
 @router.get("/runs", response_model=Envelope[list[BenchmarkRun]], responses={503: _RESPONSES[503]})
-def list_benchmark_runs(repository: RepositoryDep) -> Envelope[list[BenchmarkRun]]:
+def list_benchmark_runs(repository: RepositoryDep, response: Response) -> Envelope[list[BenchmarkRun]]:
+    response.headers["Cache-Control"] = "no-store"
     try:
         runs = repository.list_runs()
     except EvidenceUnavailableError as exc:
@@ -80,8 +81,9 @@ def list_benchmark_runs(repository: RepositoryDep) -> Envelope[list[BenchmarkRun
 
 
 @router.get("/runs/{run_id:path}", response_model=Envelope[BenchmarkRun], responses=_RESPONSES)
-def get_benchmark_run(run_id: str, repository: RepositoryDep) -> Envelope[BenchmarkRun]:
-    if not SAFE_RUN_ID.match(run_id) or ".." in run_id:
+def get_benchmark_run(run_id: str, repository: RepositoryDep, response: Response) -> Envelope[BenchmarkRun]:
+    response.headers["Cache-Control"] = "no-store"
+    if not SAFE_RUN_ID.fullmatch(run_id) or ".." in run_id:
         raise _NOT_FOUND
     try:
         run = repository.get_run(run_id)
