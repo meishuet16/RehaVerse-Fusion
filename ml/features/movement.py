@@ -7,6 +7,7 @@ from dataclasses import dataclass
 import numpy as np
 
 from datasets.base import ResearchRecording
+from datasets.uiprmd import KINECT_POSITION_LAYOUT
 
 VERSION = "feat-v2"
 STATISTICS = ("min", "max", "mean", "std", "excursion")
@@ -55,7 +56,10 @@ class FeatureSchema:
 SYNTHETIC_SCHEMA = FeatureSchema(
     "SYNTHETIC_DEV", tuple(f"joint{i}:c{j}" for i in range(4) for j in range(3)), "source units"
 )
-SCHEMAS = {"SYNTHETIC_DEV": SYNTHETIC_SCHEMA}
+SCHEMAS = {
+    "SYNTHETIC_DEV": SYNTHETIC_SCHEMA,
+    "UIPRMD": FeatureSchema("UIPRMD", KINECT_POSITION_LAYOUT.channels, "source units"),
+}
 
 
 def schema_for(dataset: str) -> FeatureSchema:

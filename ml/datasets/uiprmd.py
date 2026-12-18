@@ -12,7 +12,7 @@ Documented facts used here:
 * segmented episodes named ``mXX_sYY_eZZ_positions`` (full-length files omit
   ``_eZZ``); incorrect episodes live under "Incorrect Segmented Movements" with an
   ``_inc`` suffix;
-* Kinect: 22 joints (Table 2 order), positions in mm, 30 Hz.
+* Kinect: 22 joints (Table 2 order), nominal 30 Hz, physical scale unresolved despite reported mm.
 
 Scope: Kinect **positions**, movement **m07** (standing shoulder abduction),
 **segmented** episodes. Labels are binary only (0 = correct, 1 = suboptimal):
@@ -44,6 +44,7 @@ NAME = "UIPRMD"
 TASK_ID = "UIPRMD_M07_BINARY"
 EXERCISE_ID = "m07"
 AUDIT_VERSION = "zenodo-23104965-v1.0"
+RAW_FINGERPRINT = "b500a65a851868b563213f93670c43ae5b5adba45b89ef9fd2983a12eb34fcae"
 SAMPLE_RATE_HZ = 30.0
 LABELS = {0: "correct", 1: "suboptimal"}
 
@@ -76,8 +77,8 @@ KINECT_POSITION_LAYOUT = ChannelLayout(
     joints=KINECT_JOINTS,
     components=("c0", "c1", "c2"),
     quantity="position",
-    units="mm",
-    source="Vakanski et al. 2018, Sec. 3 and Table 2 (component axes unresolved)",
+    units="source units",
+    source="Vakanski et al. 2018, Sec. 3 and Table 2 (raw export, scale unresolved)",
 )
 
 FILE_RE = re.compile(
