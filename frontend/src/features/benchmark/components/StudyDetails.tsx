@@ -95,7 +95,7 @@ function ConfusionTables({ rows }: { rows: ComparisonRow[] }) {
             <th scope="col">Actual</th>
             <th scope="col">Pred. 0</th>
             <th scope="col">Pred. 1</th>
-            <th scope="col">Support</th>
+            <th scope="col">Total</th>
           </tr>
         </thead>
         <tbody>
@@ -118,7 +118,7 @@ function ConfusionTables({ rows }: { rows: ComparisonRow[] }) {
   return matrices.length ? (
     <>
       <p className="rv-lab-muted">
-        Rows show actual labels. Predicted columns use 0 for correct and 1 for suboptimal. Support is the
+        Rows show actual labels. Predicted columns use 0 for correct and 1 for suboptimal. The total is the
         number of recordings in each row.
       </p>
       {matrices}
