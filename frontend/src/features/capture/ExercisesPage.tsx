@@ -3,13 +3,13 @@ import { useState } from 'react';
 import { Button, Card, EmptyState, PageHeader } from '../../shared/components';
 import type { ExerciseId } from '../../shared/types/contracts';
 import type { ApprovedReference } from '../auth';
-import { CameraStage } from '../perception';
-import { CompletedAnalysisReplayAction } from './components/CompletedAnalysisReplayAction';
+import { CameraStage, type CameraTrackingState } from '../perception';
 import { ExerciseOptions } from './components/ExerciseOptions';
 import { InfoTip } from './components/InfoTip';
-import { RecordControl } from './components/RecordControl';
+import { RecordAttempt } from './components/RecordAttempt';
 import { ReferenceStep } from './components/ReferenceStep';
 import { StepRail, type RailStep } from './components/StepRail';
+import { useFrameRecorder } from './useFrameRecorder';
 import './ExercisesPage.css';
 
 const LAST_STEP = 3;
@@ -22,6 +22,8 @@ export default function ExercisesPage() {
   // Set by ReferenceStep once the choice is re-confirmed by a fresh GET /references on this visit.
   const [referenceValid, setReferenceValid] = useState(false);
   const [privacyAck, setPrivacyAck] = useState(false);
+  const [cameraState, setCameraState] = useState<CameraTrackingState>('idle');
+  const recorder = useFrameRecorder();
 
   const hasReference = reference !== null && referenceValid;
   const canRecord = exerciseId !== null && hasReference && privacyAck;
@@ -99,7 +101,12 @@ export default function ExercisesPage() {
                     : 'Do the movement slowly, then press stop.'}
                 </InfoTip>
               </h2>
-              <CameraStage idleTitle="Camera is off" idleDescription="Turn it on to check your position." />
+              <CameraStage
+                idleTitle="Camera is off"
+                idleDescription="Turn it on to check your position."
+                onPoseFrame={recorder.onPoseFrame}
+                onTrackingStateChange={setCameraState}
+              />
               {step === 2 ? (
                 <label className="rv-capture__consent">
                   <input
@@ -111,10 +118,16 @@ export default function ExercisesPage() {
                 </label>
               ) : (
                 <>
-                  <RecordControl ready={canRecord} missing={missing as string[]} />
-                  <CompletedAnalysisReplayAction />
+                  <RecordAttempt
+                    recorder={recorder}
+                    cameraState={cameraState}
+                    exerciseId={exerciseId as ExerciseId | null}
+                    reference={reference}
+                    ready={canRecord}
+                    missing={missing as string[]}
+                  />
                   <p className="rv-capture__hint">
-                    MotionMirror becomes available after an analysis is saved.
+                    Only the body landmarks are sent for analysis. MotionMirror opens after you save.
                   </p>
                 </>
               )}

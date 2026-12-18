@@ -1,4 +1,3 @@
-import { useEffect, useState } from 'react';
 import { cx } from '../../../shared/utils/cx';
 
 interface RecordControlProps {
@@ -6,6 +5,12 @@ interface RecordControlProps {
   ready: boolean;
   /** What is still missing, shown while not ready. */
   missing: string[];
+  recording: boolean;
+  seconds: number;
+  /** Disables the button for a reason that is not "missing" (busy, camera off). Shown as status. */
+  blockedReason: string | null;
+  onStart: () => void;
+  onStop: () => void;
 }
 
 function clock(totalSeconds: number) {
@@ -15,47 +20,34 @@ function clock(totalSeconds: number) {
 }
 
 /**
- * Round record button with a timer. UI PREVIEW ONLY: it does not capture frames or start an
- * analysis yet. The capture controller (P1-03) will replace the local state below, and must keep
- * the camera stream owned by CameraStage so it is released on cancel, error and navigation.
+ * Round record button with a timer. The camera stream stays owned by CameraStage; this only starts
+ * and stops collecting the frames it produces.
  */
-export function RecordControl({ ready, missing }: RecordControlProps) {
-  const [recording, setRecording] = useState(false);
-  const [seconds, setSeconds] = useState(0);
-  const [stopped, setStopped] = useState(false);
-
-  useEffect(() => {
-    if (!recording) return;
-    const timer = window.setInterval(() => setSeconds((value) => value + 1), 1000);
-    return () => window.clearInterval(timer);
-  }, [recording]);
-
-  const toggle = () => {
-    if (!recording) setSeconds(0);
-    else setStopped(true);
-    setRecording(!recording);
-  };
-
+export function RecordControl({
+  ready,
+  missing,
+  recording,
+  seconds,
+  blockedReason,
+  onStart,
+  onStop,
+}: RecordControlProps) {
+  const enabled = ready && (recording || blockedReason === null);
   const status = recording
-    ? 'Preview timer running. Nothing is captured yet.'
+    ? 'Recording. Do the movement slowly, then press stop.'
     : !ready
       ? `Still needed: ${missing.join(', ')}.`
-      : stopped
-        ? 'Preview stopped. No movement was captured.'
-        : 'Ready. Press to start the preview timer.';
+      : (blockedReason ?? 'Ready. Press to start recording.');
 
   return (
     <div className="rv-record">
-      <p className="rv-record__preview" role="note">
-        UI preview only. Recording is not connected yet, so no frames are captured and no analysis runs.
-      </p>
       <button
         type="button"
         className={cx('rv-record__button', recording && 'rv-record__button--on')}
-        disabled={!ready}
-        aria-label={recording ? 'Stop recording preview' : 'Start recording preview'}
+        disabled={!enabled}
+        aria-label={recording ? 'Stop recording' : 'Start recording'}
         aria-describedby="record-status"
-        onClick={toggle}
+        onClick={recording ? onStop : onStart}
       >
         <span className="rv-record__dot" aria-hidden="true" />
       </button>
