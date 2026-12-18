@@ -11,6 +11,8 @@ interface ReferenceStepProps {
   exerciseId: ExerciseId;
   selected: ApprovedReference | null;
   onSelect: (reference: ApprovedReference | null) => void;
+  /** True only while the selected id + revision is confirmed by a successful fresh load. */
+  onValidated: (valid: boolean) => void;
 }
 
 function toApproved(summary: ReferenceSummary): ApprovedReference {
@@ -30,7 +32,7 @@ function toApproved(summary: ReferenceSummary): ApprovedReference {
  * list is never older than the visit.
  * A selection that is missing from the fresh list (withdrawn or superseded) is cleared.
  */
-export function ReferenceStep({ exerciseId, selected, onSelect }: ReferenceStepProps) {
+export function ReferenceStep({ exerciseId, selected, onSelect, onValidated }: ReferenceStepProps) {
   const loader = useCallback((signal: AbortSignal) => fetchReferences(exerciseId, signal), [exerciseId]);
   const { state, reload } = useApiResource(loader);
 
@@ -46,6 +48,11 @@ export function ReferenceStep({ exerciseId, selected, onSelect }: ReferenceStepP
   useEffect(() => {
     if (available !== null && selected !== null && !stillAvailable) onSelect(null);
   }, [available, selected, stillAvailable, onSelect]);
+
+  // Fail closed: not valid while loading or after an error, and reset on every visit (mount).
+  useEffect(() => {
+    onValidated(stillAvailable);
+  }, [stillAvailable, onValidated]);
 
   if (state.status === 'loading') {
     return (

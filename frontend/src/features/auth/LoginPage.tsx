@@ -205,7 +205,12 @@ function SignInForm({
               active. Try signing out again.
               {logoutError.requestId && <> (reference {logoutError.requestId})</>}
             </p>
-            <button type="button" className="rv-login__link" onClick={() => void retryLogout()}>
+            <button
+              type="button"
+              className="rv-login__link"
+              disabled={busy}
+              onClick={() => void retryLogout()}
+            >
               Retry sign-out
             </button>
           </div>

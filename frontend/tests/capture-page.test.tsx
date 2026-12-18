@@ -202,6 +202,78 @@ describe('capture page', () => {
     await waitFor(() => expect(screen.getByRole('button', { name: /continue/i })).toBeDisabled());
   });
 
+  it('keeps Continue and Record locked while a revisit is still validating the selected revision', async () => {
+    let calls = 0;
+    let release: (response: Response) => void = () => undefined;
+    const json = (body: unknown) =>
+      new Response(JSON.stringify(body), { status: 200, headers: { 'Content-Type': 'application/json' } });
+    vi.stubGlobal(
+      'fetch',
+      vi.fn((input: RequestInfo | URL) => {
+        const url = String(input);
+        if (url.endsWith('/exercises')) return Promise.resolve(json(exercisesPayload));
+        if (url.endsWith(FAR)) {
+          calls += 1;
+          if (calls === 1) return Promise.resolve(json(referenceEnvelope(farRows).body));
+          return new Promise<Response>((resolve) => {
+            release = resolve;
+          });
+        }
+        return Promise.reject(new Error(`Unexpected fetch ${url}`));
+      }),
+    );
+    renderAt('/exercises');
+    await openReferenceStep();
+    await userEvent.click(await screen.findByRole('button', { name: /forward raise, slow/i }));
+    expect(screen.getByRole('button', { name: /continue/i })).toBeEnabled();
+    await userEvent.click(screen.getByRole('button', { name: /continue/i }));
+    await userEvent.click(screen.getByRole('checkbox', { name: /no video is saved/i }));
+
+    // Back to Reference: the fresh GET is pending, so the earlier choice is not yet confirmed.
+    await userEvent.click(screen.getByRole('button', { name: /^reference/i }));
+    expect(screen.getByLabelText('Loading references')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /continue/i })).toBeDisabled();
+    await userEvent.click(screen.getByRole('button', { name: /^record/i }));
+    expect(screen.getByRole('button', { name: /start recording/i })).toBeDisabled();
+
+    // Once the fresh list confirms the same id + revision, the step is usable again.
+    await userEvent.click(screen.getByRole('button', { name: /^reference/i }));
+    release(json(referenceEnvelope(farRows).body));
+    await waitFor(() => expect(screen.getByRole('button', { name: /continue/i })).toBeEnabled());
+  });
+
+  it('keeps recording locked when revalidating the selected reference fails', async () => {
+    let calls = 0;
+    const json = (body: unknown, status = 200) =>
+      new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (input: RequestInfo | URL) => {
+        const url = String(input);
+        if (url.endsWith('/exercises')) return json(exercisesPayload);
+        if (url.endsWith(FAR)) {
+          calls += 1;
+          return calls === 1
+            ? json(referenceEnvelope(farRows).body)
+            : json(
+                { error: { code: 'INTERNAL', message: 'Reference service failed.' }, request_id: 'r2' },
+                500,
+              );
+        }
+        throw new Error(`Unexpected fetch ${url}`);
+      }),
+    );
+    renderAt('/exercises');
+    await openReferenceStep();
+    await userEvent.click(await screen.findByRole('button', { name: /forward raise, slow/i }));
+    await userEvent.click(screen.getByRole('button', { name: /^exercise/i }));
+    await userEvent.click(screen.getByRole('button', { name: /continue/i }));
+    expect(await screen.findByText("We couldn't load the approved references")).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /continue/i })).toBeDisabled();
+    await userEvent.click(screen.getByRole('button', { name: /^record/i }));
+    expect(screen.getByRole('button', { name: /start recording/i })).toBeDisabled();
+  });
+
   it('explains each step in an info tip instead of on-page text', async () => {
     mockFetchRoutes({ '/exercises': { body: exercisesPayload } });
     renderAt('/exercises');

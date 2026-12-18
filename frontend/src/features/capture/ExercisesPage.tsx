@@ -19,9 +19,11 @@ export default function ExercisesPage() {
   const [exerciseId, setExerciseId] = useState<string | null>(null);
   // Reference id AND revision: an attempt must be compared with the exact revision chosen.
   const [reference, setReference] = useState<ApprovedReference | null>(null);
+  // Set by ReferenceStep once the choice is re-confirmed by a fresh GET /references on this visit.
+  const [referenceValid, setReferenceValid] = useState(false);
   const [privacyAck, setPrivacyAck] = useState(false);
 
-  const hasReference = reference !== null;
+  const hasReference = reference !== null && referenceValid;
   const canRecord = exerciseId !== null && hasReference && privacyAck;
 
   const steps: RailStep[] = [
@@ -57,6 +59,7 @@ export default function ExercisesPage() {
                 onSelect={(id) => {
                   setExerciseId(id);
                   setReference(null);
+                  setReferenceValid(false);
                 }}
               />
             </section>
@@ -78,6 +81,7 @@ export default function ExercisesPage() {
                   exerciseId={exerciseId as ExerciseId}
                   selected={reference}
                   onSelect={setReference}
+                  onValidated={setReferenceValid}
                 />
               )}
             </section>
