@@ -39,16 +39,79 @@ run date, model version, validated hyperparameters, hardware, training duration 
 per-epoch aggregate validation curves. P2 produces and Research Lab consumes it.
 No dates inferred from folder names and no curves inferred from final metrics.
 
-## P3 · A3 dependency BLOCKED
+## P3 · B3 review requested · 18 December 2026
 
-Use UIPRMD_M07_RULE_COMPARISON, distinct from UIPRMD_M07_BINARY. See DATA_SHEET.md.
-There is no verified loader, usable count, joint profile, real fold file or split hash yet.
+Christ, please confirm the proposed reconstruction, endpoints, valid-frame policy,
+reference selection and feature definitions before freezing A3. Keep UIPRMD_M07_RULE_COMPARISON
+separate from the conditional UIPRMD_M07_BINARY fallback.
+
+### Reproduce locally
+
+From ml with the research environment active, place the two original segmented ZIPs in
+data/raw/uiprmd and the Es1 CG and GPP trees in data/raw/kimore.
+See [source, version and archive hashes](DATA_ACCESS_AND_PROVENANCE.md) and [setup](REPRODUCTION.md).
+
+```sh
+python -m pip install -r requirements.txt
+python -m datasets.kimore_source
+python scripts/audit_m07.py
+python scripts/audit_geometry.py --preview
+```
+
+Run audit_m07 only on first installation into a clean workspace. Geometry reads the
+pinned archives directly and can be repeated. Keep data/m07-local.png private.
+Position inclusion-v2 fingerprint is
+`c1f2430e9ad45aec14633dbdea6ff06cbeea3efa3ab52c95ebd8023564b0d87a`.
+Paired file SHA-256 is
+`5d4940f07b489d982d9cc921def06f6fb3a65e9973321a9c7c32f1745d2aba47`.
+Hash the concatenated binary SHA-256 digests of position basename, position bytes,
+angle bytes in label, subject, episode order. Neither hash freezes a split.
+
+### Coordinate contract for review
+
+[Paper §3, Tables 2 and 4](https://www.mdpi.com/2306-5729/3/1/2) and Zenodo Animation.m
+define the sources. Pair Kinect/Positions and Kinect/Angles by condition, subject and
+episode, replacing positions with angles and preserving _inc. Each row has 22 triples.
+Paper joint n maps to index n−1 in datasets.uiprmd.KINECT_JOINTS.
+Zero-based conversion parents in order are
+`[-1,0,1,2,3,4,2,6,7,8,2,10,11,12,0,14,15,16,0,18,19,20]`.
+Use datasets.kinect_m07.author_positions on matching original frame × 66 arrays.
+Waist translation is absolute. For every child add its rotated local offset to the
+parent point. Animation.m reads XYZ degrees and forms Rz @ Ry @ Rx on column vectors.
+Accumulate parent rotation times local rotation, restarting the basis at local chest
+rotation for both collars (indices 6 and 10). The head conversion uses neck despite
+the plotting edge to chest. Preserve raw arrays. Omit MATLAB display smoothing,
+plot-axis permutation and playback delay. No mirroring or resampling.
+
+The author frame is right-handed, +X screen right, +Y up, +Z toward viewer.
+Room alignment, camera tilt and gravity calibration are unavailable. Use +Y as display
+vertical only. The paper describes YXZ, so this implementation reproduces the author
+conversion and cannot independently establish Brekel's export order. Authors flag
+lower-body issues. Median upper-arm length 26.42 source units is implausible in the
+paper's stated mm. No inferred conversion. Restrict review to scale-free upper-body angles.
+
+### Proposed A3 configuration
+
+* Group all 20 episodes per subject. ACTIVE_SIDE fixes s07 and s10 left, others right.
+  All 100 correct and 100 suboptimal episodes showed greater excursion on that
+  predefined side. The comparison is diagnostic only. Never select the larger arm.
+* Timebase is nominal i/30 seconds from zero. No timestamps or frame-drop evidence.
+  Use original finite frames with nonzero vectors. Reject invalid inputs in this audit.
+* Shoulder → elbow uses upper-arm → forearm origins (left 7→8, right 11→12).
+  Hand origin is distal to forearm. Use chest → waist (2→0) for torso-down.
+  Compute the angle in degrees via clipped normalized dot product.
+* Excursion = P95 − P05 of angle. Deficit = max(0, reference excursion − attempt excursion).
+  Lean = P95 absolute tilt of waist → chest relative to +Y. Use linear percentiles.
+  Exclude pause. Christ to confirm whether display vertical is adequate and review
+  the paper/code discrepancy before any rule comparison.
+
+No rule comparison, real fold file or split hash exists.
 Do not use parser fixtures as a release. After verification, inventory and freeze raw m07
 via REPRODUCTION.md. Share the permitted local uiprmd_m07_subject5fold_v2 manifest,
 SHA-256 split_hash and dataset fingerprint through controlled storage, never via Git.
-Expected labels 0 correct and 1 suboptimal require file confirmation. No specific error type.
+Folder and suffix agree on 0 correct and 1 suboptimal. No specific error type.
 Use inclusion-v2 eligibility. The prep-v2 interpolation and feat-v2 summary schema serve ML.
-Use original raw positions for P3 geometry, not scaled CNN sequences.
+Use original paired positions and angles for P3 geometry, not scaled CNN sequences.
 
 Both methods need the same training-subject representative correct repetition, raw positions,
 arm range and absolute lean definitions, eligible outer folds and tuning budget. Select thresholds

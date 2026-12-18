@@ -424,3 +424,16 @@ personally verify and explain the work under the lecturer's AI-use policy.
 ChatGPT/Codex assisted Loh Su Ting with access regression tests and the
 interface proposal. Backend 560 and frontend 295 passed. P1 consent checks
 remain outstanding. Student verification and explanation are required.
+
+## P2 Phase B2 · 17 December 2026
+
+OpenAI Codex assisted Lee Mei Shuet with selective data acquisition, local schema
+inspection, the m07 archive audit, tests and P2 evidence updates. Checksums, real
+structural checks and 170 software tests are recorded in [verification](experiments/p2/VERIFICATION.md).
+Student verification and policy confirmation remain pending.
+
+## P4 PR #41 review remediation
+
+ChatGPT/Codex assisted the merge, authorization trace, targeted
+regression and verification documentation. Loh Su Ting must verify
+and explain the changes under the course AI-use policy.

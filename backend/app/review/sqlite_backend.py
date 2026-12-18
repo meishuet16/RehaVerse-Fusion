@@ -75,6 +75,9 @@ class SqliteReviewTransaction:
         return ReviewActor(actor.actor_id, actor.role, actor.pseudonym)
 
     def load_authorized(self, session_id: str, actor: ReviewActor, *, write: bool) -> ReviewResource | None:
+        # This adapter checks resource visibility for both operations. ReviewService
+        # rejects non-supervisor writes before calling this method. The write flag
+        # is part of the shared transaction protocol and does not grant access.
         try:
             session = readable_session(
                 self.conn, Actor(actor.actor_id, actor.role, actor.pseudonym or ""), session_id

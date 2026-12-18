@@ -35,3 +35,12 @@ between source-level reuse rights, the internal training-readiness gate and aggr
 publication review, and assisted with these documentation corrections. Lee Mei Shuet
 remains responsible for checking the evidence, course policy and disclosure before
 submission. Student verification and any lecturer or author response remain pending.
+
+## B2 · 17 December 2026 · Lee Mei Shuet
+
+After #13 and #14 merged, reconciled the P2 traceability and evidence records.
+OpenAI Codex assisted with selective acquisition, private checksum and schema inspection,
+the pinned m07 audit, synthetic tests, documentation and PR preparation. See
+[verification](VERIFICATION.md) and [source evidence](DATA_ACCESS_AND_PROVENANCE.md).
+Lee Mei Shuet must check the evidence, source-use basis and course disclosure before
+submission. No personal verification or lecturer clearance is asserted.

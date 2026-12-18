@@ -1,5 +1,39 @@
 # P2 v0.2 verification · 12 December 2026
 
+## Phase C · 18 December 2026
+
+[Actual experiment and replay](PHASE_C.md) · 200 held-out rows per model. No statistical interpretation yet.
+From ml with the two thread variables in the report and unused disposable basetemp paths
+
+```powershell
+& $py -m pytest -q tests/test_phase_c.py tests/test_splits.py tests/test_cnn.py tests/test_preprocessing.py tests/test_feature_models.py tests/test_eval_predictions.py --basetemp=data/c-focus-1 --tb=short
+& $py -m pytest -q --basetemp=data/c-all-1 --tb=short
+```
+
+63 focused and 187 consolidated tests passed in the full local environment. The focused
+suite is a subset. Ruff check and format check passed on ml. Synthetic tests do not
+contribute participant evidence. The lightweight CI job excludes PyTorch checks.
+
+## B3 · 18 December 2026
+
+From ml, with fresh ignored temporary paths (default temporary setup failed locally) run
+
+```sh
+python -m pytest -q tests/test_b3.py tests/test_dataset_adapters.py tests/test_m07_archive.py tests/test_validation.py --basetemp=data/b3-focused
+python -m pytest -q --basetemp=data/b3-suite
+```
+
+54 focused and 180 consolidated tests passed. Use empty disposable paths because pytest
+clears basetemp. Synthetic fixtures cover invalid coordinates, missing joints, clocks,
+rotation order, chest restart, wrong side, conflicting IDs and repeats alongside existing
+label, duplicate and traversal checks. [Local audits](HANDOFF.md) reproduced the KIMORE
+manifest and confirmed 200 paired m07 episodes. Maximum absolute bone length change
+under rotation was 4.98e-14 source units or less. Local front-view start, middle and
+end frames showed an arm raise and return. These checks cannot settle Euler convention,
+physical scale or camera calibration. No training or real performance estimate.
+
+## Earlier verification
+
 Local integration checkpoint on feat/p2-v02-research-completion. Code through 32aab8b,
 documentation through 1838a68 and subsequent evidence corrections. The base was 7fdc8ad.
 Origin/main subsequently advanced to 4f85d37 via P3 PR #4. No merge or rebase performed.
@@ -47,3 +81,21 @@ permission error. A literal wildcard collected nothing and was replaced by -k be
 
 The monolithic script remains environment-dependent. Separate checks above use the
 existing research environment. GitHub CI uses a lightweight ML job without PyTorch.
+
+## B2 · 17 December 2026
+
+Base 5727687 includes PRs #13 and #14 and the da3d6ff readiness clarification.
+The backend, UI, shared interfaces and model design were untouched.
+
+| Command | Observed outcome |
+|---|---|
+| From ml using ml/.venv, python -m pytest -q tests/test_m07_archive.py tests/test_dataset_adapters.py tests/test_dataset_cli.py tests/test_validation.py | 51 passed. Initial synthetic backslash test failed because Windows normalised the fixture path. Preserved its spelling and rejected normalised names. |
+| python -m pytest -q -rs | 170 passed, zero failures or skips. Software fixtures only. |
+| From root, backend/.venv Ruff check ml and format --check ml | Lint passed. One mixed-line-ending test file was formatted. All 65 files passed recheck. |
+| From ml, python scripts/data_inventory.py --dataset kimore | 240 files hashed privately. Independent local Drive MD5, CSV and openpyxl checks in [data sheet](DATA_SHEET.md). |
+| python scripts/audit_m07.py | Both pinned ZIPs verified. 200 passed the structural audit, zero exclusions. Fingerprint in data sheet. |
+| python scripts/p2_dataset.py validate --dataset kimore and inventory with same flag | Both exit 2 ACCESS_PENDING for unresolved recording linkage and timing. |
+| python scripts/p2_dataset.py validate --dataset uiprmd and inventory with same flag | Both exit 2 ACCESS_PENDING for unresolved geometry. |
+
+The raw-source checks used actual files. No model experiment, clinical outcome,
+final eligibility, split, training permission or publication was produced.

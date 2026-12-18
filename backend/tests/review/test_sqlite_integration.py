@@ -78,7 +78,11 @@ def test_authorization_provenance_and_replay(integrated):
     assert world.client("supervisor").get(reviews).status_code == 409
     view = attest(world, attested, sid, ref)
     assert world.client("trainee").get(reviews).status_code == 200
-    assert world.client("trainee").post(reviews, json=request_body(view)).status_code == 403
+    # A valid, attested request isolates the role check from provenance failures.
+    denied = world.client("trainee").post(reviews, json=request_body(view))
+    assert denied.status_code == 403
+    assert denied.json()["error"]["code"] == "FORBIDDEN"
+    assert world.count("reviews") == 0
     assert world.client("supervisor").get(reviews).json()["data"]["revision"] == 0
 
 

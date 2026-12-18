@@ -97,3 +97,29 @@ The live browser test passed with the previously described limitations.
 Ruff formatting and targeted Prettier initially flagged line endings and
 passed after normalization. Full frontend formatting still flags 66 files.
 Build succeeded with the ModelViewer size warning. No PR #17 code included.
+
+## PR #41 review remediation
+
+Synced main at 3dd35bf. The only conflict was docs/ai-use.md, which
+retains both P2 and P4 disclosures. PR #17 remains open at 2e1a6c7;
+its unmerged authentication and Capture changes are excluded. The
+current application shell still uses the demo auth UI. Review with P1
+when #17 lands.
+
+The POST route calls ReviewService.submit, which enters _context with
+write=True. get_current_actor resolves the cookie server-side, and
+_context rejects every non-SUPERVISOR role with 403 before loading the
+resource. readable_session checks current assignment for supervisors.
+The adapter uses the same visibility check for reads and writes. Its
+write parameter does not grant permission. The test submits a valid,
+attested trainee request and checks FORBIDDEN and zero appended rows.
+
+Verification after main sync: backend 560 passed, frontend 295 passed,
+root 34 passed and 12 skipped, ML 163 passed and 5 skipped. ML skips
+require the full research environment and PyTorch. Focused review and
+HTTP tests passed 7. Schema, fixture and validator freshness, Ruff,
+ESLint, typecheck, build, targeted Prettier and Edge live navigation
+passed. Full Prettier flags 66 existing files. Build warns about the
+ModelViewer chunk. Browser tests use synthetic data and the demo auth
+shell alongside server login. Projection, production consent, Capture
+integration and full playback remain pending. The feature stays off.
