@@ -1,5 +1,10 @@
 # Data access and provenance · P2 v0.2
 
+**Phase C update, 18 December 2026.** [Raw m07 fallback and reproduction](PHASE_C.md)
+supersedes earlier modelling restrictions for the pinned A5 snapshot only. Local training
+used m07-pddl-raw-v1 under the documented PDDL basis. KIMORE and publication remain blocked.
+The B3 mm metadata changed to source units. Use the Phase C fingerprint for new splits.
+
 ## Phase B3 · 18 December 2026 · supersedes earlier access decisions
 
 Rechecked the public [Drive root](https://drive.google.com/drive/folders/1b1anGzSytePiCUyoz8AlGMV2G54e_ZeC).
