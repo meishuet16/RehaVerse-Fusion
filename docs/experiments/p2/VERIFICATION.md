@@ -1,5 +1,19 @@
 # P2 v0.2 verification · 12 December 2026
 
+## Phase C · 18 December 2026
+
+[Actual experiment and replay](PHASE_C.md) · 200 held-out rows per model. No statistical interpretation yet.
+From ml with the two thread variables in the report and unused disposable basetemp paths
+
+```powershell
+& $py -m pytest -q tests/test_phase_c.py tests/test_splits.py tests/test_cnn.py tests/test_preprocessing.py tests/test_feature_models.py tests/test_eval_predictions.py --basetemp=data/c-focus-1 --tb=short
+& $py -m pytest -q --basetemp=data/c-all-1 --tb=short
+```
+
+63 focused and 187 consolidated tests passed in the full local environment. The focused
+suite is a subset. Ruff check and format check passed on ml. Synthetic tests do not
+contribute participant evidence. The lightweight CI job excludes PyTorch checks.
+
 ## B3 · 18 December 2026
 
 From ml, with fresh ignored temporary paths (default temporary setup failed locally) run

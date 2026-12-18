@@ -1,5 +1,10 @@
 # Reproducing P2 v0.2
 
+**Phase C update, 18 December 2026.** [Raw m07 fallback and reproduction](PHASE_C.md)
+supersedes earlier modelling restrictions for the pinned A5 snapshot only. Local training
+used m07-pddl-raw-v1 under the documented PDDL basis. KIMORE and publication remain blocked.
+The B3 mm metadata changed to source units. Use the Phase C fingerprint for new splits.
+
 Use a clean checkout. From ml/ follow [setup](../../../ml/README.md) with Python 3.14.3
 and the pinned full CPU stack. CI uses Python 3.13 and requirements-ci.txt without torch.
 The requirements ZIP is unnecessary at runtime. Use fresh run IDs or a separate clean checkout.
