@@ -39,3 +39,8 @@ class KIMOREAdapter:
 
     def load(self, root: Path) -> LoadResult:
         raise DatasetUnavailableError(NAME, AccessStatus.ACCESS_PENDING, PENDING_DETAIL)
+
+    def audit(self, root: Path) -> dict:
+        from datasets.kimore_source import inspect_es1
+
+        return inspect_es1(self.raw_root(root))
