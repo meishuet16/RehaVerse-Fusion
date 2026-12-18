@@ -61,8 +61,14 @@ Wire models marked *v1* come from `contracts/shared/v1/models.py`.
   `framing_revision` and `coordinate_version` as its reference. A camera reference needs
   `capture_fps` (30 under the current quality policy), and priority needs `up_vector`.
 
+## Benchmark evidence (P2 router, registered by P1)
+
+`GET /benchmark/runs` and `GET /benchmark/runs/{run_id}` are **EVALUATOR role only**
+(401 when signed out, 403 for any other role). They return read-only published aggregates
+with `Cache-Control: no-store`. An empty list means no eligible publication; a missing
+registry returns 503.
+
 ## Not implemented
 
 `GET|POST /sessions/{id}/reviews` (P4; P1 supplies `app.sessions.access.review_context`),
-`GET /benchmark/runs[/{id}]` (router exists in P2's module, not registered yet), gated
-`POST /sessions/{id}/watch-import`.
+gated `POST /sessions/{id}/watch-import`.
