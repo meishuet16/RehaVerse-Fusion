@@ -4,3 +4,4 @@ AI-assisted v0.2 package - tool to confirm,Requirements preparation,Source speci
 OpenAI Codex,Phase A audit and design,Reader validation tests and design evidence,Source comparison and checks in VERIFICATION.md,Lee Mei Shuet,Instructor policy and student verification pending,Disclosure in design draft and repository
 OpenAI Codex,B2 acquisition and schema checks,Local audit plus extraction script tests and P2 records,Checksums and schema checks plus 170 ML tests,Lee Mei Shuet,Student verification pending,PHASE_B_CONTRIBUTION.md and design disclosure
 Codex,Phase C fallback and replay,Raw schema gate and evidence verifier and report,187 local tests and real checkpoint replay,Lee Mei Shuet,Student review pending,Phase C repository disclosure
+Codex,Phase D evaluation,Paired inference and report renderer,189 local tests and repeated hash verification,Lee Mei Shuet,Student review pending,Phase D repository disclosure
