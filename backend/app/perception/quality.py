@@ -19,10 +19,12 @@ def _as_sequence(sequence: PoseSequence | Mapping[str, Any]) -> PoseSequence:
     return PoseSequence.model_validate(sequence)
 
 
-def validate_sequence(
+def _validate_sequence(
     sequence: PoseSequence | Mapping[str, Any],
     exercise_id: ExerciseId | str,
     quality_config: QualityConfig | None = None,
+    *,
+    frame_reasons: list[set[str]] | None = None,
 ) -> QualityResult:
     """Validate one bounded sequence and retain a mask aligned to its input frames.
 
@@ -33,10 +35,14 @@ def validate_sequence(
     raw_frames = sequence.frames if isinstance(sequence, PoseSequence) else sequence.get("frames", [])
     frame_count = len(raw_frames) if isinstance(raw_frames, (list, tuple)) else 0
     mask = [False] * frame_count
+    frame_reasons = frame_reasons if frame_reasons is not None else []
+    frame_reasons.extend(set() for _ in range(frame_count))
     reasons: set[str] = set()
     try:
         parsed = _as_sequence(sequence)
     except (ValidationError, TypeError, ValueError):
+        for codes in frame_reasons:
+            codes.add("INVALID_SEQUENCE")
         return QualityResult(
             status=QualityStatus.UNASSESSABLE,
             reason_codes=["INVALID_SEQUENCE"],
@@ -60,46 +66,48 @@ def validate_sequence(
     previous = None
 
     for index, frame in enumerate(parsed.frames):
+        codes = frame_reasons[index]
         ids = [landmark.id for landmark in frame.landmarks]
         duplicate_ids = len(ids) != len(set(ids))
         if duplicate_ids:
-            reasons.add("DUPLICATE_LANDMARKS")
+            codes.add("DUPLICATE_LANDMARKS")
 
         landmarks = {landmark.id: landmark for landmark in frame.landmarks}
         frame_usable = frame.detected and not duplicate_ids
         if not frame.detected:
-            reasons.add("FRAME_NOT_DETECTED")
+            codes.add("FRAME_NOT_DETECTED")
         if frame.capture_issue == "OUT_OF_FRAME":
             frame_usable = False
-            reasons.add("OUT_OF_FRAME")
+            codes.add("OUT_OF_FRAME")
         if frame.capture_issue == "SEVERE_OCCLUSION":
             frame_usable = False
-            reasons.add("SEVERE_OCCLUSION")
+            codes.add("SEVERE_OCCLUSION")
         for landmark_id in required:
             landmark = landmarks.get(landmark_id)
             if landmark is None:
                 frame_usable = False
-                reasons.add("MISSING_REQUIRED_LANDMARK")
+                codes.add("MISSING_REQUIRED_LANDMARK")
                 continue
             coords = (landmark.x, landmark.y, landmark.z)
             if not all(math.isfinite(value) for value in coords):
                 frame_usable = False
-                reasons.add("INVALID_LANDMARK")
+                codes.add("INVALID_LANDMARK")
             if landmark.visibility is None or landmark.visibility < quality_config.minimum_visibility:
                 frame_usable = False
-                reasons.add("LOW_TRACKING_QUALITY")
+                codes.add("LOW_TRACKING_QUALITY")
             if landmark.presence is not None and landmark.presence < quality_config.minimum_presence:
                 frame_usable = False
-                reasons.add("LOW_TRACKING_QUALITY")
+                codes.add("LOW_TRACKING_QUALITY")
         mask[index] = frame_usable
 
         if previous is not None:
             dt = frame.t_ms - previous.t_ms
             frame_delta = frame.frame_index - previous.frame_index
             if not math.isfinite(dt) or dt <= 0 or frame_delta <= 0:
-                reasons.add("INVALID_TIMESTAMP")
+                codes.add("INVALID_TIMESTAMP")
                 mask[index] = False
                 mask[index - 1] = False
+                frame_reasons[index - 1].add("INVALID_TIMESTAMP")
             else:
                 expected_slots = max(frame_delta, round(dt / nominal_interval_ms))
                 inferred_slots += max(0, expected_slots - 1)
@@ -109,7 +117,9 @@ def validate_sequence(
         for i, row in enumerate(angle_series(parsed, mask)):
             if mask[i] and not row["valid"]:
                 mask[i] = False
-                reasons.add("DEGENERATE_GEOMETRY")
+                frame_reasons[i].add("DEGENERATE_GEOMETRY")
+    for codes in frame_reasons:
+        reasons.update(codes)
     total_count = len(parsed.frames) + inferred_slots
     usable_count = sum(mask)
     ratio = usable_count / total_count if total_count else None
@@ -190,3 +200,12 @@ def validate_compatible_pair(
         ):
             reasons.append("INCOMPATIBLE_FRAMING_PROFILE")
     return reasons
+
+
+def validate_sequence(
+    sequence: PoseSequence | Mapping[str, Any],
+    exercise_id: ExerciseId | str,
+    quality_config: QualityConfig | None = None,
+) -> QualityResult:
+    """Validate pose quality with the existing public contract."""
+    return _validate_sequence(sequence, exercise_id, quality_config)

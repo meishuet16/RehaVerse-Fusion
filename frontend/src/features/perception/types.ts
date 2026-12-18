@@ -11,8 +11,8 @@ export interface CameraStageProps {
   cameraStream?: MediaStream | null;
   /** Revision of the approved capture profile selected by the session controller. */
   framingProtocolRevision?: string;
-  /** Optional P1-owned camera acquisition; called only after the user starts tracking. */
-  requestCameraStream?: () => Promise<MediaStream>;
+  /** P1 owns the stream. Release this stage's lease on abort, preserving other consumers. */
+  requestCameraStream?: (signal: AbortSignal) => Promise<MediaStream>;
   /** Called with local pose landmarks; frames are never persisted by this component. */
   onPoseFrame?: (frame: PoseFrame) => void;
   /** Camera and model provenance for the parent PoseSequence. */
