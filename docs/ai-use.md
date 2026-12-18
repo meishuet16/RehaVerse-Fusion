@@ -400,7 +400,6 @@ passed 282 frontend, 423 backend and 34 root tests with 12 root skips.
 Typecheck, lint, build, schema checks and isolated Edge navigation passed.
 Loh Su Ting must verify and explain the changes and confirm compliance with
 the lecturer's AI-use policy. Personal sign-off has not been recorded.
-
 ## P1 backend core — 17 December 2026
 
 Claude Code (Anthropic) assisted Wong Jia Hui with the P1 backend: migrations, local
@@ -411,9 +410,35 @@ fixture checks, and a local HTTP run on synthetic inputs; scope and open finding
 evidence is claimed. Wong Jia Hui must personally review and be able to explain the work
 under the lecturer's AI-use policy.
 
+## P4 Phase 11B-2 — Backend integration
+
+ChatGPT/Codex assisted Loh Su Ting with the SQLite review adapter, gated
+registration, real HTTP and browser tests, and documentation. Verification
+used isolated synthetic fixtures and test-only attestation. The production
+provenance verifier and approved projection remain unavailable. See the
+Phase 11B-2 integration evidence for commands and limits. Loh Su Ting must
+personally verify and explain the work under the lecturer's AI-use policy.
+
+## P4 M6 handoff and integration review
+
+ChatGPT/Codex assisted Loh Su Ting with access regression tests and the
+interface proposal. Backend 560 and frontend 295 passed. P1 consent checks
+remain outstanding. Student verification and explanation are required.
+
 ## P2 Phase B2 · 17 December 2026
 
 OpenAI Codex assisted Lee Mei Shuet with selective data acquisition, local schema
 inspection, the m07 archive audit, tests and P2 evidence updates. Checksums, real
 structural checks and 170 software tests are recorded in [verification](experiments/p2/VERIFICATION.md).
 Student verification and policy confirmation remain pending.
+
+## P4 PR #41 review remediation
+
+ChatGPT/Codex assisted the merge, authorization trace, targeted
+regression and verification documentation. Loh Su Ting must verify
+and explain the changes under the course AI-use policy.
+
+## P4 PR #41 consent remediation
+
+ChatGPT/Codex assisted the consent gate, regression tests and documentation.
+Loh Su Ting must verify and explain the changes under the course AI-use policy.
