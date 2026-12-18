@@ -11,14 +11,21 @@ results as trainee feedback (`Analysis.learned_result` stays null).
 | `mapping.py` | Maps to the shared `BenchmarkRun` (contract unchanged) with stable metric names |
 | `router.py` | `GET /benchmark/runs`, `GET /benchmark/runs/{run_id}` |
 
-## Status (12 Dec 2026)
+## Phase E integration status
 
-- **Endpoints implemented and tested in an isolated app only.** They are **not registered**
-  in the application: `app/api/router.py` is P1-owned and unchanged, so the real app still
-  returns the structured `404` for `/api/v1/benchmark/runs`
-  (`tests/test_benchmark_security.py::test_central_app_does_not_register_benchmark_yet`).
-- **No real results.** `docs/experiments/p2/published_runs.json` is `{"runs": []}` and
-  `permissions.json` has no records. Once registered, the list endpoint returns `"data": []`.
+[PR #48](https://github.com/meishuet16/RehaVerse-Fusion/pull/48) registers both GET routes
+under /api/v1 with P1’s require_evaluator dependency. Signed-out requests return 401.
+TRAINEE and SUPERVISOR receive 403. Only EVALUATOR sessions can read the published
+registry. No private training output is accessible. Publication remains disabled
+by the empty permission and publication registries.
+
+The file-backed registry persists across application restarts. No database migration
+is needed. The publisher and API check optional permission constraints
+`dataset_fingerprint`, `split_hash`, `commit` and `run_ids` when present.
+Changing or revoking a grant applies on the next read. Duplicate JSON keys are
+rejected. Responses for successful reads use Cache-Control no-store.
+The P2 API client bounds requests at 15 seconds and preserves caller cancellation.
+An empty list means no eligible publication. A missing registry returns 503.
 
 ## Evidence served
 
@@ -30,10 +37,10 @@ A run is served only if **all** of these hold:
    (dataset `KIMORE`) or `UIPRMD_M07_BINARY` (dataset `UIPRMD`).
 3. Its `permission_id` is `GRANTED` for that dataset in `docs/experiments/p2/permissions.json`.
 4. It passes the field checks:
-   - hex commit, integer seed, non-empty limitations;
+   - hex commit, integer seed, one to three limitations using the publisher’s approved wording;
    - split and task identical in `evidence.json`;
    - positive, consistent coverage;
-   - finite metrics valid for the task, with ordered intervals.
+   - finite metrics valid for the task. Each interval requires both bounds and a point within them.
 5. Its `run_id` is unique, and its folder name is the `run_id` with `/` replaced by `__`.
 
 Path safety: folder names are pattern-checked, paths must resolve inside the evidence root,
@@ -71,44 +78,17 @@ Metric names:
 The CIs are 95% subject-cluster bootstrap intervals over fixed out-of-fold predictions.
 KIMORE and UI-PRMD metrics must never share a chart axis.
 
-## P1 registration handoff (to review and apply; not applied by P2)
+## Central integration and deployment
 
-Minimal patch for `backend/app/api/router.py`:
-
-```diff
- from app.api import health
-+from app.benchmark import router as benchmark
- from app.references import router as references
-@@
- api_router.include_router(references.router)
-+api_router.include_router(benchmark.router)
- # P1: sessions.router            (/sessions, capture, analyse, save, delete)
- # P4: review.router              (/sessions/{id}/reviews), replay.router (/sessions/{id}/replay)
--# P2: benchmark.router           (/benchmark/runs)
-```
-
-Requirements and decisions for P1:
-
-- **Packaging:** the default evidence root is `<repo>/docs/experiments`, resolved from the
-  package location. A deployment must ship `docs/experiments/p2/published_runs.json`,
-  `docs/experiments/p2/permissions.json` and each listed folder. If they are absent, the
-  endpoints return `503`; the app still starts and `/health/ready` is unaffected.
-- **Configuration (optional):** to make the root configurable, P1 may add a `Settings`
-  field and override `get_benchmark_repository` with it. P2 has not edited `config.py`.
-- **Authorization:** no authentication exists yet. The routes serve only aggregate evidence
-  already public in the repository. When `CurrentActorDep` lands, P1 and P2 should agree
-  whether these routes stay public or are restricted to evaluators (`AUTH_DESIGN.md`).
-- **API docs:** after registering, move `GET /benchmark/runs[/{id}]` from "Planned" to
-  "Implemented" in `docs/api/API.md` (P1-owned).
-- **Review:** P1 reviews the patch. After applying it, run the backend tests and confirm:
-  - `GET /api/v1/benchmark/runs` returns `200` with `"data": []`;
-  - `GET /api/v1/benchmark/runs/x/y` returns `404`;
-  - then delete `test_central_app_does_not_register_benchmark_yet`, or invert it to assert `200`.
+Ship docs/experiments/p2/permissions.json, published_runs.json and the approved
+folders alongside the backend. Missing registries return 503 independently of
+health readiness. Integration tests use the application factory, isolated SQLite
+seed accounts, real login cookies and a temporary synthetic evidence store.
 
 Verification commands (from `backend/`):
 
 ```
-python -m pytest tests/test_benchmark_repository.py tests/test_benchmark_mapping.py tests/test_benchmark_api.py tests/test_benchmark_security.py
+python -m pytest tests/test_benchmark_repository.py tests/test_benchmark_mapping.py tests/test_benchmark_api.py tests/test_benchmark_security.py tests/test_benchmark_integration.py
 python -m ruff check app tests
 ```
 

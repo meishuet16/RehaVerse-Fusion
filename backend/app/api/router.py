@@ -5,10 +5,12 @@ single ``include_router`` line here. Unimplemented business endpoints are not
 registered (the client receives a structured 404) rather than returning fake success.
 """
 
-from fastapi import APIRouter
+from fastapi import APIRouter, Depends
 
 from app.api import health
+from app.api.deps import require_evaluator
 from app.auth import router as auth
+from app.benchmark import router as benchmark
 from app.references import router as references
 from app.sessions import router as sessions
 
@@ -19,6 +21,6 @@ api_router.include_router(health.router)
 api_router.include_router(auth.router)
 api_router.include_router(references.router)
 api_router.include_router(sessions.router)
+api_router.include_router(benchmark.router, dependencies=[Depends(require_evaluator)])  # P2, evaluators only
 # P4: review.router              (/sessions/{id}/reviews), replay.router (/sessions/{id}/replay)
-# P2: benchmark.router           (/benchmark/runs)
 # P3: perception services are invoked by the P1 orchestrator (app/sessions/orchestrator.py).

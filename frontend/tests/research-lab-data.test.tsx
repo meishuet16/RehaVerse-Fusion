@@ -81,3 +81,25 @@ describe('Research Lab data states', () => {
     expect((await screen.findAllByText(/no published results yet/i)).length).toBeGreaterThan(0);
   });
 });
+
+it('bounds stalled requests without treating unmount as a timeout', async () => {
+  vi.useFakeTimers();
+  try {
+    vi.stubGlobal(
+      'fetch',
+      (_url: string, init: RequestInit) =>
+        new Promise<Response>((_resolve, reject) => {
+          init.signal?.addEventListener('abort', () => reject(new DOMException('Cancelled', 'AbortError')));
+        }),
+    );
+    const stalled = expect(fetchBenchmarkRuns()).rejects.toMatchObject({ code: 'BENCHMARK_TIMEOUT' });
+    await vi.advanceTimersByTimeAsync(15000);
+    await stalled;
+    const caller = new AbortController();
+    const cancelled = expect(fetchBenchmarkRuns(caller.signal)).rejects.toMatchObject({ name: 'AbortError' });
+    caller.abort();
+    await cancelled;
+  } finally {
+    vi.useRealTimers();
+  }
+});

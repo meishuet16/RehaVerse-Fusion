@@ -174,3 +174,28 @@ def test_local_diagnostics_never_copied_to_publication(tmp_path):
     assert "per_subject" not in json.dumps(bundle)
     with pytest.raises(PublicationError):
         write_bundle({"../outside": next(iter(bundle.values()))}, tmp_path)
+
+
+def test_narrow_permission_and_duplicate_fields(tmp_path):
+    from evaluation.publish import load_registry
+
+    matched = _matched(_fixture(tmp_path))
+    grant = {
+        **GRANTED[0],
+        "dataset_fingerprint": matched.dataset_fingerprint,
+        "split_hash": matched.split_hash,
+        "commit": "abc123",
+        "run_ids": [s.run_id for s in matched.sets.values()],
+    }
+    assert eligibility(matched, {"PERM-1": grant}) == []
+    for key, invalid in (
+        ("split_hash", "wrong"),
+        ("commit", "deadbee"),
+        ("run_ids", []),
+        ("dataset_fingerprint", "wrong"),
+    ):
+        assert eligibility(matched, {"PERM-1": {**grant, key: invalid}})
+    path = tmp_path / "bad.json"
+    path.write_text('{"records":[],"records":[]}')
+    with pytest.raises(PublicationError):
+        load_registry(path)

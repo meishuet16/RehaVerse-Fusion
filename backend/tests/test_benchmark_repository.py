@@ -174,3 +174,45 @@ def test_unlisted_folders_are_never_served(tmp_path: Path) -> None:
     write_index(tmp_path, [])
     assert BenchmarkRepository(tmp_path).list_runs() == []
     assert json.loads((tmp_path / "p2" / "published_runs.json").read_text())["runs"] == []
+
+
+@pytest.mark.parametrize("count", [3, 4])
+def test_limitations_count_boundary(tmp_path: Path, count: int) -> None:
+    manifest = uiprmd_manifest()
+    notes = manifest["limitations"]
+    notes.extend(
+        [
+            "Intervals: subject-cluster bootstrap over fixed out-of-fold predictions; "
+            "retraining variability not included.",
+            f"Dataset version: {manifest['dataset_version']}; format verified as recorded in "
+            "DATA_ACCESS_AND_PROVENANCE.md.",
+        ]
+    )
+    if count == 4:
+        notes.append(notes[0])  # still approved wording, only the count differs
+    write_index(tmp_path, [write_run(tmp_path, manifest)])
+    assert len(notes) == count
+    assert len(BenchmarkRepository(tmp_path).list_runs()) == (1 if count == 3 else 0)
+
+
+@pytest.mark.parametrize(
+    ("interval", "accepted"),
+    [
+        ({"rmse": 2.5, "rmse_lower": 2, "rmse_upper": 3}, True),
+        ({"rmse_lower": 2, "rmse_upper": 3}, False),
+        ({"rmse": 2.5, "rmse_lower": 2}, False),
+        ({"rmse": 2.5, "rmse_upper": 3}, False),
+        ({"rmse": 2.5, "rmse_lower": 3, "rmse_upper": 2}, False),
+        ({"rmse": 3.5, "rmse_lower": 2, "rmse_upper": 3}, False),
+        ({"rmse": 1.5, "rmse_lower": 2, "rmse_upper": 3}, False),
+        ({"rmse": 2.5, "rmse_lower": 2, "rmse_upper": "3"}, False),
+    ],
+)
+def test_optional_interval_needs_point_and_both_bounds(
+    tmp_path: Path, interval: dict, accepted: bool
+) -> None:
+    manifest = kimore_manifest(permission_id="TEST-ONLY-KIMORE")
+    manifest["metrics"] = {k: v for k, v in manifest["metrics"].items() if not k.startswith("rmse")}
+    manifest["metrics"].update(interval)
+    write_index(tmp_path, [write_run(tmp_path, manifest)])
+    assert bool(BenchmarkRepository(tmp_path).list_runs()) is accepted

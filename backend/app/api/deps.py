@@ -52,3 +52,10 @@ def get_current_actor(request: Request) -> Actor:
 
 
 CurrentActorDep = Annotated[Actor, Depends(get_current_actor)]
+
+
+def require_evaluator(actor: CurrentActorDep) -> Actor:
+    """Benchmark evidence is for evaluators only; trainees and supervisors get 403."""
+    if actor.role != "EVALUATOR":
+        raise AppError("FORBIDDEN", "Your role cannot perform this action.", status_code=403)
+    return actor
