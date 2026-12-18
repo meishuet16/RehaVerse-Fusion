@@ -57,9 +57,12 @@ def slot_evidence(
             type(slot_id) is not int
             or slot_id <= previous_id
             or not math.isfinite(t_ms)
+            or t_ms < 0
             or t_ms <= previous_time
         ):
-            raise ValueError("Expected slots must have increasing IDs and finite increasing times")
+            raise ValueError(
+                "Expected slots must have increasing IDs and finite nonnegative increasing times"
+            )
         previous_id, previous_time = slot_id, t_ms
         frame = received.pop(slot_id, None)
         rows.append(
