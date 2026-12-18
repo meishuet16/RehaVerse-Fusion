@@ -6,8 +6,14 @@ import { useAuth } from './useAuth';
  * protection is enforced by the backend on every request.
  */
 export function RequireAuth({ loginPath }: { loginPath: string }) {
-  const { user } = useAuth();
+  const { user, loading } = useAuth();
   const location = useLocation();
+  if (loading)
+    return (
+      <p role="status" className="rv-auth-checking">
+        Checking your session…
+      </p>
+    );
   if (!user) return <Navigate to={loginPath} replace state={{ from: location.pathname }} />;
   return <Outlet />;
 }

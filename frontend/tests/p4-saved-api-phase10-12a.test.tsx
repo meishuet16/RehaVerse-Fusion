@@ -1,7 +1,8 @@
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { Link, MemoryRouter, Route, Routes } from 'react-router-dom';
 import { describe, expect, it, vi } from 'vitest';
-import { AuthProvider, demoUser, useAuth } from '../src/features/auth';
+import { AuthProvider, useAuth } from '../src/features/auth';
+import { demoUser } from './utils';
 import MotionMirrorPage from '../src/features/replay/MotionMirrorPage';
 import { fixture, projection } from './poc/sharedAnalysisFixture';
 
@@ -142,6 +143,10 @@ describe('saved replay API consumer with isolated HTTP doubles', () => {
   });
   it('clears content on logout and reloads for a different user', async () => {
     const fetcher = vi.fn(async (url: string) => {
+      // Sign-in and sign-out now call the auth API; only replay reads are counted below.
+      if (url.endsWith('/auth/logout')) return json({ data: { logged_out: true }, request_id: 'r' });
+      if (url.endsWith('/auth/login'))
+        return json({ data: { pseudonym: 'supervisor-demo', role: 'SUPERVISOR' }, request_id: 'r' });
       const data = responses('first');
       return json(url.endsWith('/replay') ? data.replay : data.session);
     });
@@ -153,7 +158,8 @@ describe('saved replay API consumer with isolated HTTP doubles', () => {
     expect(screen.queryByRole('tab', { name: 'Evidence' })).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Switch user' }));
     await screen.findByRole('tab', { name: 'Evidence' });
-    expect(fetcher).toHaveBeenCalledTimes(4);
+    const replayReads = fetcher.mock.calls.filter(([url]) => !String(url).includes('/auth/'));
+    expect(replayReads).toHaveLength(4);
   });
   it('aborts an in-flight request on logout and ignores its late response', async () => {
     let finish!: (value: Response) => void;

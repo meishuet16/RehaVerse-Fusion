@@ -1,6 +1,7 @@
 /** Isolated visual harness for the connected review UI. All responses are synthetic. */
 import { MemoryRouter } from 'react-router-dom';
-import { AuthProvider, supervisorUser } from '../../src/features/auth';
+import { AuthProvider } from '../../src/features/auth';
+import { supervisorUser } from '../utils';
 import { SupervisorWorkspace } from '../../src/features/review/SupervisorWorkspacePage';
 import { Notice, PageHeader } from '../../src/shared/components';
 import { projection } from './sharedAnalysisFixture';

@@ -54,7 +54,7 @@ export function AccountMenu({ variant = 'popover', onOpenChange, onNavigate }: A
   const handleSignOut = () => {
     setOpen(false);
     onNavigate?.();
-    signOut();
+    void signOut();
     navigate(paths.login, { replace: true });
   };
 
@@ -149,7 +149,7 @@ export function AccountMenu({ variant = 'popover', onOpenChange, onNavigate }: A
               </span>
               <div>
                 <strong>{user.displayName}</strong>
-                <small>{user.email}</small>
+                {user.email && <small>{user.email}</small>}
                 <span className="rv-account-menu__pill">{user.role}</span>
               </div>
             </div>

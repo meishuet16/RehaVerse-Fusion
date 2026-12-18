@@ -220,7 +220,7 @@
 .rv-login__row {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 10px;
   font-size: 0.78125rem;
 }

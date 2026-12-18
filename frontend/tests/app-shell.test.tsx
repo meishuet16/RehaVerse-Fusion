@@ -1,8 +1,7 @@
 import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
-import { evaluatorUser, supervisorUser } from '../src/features/auth';
-import { exercisesPayload, mockFetchJson, renderAt } from './utils';
+import { evaluatorUser, exercisesPayload, mockFetchJson, renderAt, supervisorUser } from './utils';
 
 const routes: Array<[string, RegExp]> = [
   ['/', /understand your movement/i],
