@@ -20,13 +20,13 @@ export default function ResearchLabPage() {
           </StatusLabel>
         }
         title="Research Lab"
-        description="Compare offline movement-analysis models on public research datasets."
+        description="Compare how movement models perform on participants held out of training."
       />
 
       <div className="rv-lab">
         <p className="rv-lab-scope">
-          <strong>Observed held-out results only.</strong> Models are trained and tested offline on public
-          research data. Not validated for clinical use, and never used as feedback on your movement.
+          <strong>Benchmark overview.</strong> Only approved aggregate results are available to evaluators.
+          Not validated for clinical use. Offline results never affect your session feedback.
         </p>
 
         <Tabs

@@ -1,3 +1,4 @@
+import { ClassificationSummary } from './ClassificationSummary';
 import { useState } from 'react';
 import { Card, Tabs } from '../../../shared/components';
 import type { BenchmarkRun } from '../../../shared/types/contracts';
@@ -30,7 +31,8 @@ function RecallBreakdown({ study, rows }: { study: StudyDefinition; rows: Compar
     <div className="rv-recall">
       <p className="rv-lab-muted">
         Recall is the share of each true class that a model labels correctly (0 to 1, higher is better). A
-        model can reach a moderate Macro-F1 by favouring one class; this view shows where.
+        model can reach a moderate Macro-F1 by favouring one class; this view shows where. Parentheses show
+        participant-cluster 95% confidence intervals when available.
       </p>
       <table className="rv-lab-table rv-recall__table">
         <caption className="rv-visually-hidden">Per-class recall by model</caption>
@@ -91,9 +93,9 @@ function ConfusionTables({ rows }: { rows: ComparisonRow[] }) {
         <thead>
           <tr>
             <th scope="col">Actual</th>
-            <th scope="col">Predicted correct</th>
-            <th scope="col">Predicted suboptimal</th>
-            <th scope="col">Support</th>
+            <th scope="col">Pred. 0</th>
+            <th scope="col">Pred. 1</th>
+            <th scope="col">Total</th>
           </tr>
         </thead>
         <tbody>
@@ -114,7 +116,13 @@ function ConfusionTables({ rows }: { rows: ComparisonRow[] }) {
     ];
   });
   return matrices.length ? (
-    <>{matrices}</>
+    <>
+      <p className="rv-lab-muted">
+        Rows show actual labels. Predicted columns use 0 for correct and 1 for suboptimal. The total is the
+        number of recordings in each row.
+      </p>
+      {matrices}
+    </>
   ) : (
     <p className="rv-lab-muted">Confusion counts unavailable for this comparison.</p>
   );
@@ -189,6 +197,7 @@ export function StudyDetails({ study, rows, runs }: StudyDetailsProps) {
                 {hasResults ? (
                   study.recallMetrics.length > 0 ? (
                     <>
+                      <ClassificationSummary rows={rows} />
                       <RecallBreakdown study={study} rows={rows} />
                       <ConfusionTables rows={rows} />
                     </>
@@ -207,6 +216,16 @@ export function StudyDetails({ study, rows, runs }: StudyDetailsProps) {
             label: 'Methodology',
             content: (
               <dl className="rv-study-details__list">
+                <div>
+                  <dt>Dataset source</dt>
+                  <dd>
+                    {study.id === 'UIPRMD_M07_BINARY' ? (
+                      <a href="https://zenodo.org/records/23104965">UI-PRMD · Zenodo 23104965 · PDDL 1.0</a>
+                    ) : (
+                      <a href="https://doi.org/10.1109/TNSRE.2019.2923060">KIMORE · Capecci et al. (2019)</a>
+                    )}
+                  </dd>
+                </div>
                 {METHOD_NOTES.map((note) => (
                   <div key={note.term}>
                     <dt>{note.term}</dt>

@@ -103,3 +103,30 @@ it('bounds stalled requests without treating unmount as a timeout', async () => 
     vi.useRealTimers();
   }
 });
+
+it.each([
+  [401, 'Sign in again'],
+  [403, 'Evaluator access required'],
+  [500, 'Something went wrong loading results'],
+] as const)('keeps HTTP %i distinct from an empty publication registry', async (status, title) => {
+  mockBenchmarkApi(() => json({ error: { code: 'ERROR', message: 'x' }, request_id: 'r' }, status));
+  renderAt('/research');
+  expect(await screen.findByText(title)).toBeInTheDocument();
+  expect(screen.queryByText('No published results yet')).not.toBeInTheDocument();
+  expect(screen.queryByText('Publication disabled')).not.toBeInTheDocument();
+});
+
+it('explains both study gates without inventing results', async () => {
+  mockBenchmarkApi(() => envelope([]));
+  renderAt('/research');
+  expect(await screen.findByText('Regression blocked')).toBeVisible();
+  await userEvent.click(screen.getByRole('tab', { name: /ui-prmd/i }));
+  expect(screen.getByText('Publication disabled')).toBeVisible();
+  expect(screen.queryByRole('figure')).not.toBeInTheDocument();
+});
+
+it('never mixes test and release records', () => {
+  expect(() =>
+    parseRuns([fixtureRun(), fixtureRun({ run_id: 'real/logreg', dataset_version: 'v1' })]),
+  ).toThrow();
+});

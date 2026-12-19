@@ -53,7 +53,7 @@ export const STUDIES: StudyDefinition[] = [
     role: 'Primary study',
     datasetDetail: 'KIMORE, Exercise 1 · Kinect skeleton sequences',
     question:
-      'How closely can each model estimate the recording-level total score (TS) annotated in KIMORE, for subjects it has never seen?',
+      'How closely can each model estimate the Exercise 1 clinical total score (cTS) for a new participant if recording links are verified?',
     protocol:
       'Five fixed subject-grouped folds; every recording is predicted once by a model that never saw its subject.',
     primaryMetric: {
