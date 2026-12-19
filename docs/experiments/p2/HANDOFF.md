@@ -141,5 +141,5 @@ An unreadable registry or inconsistent comparison population makes the service u
 Shared v1.0 is the team baseline. Individual sign-offs were not supplied. CAMERA,
 SYNTHETIC and APPROVED_RECORDING remain distinct. Camera origin confers no release permission.
 P1 owns registration, identity, session access and persistence. P3 owns perception.
-See the [current handoff](../../replay/P4_P1_P3_INTEGRATION_HANDOFF.md) and
+See the [P4 integration PR](https://github.com/meishuet16/RehaVerse-Fusion/pull/41) and
 [P2 design draft](PROJECT_DESIGN_CONTRIBUTION.md). No shared changes are needed here.
