@@ -93,3 +93,33 @@ def test_read_only(api: TestClient) -> None:
         response = getattr(api, method)("/api/v1/benchmark/runs")
         assert response.status_code == 405
         assert response.json()["error"]["code"] == "METHOD_NOT_ALLOWED"
+
+
+def test_grant_changes_apply_without_restart(api: TestClient, evidence: Path) -> None:
+    import json
+
+    path = evidence / "p2" / "permissions.json"
+    registry = json.loads(path.read_text())
+    grant = next(row for row in registry["records"] if row["dataset"] == "UIPRMD")
+    url = "/api/v1/benchmark/runs"
+    detail = url + "/uiprmd_test_run/logreg"
+    grant.update(dataset_fingerprint="a" * 64, split_hash="b" * 64, run_ids=["uiprmd_test_run/logreg"])
+    path.write_text(json.dumps(registry))
+    for endpoint in (url, detail):
+        response = api.get(endpoint)
+        assert response.status_code == 200 and response.headers["cache-control"] == "no-store"
+    for key, invalid in (
+        ("split_hash", "c" * 64),
+        ("dataset_fingerprint", "d" * 64),
+        ("commit", "abcdef0"),
+        ("run_ids", []),
+        ("status", "REVOKED"),
+    ):
+        path.write_text(json.dumps({"records": [{**grant, key: invalid}]}))
+        assert api.get(detail).status_code == 404
+        assert api.get(url).json()["data"] == []
+
+
+def test_duplicate_registry_keys_fail_closed(api: TestClient, evidence: Path) -> None:
+    (evidence / "p2" / "permissions.json").write_text('{"records": [], "records": []}')
+    assert api.get("/api/v1/benchmark/runs").status_code == 503

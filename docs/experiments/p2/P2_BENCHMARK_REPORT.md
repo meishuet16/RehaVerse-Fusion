@@ -1,8 +1,39 @@
-# P2 offline benchmark report · v0.2
+# P2 offline benchmark report
 
-Lee Mei Shuet · [main B2 merge](https://github.com/meishuet16/RehaVerse-Fusion/commit/14425ae9a1c3090d2f837676d5a7d2fd9ec9b1e9) · [Issue #1](https://github.com/meishuet16/RehaVerse-Fusion/issues/1) · Updated 18 December 2026
+Lee Mei Shuet · [Current verification and decisions](P2_COMPLETION.md)
 
-**A5 real-data evaluation remains BLOCKED.** The official UI-PRMD v1.0 raw m07 archives have now been acquired and structurally audited, and a KIMORE Exercise 1 source snapshot has been inventoried. However, neither dataset is ready for model fitting: KIMORE still lacks a defensible recording-to-cTS join and confirmed use terms; UI-PRMD still needs P3 confirmation of coordinate interpretation and shared geometry/eligibility. No real participant folds, model training runs, held-out predictions or real performance metrics exist. The synthetic runs below validate software behaviour only; they are not research findings.
+## Research record by checkpoint
+
+1. **Acquisition at B2 (#15).** [Zenodo 23104965 v1.0](https://zenodo.org/records/23104965)
+   supplied both UI-PRMD segmented archives. Published MD5 and ZIP CRC checks passed.
+   [Source record](DATA_ACCESS_AND_PROVENANCE.md) covers PDDL 1.0 and archive hashes.
+   KIMORE Exercise 1 contributed 240 source files across 78 folders, with 81 position
+   streams, 81 clocks and 78 workbooks. No RGB or depth video was needed.
+2. **Structure at B2.** All 200 m07 Kinect position files passed inclusion-v2.
+   Ten subjects supplied 100 episodes per condition in total, 66 components per frame,
+   45–165 frames per episode and 14,553 frames overall. No training clearance followed
+   from this check. [Historical verification](VERIFICATION.md) records 170 ML tests.
+3. **Linkage and geometry at B3 (#43).** KIMORE had 77 numeric exercise scores
+   and an empty target. Six streams from three repeat cases were ambiguous. Cross-workbook
+   checks reduced the preliminary 71 candidates to 70 after first exclusions.
+   Zero recordings have validated trial cTS. Terms, time units and tracking remain open.
+   [Data sheet](DATA_SHEET.md) separates overlapping errors. UI-PRMD parent-relative
+   channels need rotations for anatomical use. The author conversion permits a sensitivity
+   analysis. Gravity, units and the paper versus code rotation order remain uncertain.
+4. **Training readiness and experiments (#44).** The proposal fallback used the raw
+   ordered m07 channels at nominal 30 Hz, with no anatomical interpretation. Correct = 0,
+   deliberately suboptimal = 1. [Phase C](PHASE_C.md) records the source-unit freeze,
+   participant isolation, 15 model-fold runs and prediction replay. No KIMORE fit.
+5. **Evaluation (#46).** [Phase D](ERROR_ANALYSIS.md) documents pooled errors, paired
+   participant resampling and local report hashes. Ten clusters limit inference.
+6. **Release (#47, #48, #50).** The evaluator-only application supports approved
+   aggregates. The registry is empty. Local use does not authorize release.
+
+## Archived protocol and fixture results · 12 December 2026
+
+The following record preserves the earlier software baseline. Its access failures,
+planned methods and status table apply only to that date. Use the chronology above
+for current decisions.
 
 ## Research question and data
 
@@ -10,21 +41,13 @@ The submitted proposal §§2.3, 3 and 5 asks whether a scratch temporal model im
 
 | Source | Evidence | Remaining dependency |
 |---|---|---|
-| KIMORE Exercise 1 | 240 source files preserved: 81 JointPosition streams with matching clocks and 78 ClinicalAssessment workbooks across 78 participant-folder keys. No RGB/depth video acquired. | 77 workbooks contain numeric Exercise 1 clinical TS and one is empty, but there is no trial key. Six streams across three repeat-recording subjects are ambiguous; one folder/workbook identity mismatch, one missing score row and malformed streams remain. The remaining 71 are structural candidates only. Confirm score scale, recording-level linkage, timing semantics and permitted use of clinical sheets/derived results with the authors and lecturer. No scores were joined to recordings. |
-| UI-PRMD raw m07 | Official [Zenodo 23104965 v1.0](https://zenodo.org/records/23104965) segmented archives acquired; published MD5 values and ZIP CRCs verified. Dataset is dedicated under PDDL 1.0 for the rights it covers. | 200 Kinect/Positions files across 10 subjects (100 per condition), 66 values/frame, 45–165 frames, 14,553 frames total; all passed structural inclusion-v2. P3 must still confirm axis order, handedness, vertical, parent-relative reconstruction and active side before geometry/model features are accepted. Nominal 30 Hz is a source assumption; files have no timestamps. |
-| Processed Vicon | Proposal §6.1 reports two aligned/scaled 63 × 229 × 117 arrays. | No permitted local copies were independently rechecked. Excluded from raw m07 scoring and A3 geometry. |
+| KIMORE | Project host timed out | Verify terms, skeletons, subject identity and cTS join |
+| UI-PRMD | [Author page](https://www.idahofallshighered.org/vakanski/ui-prmd.html) confirms PDDL 1.0. Both segmented downloads returned HTTP 403. | Acquire official archives and verify raw layout, labels and grouping |
+| Processed Vicon | Proposal §6.1 reports exploratory ingestion only | No local recheck. Excluded from scoring. |
 
-See [provenance](DATA_ACCESS_AND_PROVENANCE.md) and the [data sheet](DATA_SHEET.md) for the full audit and evidence boundaries. The internal training-readiness record, aggregate publication review and published-run allowlist are separate controls. No participant-level data or predictions are published.
+See [provenance](DATA_ACCESS_AND_PROVENANCE.md) and the [data sheet](DATA_SHEET.md). No participant data was collected. The training registry, aggregate release permissions and published run allowlist have separate purposes.
 
-## B2 acquisition and structural audit · 17 December 2026
-
-The P2 B2 ingestion work was merged into `main` at `14425ae9`. For KIMORE, the preserved snapshot covers the selected Exercise 1 JointPosition/TimeStamp and ClinicalAssessment sources only. File presence and workbook structure were checked, but repeated recordings, identity disagreement, missing score and timing/tracking semantics prevent a validated recording-level target population. The existing `ACCESS_PENDING`/ambiguous-join safeguards remain in place; no synthetic key, workbook order or subject-level score broadcast was used.
-
-For UI-PRMD, the two official Zenodo v1.0 archives were checksum/CRC-verified and the segmented Kinect m07 subset was audited. The 200-file grid and subject/condition grouping are structurally verified. This clears source acquisition and structural parsing, **not anatomical geometry or model readiness**. The 22-joint order includes parent-relative positions; treating all coordinates as global would produce invalid geometry. P3 must confirm component orientation, vertical, reconstruction and active side before the raw positions are used for feature derivation or fuzzy comparison. The files contain no timestamps; use nominal 30 Hz only as a documented source assumption.
-
-The source-level PDDL 1.0 dedication for UI-PRMD does not replace applicable privacy, course or institutional requirements. KIMORE clinical spreadsheet/derived-publication terms remain unresolved. No local training permission record or aggregate publication approval has been created for either source.
-
-## Current implementation and evaluation protocol
+## Original implementation and evaluation protocol
 
 | Component | Implementation |
 |---|---|
@@ -77,7 +100,7 @@ Kinect geometry and deliberate m07 variations cannot establish webcam generalisa
 |---|---|---|
 | O3/A5, P2-T02–T06 | PASS for SYNTHETIC software only | Matched runs above and [verification](VERIFICATION.md) |
 | O3/A5, P2-T07 | BLOCKED | Authorised recordings, verified geometry, real performance and error analysis |
-| O2/A3, P2-D02 | IN_PROGRESS | Raw m07 source and structural grid verified; P3 geometry acceptance and shared frozen subject folds remain pending |
+| O2/A3, P2-D02 | BLOCKED | P3 needs verified raw m07 folds and training-only references |
 | O6, P2-F01–F05 and T10 | IN_PROGRESS | Isolated API and Research Lab checked. P1 mounting, richer evidence and permitted real results pending. |
 | O3/A8 and O5/A6 | BLOCKED | Interim NO_GO pending joint review, no approved pilot or matched pairs |
 

@@ -135,6 +135,13 @@ def _read_json(root: Path, *parts: str) -> Any:
         raise RecordRejected("unreadable") from exc
 
 
+def _unique_fields(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    obj = dict(pairs)
+    if len(obj) != len(pairs):
+        raise RecordRejected("duplicate_json_field")
+    return obj
+
+
 def _load_json(root: Path, *parts: str) -> Any:
     path = _inside(root, *parts)
     if not path.is_file():
@@ -142,7 +149,7 @@ def _load_json(root: Path, *parts: str) -> Any:
     if path.stat().st_size > MAX_FILE_BYTES:
         raise RecordRejected("file_too_large")
     try:
-        return json.loads(path.read_text(encoding="utf-8"))
+        return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=_unique_fields)
     except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
         raise RecordRejected("malformed_json") from exc
 
@@ -201,7 +208,7 @@ def _metrics(task_id: str, raw: Any) -> dict[str, float]:
         if (lo is None) != (hi is None):
             raise RecordRejected("incomplete_interval")
         if lo is not None and hi is not None:
-            if lo > hi or (base in metrics and not lo <= metrics[base] <= hi):
+            if base not in metrics or not lo <= metrics[base] <= hi:
                 raise RecordRejected("inconsistent_interval")
     if task_id == "UIPRMD_M07_BINARY" and any(
         not 0.0 <= v <= 1.0 for k, v in metrics.items() if k not in MATRIX
@@ -298,6 +305,7 @@ class BenchmarkRepository:
         if (
             not isinstance(limitations, list)
             or not limitations
+            or len(limitations) > 3
             or not all(isinstance(x, str) and x.strip() for x in limitations)
         ):
             raise RecordRejected("missing_limitations")
@@ -352,6 +360,14 @@ class BenchmarkRepository:
             raise RecordRejected("unsafe_limitations")
         fingerprint = _str(evidence, "dataset_fingerprint")
         split_hash = _str(evidence, "split_hash")
+        # Respect narrower grants even when a folder remains on the allowlist.
+        scope = {"dataset_fingerprint": fingerprint, "split_hash": split_hash, "commit": commit}
+        if any(k in permission and permission[k] != value for k, value in scope.items()):
+            raise RecordRejected("permission_scope_mismatch")
+        if "run_ids" in permission:
+            ids = permission["run_ids"]
+            if not isinstance(ids, list) or not all(isinstance(i, str) for i in ids) or run_id not in ids:
+                raise RecordRejected("run_not_granted")
         if not all(re.fullmatch("[a-f0-9]{64}", h) for h in (fingerprint, split_hash)):
             raise RecordRejected("invalid_data_identity")
         if any(

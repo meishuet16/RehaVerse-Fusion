@@ -67,6 +67,16 @@ def test_denial_precedes_missing_resource_disclosure():
     assert result.reason_codes == ("DENIED",)
 
 
-def test_no_saved_replay_endpoint_is_exposed_before_p1_prerequisites(client):
-    assert not any(path.endswith("/replay") for path in client.app.openapi()["paths"])
-    assert client.get("/api/v1/sessions/test-session/replay").status_code == 404
+def test_saved_replay_is_gated_and_requires_authentication(settings):
+    from fastapi.testclient import TestClient
+
+    from app.main import create_app
+
+    path = "/api/v1/sessions/{session_id}/replay"
+    for enabled in (False, True):
+        app = create_app(settings.model_copy(update={"feature_saved_replay": enabled}))
+        assert (path in app.openapi()["paths"]) is enabled
+        with TestClient(app) as client:
+            response = client.get("/api/v1/sessions/test-session/replay")
+            assert response.status_code == (401 if enabled else 404)
+            assert ("/api/v1/sessions/{session_id}/reviews" in app.openapi()["paths"]) is enabled

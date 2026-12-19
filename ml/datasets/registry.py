@@ -81,19 +81,23 @@ def get_task(name: str, config: dict, seed: int = 0) -> DatasetTask:
 
 def load_and_validate(task: DatasetTask, root: Path) -> ValidationResult:
     """Raises DatasetUnavailableError when the dataset is pending or absent."""
-    # The provisional format is only for marked parser fixtures.
-    if (
-        task.name == "uiprmd"
-        and task.adapter.access_status(root) == AccessStatus.AVAILABLE
-        and (
-            not (task.adapter.raw_root(root) / "SYNTHETIC").is_file()
-            or (task.adapter.raw_root(root) / uiprmd.AUDIT_VERSION).exists()
-        )
-    ):
-        raise DatasetUnavailableError(
-            task.spec.dataset,
-            AccessStatus.ACCESS_PENDING,
-            "raw positions require verified geometry before modelling",
-        )
+    if task.name == "uiprmd" and task.adapter.access_status(root) == AccessStatus.AVAILABLE:
+        base = task.adapter.raw_root(root)
+        release = base / uiprmd.AUDIT_VERSION
+        if not (base / "SYNTHETIC").is_file() or release.exists():
+            if release.is_dir() and not release.is_symlink() and not (base / "SYNTHETIC").exists():
+                loaded = uiprmd.UIPRMDAdapter(uiprmd.AUDIT_VERSION).load(root)
+                result = validate_dataset(loaded.recordings, task.spec, loaded.failures)
+                if (
+                    not loaded.ignored_files
+                    and not result.exclusions
+                    and not result.is_synthetic
+                    and all(Path(r.source_path).parts[0] == uiprmd.AUDIT_VERSION for r in result.accepted)
+                    and result.fingerprint == uiprmd.RAW_FINGERPRINT
+                ):
+                    return result
+            raise DatasetUnavailableError(
+                task.spec.dataset, AccessStatus.ACCESS_PENDING, "expected frozen Zenodo m07 position snapshot"
+            )
     loaded = task.adapter.load(root)
     return validate_dataset(loaded.recordings, task.spec, loaded.failures, ignored_files=loaded.ignored_files)

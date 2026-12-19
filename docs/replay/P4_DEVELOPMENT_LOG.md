@@ -616,3 +616,37 @@ backend read and review boundaries enforce the same policy. P1 must supply
 server-verified provenance and the real services. P1/P3 projection remains
 pending. See [verification](P4_PHASE11B1_VERIFICATION.md) for test results
 and the original review finding. No production acceptance is claimed.
+
+## Phase 11B-2 — Real backend integration
+
+Integrated P1 PR #16 revision 5e04264 on a separate branch and added the
+transactional SQLite review adapter, gated router and real HTTP/browser tests.
+Backend 558, frontend 295 and root 34 passed, with 12 root live checks skipped.
+Schema checks, lint, typecheck and build passed. See
+[P4_PHASE11B2_REAL_INTEGRATION.md](P4_PHASE11B2_REAL_INTEGRATION.md) and
+[the interface proposal](P4_PHASE11B2_INTERFACE_PROPOSAL.md).
+Status remains INTEGRATION_PENDING. Trusted provenance, approved projection,
+independent attempt cadence and PR #17 remain pending. No human data was used.
+
+## Phase 11B-2 — Upstream refresh
+
+PR #12 and #16 merged into main at 0579c10 during verification. The integration
+branch now includes that main revision. PR #17 at 89faee4 is open with changes
+requested; its latest hook and auth changes require owner re-review and
+Capture integration verification. The P4 integration remains pending.
+
+## Phase 11B-2.2H
+
+Tests at 93fa980 cover revoked assignment, trainee visibility and production
+attestation isolation. Backend 560, frontend 295 and root 34 passed with 12
+skips. See the updated integration evidence and proposal. Separate research
+freeze 59cb8a8 and report 05c7605 retain the production default. Pending
+P1/P3 decisions on consent, visibility, projection, timing and incomplete saves.
+
+## PR #41 — consent gate and projection review
+
+Merged main 817a4cd. PR #17 and #45 remain unmerged. Added a default-deny
+replay consent gate and fail-closed handling for verifier errors. Expanded
+tests for missing, rejected and failed verification and binding mismatch.
+See [integration evidence](P4_PHASE11B2_REAL_INTEGRATION.md) and
+[integration status](P4_INTEGRATION_STATUS.md). Production acceptance remains pending.

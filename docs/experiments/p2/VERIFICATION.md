@@ -1,5 +1,52 @@
 # P2 v0.2 verification · 12 December 2026
 
+## Phase D · private evaluation
+
+[Error analysis and handoff](ERROR_ANALYSIS.md). Two matching evaluation hashes.
+39 Phase C file hashes passed. From ml with two CPU threads and fresh disposable paths
+
+```powershell
+& $py -m pytest -q tests/test_phase_d.py tests/test_eval_classification.py tests/test_eval_predictions.py --basetemp=data/d-focus-1 --tb=short
+& $py -m pytest -q --basetemp=data/d-all-1 --tb=short
+```
+
+18 focused and 189 consolidated tests passed. The renderer was checked separately
+against the pinned local JSON. No public aggregate approval or A3 execution implied.
+
+## Phase C · 18 December 2026
+
+[Actual experiment and replay](PHASE_C.md) · 200 held-out rows per model. No statistical interpretation yet.
+From ml with the two thread variables in the report and unused disposable basetemp paths
+
+```powershell
+& $py -m pytest -q tests/test_phase_c.py tests/test_splits.py tests/test_cnn.py tests/test_preprocessing.py tests/test_feature_models.py tests/test_eval_predictions.py --basetemp=data/c-focus-1 --tb=short
+& $py -m pytest -q --basetemp=data/c-all-1 --tb=short
+```
+
+63 focused and 187 consolidated tests passed in the full local environment. The focused
+suite is a subset. Ruff check and format check passed on ml. Synthetic tests do not
+contribute participant evidence. The lightweight CI job excludes PyTorch checks.
+
+## B3 · 18 December 2026
+
+From ml, with fresh ignored temporary paths (default temporary setup failed locally) run
+
+```sh
+python -m pytest -q tests/test_b3.py tests/test_dataset_adapters.py tests/test_m07_archive.py tests/test_validation.py --basetemp=data/b3-focused
+python -m pytest -q --basetemp=data/b3-suite
+```
+
+54 focused and 180 consolidated tests passed. Use empty disposable paths because pytest
+clears basetemp. Synthetic fixtures cover invalid coordinates, missing joints, clocks,
+rotation order, chest restart, wrong side, conflicting IDs and repeats alongside existing
+label, duplicate and traversal checks. [Local audits](HANDOFF.md) reproduced the KIMORE
+manifest and confirmed 200 paired m07 episodes. Maximum absolute bone length change
+under rotation was 4.98e-14 source units or less. Local front-view start, middle and
+end frames showed an arm raise and return. These checks cannot settle Euler convention,
+physical scale or camera calibration. No training or real performance estimate.
+
+## Earlier verification
+
 Local integration checkpoint on feat/p2-v02-research-completion. Code through 32aab8b,
 documentation through 1838a68 and subsequent evidence corrections. The base was 7fdc8ad.
 Origin/main subsequently advanced to 4f85d37 via P3 PR #4. No merge or rebase performed.

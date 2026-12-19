@@ -1,4 +1,4 @@
-"""Read-only benchmark endpoints. Owner: P2. Registered by P1 in ``app/api/router.py``.
+"""Read-only benchmark endpoints. Owner: P2. Registration owned by P1 in ``app/api/router.py``.
 
 Paths are relative to the central ``/api/v1`` prefix:
 
@@ -18,9 +18,8 @@ No mutation, training, file download or ML import. The module is optional
 research tooling: it registers no startup hook and is not part of
 ``/health/ready``.
 
-Access: no authentication exists in the app yet (``AUTH_DESIGN.md``). These
-routes serve only aggregate evidence already published in the repository. When
-P1 adds ``CurrentActorDep``, attach the agreed evaluator policy here.
+Access: evaluators only (enforced by P1 at registration). The feature itself only reads permitted aggregates.
+Successful responses disable caching so revocations take effect on subsequent requests.
 """
 
 from __future__ import annotations
@@ -28,7 +27,7 @@ from __future__ import annotations
 import logging
 from typing import Annotated
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Response
 
 from app.benchmark.mapping import to_benchmark_run
 from app.benchmark.repository import (
@@ -71,7 +70,8 @@ _RESPONSES = {
 
 
 @router.get("/runs", response_model=Envelope[list[BenchmarkRun]], responses={503: _RESPONSES[503]})
-def list_benchmark_runs(repository: RepositoryDep) -> Envelope[list[BenchmarkRun]]:
+def list_benchmark_runs(repository: RepositoryDep, response: Response) -> Envelope[list[BenchmarkRun]]:
+    response.headers["Cache-Control"] = "no-store"
     try:
         runs = repository.list_runs()
     except EvidenceUnavailableError as exc:
@@ -80,8 +80,9 @@ def list_benchmark_runs(repository: RepositoryDep) -> Envelope[list[BenchmarkRun
 
 
 @router.get("/runs/{run_id:path}", response_model=Envelope[BenchmarkRun], responses=_RESPONSES)
-def get_benchmark_run(run_id: str, repository: RepositoryDep) -> Envelope[BenchmarkRun]:
-    if not SAFE_RUN_ID.match(run_id) or ".." in run_id:
+def get_benchmark_run(run_id: str, repository: RepositoryDep, response: Response) -> Envelope[BenchmarkRun]:
+    response.headers["Cache-Control"] = "no-store"
+    if not SAFE_RUN_ID.fullmatch(run_id) or ".." in run_id:
         raise _NOT_FOUND
     try:
         run = repository.get_run(run_id)

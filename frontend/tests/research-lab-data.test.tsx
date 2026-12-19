@@ -81,3 +81,52 @@ describe('Research Lab data states', () => {
     expect((await screen.findAllByText(/no published results yet/i)).length).toBeGreaterThan(0);
   });
 });
+
+it('bounds stalled requests without treating unmount as a timeout', async () => {
+  vi.useFakeTimers();
+  try {
+    vi.stubGlobal(
+      'fetch',
+      (_url: string, init: RequestInit) =>
+        new Promise<Response>((_resolve, reject) => {
+          init.signal?.addEventListener('abort', () => reject(new DOMException('Cancelled', 'AbortError')));
+        }),
+    );
+    const stalled = expect(fetchBenchmarkRuns()).rejects.toMatchObject({ code: 'BENCHMARK_TIMEOUT' });
+    await vi.advanceTimersByTimeAsync(15000);
+    await stalled;
+    const caller = new AbortController();
+    const cancelled = expect(fetchBenchmarkRuns(caller.signal)).rejects.toMatchObject({ name: 'AbortError' });
+    caller.abort();
+    await cancelled;
+  } finally {
+    vi.useRealTimers();
+  }
+});
+
+it.each([
+  [401, 'Sign in again'],
+  [403, 'Evaluator access required'],
+  [500, 'Something went wrong loading results'],
+] as const)('keeps HTTP %i distinct from an empty publication registry', async (status, title) => {
+  mockBenchmarkApi(() => json({ error: { code: 'ERROR', message: 'x' }, request_id: 'r' }, status));
+  renderAt('/research');
+  expect(await screen.findByText(title)).toBeInTheDocument();
+  expect(screen.queryByText('No published results yet')).not.toBeInTheDocument();
+  expect(screen.queryByText('Publication disabled')).not.toBeInTheDocument();
+});
+
+it('explains both study gates without inventing results', async () => {
+  mockBenchmarkApi(() => envelope([]));
+  renderAt('/research');
+  expect(await screen.findByText('Regression blocked')).toBeVisible();
+  await userEvent.click(screen.getByRole('tab', { name: /ui-prmd/i }));
+  expect(screen.getByText('Publication disabled')).toBeVisible();
+  expect(screen.queryByRole('figure')).not.toBeInTheDocument();
+});
+
+it('never mixes test and release records', () => {
+  expect(() =>
+    parseRuns([fixtureRun(), fixtureRun({ run_id: 'real/logreg', dataset_version: 'v1' })]),
+  ).toThrow();
+});

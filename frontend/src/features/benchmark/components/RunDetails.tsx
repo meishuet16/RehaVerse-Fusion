@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { Button, Dialog, ErrorMessage, LoadingState } from '../../../shared/components';
 import type { BenchmarkRun } from '../../../shared/types/contracts';
 import { fetchBenchmarkRun } from '../api/benchmarkApi';
+import { isFixture } from '../model/validation';
 import { metricLines } from '../model/metricNames';
 import { modelDefinition, type StudyDefinition } from '../model/studies';
 
@@ -84,7 +85,8 @@ export function RunDetails({ study, runId, onClose }: RunDetailsProps) {
       {run && (
         <div className="rv-run">
           <p className="rv-run__lede">
-            Observed held-out result · {study.shortName} {study.title.toLowerCase()}
+            {isFixture(run) ? 'Synthetic test fixture' : 'Observed held-out result'} · {study.shortName}{' '}
+            {study.title.toLowerCase()}
           </p>
 
           <section aria-labelledby="run-metrics" className="rv-run__section">

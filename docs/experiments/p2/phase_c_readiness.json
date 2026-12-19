@@ -1,0 +1,64 @@
+{
+  "snapshot": "phase-c-v1",
+  "date": "2026-12-18",
+  "evidence": [
+    "DATA_ACCESS_AND_PROVENANCE.md",
+    "DATA_SHEET.md",
+    "PHASE_C.md"
+  ],
+  "KIMORE_CTS_REGRESSION": {
+    "state": "BLOCKED",
+    "source": "IEEE 8736767 Drive Es1, unversioned 2026-12-17",
+    "sha256": "10b015ba867b2655c223ada1dbf61ceb920cad951186b88c1572e9c4f047dcf5",
+    "subjects": 78,
+    "streams": 81,
+    "structural": 70,
+    "eligible": 0,
+    "reason": "Whole-exercise questionnaire, no recording key, uncertain clock and fourth field. See B3 first exclusions.",
+    "subject_exercise": {
+      "state": "CONDITIONAL",
+      "reason": "Requires a new analysis unit and evidence of complete assessed exercise coverage."
+    }
+  },
+  "UIPRMD_M07_BINARY": {
+    "state": "READY",
+    "reason": "Proposal §5 fallback. Paired subject grid and raw export columns verified. No anatomical interpretation.",
+    "source": "https://zenodo.org/records/23104965",
+    "acquired": "2026-12-17",
+    "version": "zenodo-23104965-v1.0",
+    "license": "PDDL-1.0",
+    "archive_sha256": {
+      "Segmented Movements.zip": "37478419e5bd6cdb814a94d1ec0fa0b2dfa6497cae03d25e1c2fbc51c676d721",
+      "Incorrect Segmented Movements.zip": "d886f76e5096e934f7200a9307a2ad29327ab396a3728439f8e9bcd4717ac154"
+    },
+    "parser": "m07-position-v1",
+    "dataset_fingerprint": "b500a65a851868b563213f93670c43ae5b5adba45b89ef9fd2983a12eb34fcae",
+    "eligibility": "inclusion-v2, finite 66 columns, >=10 frames, unique keys/content, complete pinned grid and consistent label suffix",
+    "labels": [
+      "correct",
+      "suboptimal"
+    ],
+    "subjects": 10,
+    "recordings": 200,
+    "excluded": {},
+    "group": "subject across episodes and conditions",
+    "timebase": "nominal 30 Hz",
+    "features": "feat-v2",
+    "preprocessing": "prep-v2",
+    "split_id": "uiprmd_m07_subject5fold_v2",
+    "seed": 3103,
+    "split_hash": "9bb98d5ad0c2588db81088e5a8e7d34fd0c62cb614d2d540532448012c556c46",
+    "rotation": {
+      "state": "NOT APPLICABLE",
+      "reason": "Classifier consumes export components directly."
+    }
+  },
+  "UIPRMD_M07_RULE_COMPARISON": {
+    "state": "CONDITIONAL",
+    "reason": "P3 to freeze conventions, endpoints and vertical."
+  },
+  "publication": {
+    "state": "BLOCKED",
+    "reason": "No aggregate grant or allowlist entry."
+  }
+}

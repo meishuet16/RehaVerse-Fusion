@@ -22,7 +22,7 @@ export function StudyContext({ study, group, entries, known }: StudyContextProps
     {
       term: 'Dataset',
       value: study.datasetDetail,
-      note: group ? `Version ${group.datasetVersion}` : 'Version not yet verified',
+      note: group ? `Version ${group.datasetVersion}` : 'No published version',
     },
     {
       term: 'Evaluated on',

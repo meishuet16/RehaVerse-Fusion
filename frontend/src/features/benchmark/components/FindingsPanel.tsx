@@ -1,6 +1,6 @@
 import { Equal, TrendingDown, TrendingUp } from 'lucide-react';
 import { Card, CardHeader } from '../../../shared/components';
-import { baselineFindings, type ComparisonRow } from '../model/comparison';
+import { pairedFindings, type ComparisonRow } from '../model/comparison';
 import type { StudyDefinition } from '../model/studies';
 
 interface FindingsPanelProps {
@@ -11,10 +11,10 @@ interface FindingsPanelProps {
 
 const ICONS = { better: TrendingUp, worse: TrendingDown, same: Equal };
 
-/** Observed differences against the baseline, stated with direction and units; no significance claims. */
+/** Observed differences within one comparison group, stated with direction and units; no significance claims. */
 export function FindingsPanel({ study, rows, hasResults }: FindingsPanelProps) {
   const metric = study.primaryMetric;
-  const findings = baselineFindings(rows, metric);
+  const findings = pairedFindings(rows, metric);
   const baseline = rows.find((r) => r.isBaseline);
   const notPublished = rows
     .filter((r) => !r.reading && r.entry.runs.length === 0)
@@ -26,7 +26,7 @@ export function FindingsPanel({ study, rows, hasResults }: FindingsPanelProps) {
     <Card as="aside" tone="muted" className="rv-lab-main__side" aria-labelledby={headingId}>
       <CardHeader
         titleId={headingId}
-        title={hasResults ? 'What the results show' : 'About this comparison'}
+        title={hasResults ? 'Paired model comparisons' : 'About this comparison'}
         headingLevel={3}
       />
 
@@ -37,7 +37,7 @@ export function FindingsPanel({ study, rows, hasResults }: FindingsPanelProps) {
               {findings.map((f) => {
                 const Icon = ICONS[f.tone];
                 return (
-                  <li key={f.model} className={`rv-lab-finding rv-lab-finding--${f.tone}`}>
+                  <li key={f.model + f.text} className={`rv-lab-finding rv-lab-finding--${f.tone}`}>
                     <Icon aria-hidden="true" />
                     <p>
                       <strong>{f.model}.</strong> {f.text}
@@ -64,8 +64,8 @@ export function FindingsPanel({ study, rows, hasResults }: FindingsPanelProps) {
             </p>
           )}
           <p className="rv-lab-findings__footnote">
-            Point differences on held-out subjects of one public dataset. The published summary does not yet
-            include paired uncertainty for these differences.
+            Each difference uses the same held-out recordings. Paired confidence intervals are unavailable.
+            Individual model intervals cannot establish significance.
           </p>
         </div>
       )}
