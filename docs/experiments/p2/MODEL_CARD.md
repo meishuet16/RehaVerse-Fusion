@@ -1,6 +1,8 @@
 # Model card · P2 offline protocol v0.2
 
-**Status** BLOCKED for real use. There are no validated weights. Team evaluators compare
+**Status** The [Phase C](PHASE_C.md) m07 models completed offline held-out
+evaluation and checkpoint replay. No weights are approved for deployment.
+KIMORE regression remains a design only. Team evaluators compare
 recording-level predictions on a fixed research population. Trainees receive no prediction.
 Supervisors retain judgement. No clinical, recovery, safety or transfer claim is supported.
 
@@ -46,5 +48,5 @@ Zero actual support gives unavailable recall and support zero. Report valid boot
 confusion with true rows, coverage and failed predictions. Report exclusions before eligibility.
 Review large errors locally. A small point difference cannot establish superiority.
 
-The approved population, feature mapping and generalisation remain unknown. See DATA_SHEET.md,
+The raw m07 mapping is fixed for this snapshot. External generalisation remains unknown. See DATA_SHEET.md,
 P2_BENCHMARK_REPORT.md and REPRODUCTION.md. P2 owns verification before reuse.

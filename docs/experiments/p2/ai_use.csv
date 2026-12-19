@@ -6,3 +6,4 @@ OpenAI Codex,B2 acquisition and schema checks,Local audit plus extraction script
 Codex,Phase C fallback and replay,Raw schema gate and evidence verifier and report,187 local tests and real checkpoint replay,Lee Mei Shuet,Student review pending,Phase C repository disclosure
 Codex,Phase D evaluation,Paired inference and report renderer,189 local tests and repeated hash verification,Lee Mei Shuet,Student review pending,Phase D repository disclosure
 Codex,Phase E review and Phase F Research Lab,Validation tests and evaluator UI and browser checks,Backend and frontend suites plus isolated HTTP fixtures,Lee Mei Shuet,Student review pending,No private evaluation values included
+OpenAI Codex,P2 reconciliation,Historical audit and report and test setup,Checked source records hashes GitHub CI and Chrome,Lee Mei Shuet,Student review pending,P2_COMPLETION.md and #42
