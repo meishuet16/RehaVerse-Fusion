@@ -59,7 +59,10 @@ scale need explicit interpretation before a geometry-dependent comparison.
 - Local Phase E work included 585 backend tests on the earlier Phase E branch, 190 full ML
   tests, and 34 root tests with 12 skipped. Ruff, contract and fixture checks passed.
   The current API, integration and security subset passed 31 tests using an isolated
-  pytest temporary directory. Counts overlap and should not be summed.
+  pytest temporary directory. The final ML and root reruns repeated the counts
+  above. The local checkout had Ajv 6.15.0. The replay validator matched when
+  checked from an isolated LF export with the locked Ajv 8.20.0. Counts overlap
+  and should not be summed.
 - Local frontend lint, type checking, LF Prettier, production build and 337 tests
   passed during Phase F. A concurrent rerun passed 336/337 after the Capture
   heading timed out. All 16 login tests passed in isolation, followed by a

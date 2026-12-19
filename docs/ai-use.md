@@ -442,3 +442,13 @@ and explain the changes under the course AI-use policy.
 
 ChatGPT/Codex assisted the consent gate, regression tests and documentation.
 Loh Su Ting must verify and explain the changes under the course AI-use policy.
+
+## P2 · B3 through Phase F and documentation reconciliation · 19 December 2026
+
+OpenAI Codex assisted Lee Mei Shuet with the KIMORE linkage audit, Kinect
+reconstruction, held-out training and replay code, cluster evaluation,
+publication checks, Research Lab, browser tests and evidence reconciliation.
+See the [P2 record](experiments/p2/P2_COMPLETION.md) for source checks, hashes,
+local tests, CI and limitations. Only labelled synthetic examples populate
+screenshots. Lee Mei Shuet remains responsible for verification, explanation,
+licensing and course-policy confirmation before submission.
