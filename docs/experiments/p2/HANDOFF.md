@@ -1,31 +1,22 @@
 # P2 integration handoff · issue #1
 
-These are proposed integration steps. No owner acceptance or approval has been recorded.
+## Current integration
 
-## P1 · API and shell
+See the [P2 completion record](P2_COMPLETION.md) for the verification scope and remaining gates.
+Sign in through P1's backend-backed session client (#16, #17). The evaluator's
+Benchmark navigation entry opens `/research`. The shared cookie session supplies
+identity. P1 registered both GET routes in #48, merged through #47. Research Lab
+#50 uses this registration without training, new persistence or a second sign-in.
+Signed-out requests receive 401. Both trainee and supervisor receive 403.
 
-Keep /research as registered in navigation.ts and AppRoutes.tsx. Confirm that choice at
-contract freeze. /benchmark is the API namespace and an alternative page suggestion.
-P1 adds the following to backend/app/api/router.py alongside the existing routers.
-
-```python
-from app.benchmark import router as benchmark
-
-api_router.include_router(benchmark.router)
-```
-
-Then replace the temporary central-404 assertion in the P2 benchmark security test with
-a successful empty-list check in coordination with P2. Use existing pinned dependencies,
-no ML import, training trigger or migration. Agree evaluator access before any protected release.
-
-| GET under /api/v1 | Expected after registration |
+| Evaluator GET under /api/v1 | Observed |
 |---|---|
 | /benchmark/runs | 200 with data array and request_id. Current authorised list is empty. |
 | /benchmark/runs/unknown/logreg | 404 NOT_FOUND with request_id |
 | /benchmark/runs/{run_id} | 200 with data containing the matching BenchmarkRun only |
 | Either endpoint with invalid registry or inconsistent populations | 503 BENCHMARK_EVIDENCE_UNAVAILABLE |
 
-The real app currently returns 404 until mounted. Research Lab distinguishes unavailable,
+Research Lab distinguishes unavailable,
 loading, network failure, invalid evidence, ready-empty and verified runs. Excluded records
 produce no charts. Review the [reader and examples](../../../backend/app/benchmark/README.md).
 The unchanged aggregate contract carries task, dataset and version, split ID, run ID,
@@ -39,10 +30,13 @@ run date, model version, validated hyperparameters, hardware, training duration 
 per-epoch aggregate validation curves. P2 produces and Research Lab consumes it.
 No dates inferred from folder names and no curves inferred from final metrics.
 
-## P3 · B3 review requested · 18 December 2026
+## P3 · A3 handoff and B3 reconstruction record
 
-Christ, please confirm the proposed reconstruction, endpoints, valid-frame policy,
-reference selection and feature definitions before freezing A3. Keep UIPRMD_M07_RULE_COMPARISON
+P3 #45 supplies [geometry and comparison code](../../../backend/app/perception/README.md)
+with synthetic tests. Confirm the rotation discrepancy, vertical, eligibility and frozen
+settings before real testing. See [Phase D handoff](ERROR_ANALYSIS.md) and
+[issue #35](https://github.com/meishuet16/RehaVerse-Fusion/issues/35).
+Use the Phase C source-unit fingerprint for fold matching. Keep UIPRMD_M07_RULE_COMPARISON
 separate from the conditional UIPRMD_M07_BINARY fallback.
 
 ### Reproduce locally
@@ -123,17 +117,22 @@ P3 interprets the comparison. See GATES.md for pilot and Watch coordination.
 
 ## P4 · demo and QA
 
-Show the two study tabs and explain why access is pending. Demonstrate empty or unavailable
-states honestly. Never display fixture outcomes as real performance. No permitted real
-comparison, failure example or chart-ready values exist. Future reviewed folders contain
-metrics.csv (metric, value, n_boot, seed), manifest.json and evidence.json. Join by run ID,
-version and split, compare identical eligible populations only. Cite the matching commit and
-discuss a permitted failure with its denominator. Reproduce using REPRODUCTION.md.
-The synthetic omission and negative-result tests are engineering examples only.
+P4 #41 integrated saved replay and SQLite supervisor review. The browser checks
+exercise authorized sessions, queue selection and reload. Display projection can
+remain unavailable. Use the [Phase F procedure](PHASE_F.md) for demonstrations.
+Show the empty registry or labelled synthetic examples. Real offline outcomes
+require a separate owner grant and reviewed release. Never copy trial rows,
+identifiers or training artifacts into the application.
+
+## Historical checkpoints
+
+At B2 (#15, 14425ae), both source inventories and the m07 structural audit
+were available. No real split, training or evaluation was available at that
+point. See the [benchmark chronology](P2_BENCHMARK_REPORT.md).
 
 ## Phase A checkpoint · 17 December 2026
 
-At 4981e06 the central GET still returns structured 404. The independent router tests
+At 4981e06 the central GET returned structured 404. The independent router tests
 cover empty, permitted SYNTHETIC fixtures, unknown IDs, unavailable evidence and read-only
 access. When a binary confusion matrix exists, P2 now checks pooled Macro-F1 and any
 reported class recall against its counts. Contradictory runs are excluded individually.
@@ -141,7 +140,6 @@ An unreadable registry or inconsistent comparison population makes the service u
 
 Shared v1.0 is the team baseline. Individual sign-offs were not supplied. CAMERA,
 SYNTHETIC and APPROVED_RECORDING remain distinct. Camera origin confers no release permission.
-P1 still owns registration, identity, session access and persistence. P3 supplies mapping
-and calibration. P4's router factory alone cannot establish production availability.
-See the [current handoff](../../replay/P4_P1_P3_INTEGRATION_HANDOFF.md) and
+P1 owns registration, identity, session access and persistence. P3 owns perception.
+See the [P4 integration PR](https://github.com/meishuet16/RehaVerse-Fusion/pull/41) and
 [P2 design draft](PROJECT_DESIGN_CONTRIBUTION.md). No shared changes are needed here.

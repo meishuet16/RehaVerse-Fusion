@@ -1,11 +1,39 @@
-# P2 offline benchmark report · v0.2
+# P2 offline benchmark report
 
-The access statements below describe 12 December only. Both sources were subsequently
-acquired. See [B3 status](DATA_SHEET.md). Real A5 evaluation remains blocked.
+Lee Mei Shuet · [Current verification and decisions](P2_COMPLETION.md)
 
-Lee Mei Shuet · [feat/p2-v02-research-completion](https://github.com/meishuet16/RehaVerse-Fusion/tree/feat/p2-v02-research-completion) · [Issue #1](https://github.com/meishuet16/RehaVerse-Fusion/issues/1) · 12 December 2026
+## Research record by checkpoint
 
-**A5 real-data evaluation is BLOCKED.** No authorised recordings, verified real label joins, usable counts, real folds or published model results are available. The runs below exercise software on generated inputs only. They cannot answer whether learning improves movement assessment.
+1. **Acquisition at B2 (#15).** [Zenodo 23104965 v1.0](https://zenodo.org/records/23104965)
+   supplied both UI-PRMD segmented archives. Published MD5 and ZIP CRC checks passed.
+   [Source record](DATA_ACCESS_AND_PROVENANCE.md) covers PDDL 1.0 and archive hashes.
+   KIMORE Exercise 1 contributed 240 source files across 78 folders, with 81 position
+   streams, 81 clocks and 78 workbooks. No RGB or depth video was needed.
+2. **Structure at B2.** All 200 m07 Kinect position files passed inclusion-v2.
+   Ten subjects supplied 100 episodes per condition in total, 66 components per frame,
+   45–165 frames per episode and 14,553 frames overall. No training clearance followed
+   from this check. [Historical verification](VERIFICATION.md) records 170 ML tests.
+3. **Linkage and geometry at B3 (#43).** KIMORE had 77 numeric exercise scores
+   and an empty target. Six streams from three repeat cases were ambiguous. Cross-workbook
+   checks reduced the preliminary 71 candidates to 70 after first exclusions.
+   Zero recordings have validated trial cTS. Terms, time units and tracking remain open.
+   [Data sheet](DATA_SHEET.md) separates overlapping errors. UI-PRMD parent-relative
+   channels need rotations for anatomical use. The author conversion permits a sensitivity
+   analysis. Gravity, units and the paper versus code rotation order remain uncertain.
+4. **Training readiness and experiments (#44).** The proposal fallback used the raw
+   ordered m07 channels at nominal 30 Hz, with no anatomical interpretation. Correct = 0,
+   deliberately suboptimal = 1. [Phase C](PHASE_C.md) records the source-unit freeze,
+   participant isolation, 15 model-fold runs and prediction replay. No KIMORE fit.
+5. **Evaluation (#46).** [Phase D](ERROR_ANALYSIS.md) documents pooled errors, paired
+   participant resampling and local report hashes. Ten clusters limit inference.
+6. **Release (#47, #48, #50).** The evaluator-only application supports approved
+   aggregates. The registry is empty. Local use does not authorize release.
+
+## Archived protocol and fixture results · 12 December 2026
+
+The following record preserves the earlier software baseline. Its access failures,
+planned methods and status table apply only to that date. Use the chronology above
+for current decisions.
 
 ## Research question and data
 
@@ -19,7 +47,7 @@ The submitted proposal §§2.3, 3 and 5 asks whether a scratch temporal model im
 
 See [provenance](DATA_ACCESS_AND_PROVENANCE.md) and the [data sheet](DATA_SHEET.md). No participant data was collected. The training registry, aggregate release permissions and published run allowlist have separate purposes.
 
-## Current implementation and evaluation protocol
+## Original implementation and evaluation protocol
 
 | Component | Implementation |
 |---|---|

@@ -31,7 +31,9 @@ Regression support and explicit task_kind arrived at c86ef60. Regenerate both si
 comparisons together. The fixture generator uses seed 0 for the input arrays. Training,
 splitting and evaluation default to 3103. Generated data stays local. Never publish these runs.
 
-## Real data prerequisites · BLOCKED
+## Historical prerequisites before B2
+
+For the verified m07 snapshot use [Phase C](PHASE_C.md) and [Phase D](ERROR_ANALYSIS.md).
 
 1. Resolve access per the provenance record. Verify terms and acquisition date, archive
    name, release and SHA-256 under data/raw/kimore or data/raw/uiprmd. Record local

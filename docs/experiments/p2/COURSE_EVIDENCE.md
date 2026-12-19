@@ -8,12 +8,12 @@ It differs from the historical hash in docs/REQUIREMENTS_PACKAGE.md. This check 
 
 | Requirement | P2 evidence | Still required |
 |---|---|---|
-| End-to-end operation | Offline input through held-out evaluation verified with SYNTHETIC data | Team workflow with meaningful user output and authorised research run |
-| Cognitive component | Feature models and independently initialised convolutional networks | Real comparison and team demonstration of material contribution |
-| Data or knowledge | DATA_SHEET.md, licence and source record | Verified files, linkage and permitted use |
-| Architecture | Separate ML runners, aggregate reader, Research Lab and HANDOFF.md | P1 registration and group architecture diagrams |
-| Interface | CLI, keyboard checks, responsive tables and unavailable states | Registered API and real-data demonstration |
-| Evaluation | Fixed baselines, metrics, negative and missing-result paths | Actual held-out performance, denominators and error analysis |
+| End-to-end operation | [Offline m07 evaluation](ERROR_ANALYSIS.md) and evaluator workflow | Integrated team demonstration |
+| Cognitive component | Feature models and independently initialised convolutional networks | Team demonstration and permitted interpretation |
+| Data or knowledge | DATA_SHEET.md, licence and source record | KIMORE trial linkage and release permission |
+| Architecture | Separate ML runners, aggregate reader, Research Lab and HANDOFF.md | Group architecture diagrams |
+| Interface | CLI, keyboard checks, responsive tables and unavailable states | Owner-approved real-data demonstration |
+| Evaluation | Fixed baselines, metrics, negative and missing-result paths | Approved figures from the private evaluation |
 | Reliability and safety | Input validation, split regeneration, refusal paths and privacy tests | Integrated edge cases and fault evidence |
 | Responsible AI | GATES.md and benchmark report | Team evidence of access, human review, withdrawal and deletion |
 

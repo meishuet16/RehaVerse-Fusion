@@ -4,7 +4,7 @@ Lee Mei Shuet · SCSE3103 · Next Level · 17 December 2026 · [Issue #1](https:
 
 Draft for the 21 December group design. Source anchors are the lecturer's v1.0 instruction
 §§4–9, submitted proposal §§2–8 and Appendix A, v0.2 P2 §§3–10 and implementation defaults §6.
-**A5 remains blocked.** The question is whether a temporal model improves on simpler
+**Updated after Phase F.** The binary fallback was evaluated privately. The question is whether a temporal model improves on simpler
 predictors for recordings from unseen participants. No real performance claim is available.
 
 ## Where the research runs
@@ -50,7 +50,7 @@ for the historical KIMORE timeout and UI-PRMD PDDL 1.0 source and archive 403s.
 B2 acquired both sources. KIMORE has 81 candidate streams across 78 people,
 including repeat recordings without separate score keys. UI-PRMD has 200 structurally
 valid m07 episodes across 10 people. Parent-relative geometry needs reconstruction.
-Neither dataset is cleared for training. See the [observed schema](DATA_SHEET.md).
+At B2 neither dataset was cleared for training. [Phase C](PHASE_C.md) subsequently verified raw m07 for offline A5. See the [observed schema](DATA_SHEET.md).
 
 Record release version, source, date, archive hash, licence and permitted uses in the
 [inventory](data_inventory.csv). Keep original files, paths and identity linkage restricted,
@@ -122,7 +122,7 @@ protocol and consenting healthy adults. See [conditional gates](GATES.md).
 
 ## Proof of concept and acceptance
 
-**SYNTHETIC only.** The [earlier six model checks](P2_BENCHMARK_REPORT.md) exercise
+**Software fixtures.** The [earlier six model checks](P2_BENCHMARK_REPORT.md) exercise
 both tasks. A new asymmetric matrix test holds coverage constant while changing one
 reported score. Each contradiction used to pass the reader and is now rejected. A
 second case distinguishes absent recall from a measured zero. See [verification](VERIFICATION.md)
@@ -137,10 +137,10 @@ dependency and status. PASS on a software row covers only the stated check.
 | Proposal | Expected behaviour and verification | Current evidence | Dependency and status |
 |---|---|---|---|
 | A3 | Compare false flags and misses by fold on the same m07 recordings | [Handoff](HANDOFF.md) specifies denominators | Geometry, frozen folds and P3 evaluation · BLOCKED |
-| A5 | Compare three models on unseen people, check prediction coverage and inspect failures | SYNTHETIC pipeline and reader tests | Use confirmation, recording linkage, geometry and real runs · BLOCKED |
+| A5 | Compare three models on unseen people, check prediction coverage and inspect failures | [Private evaluation](ERROR_ANALYSIS.md) and [evaluator UI](PHASE_F.md) | Fallback evaluated, publication pending |
 | A6 | Check sync p95 ≤100 ms and acceptance ≥75%, compare three modalities on matched sessions by camera quality | [Interim decision](gate_record.csv) | Approval, device feasibility and paired recordings · BLOCKED |
 | A8 | Leave one participant out, compare majority, Random Forest and CNN, target Macro-F1 ≥0.80 with class recall and coverage | [Gate checklist](GATES.md) | Approved viable pilot and sufficient labelled trials · BLOCKED |
-| O6 | Verify refusal, access controls, traceable human review and linked deletion | P2 reader privacy and failure tests | P1 authorisation, P4 review, end-to-end deletion tests · PARTIAL |
+| O6 | Verify refusal, access controls, traceable human review and linked deletion | P2 reader privacy and failure tests | P1 and P4 integrated, linked deletion evidence still required · PARTIAL |
 
 ### AI-use statement
 
