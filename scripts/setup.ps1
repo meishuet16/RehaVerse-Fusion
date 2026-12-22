@@ -8,6 +8,8 @@ Push-Location "$root/backend"
 if (-not (Test-Path .venv)) { py -3 -m venv .venv }
 ./.venv/Scripts/python -m pip install --upgrade pip
 ./.venv/Scripts/python -m pip install -r requirements-dev.txt
+# Lightweight ML test dependencies (the same file CI uses), needed by scripts/test-all.ps1
+./.venv/Scripts/python -m pip install -r ../ml/requirements-ci.txt
 Write-Host '== Backend: database migrations'
 ./.venv/Scripts/python -m app.db.migrate
 Pop-Location

@@ -8,6 +8,8 @@ cd "$ROOT/backend"
 [ -d .venv ] || python3 -m venv .venv
 .venv/bin/python -m pip install --upgrade pip
 .venv/bin/python -m pip install -r requirements-dev.txt
+# Lightweight ML test dependencies (the same file CI uses), needed by scripts/test-all.sh
+.venv/bin/python -m pip install -r ../ml/requirements-ci.txt
 echo "== Backend: database migrations"
 .venv/bin/python -m app.db.migrate
 
