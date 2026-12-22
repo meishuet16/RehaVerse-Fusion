@@ -18,23 +18,37 @@ export function useFrameRecorder() {
 
   const finish = useCallback(() => {
     active.current = false;
+    onAutoStop.current = null;
     finished.current = rebaseRecording(buffer.current);
     buffer.current = [];
     setStatus('stopped');
     return finished.current;
   }, []);
 
+  /** Ends the recording at the time limit and hands the retained frames to the auto-stop callback once. */
+  const stopAtLimit = useCallback(() => {
+    const callback = onAutoStop.current;
+    const frames = finish();
+    callback?.(frames);
+  }, [finish]);
+
   /** Pass to CameraStage as `onPoseFrame`. Ignored unless a recording is running. */
   const onPoseFrame = useCallback(
     (frame: PoseFrame) => {
       if (!active.current) return;
+      const first = buffer.current[0];
+      const elapsed = first ? frame.t_ms - first.t_ms : 0;
+      // A frame past the limit is not kept: the server rejects the whole attempt over 20 s.
+      if (elapsed > MAX_RECORDING_MS) {
+        stopAtLimit();
+        return;
+      }
       buffer.current.push(frame);
-      const elapsed = frame.t_ms - buffer.current[0].t_ms;
       const wholeSeconds = Math.floor(elapsed / 1000);
       setSeconds((previous) => (previous === wholeSeconds ? previous : wholeSeconds));
-      if (elapsed >= MAX_RECORDING_MS) onAutoStop.current?.(finish());
+      if (elapsed >= MAX_RECORDING_MS) stopAtLimit();
     },
-    [finish],
+    [stopAtLimit],
   );
 
   /** `autoStop` runs with the frames if the time limit ends the recording. */
@@ -52,6 +66,7 @@ export function useFrameRecorder() {
   /** Throws the recording away (camera lost, retake). */
   const discard = useCallback(() => {
     active.current = false;
+    onAutoStop.current = null;
     buffer.current = [];
     finished.current = [];
     setSeconds(0);

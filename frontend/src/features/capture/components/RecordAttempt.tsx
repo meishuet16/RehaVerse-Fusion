@@ -1,13 +1,14 @@
 import { RotateCcw, Save, Trash2 } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { Button, ErrorMessage, Notice } from '../../../shared/components';
-import { fetchReferenceRevision } from '../../../shared/services/references';
-import type { ExerciseId, PoseFrame } from '../../../shared/types/contracts';
+import { ApiError } from '../../../shared/services/apiClient';
+import type { CameraMetadata, ExerciseId, PoseFrame } from '../../../shared/types/contracts';
 import type { ApprovedReference } from '../../auth';
 import type { CameraTrackingState } from '../../perception';
 import type { useFrameRecorder } from '../useFrameRecorder';
 import { useAttemptSession } from '../useAttemptSession';
-import type { SequenceVersions } from '../lib/attemptSequence';
+import { AttemptTooLongError } from '../lib/attemptSequence';
+import { checkCaptureProfile, describeProfileProblems, type ReferenceProfile } from '../lib/captureProfile';
 import { CompletedAnalysisReplayAction } from './CompletedAnalysisReplayAction';
 import { RecordControl } from './RecordControl';
 
@@ -16,13 +17,24 @@ interface RecordAttemptProps {
   cameraState: CameraTrackingState;
   exerciseId: ExerciseId | null;
   reference: ApprovedReference | null;
+  /** The chosen reference revision's capture profile; `settled` is false while it is still loading. */
+  referenceProfile: { settled: boolean; profile: ReferenceProfile | null };
+  /** What the live camera reports; null while it is off or has not reported yet. */
+  cameraMetadata: CameraMetadata | null;
   /** Exercise, a still-valid approved reference and the privacy notice are all done. */
   ready: boolean;
   missing: string[];
 }
 
-/** Versions read from one exact reference revision; `versions` is null if that read failed. */
-type VersionsState = { key: string; versions: SequenceVersions | null };
+/** A failed analyse can be tried again only if the failure is the network or the server, not the data. */
+function canRetry(error: unknown): boolean {
+  if (error instanceof AttemptTooLongError) return false;
+  if (!(error instanceof ApiError)) return false;
+  return (
+    error.code !== 'ABANDONED' &&
+    (error.status === 0 || error.status === 408 || error.status === 429 || error.status >= 500)
+  );
+}
 
 /**
  * Record step: turns the frames CameraStage produces into one attempt, sends it to the server for
@@ -34,45 +46,34 @@ export function RecordAttempt({
   cameraState,
   exerciseId,
   reference,
+  referenceProfile,
+  cameraMetadata,
   ready,
   missing,
 }: RecordAttemptProps) {
-  const { state, submit, save, discard, reset } = useAttemptSession();
-  const [loaded, setLoaded] = useState<VersionsState | null>(null);
+  const { state, submit, save, discard, retake } = useAttemptSession();
   const lastFrames = useRef<PoseFrame[]>([]);
-  const referenceKey = reference ? `${reference.id}@${reference.revision}` : null;
-  const referenceId = reference?.id ?? null;
-  const referenceRevision = reference?.revision ?? null;
+  const { discard: discardRecording } = recorder;
 
-  // The attempt must share pipeline, framing and coordinate versions with the exact reference
-  // revision it is compared against, so read them from that revision.
+  // The attempt's versions are what the live camera reports. They are checked against the exact
+  // reference revision and never copied from it, so an incompatible capture is refused here.
+  const profileCheck = useMemo(
+    () => checkCaptureProfile(cameraMetadata, referenceProfile.profile),
+    [cameraMetadata, referenceProfile.profile],
+  );
+  const versions = profileCheck.ok ? profileCheck.versions : null;
+
+  // Losing the camera, the prerequisites or the profile mid-recording makes the recording unusable.
+  const recording = recorder.status === 'recording';
   useEffect(() => {
-    if (!ready || referenceId === null || referenceRevision === null) return;
-    const abort = new AbortController();
-    const key = `${referenceId}@${referenceRevision}`;
-    fetchReferenceRevision(referenceId, referenceRevision, abort.signal)
-      .then((view) => {
-        if (!view.sequence) throw new Error('Reference has no sequence');
-        const { pipeline_version, framing_revision, coordinate_version } = view.sequence;
-        setLoaded({ key, versions: { pipeline_version, framing_revision, coordinate_version } });
-      })
-      .catch(() => {
-        if (!abort.signal.aborted) setLoaded({ key, versions: null });
-      });
-    return () => abort.abort();
-  }, [ready, referenceId, referenceRevision]);
+    if (recording && (cameraState !== 'tracking' || !ready || !profileCheck.ok)) discardRecording();
+  }, [recording, cameraState, ready, profileCheck.ok, discardRecording]);
 
-  // Fail closed: versions only count for the reference that is selected now.
-  const current = loaded !== null && loaded.key === referenceKey ? loaded : null;
-  const versions = current?.versions ?? null;
-
-  // Losing the camera mid-recording makes the recording unusable: drop it rather than send a gap.
-  useEffect(() => {
-    if (recorder.status === 'recording' && cameraState !== 'tracking') recorder.discard();
-  }, [cameraState, recorder]);
+  // Leaving the Record step drops a recording in progress, so late frames cannot submit it.
+  useEffect(() => discardRecording, [discardRecording]);
 
   const send = (frames: PoseFrame[]) => {
-    if (!reference || !exerciseId || versions === null) return;
+    if (!ready || !reference || !exerciseId || versions === null) return;
     lastFrames.current = frames;
     void submit({
       referenceId: reference.id,
@@ -83,10 +84,16 @@ export function RecordAttempt({
     });
   };
 
-  const retake = () => {
+  // The auto-stop callback is created when recording starts; it must call the latest `send`.
+  const latestSend = useRef(send);
+  useEffect(() => {
+    latestSend.current = send;
+  });
+
+  const startOver = () => {
     lastFrames.current = [];
     recorder.discard();
-    reset();
+    void retake();
   };
 
   const { phase, session, error, failedDuring } = state;
@@ -96,13 +103,15 @@ export function RecordAttempt({
   const blockedReason =
     cameraState !== 'tracking'
       ? 'Turn the camera on and wait for tracking before you record.'
-      : current === null
+      : !referenceProfile.settled
         ? 'Loading the reference…'
-        : versions === null
+        : referenceProfile.profile === null
           ? 'The reference could not be loaded. Go back and choose it again.'
-          : attemptOpen
-            ? 'Finish or delete the current attempt first.'
-            : null;
+          : !profileCheck.ok
+            ? describeProfileProblems(profileCheck.problems)
+            : attemptOpen
+              ? 'Finish or delete the current attempt first.'
+              : null;
 
   return (
     <>
@@ -112,7 +121,7 @@ export function RecordAttempt({
         recording={recorder.status === 'recording'}
         seconds={recorder.seconds}
         blockedReason={blockedReason}
-        onStart={() => recorder.start(send)}
+        onStart={() => recorder.start((frames) => latestSend.current(frames))}
         onStop={() => send(recorder.stop())}
       />
 
@@ -158,19 +167,33 @@ export function RecordAttempt({
                 : "We couldn't analyse the attempt"
           }
           action={
-            <Button
-              size="sm"
-              leadingIcon={<RotateCcw />}
-              onClick={() =>
-                failedDuring === 'save'
-                  ? void save()
-                  : failedDuring === 'delete'
-                    ? void discard()
-                    : send(lastFrames.current)
-              }
-            >
-              Try again
-            </Button>
+            failedDuring === 'submit' && !canRetry(error) ? (
+              // The data itself was rejected, so sending the same frames again cannot work.
+              <Button size="sm" leadingIcon={<RotateCcw />} onClick={startOver}>
+                Discard and record again
+              </Button>
+            ) : (
+              <>
+                <Button
+                  size="sm"
+                  leadingIcon={<RotateCcw />}
+                  onClick={() =>
+                    failedDuring === 'save'
+                      ? void save()
+                      : failedDuring === 'delete'
+                        ? void discard()
+                        : send(lastFrames.current)
+                  }
+                >
+                  Try again
+                </Button>
+                {failedDuring === 'submit' && (
+                  <Button size="sm" variant="secondary" leadingIcon={<Trash2 />} onClick={startOver}>
+                    Discard and record again
+                  </Button>
+                )}
+              </>
+            )
           }
         >
           {error?.message ?? 'Please try again.'}
@@ -195,7 +218,7 @@ export function RecordAttempt({
         )}
         {phase === 'not_saveable' && (
           <>
-            <Button variant="primary" leadingIcon={<RotateCcw />} onClick={retake}>
+            <Button variant="primary" leadingIcon={<RotateCcw />} onClick={startOver}>
               Record again
             </Button>
             <Button
@@ -209,7 +232,7 @@ export function RecordAttempt({
           </>
         )}
         {(phase === 'saved' || phase === 'deleted') && (
-          <Button variant="secondary" leadingIcon={<RotateCcw />} onClick={retake}>
+          <Button variant="secondary" leadingIcon={<RotateCcw />} onClick={startOver}>
             Record another
           </Button>
         )}

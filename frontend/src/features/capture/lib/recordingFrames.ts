@@ -1,7 +1,7 @@
 import type { PoseFrame } from '../../../shared/types/contracts';
 
-/** A recording stops by itself here, well inside the server's 1,200 frame cap (about 40 s at 30 fps). */
-export const MAX_RECORDING_MS = 30_000;
+/** A recording stops by itself at the server's own limit: it rejects a capture longer than 20 s even when it has fewer than 1,200 frames. */
+export const MAX_RECORDING_MS = 20_000;
 
 /**
  * Starts a recording at time 0 and frame 0.

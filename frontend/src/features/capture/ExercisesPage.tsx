@@ -1,7 +1,7 @@
 import { ArrowLeft, ArrowRight, ClipboardCheck } from 'lucide-react';
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import { Button, Card, EmptyState, PageHeader } from '../../shared/components';
-import type { ExerciseId } from '../../shared/types/contracts';
+import type { CameraMetadata, ExerciseId } from '../../shared/types/contracts';
 import type { ApprovedReference } from '../auth';
 import { CameraStage, type CameraTrackingState } from '../perception';
 import { ExerciseOptions } from './components/ExerciseOptions';
@@ -10,6 +10,7 @@ import { RecordAttempt } from './components/RecordAttempt';
 import { ReferenceStep } from './components/ReferenceStep';
 import { StepRail, type RailStep } from './components/StepRail';
 import { useFrameRecorder } from './useFrameRecorder';
+import { useReferenceProfile } from './useReferenceProfile';
 import './ExercisesPage.css';
 
 const LAST_STEP = 3;
@@ -23,9 +24,28 @@ export default function ExercisesPage() {
   const [referenceValid, setReferenceValid] = useState(false);
   const [privacyAck, setPrivacyAck] = useState(false);
   const [cameraState, setCameraState] = useState<CameraTrackingState>('idle');
+  // What the live camera reports about itself. Cleared whenever the camera is not running.
+  const [cameraMetadata, setCameraMetadata] = useState<CameraMetadata | null>(null);
   const recorder = useFrameRecorder();
 
   const hasReference = reference !== null && referenceValid;
+  const referenceProfile = useReferenceProfile(reference, hasReference);
+
+  const onTrackingStateChange = useCallback((next: CameraTrackingState) => {
+    setCameraState(next);
+    if (next === 'idle' || next === 'error') setCameraMetadata(null);
+  }, []);
+
+  // CameraStage releases the camera when it unmounts without telling us, so reset what we track
+  // whenever the trainee leaves the camera steps.
+  const goTo = (next: number) => {
+    if (next < 2) {
+      setCameraState('idle');
+      setCameraMetadata(null);
+    }
+    setStep(next);
+  };
+
   const canRecord = exerciseId !== null && hasReference && privacyAck;
 
   const steps: RailStep[] = [
@@ -47,7 +67,7 @@ export default function ExercisesPage() {
       <PageHeader title="Capture" />
 
       <div className="rv-capture">
-        <StepRail steps={steps} current={step} onSelect={setStep} />
+        <StepRail steps={steps} current={step} onSelect={goTo} />
 
         <Card className="rv-capture__pane">
           {step === 0 && (
@@ -105,7 +125,9 @@ export default function ExercisesPage() {
                 idleTitle="Camera is off"
                 idleDescription="Turn it on to check your position."
                 onPoseFrame={recorder.onPoseFrame}
-                onTrackingStateChange={setCameraState}
+                framingProtocolRevision={referenceProfile.profile?.framing_revision}
+                onCameraMetadata={setCameraMetadata}
+                onTrackingStateChange={onTrackingStateChange}
               />
               {step === 2 ? (
                 <label className="rv-capture__consent">
@@ -123,6 +145,8 @@ export default function ExercisesPage() {
                     cameraState={cameraState}
                     exerciseId={exerciseId as ExerciseId | null}
                     reference={reference}
+                    referenceProfile={referenceProfile}
+                    cameraMetadata={cameraMetadata}
                     ready={canRecord}
                     missing={missing as string[]}
                   />
@@ -136,7 +160,7 @@ export default function ExercisesPage() {
 
           <footer className="rv-capture__footer">
             {step > 0 ? (
-              <Button variant="secondary" leadingIcon={<ArrowLeft />} onClick={() => setStep(step - 1)}>
+              <Button variant="secondary" leadingIcon={<ArrowLeft />} onClick={() => goTo(step - 1)}>
                 Back
               </Button>
             ) : (
@@ -147,7 +171,7 @@ export default function ExercisesPage() {
                 variant="primary"
                 trailingIcon={<ArrowRight />}
                 disabled={!canContinue}
-                onClick={() => setStep(step + 1)}
+                onClick={() => goTo(step + 1)}
               >
                 Continue
               </Button>
