@@ -3,12 +3,12 @@ import type { TaskId } from './studies';
 /** Known, protocol-level limitations: true before and after any result. */
 export const STUDY_LIMITATIONS: Record<TaskId, string[]> = {
   KIMORE_CTS_REGRESSION: [
-    'The total score is a label annotated in the KIMORE dataset. It is used here only as a research target, not as an assessment of anyone.',
+    'The clinical total score covers a whole exercise. The workbooks do not identify individual trials.',
     'Small samples can produce wide intervals. Check fold variation before interpreting a difference.',
     'Recordings come from a Kinect depth sensor; nothing here is evidence about webcam sessions in RehaVerse.',
   ],
   UIPRMD_M07_BINARY: [
-    'The source study reports ten healthy participants. Eligible subject counts still depend on data quality.',
+    'The source study reports ten healthy participants. Repeated episodes from each person are correlated.',
     '“Suboptimal” repetitions were performed deliberately by healthy participants; they do not describe patients or injury.',
     'Labels say only correct or suboptimal; they carry no error type or severity.',
   ],
@@ -26,7 +26,7 @@ export const METHOD_NOTES = [
   },
   {
     term: 'Scratch CNN',
-    text: '128 time steps feed two convolutions with 32 and 64 filters. Max pooling follows the first block. Global averaging feeds one score or binary logit. The planned CPU run uses Adam, explicit L2 and a 100-epoch limit with patience 10.',
+    text: '128 time steps feed two convolutions with 32 and 64 filters. Max pooling follows the first block. Global averaging feeds one score or binary logit. The CPU configuration uses Adam, explicit L2 and a 100-epoch limit with patience 10.',
   },
   {
     term: 'Reproduction',
@@ -34,7 +34,7 @@ export const METHOD_NOTES = [
   },
   {
     term: 'Separate studies',
-    text: 'The crisp and fuzzy comparison awaits raw m07 evidence. Watch fusion and live classification are disabled pending clearance and feasibility checks.',
+    text: 'P3’s fuzzy and crisp comparison awaits verified rule results. Watch fusion and live classification are disabled pending clearance and feasibility checks.',
   },
   {
     term: 'Held-out evaluation',

@@ -1,4 +1,6 @@
-# P2 v0.2 verification · 12 December 2026
+# P2 verification record
+
+See [Phase E and F checks](P2_COMPLETION.md) for current access and browser results. Earlier checks describe their named checkpoints.
 
 ## Phase D · private evaluation
 

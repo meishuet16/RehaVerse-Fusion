@@ -33,6 +33,6 @@ describe('Research Lab overview and task selection', () => {
     renderAt('/research');
     expect(await screen.findByText('1 of 3 planned')).toBeInTheDocument();
     expect(screen.getByText(`Version ${TEST_VERSION}`)).toBeInTheDocument();
-    expect(screen.getByText('Results published')).toBeInTheDocument();
+    expect(screen.getByText('Synthetic example')).toBeInTheDocument();
   });
 });

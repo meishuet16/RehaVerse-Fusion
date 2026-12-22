@@ -1,4 +1,5 @@
 import type { BenchmarkRun } from '../../../shared/types/contracts';
+import { groupKey } from './groups';
 import { studyFor } from './studies';
 
 /** The response did not have the shape of a benchmark run list or record. */
@@ -91,7 +92,11 @@ export function parseRun(value: unknown): BenchmarkRun | null {
   };
 }
 
-/** Validate a run list. A non-list payload is invalid; ineligible records are excluded. */
+export function isFixture(run: BenchmarkRun): boolean {
+  return /synthetic|test[-_ ]fixture|test-only/i.test(run.dataset_version);
+}
+
+/** Exclude ambiguous IDs and reject mixed evidence or inconsistent group coverage. */
 export function parseRuns(payload: unknown): ParsedRuns {
   if (!Array.isArray(payload)) throw new InvalidBenchmarkResponse();
   const parsed = payload.map(parseRun);
@@ -100,5 +105,12 @@ export function parseRuns(payload: unknown): ParsedRuns {
   for (const run of valid) counts.set(run.run_id, (counts.get(run.run_id) ?? 0) + 1);
   // A repeated run id is ambiguous: show neither copy.
   const runs = valid.filter((run) => counts.get(run.run_id) === 1);
+  if (runs.some(isFixture) && runs.some((run) => !isFixture(run))) throw new InvalidBenchmarkResponse();
+  const coverage = new Map<string, string>();
+  for (const run of runs) {
+    const key = groupKey(run);
+    if (coverage.has(key) && coverage.get(key) !== run.coverage) throw new InvalidBenchmarkResponse();
+    coverage.set(key, run.coverage);
+  }
   return { runs, excluded: payload.length - runs.length };
 }
