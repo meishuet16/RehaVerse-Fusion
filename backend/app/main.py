@@ -7,6 +7,7 @@ Run locally::
 
 from __future__ import annotations
 
+import asyncio
 import logging
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
@@ -16,6 +17,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app import __version__
 from app.api.router import API_PREFIX, api_router
+from app.auth.throttle import LoginThrottle
 from app.core.config import Settings, get_settings
 from app.core.errors import register_error_handlers
 from app.core.logging import configure_logging
@@ -25,6 +27,7 @@ from app.db.connection import Database
 from app.replay.consent_gate import require_saved_replay_consent
 from app.review.router import create_review_router
 from app.review.sqlite_backend import get_review_backend
+from app.sessions import retention
 from app.sessions.router import replay_router
 
 logger = logging.getLogger("rehaverse")
@@ -42,7 +45,13 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             if applied:
                 logger.info("migrations_applied", extra={"count": len(applied)})
         logger.info("startup", extra={"environment": settings.environment, "version": __version__})
+        sweep = asyncio.create_task(
+            retention.sweep_forever(
+                database, settings.unsaved_session_hours, settings.retention_sweep_minutes
+            )
+        )
         yield
+        await retention.stop(sweep)
         logger.info("shutdown")
 
     is_dev = settings.environment != "production"
@@ -56,6 +65,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     )
     app.state.settings = settings
     app.state.database = database
+    app.state.login_throttle = LoginThrottle(settings.login_max_failures, settings.login_lockout_seconds)
 
     register_error_handlers(app)
     # Added first so it is innermost: a 413 still gets CORS headers and a request id.
