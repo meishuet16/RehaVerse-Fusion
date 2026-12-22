@@ -1,7 +1,8 @@
 import { RotateCcw, Save, Trash2 } from 'lucide-react';
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Button, ErrorMessage, Notice } from '../../../shared/components';
 import { ApiError } from '../../../shared/services/apiClient';
+import { revokeConsent } from '../../../shared/services/sessions';
 import type { CameraMetadata, ExerciseId, PoseFrame } from '../../../shared/types/contracts';
 import type { ApprovedReference } from '../../auth';
 import type { CameraTrackingState } from '../../perception';
@@ -53,6 +54,8 @@ export function RecordAttempt({
 }: RecordAttemptProps) {
   const { state, submit, save, discard, retake } = useAttemptSession();
   const lastFrames = useRef<PoseFrame[]>([]);
+  const [withdrawn, setWithdrawn] = useState(false);
+  const [withdrawError, setWithdrawError] = useState(false);
   const { discard: discardRecording } = recorder;
 
   // The attempt's versions are what the live camera reports. They are checked against the exact
@@ -90,7 +93,21 @@ export function RecordAttempt({
     latestSend.current = send;
   });
 
+  const withdraw = async () => {
+    const id = state.session?.binding.session_id;
+    if (!id) return;
+    setWithdrawError(false);
+    try {
+      await revokeConsent(id);
+      setWithdrawn(true);
+    } catch {
+      setWithdrawError(true);
+    }
+  };
+
   const startOver = () => {
+    setWithdrawn(false);
+    setWithdrawError(false);
     lastFrames.current = [];
     recorder.discard();
     void retake();
@@ -133,7 +150,8 @@ export function RecordAttempt({
 
       {phase === 'analysed' && (
         <Notice title="Analysis ready. Not saved yet.">
-          Save it to keep it in your history, or delete it. No video was stored.
+          Save it to keep it in your history, or delete it. No video was stored. Saving also lets your
+          assigned supervisor replay and review this attempt; you can withdraw that afterwards.
         </Notice>
       )}
 
@@ -151,7 +169,16 @@ export function RecordAttempt({
         </Notice>
       )}
 
-      {phase === 'saved' && <Notice title="Saved">Your attempt is in your history.</Notice>}
+      {phase === 'saved' && (
+        <Notice title="Saved">
+          {withdrawn
+            ? 'Your attempt is in your history. Replay and supervisor review are closed.'
+            : 'Your attempt is in your history. Your supervisor can replay and review it.'}
+        </Notice>
+      )}
+      {phase === 'saved' && withdrawError && (
+        <ErrorMessage title="We couldn't withdraw access">Please try again.</ErrorMessage>
+      )}
 
       {phase === 'deleted' && (
         <Notice title="Attempt deleted">The attempt and its analysis were removed.</Notice>
@@ -230,6 +257,11 @@ export function RecordAttempt({
               Delete attempt
             </Button>
           </>
+        )}
+        {phase === 'saved' && !withdrawn && (
+          <Button variant="secondary" onClick={() => void withdraw()}>
+            Withdraw replay and review access
+          </Button>
         )}
         {(phase === 'saved' || phase === 'deleted') && (
           <Button variant="secondary" leadingIcon={<RotateCcw />} onClick={startOver}>

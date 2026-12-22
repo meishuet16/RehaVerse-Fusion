@@ -10,6 +10,7 @@ from app.auth.service import Actor
 from app.core.shared_contract import shared
 from app.db.connection import Database
 from app.db.helpers import record_audit, utc_now
+from app.sessions import consent
 from app.sessions import service as sessions
 from app.sessions.access import owned_session
 
@@ -26,6 +27,7 @@ def save(db: Database, actor: Actor, session_id: str) -> Any:
                 (utc_now(), session_id),
             )
             record_audit(conn, "SESSION_SAVED", actor_id=actor.actor_id, session_id=session_id)
+            consent.grant(conn, actor, session_id)
         elif status != "SAVED":
             raise sessions.conflict("Only a complete, assessable analysis can be saved.")
         return sessions.view(conn, session_id)

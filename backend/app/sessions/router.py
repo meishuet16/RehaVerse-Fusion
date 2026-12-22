@@ -12,7 +12,7 @@ from fastapi import APIRouter
 from app.api.deps import CurrentActorDep, DatabaseDep
 from app.core.responses import Envelope, envelope
 from app.core.shared_contract import shared
-from app.sessions import analysis, lifecycle, service
+from app.sessions import analysis, consent, lifecycle, service
 
 router = APIRouter(prefix="/sessions", tags=["sessions"])
 
@@ -47,6 +47,16 @@ def get_analysis_summary(session_id: str, actor: CurrentActorDep, db: DatabaseDe
 @router.post("/{session_id}/save", response_model=Envelope[shared.SessionView])
 def save_session(session_id: str, actor: CurrentActorDep, db: DatabaseDep) -> Any:
     return envelope(lifecycle.save(db, actor, session_id))
+
+
+@router.get("/{session_id}/consent", response_model=Envelope[consent.ConsentView])
+def get_consent(session_id: str, actor: CurrentActorDep, db: DatabaseDep) -> Any:
+    return envelope(consent.get(db, actor, session_id))
+
+
+@router.post("/{session_id}/consent/revoke", response_model=Envelope[consent.ConsentView])
+def revoke_consent(session_id: str, actor: CurrentActorDep, db: DatabaseDep) -> Any:
+    return envelope(consent.revoke(db, actor, session_id))
 
 
 @router.delete("/{session_id}", response_model=Envelope[shared.DeletionReceipt])

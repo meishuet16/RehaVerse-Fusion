@@ -247,6 +247,7 @@ def test_delete_leaves_zero_linked_rows_and_keeps_the_reference(world: World, sa
     before = linked_counts(world, saved)
     assert set(before) == {
         "sessions",
+        "session_consents",
         "pose_sequences",
         "idempotency_keys",
         "analyses",

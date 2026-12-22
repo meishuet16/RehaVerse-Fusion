@@ -42,6 +42,8 @@ Wire models marked *v1* come from `contracts/shared/v1/models.py`.
 | POST | `/sessions/{id}/analyse` | owner | *v1* `AnalysisSubmission` → *v1* `SessionView` |
 | GET | `/sessions/{id}/analysis` | owner, or assigned supervisor once saved | → status, reason codes, quality counts, priority, source-labelled statements (no landmarks) |
 | POST | `/sessions/{id}/save` | owner | no body → *v1* `SessionView`; `409` unless the analysis is `ANALYSED` |
+| GET | `/sessions/{id}/consent` | owner | → `{session_id, consent_version, granted_at, revoked_at, active}`; `404` if none |
+| POST | `/sessions/{id}/consent/revoke` | owner | → the same view with `revoked_at` set. Idempotent; final for that session |
 | DELETE | `/sessions/{id}` | owner | → *v1* `DeletionReceipt`, only after the transaction committed |
 | GET | `/sessions/{id}/replay` | owner, or assigned supervisor once saved | → *v1* `AnalysisView`. **Registered only with `REHAVERSE_FEATURE_SAVED_REPLAY=true`** (off until P4 confirms the browser DTO) |
 
@@ -60,6 +62,19 @@ Wire models marked *v1* come from `contracts/shared/v1/models.py`.
 - **Capture profile:** an attempt must carry the same `pipeline_version`,
   `framing_revision` and `coordinate_version` as its reference. A camera reference needs
   `capture_fps` (30 under the current quality policy), and priority needs `up_vector`.
+
+## Replay and review consent (issue #49)
+
+Saving an attempt is the trainee's consent to replay and supervisor review of that one attempt
+(`replay-review-consent-v1`, table `session_consents`). The trainee can withdraw it at any time with
+`POST /sessions/{id}/consent/revoke`; saving again never restores it. `GET /sessions/{id}/replay` and
+the review routes (both behind `REHAVERSE_FEATURE_SAVED_REPLAY`) answer only while the session is
+`SAVED`, the consent is unwithdrawn and the reference revision is `APPROVED`; otherwise replay returns
+`503` and review `409`, with no data. A source label such as `APPROVED_RECORDING` is never read as
+consent. Sessions saved before migration 0005 have no consent row and stay closed. Consent is deleted
+with the session. P4's review service additionally requires both stored sequences to be labelled
+`APPROVED_RECORDING`, so a live `CAMERA` attempt still gets `409` on review until P4 and P1 agree how
+camera attempts qualify (open point, not changed here).
 
 ## Sign-in limit and retention
 

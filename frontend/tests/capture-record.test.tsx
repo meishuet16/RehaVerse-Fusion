@@ -105,6 +105,8 @@ function fakeServer(analyseStatus: string, options: { analyse422?: boolean } = {
         }
         data = sessionView(analyseStatus);
       } else if (path.endsWith('/save')) data = sessionView('SAVED');
+      else if (path.endsWith('/consent/revoke'))
+        data = { session_id: 's-1', consent_version: 'v1', granted_at: 'a', revoked_at: 'b', active: false };
       else if (method === 'DELETE') data = { session_id: 's-1', deleted: true };
       else throw new Error(`Unexpected fetch ${method} ${path}`);
       return new Response(JSON.stringify({ data, request_id: 'r' }), {
@@ -189,7 +191,7 @@ describe('record, analyse and save', () => {
     expect(screen.getByRole('button', { name: /view motionmirror/i })).toBeDisabled();
 
     await userEvent.click(screen.getByRole('button', { name: /save attempt/i }));
-    expect(await screen.findByText('Your attempt is in your history.')).toBeInTheDocument();
+    expect(await screen.findByText(/your attempt is in your history/i)).toBeInTheDocument();
     expect(calls.some((c) => c.path === '/sessions/s-1/save')).toBe(true);
     expect(screen.getByRole('link', { name: /view motionmirror/i })).toBeInTheDocument();
   });
@@ -381,5 +383,19 @@ describe('abandoned and failed recordings', () => {
       attempt: { frames: unknown[] };
     };
     expect(second.attempt.frames).toHaveLength(1);
+  });
+
+  it('tells the trainee that saving opens review and lets them withdraw it', async () => {
+    const calls = fakeServer('ANALYSED');
+    await startRecording();
+    emit([frame(0, 0), frame(1, 33)]);
+    await userEvent.click(screen.getByRole('button', { name: 'Stop recording' }));
+    expect(await screen.findByText(/supervisor replay and review this attempt/i)).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: /save attempt/i }));
+    expect(await screen.findByText(/your supervisor can replay and review it/i)).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: /withdraw replay and review access/i }));
+    expect(await screen.findByText(/replay and supervisor review are closed/i)).toBeInTheDocument();
+    expect(calls.some((c) => c.method === 'POST' && c.path === '/sessions/s-1/consent/revoke')).toBe(true);
+    expect(screen.queryByRole('button', { name: /withdraw replay/i })).not.toBeInTheDocument();
   });
 });

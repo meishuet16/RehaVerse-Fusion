@@ -217,6 +217,8 @@ def test_default_backend_ignores_test_environment(settings, monkeypatch, tmp_pat
     path = tmp_path / "test.json"
     path.write_text(json.dumps([[sid, *ref, view["binding"]["analysis_id"]]]))
     monkeypatch.setenv("P4_TEST_ATTESTATION", str(path))
+    # The owner withdraws consent. A test attestation file naming this session must not reopen it.
+    assert world.client("trainee").post(f"{API}/sessions/{sid}/consent/revoke").status_code == 200
     url = f"{API}/sessions/{sid}/reviews"
     supervisor = world.client("supervisor")
     assert supervisor.get(url).status_code == 409
@@ -251,6 +253,8 @@ def test_replay_gate_denies_even_client_labelled_approved(settings):
     world = World(settings.model_copy(update={"feature_saved_replay": True}))
     sid, _ = saved(world)
     url = f"{API}/sessions/{sid}/replay"
+    # Both sequences carry the client label APPROVED_RECORDING, but the owner withdrew consent.
+    assert world.client("trainee").post(f"{API}/sessions/{sid}/consent/revoke").status_code == 200
     for name in ("trainee", "supervisor"):
         response = world.client(name).get(url)
         assert response.status_code == 503

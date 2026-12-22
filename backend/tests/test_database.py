@@ -11,7 +11,7 @@ from app.db.connection import Database
 
 def test_migrations_apply_once(database: Database) -> None:
     first = migrate.apply_pending(database)
-    assert [m.version for m in first] == [1, 2, 3, 4]
+    assert [m.version for m in first] == [1, 2, 3, 4, 5]
     assert migrate.apply_pending(database) == []
     assert migrate.pending(database) == []
 

@@ -31,6 +31,18 @@ export const analyseSession = (sessionId: string, body: AnalysisSubmission) =>
 /** Commits the analysed session to the saved history. Safe to repeat. */
 export const saveSession = (sessionId: string) => post<SessionView>(`${sessionPath(sessionId)}/save`);
 
+export interface ConsentView {
+  session_id: string;
+  consent_version: string;
+  granted_at: string;
+  revoked_at: string | null;
+  active: boolean;
+}
+
+/** Withdraws the consent given by saving: replay and supervisor review of this attempt close at once. */
+export const revokeConsent = (sessionId: string) =>
+  post<ConsentView>(`${sessionPath(sessionId)}/consent/revoke`);
+
 /** Deletes the session and everything linked to it. */
 export const deleteSession = (sessionId: string) =>
   apiRequest<DeletionReceipt>(sessionPath(sessionId), { method: 'DELETE' });

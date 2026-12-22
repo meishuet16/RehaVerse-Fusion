@@ -234,4 +234,8 @@ class SqliteReviewTransaction:
 
 
 def get_review_backend(request: Request) -> SqliteReviewBackend:
-    return SqliteReviewBackend(request.app.state.database)
+    database = request.app.state.database
+    # Local import: app.sessions.consent imports app.sessions.access, which imports app.review.domain.
+    from app.sessions.consent import provenance_verifier
+
+    return SqliteReviewBackend(database, provenance_verifier(database))
