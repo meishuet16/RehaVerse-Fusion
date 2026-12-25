@@ -1,7 +1,8 @@
 """Removes attempts the trainee never saved. Owner: P1.
 
 A session that stays CREATED, ANALYSED, UNASSESSABLE or ANALYSIS_INCOMPLETE was never committed to
-history, so it is deleted after ``unsaved_session_hours``. Saved sessions are not touched here.
+history, so it is deleted after ``unsaved_session_hours``. Saved sessions are purged by
+``purge_saved`` 30 days after their analysis (the assessment).
 Deletion uses the same cascade as the trainee's own delete, and is audited without any payload.
 """
 
@@ -68,7 +69,10 @@ def purge_saved(
     """Delete saved sessions assessed more than ``retention_days`` ago (spec S-N03: within 30 days)."""
     return _purge_sessions(
         db,
-        "status = 'SAVED' AND created_at < ?",
+        # Assessment time is the analysis timestamp, not when the session row was created.
+        "status = 'SAVED' AND COALESCE("
+        "(SELECT a.created_at FROM analyses a WHERE a.session_id = sessions.session_id), created_at"
+        ") < ?",
         _cutoff(now, timedelta(days=retention_days)),
         "SESSION_RETENTION_EXPIRED",
         dry_run,
@@ -89,13 +93,31 @@ def purge_audit(
     return int(count)
 
 
-async def sweep_forever(db: Database, max_age_hours: int, every_minutes: int) -> None:
-    """Runs the purge now and then every ``every_minutes`` until cancelled."""
+async def sweep_forever(
+    db: Database,
+    max_age_hours: int,
+    every_minutes: int,
+    saved_retention_days: int | None = None,
+    audit_retention_days: int | None = None,
+) -> None:
+    """Runs the purges now and then every ``every_minutes`` until cancelled.
+
+    Saved sessions and audit events are purged too when their retention periods are given, so the
+    30-day limit (S-N03) holds on a running deployment without a manual clean-up command.
+    """
     while True:
         try:
             removed = await asyncio.to_thread(purge_unsaved, db, max_age_hours)
             if removed:
                 logger.info("unsaved_sessions_expired", extra={"count": removed})
+            if saved_retention_days is not None:
+                saved = await asyncio.to_thread(purge_saved, db, saved_retention_days)
+                if saved:
+                    logger.info("saved_sessions_expired", extra={"count": saved})
+            if audit_retention_days is not None:
+                audit = await asyncio.to_thread(purge_audit, db, audit_retention_days)
+                if audit:
+                    logger.info("audit_events_expired", extra={"count": audit})
         except Exception:  # noqa: BLE001 - one failed sweep must not stop the next
             logger.exception("retention_sweep_failed")
         await asyncio.sleep(every_minutes * 60)

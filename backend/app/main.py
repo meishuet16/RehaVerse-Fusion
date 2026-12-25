@@ -47,7 +47,11 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         logger.info("startup", extra={"environment": settings.environment, "version": __version__})
         sweep = asyncio.create_task(
             retention.sweep_forever(
-                database, settings.unsaved_session_hours, settings.retention_sweep_minutes
+                database,
+                settings.unsaved_session_hours,
+                settings.retention_sweep_minutes,
+                settings.retention_days,
+                settings.audit_retention_days,
             )
         )
         yield

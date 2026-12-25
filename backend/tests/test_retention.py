@@ -1,7 +1,8 @@
-"""Unsaved attempts expire after 24 hours; saved history is never removed by the sweep."""
+"""Unsaved attempts expire after 24 hours; saved history after 30 days from its analysis."""
 
 from __future__ import annotations
 
+import time
 from datetime import UTC, datetime, timedelta
 
 import pytest
@@ -76,6 +77,43 @@ def test_rejected_and_never_analysed_attempts_also_expire(world: World) -> None:
     assert purge_unsaved(world.db, 24) == 2
 
 
+def backdate_analysis(world: World, session_id: str, days: float) -> None:
+    ts = (datetime.now(UTC) - timedelta(days=days)).isoformat(timespec="milliseconds")
+    with world.db.transaction() as conn:
+        conn.execute("DROP TRIGGER IF EXISTS analyses_immutable")
+        conn.execute("UPDATE analyses SET created_at = ? WHERE session_id = ?", (ts, session_id))
+
+
+def test_saved_retention_counts_from_the_analysis_not_session_creation(world: World) -> None:
+    from app.sessions.retention import purge_saved
+
+    session = world.session(key="late")
+    assert world.analyse(session).json()["data"]["status"] == "ANALYSED"
+    world.client("trainee").post(f"{API}/sessions/{session}/save")
+    backdate(world, session, 24 * 40)  # session created long ago, assessed only now
+    assert purge_saved(world.db, 30) == 0
+    backdate_analysis(world, session, 31)
+    assert purge_saved(world.db, 30) == 1
+
+
+def test_startup_sweep_also_purges_expired_saved_sessions(settings: Settings) -> None:
+    world = World(settings)
+    session = world.session(key="old-saved")
+    assert world.analyse(session).json()["data"]["status"] == "ANALYSED"
+    world.client("trainee").post(f"{API}/sessions/{session}/save")
+    backdate_analysis(world, session, 31)
+    from fastapi.testclient import TestClient
+
+    from app.main import create_app
+
+    with TestClient(create_app(settings)):
+        for _ in range(50):  # the sweep runs in the background right after startup
+            if world.count("sessions") == 0:
+                break
+            time.sleep(0.1)
+    assert world.count("sessions") == 0
+
+
 def test_startup_sweep_runs_with_the_app(settings: Settings) -> None:
     world = World(settings)
     stale = world.session(key="stale")
@@ -100,9 +138,9 @@ def test_saved_sessions_expire_after_the_retention_period(world: World) -> None:
     session = world.session(key="saved")
     assert world.analyse(session).json()["data"]["status"] == "ANALYSED"
     world.client("trainee").post(f"{API}/sessions/{session}/save")
-    backdate(world, session, 24 * 29)
+    backdate_analysis(world, session, 29)
     assert purge_saved(world.db, 30) == 0
-    backdate(world, session, 24 * 31)
+    backdate_analysis(world, session, 31)
     assert purge_saved(world.db, 30) == 1
     assert world.count("sessions") == 0
     assert world.count("analyses") == 0
