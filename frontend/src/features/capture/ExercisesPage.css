@@ -378,11 +378,10 @@
   }
 }
 
-.rv-record__preview {
-  margin: 0;
-  padding: 0.5rem 0.75rem;
-  border: 1px dashed currentColor;
-  border-radius: 0.5rem;
-  font-size: 0.875rem;
-  text-align: center;
+.rv-attempt__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
 }

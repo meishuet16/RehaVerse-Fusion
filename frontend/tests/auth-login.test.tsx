@@ -261,7 +261,8 @@ describe('auth transitions and the capture hand-off', () => {
     await userEvent.click(screen.getByRole('button', { name: /continue/i }));
     await userEvent.click(screen.getByRole('checkbox', { name: /no video is saved/i }));
     await userEvent.click(screen.getByRole('button', { name: /continue/i }));
-    expect(screen.getByRole('button', { name: /start recording/i })).toBeEnabled();
+    // Recording unlocks once the camera is live; here only the reference and privacy steps are done.
+    expect(screen.getByRole('button', { name: /start recording/i })).toBeDisabled();
   });
 
   it('restores the session through /auth/me and then offers the API references', async () => {

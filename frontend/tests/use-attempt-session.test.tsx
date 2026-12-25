@@ -119,14 +119,32 @@ describe('useAttemptSession', () => {
     const calls = fakeApi();
     const { result } = renderHook(() => useAttemptSession());
     await act(() => result.current.submit(input));
-    act(() => result.current.reset());
+    await act(() => result.current.retake());
     expect(result.current.state.phase).toBe('idle');
+    // The unsaved first attempt is removed from the server, not orphaned.
+    expect(calls.some((c) => c.method === 'DELETE' && c.path === '/sessions/s-1')).toBe(true);
     await act(() => result.current.submit(input));
     const keys = calls
       .filter((c) => c.path === '/sessions')
       .map((c) => (c.body as { idempotency_key: string }).idempotency_key);
     expect(keys).toHaveLength(2);
     expect(keys[0]).not.toBe(keys[1]);
+  });
+
+  it('keeps a saved session on retake and deletes an unsaved one when the screen unmounts', async () => {
+    const calls = fakeApi();
+    const first = renderHook(() => useAttemptSession());
+    await act(() => first.result.current.submit(input));
+    await act(() => first.result.current.save());
+    await act(() => first.result.current.retake());
+    expect(first.result.current.state.phase).toBe('idle');
+    first.unmount();
+    expect(calls.some((c) => c.method === 'DELETE')).toBe(false);
+
+    const second = renderHook(() => useAttemptSession());
+    await act(() => second.result.current.submit(input));
+    second.unmount();
+    expect(calls.some((c) => c.method === 'DELETE' && c.path === '/sessions/s-1')).toBe(true);
   });
 
   it('deletes the session on discard', async () => {

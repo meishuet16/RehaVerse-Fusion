@@ -37,14 +37,6 @@ async function openReferenceStep(exercise = /forward arm raise/i) {
   await userEvent.click(screen.getByRole('button', { name: /continue/i }));
 }
 
-async function reachRecordStep() {
-  await openReferenceStep();
-  await userEvent.click(await screen.findByRole('button', { name: /forward raise, slow/i }));
-  await userEvent.click(screen.getByRole('button', { name: /continue/i }));
-  await userEvent.click(screen.getByRole('checkbox', { name: /no video is saved/i }));
-  await userEvent.click(screen.getByRole('button', { name: /continue/i }));
-}
-
 describe('capture page', () => {
   it('shows a 3D model on each exercise card', async () => {
     mockFetchRoutes({ '/exercises': { body: exercisesPayload } });
@@ -79,7 +71,9 @@ describe('capture page', () => {
 
     await userEvent.click(screen.getByRole('checkbox', { name: /no video is saved/i }));
     await userEvent.click(screen.getByRole('button', { name: /continue/i }));
-    expect(screen.getByRole('button', { name: /start recording/i })).toBeEnabled();
+    // Recording also needs a live camera, so the button stays locked until tracking starts.
+    expect(screen.getByRole('button', { name: /start recording/i })).toBeDisabled();
+    expect(screen.getByText(/turn the camera on/i)).toBeInTheDocument();
   });
 
   it('selects by reference id and revision, so two revisions of one reference stay distinct', async () => {
@@ -283,20 +277,6 @@ describe('capture page', () => {
 });
 
 describe('record control', () => {
-  it('starts and stops the timer once everything is ready, and keeps the MotionMirror entry point', async () => {
-    mockFetchRoutes({ '/exercises': { body: exercisesPayload }, [FAR]: referenceEnvelope(farRows) });
-    renderAt('/exercises');
-    await reachRecordStep();
-
-    // The Record step is a UI preview: it must say so and must not claim to capture anything.
-    expect(screen.getByRole('note')).toHaveTextContent(/ui preview only/i);
-    expect(screen.getByRole('button', { name: /view motionmirror/i })).toBeDisabled();
-    await userEvent.click(screen.getByRole('button', { name: 'Start recording preview' }));
-    expect(screen.getByText(/nothing is captured yet/i)).toBeInTheDocument();
-    await userEvent.click(screen.getByRole('button', { name: 'Stop recording preview' }));
-    expect(screen.getByText(/no movement was captured/i)).toBeInTheDocument();
-  });
-
   it('keeps the same camera stage mounted from the camera step to the record step', async () => {
     mockFetchRoutes({ '/exercises': { body: exercisesPayload }, [FAR]: referenceEnvelope(farRows) });
     renderAt('/exercises');

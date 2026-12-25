@@ -2,6 +2,8 @@ import { FilesetResolver, PoseLandmarker } from '@mediapipe/tasks-vision';
 
 const WASM_ROOT = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.3.0/wasm';
 export const PERCEPTION_PIPELINE_VERSION = 'mediapipe-tasks-vision-1.3.0/pose-landmarker-lite-f16-v1';
+/** The coordinate convention of the landmarks this adapter's output is stored in (MediaPipe world metres). */
+export const PERCEPTION_COORDINATE_VERSION = 'mediapipe-world-m-v1';
 
 /** A small adapter around the pinned MediaPipe Tasks Vision pose model. */
 export class MediaPipePoseAdapter {

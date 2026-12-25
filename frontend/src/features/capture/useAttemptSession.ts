@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { ApiError } from '../../shared/services/apiClient';
 import { analyseSession, createSession, deleteSession, saveSession } from '../../shared/services/sessions';
 import type { SessionView } from '../../shared/services/sharedContract';
@@ -55,6 +55,23 @@ export function useAttemptSession() {
   const keys = useRef({ create: crypto.randomUUID(), analyse: crypto.randomUUID() });
   const sessionId = useRef<string | null>(null);
   const saveable = useRef(false);
+  const saved = useRef(false);
+  const disposed = useRef(false);
+
+  /** Best effort: removes a session the trainee never saved. Saved sessions are history and stay. */
+  const deleteUnsaved = useCallback(() => {
+    const id = sessionId.current;
+    if (id && !saved.current) void deleteSession(id).catch(() => undefined);
+  }, []);
+
+  // Leaving the screen with an unsaved attempt must not leave an orphaned session on the server.
+  useEffect(() => {
+    disposed.current = false;
+    return () => {
+      disposed.current = true;
+      deleteUnsaved();
+    };
+  }, [deleteUnsaved]);
 
   /** Runs `work` once at a time; a second call while one is running is ignored. */
   const guarded = useCallback(
@@ -90,6 +107,10 @@ export function useAttemptSession() {
             idempotency_key: keys.current.create,
           });
           sessionId.current = created.session_id;
+          if (disposed.current) {
+            deleteUnsaved();
+            throw new ApiError(0, 'ABANDONED', 'The attempt was abandoned.', null);
+          }
         }
         const session = await analyseSession(sessionId.current, {
           reference_id: input.referenceId,
@@ -98,10 +119,14 @@ export function useAttemptSession() {
           attempt,
           idempotency_key: keys.current.analyse,
         });
+        if (disposed.current) {
+          deleteUnsaved();
+          throw new ApiError(0, 'ABANDONED', 'The attempt was abandoned.', null);
+        }
         saveable.current = session.status === 'ANALYSED';
         return { phase: saveable.current ? 'analysed' : 'not_saveable', session };
       }),
-    [guarded],
+    [guarded, deleteUnsaved],
   );
 
   const save = useCallback(
@@ -110,7 +135,9 @@ export function useAttemptSession() {
         if (!sessionId.current || !saveable.current) {
           throw new ApiError(0, 'NOT_SAVEABLE', 'Only a fully analysed attempt can be saved.', null);
         }
-        return { phase: 'saved', session: await saveSession(sessionId.current) };
+        const result = await saveSession(sessionId.current);
+        saved.current = true;
+        return { phase: 'saved', session: result };
       }),
     [guarded],
   );
@@ -121,20 +148,43 @@ export function useAttemptSession() {
         if (sessionId.current) await deleteSession(sessionId.current);
         sessionId.current = null;
         saveable.current = false;
+        saved.current = false;
         keys.current = { create: crypto.randomUUID(), analyse: crypto.randomUUID() };
         return { phase: 'deleted', session: null };
       }),
     [guarded],
   );
 
-  /** Starts a fresh attempt (retake). Does not delete the previous session on the server. */
-  const reset = useCallback(() => {
-    if (busy.current) return;
+  const clear = useCallback(() => {
     sessionId.current = null;
     saveable.current = false;
+    saved.current = false;
     keys.current = { create: crypto.randomUUID(), analyse: crypto.randomUUID() };
     setState(IDLE);
   }, []);
 
-  return { state, submit, save, discard, reset };
+  /**
+   * Starts a fresh attempt (retake). An attempt that was never saved is deleted on the server first,
+   * so a rejected or abandoned recording is not left behind; a saved one is history and stays.
+   * If that delete fails the attempt stays open and the failure is shown, to be retried.
+   */
+  const retake = useCallback(async () => {
+    if (busy.current) return;
+    if (!sessionId.current || saved.current) {
+      clear();
+      return;
+    }
+    busy.current = true;
+    setState((prev) => ({ ...prev, phase: 'deleting', failedDuring: null, error: null }));
+    try {
+      await deleteSession(sessionId.current);
+      clear();
+    } catch (error) {
+      setState((prev) => ({ ...prev, phase: 'failed', failedDuring: 'delete', error: toError(error) }));
+    } finally {
+      busy.current = false;
+    }
+  }, [clear]);
+
+  return { state, submit, save, discard, retake };
 }

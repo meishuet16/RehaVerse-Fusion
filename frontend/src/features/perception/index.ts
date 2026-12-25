@@ -4,5 +4,5 @@
  */
 export { CameraStage } from './CameraStage';
 export { PerceptionResult } from './PerceptionResult';
-export { PERCEPTION_PIPELINE_VERSION } from './MediaPipePoseAdapter';
+export { PERCEPTION_COORDINATE_VERSION, PERCEPTION_PIPELINE_VERSION } from './MediaPipePoseAdapter';
 export type { CameraStageProps, CameraTrackingState, CaptureFault } from './types';

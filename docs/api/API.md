@@ -61,6 +61,24 @@ Wire models marked *v1* come from `contracts/shared/v1/models.py`.
   `framing_revision` and `coordinate_version` as its reference. A camera reference needs
   `capture_fps` (30 under the current quality policy), and priority needs `up_vector`.
 
+## Sign-in limit and retention
+
+- **Sign-in limit:** 5 wrong passwords from one address for one login, or 15 from one address
+  across all logins, lock further sign-in attempts from that address for 15 minutes
+  (`429 TOO_MANY_REQUESTS` with `Retry-After`; a correct password waits too). Another account, or
+  the same account from another address, is not affected, and a correct sign-in clears the count.
+  The counter lives in memory in the single server process, so a restart clears it.
+  Settings: `REHAVERSE_LOGIN_MAX_FAILURES`, `REHAVERSE_LOGIN_LOCKOUT_SECONDS`.
+- **Unsaved attempts:** a session that is not `SAVED` is deleted 24 hours after it was created
+  (`REHAVERSE_UNSAVED_SESSION_HOURS`). The server checks at startup and every hour
+  (`REHAVERSE_RETENTION_SWEEP_MINUTES`). The web client also deletes an unsaved attempt when
+  the trainee records again or leaves the Record step.
+- **Clean-up command:** `cd backend && python -m app.sessions.cleanup` is a dry run that prints
+  counts only. `--apply` deletes unsaved sessions past the limit above, saved sessions older than
+  30 days (`REHAVERSE_RETENTION_DAYS`) and audit events older than 180 days
+  (`REHAVERSE_AUDIT_RETENTION_DAYS`). Deleting a session cascades to its landmarks, analysis,
+  statements, reviews and retry keys, and is audited without any payload.
+
 ## Benchmark evidence (P2 router, registered by P1)
 
 `GET /benchmark/runs` and `GET /benchmark/runs/{run_id}` are **EVALUATOR role only**

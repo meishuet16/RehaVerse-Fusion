@@ -48,6 +48,17 @@ class Settings(BaseSettings):
 
     auth_session_minutes: int = Field(default=120, ge=5, le=720)
 
+    # Sign-in throttling: this many wrong passwords from one address for one login (or three times
+    # as many from one address overall) lock further attempts for the lockout period.
+    login_max_failures: int = Field(default=5, ge=1, le=50)
+    login_lockout_seconds: int = Field(default=900, ge=1, le=86_400)
+
+    # An analysed or rejected attempt the trainee never saved is removed after this long.
+    unsaved_session_hours: int = Field(default=24, ge=1, le=168)
+    retention_sweep_minutes: int = Field(default=60, ge=1, le=1_440)
+    # Audit events hold ids and actions only, never landmarks or names.
+    audit_retention_days: int = Field(default=180, ge=30, le=3_650)
+
     # Gated extensions stay off until their go/no-go decision (21 Dec 2026).
     feature_watch_import: Literal[False] = False
     feature_live_classifier: Literal[False] = False
